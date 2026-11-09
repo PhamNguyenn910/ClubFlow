@@ -1,0 +1,5 @@
+﻿Application ID,Applicant,Position,Interview date,Slot,Interviewer,Room,Status
+A001,Nguyễn Trần Bảo Anh,Content Writer,2026-11-24,09:00–09:20,Phạm Quang Huy,A101,Proposed
+A002,Nguyễn Trần Bảo Anh,Event Coordinator,2026-11-24,09:10–09:30,Trương Mỹ Duyên,B203,Conflict
+A003,Võ Trần Minh Khánh Ngọc,Visual Designer,2026-11-24,09:20–09:40,Vũ Thanh Trúc,A103,Proposed
+A004,Lê Hoàng Gia Bảo,Content Writer,2026-11-24,—,—,—,Unassigned
