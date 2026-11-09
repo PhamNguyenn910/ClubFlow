@@ -1,0 +1,18 @@
+ClubFlow PA#2 — LOCAL structural HTML audit (not W3C Nu validation)
+Source: actual repository HTML; 2026-11-09
+
+index.html: PASS
+  page h1: Create Recruitment Campaign
+  labels: 18; local links: 5; fields: 18
+  problems: none detected
+
+review.html: PASS
+  page h1: Application Review
+  labels: 13; local links: 38; fields: 13
+  problems: none detected
+
+schedule.html: PASS
+  page h1: Interview Scheduling
+  labels: 10; local links: 7; fields: 10
+  problems: none detected
+

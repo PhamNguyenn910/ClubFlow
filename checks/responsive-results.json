@@ -1,0 +1,320 @@
+[
+  {
+    "page": "index.html",
+    "width": 360,
+    "metrics": {
+      "vw": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Create Recruitment Campaign"
+      ],
+      "cards": [
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        }
+      ],
+      "fullHeight": 5834
+    }
+  },
+  {
+    "page": "index.html",
+    "width": 768,
+    "metrics": {
+      "vw": 768,
+      "docScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Create Recruitment Campaign"
+      ],
+      "cards": [
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        }
+      ],
+      "fullHeight": 4462
+    }
+  },
+  {
+    "page": "index.html",
+    "width": 1280,
+    "metrics": {
+      "vw": 1280,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Create Recruitment Campaign"
+      ],
+      "cards": [
+        {
+          "width": 674,
+          "right": 946
+        },
+        {
+          "width": 674,
+          "right": 946
+        },
+        {
+          "width": 674,
+          "right": 946
+        },
+        {
+          "width": 674,
+          "right": 946
+        },
+        {
+          "width": 282,
+          "right": 1248
+        },
+        {
+          "width": 282,
+          "right": 1248
+        }
+      ],
+      "fullHeight": 3667
+    }
+  },
+  {
+    "page": "review.html",
+    "width": 360,
+    "metrics": {
+      "vw": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Application Review"
+      ],
+      "cards": [
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        }
+      ],
+      "fullHeight": 6294
+    }
+  },
+  {
+    "page": "review.html",
+    "width": 768,
+    "metrics": {
+      "vw": 768,
+      "docScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Application Review"
+      ],
+      "cards": [
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        }
+      ],
+      "fullHeight": 3472
+    }
+  },
+  {
+    "page": "review.html",
+    "width": 1280,
+    "metrics": {
+      "vw": 1280,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Application Review"
+      ],
+      "cards": [
+        {
+          "width": 554,
+          "right": 826
+        },
+        {
+          "width": 554,
+          "right": 826
+        },
+        {
+          "width": 402,
+          "right": 1248
+        }
+      ],
+      "fullHeight": 2497
+    }
+  },
+  {
+    "page": "schedule.html",
+    "width": 360,
+    "metrics": {
+      "vw": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Interview Scheduling"
+      ],
+      "cards": [
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 328,
+          "right": 344
+        },
+        {
+          "width": 0,
+          "right": 0
+        },
+        {
+          "width": 328,
+          "right": 344
+        }
+      ],
+      "fullHeight": 5334
+    }
+  },
+  {
+    "page": "schedule.html",
+    "width": 768,
+    "metrics": {
+      "vw": 768,
+      "docScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Interview Scheduling"
+      ],
+      "cards": [
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 720,
+          "right": 744
+        },
+        {
+          "width": 0,
+          "right": 0
+        },
+        {
+          "width": 720,
+          "right": 744
+        }
+      ],
+      "fullHeight": 3155
+    }
+  },
+  {
+    "page": "schedule.html",
+    "width": 1280,
+    "metrics": {
+      "vw": 1280,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "scrollHoriz": false,
+      "overflow": [],
+      "smallTargets": [],
+      "h1": [
+        "Interview Scheduling"
+      ],
+      "cards": [
+        {
+          "width": 976,
+          "right": 1248
+        },
+        {
+          "width": 976,
+          "right": 1248
+        },
+        {
+          "width": 0,
+          "right": 0
+        },
+        {
+          "width": 976,
+          "right": 1248
+        }
+      ],
+      "fullHeight": 2659
+    }
+  }
+]

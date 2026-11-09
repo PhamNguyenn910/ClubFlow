@@ -1,0 +1,12 @@
+JavaScript-enabled Chromium tests (in-memory page with exact local CSS and JS inlined because URL navigation is blocked)
+campaign save-draft feedback: Draft saved in this browser.
+campaign add-position count: 4
+index.html page JavaScript errors: none
+review search A002: 1 of 8 applications match. Showing page 1 of 1. Decisions are stored in this browser only.
+review initial visible rows: 4
+review shortlist A001: A001 marked Shortlisted. Saved locally in this browser.
+review.html page JavaScript errors: none
+schedule summary: 2 Proposed 1 Conflict 1 Unassigned 2 + 1 + 1 = 4 shortlisted applications  A002 (Conflict): Applicant overlaps with A001  A004 (Unassigned): No interview assignment available
+schedule approve disabled when conflict exists: True
+schedule save feedback: Draft and availability saved in this browser only.
+schedule.html page JavaScript errors: none

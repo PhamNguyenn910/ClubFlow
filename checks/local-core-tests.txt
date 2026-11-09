@@ -1,0 +1,23 @@
+ClubFlow PA#2 — executed local consistency and domain checks
+NOT a substitute for W3C Nu or manual browser review
+
+$ python3 tools/check_consistency.py
+EXIT_CODE: 0
+PASS index.html: links exist, field labels associated, unique IDs, one h1
+PASS review.html: links exist, field labels associated, unique IDs, one h1
+PASS schedule.html: links exist, field labels associated, unique IDs, one h1
+PASS ClubFlow fixture: dates, counts, distinct roles, real draft conflict, valid confirmed timetable, eight CV PDFs
+PASS visible pages: cross-screen timeline, applicant rows/details, schedule counts and Fix-these exclusions
+Local checks passed. Still run browser checks at 360/768/1280px and the official W3C Nu validator.
+
+
+$ node tools/test_interactions.mjs
+EXIT_CODE: 0
+PASS: 14 domain checks (default counts, duplicates, overlaps, generator, constraints, persistence, reset).
+PASS: all three pages load the local state module and enhancement scripts.
+
+
+$ node tools/test_core_v3.mjs
+EXIT_CODE: 0
+PASS: 14 domain checks (default counts, duplicates, overlaps, generator, constraints, persistence, reset).
+

@@ -1,0 +1,7 @@
+ClubFlow PA#2 — calculated palette-pair contrast (not an exhaustive rendered-element audit)
+WCAG typical body/button text target: >= 4.5:1
+
+Dark Espresso text #3E2723 on Warm Cream #FDFBF7: 13.37:1 — PASS
+White button text #FFFFFF on Deep Sage #315847: 8.02:1 — PASS
+Deep Sage #315847 on Soft Sage #C2D9CD: 5.39:1 — PASS
+Muted text #62534D on White #FFFFFF: 7.33:1 — PASS
