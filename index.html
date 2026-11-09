@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ClubFlow Executive responsive prototype: Create Recruitment Campaign.">
+  <title>Create Recruitment Campaign | ClubFlow</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/campaign.css">
+  <script src="js/shared.js" defer></script>
+  <script src="js/campaign.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="ClubFlow workspace">
+      <div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><span>ClubFlow</span></div>
+        <p class="brand-subtitle">HCS · Executive workspace</p>
+      </div>
+      <nav class="primary-nav" aria-label="Main flow navigation"><a class="nav-link" href="index.html" aria-current="page">01 · Campaign setup</a>
+<a class="nav-link" href="review.html">02 · Application review</a>
+<a class="nav-link" href="schedule.html">03 · Interview scheduling</a></nav>
+      <div class="sidebar-foot"><strong>One campaign, one club</strong><p class="small" style="margin-top:8px;margin-bottom:0">All three screens use the same recruitment data and timeline.</p></div>
+    </aside>
+    <div class="workspace">
+      <main id="main-content" class="content">
+        <header class="workspace-bar">
+          <p class="breadcrumb" style="margin:0">HCS / Recruitment 2026 / Create Recruitment Campaign</p>
+          <div class="workspace-user"><span class="user-avatar" aria-hidden="true">EX</span><span>Club Executive</span></div>
+        </header>
+        <div class="page-intro">
+          <span class="kicker">ClubFlow · Executive main flow</span>
+          <h1>Create Recruitment Campaign</h1>
+          <p class="lead">Configure one campaign, its opening dates, departments and positions before moving into CV screening.</p>
+          <div class="badge-row"><span class="badge badge-primary">HCS Recruitment 2026</span><span class="badge badge-warning">Draft setup · Screen 1</span></div>
+        </div>
+        <p class="demo-state" id="demo-state" hidden role="status" aria-live="polite"></p>
+        <div class="progress" role="group" aria-label="Three-stage recruitment process"><div class="progress-step current"><strong>01 · Campaign setup</strong><span>Configure and publish</span></div><div class="progress-step"><strong>02 · Application review</strong><span>Screen CVs</span></div><div class="progress-step"><strong>03 · Interview scheduling</strong><span>Confirm valid schedule</span></div></div>
+        <div class="campaign-layout">
+  <div>
+    <form id="campaign-form" action="review.html" method="get">
+      <section class="card" aria-labelledby="campaign-info-heading">
+        <div class="card-heading"><div><h2 id="campaign-info-heading">01 · Campaign information</h2><p>Prepare the public campaign details and application period.</p></div><span class="badge badge-warning">Draft setup</span></div>
+        <div class="field-grid">
+          <div class="field"><label for="campaign-name">Campaign name <span class="required">*</span></label><input id="campaign-name" type="text" value="HCS Recruitment 2026 — Autumn Intake" required></div>
+          <div class="field"><label for="host-club">Host club <span class="required">*</span></label><input id="host-club" type="text" value="HCMUS Creative Society (HCS)" required></div>
+          <div class="field"><label for="date-open">Application opening date <span class="required">*</span></label><input id="date-open" type="date" value="2026-11-02" required></div>
+          <div class="field"><label for="date-close">Application closing date <span class="required">*</span></label><input id="date-close" type="date" value="2026-11-20" required></div>
+        </div>
+        <div class="field" style="margin-top:16px"><label for="campaign-description">Campaign description <span class="required">*</span></label><textarea id="campaign-description" rows="3" required>Join HCS to build engaging campus communications, creative media and reliable student events. We welcome applicants who want to learn and contribute throughout the semester.</textarea></div>
+        <div class="field"><label for="instructions">Application instructions <span class="required">*</span></label><textarea id="instructions" rows="3" required>Choose one or more positions. Submit a separate application for each position with a PDF CV (maximum 5 MB), a motivation statement (maximum 300 words), and available interview time slots. Applications close on 20 November 2026.</textarea></div>
+        <p class="hint" style="margin-top:12px">The applicant submission form is outside these three Executive screens; this page specifies the public instructions.</p>
+      </section>
+      <section class="card" aria-labelledby="positions-heading">
+        <div class="card-heading"><div><h2 id="positions-heading">02 · Departments and positions</h2><p>Three departments, three positions and eight openings in this sample campaign.</p></div><button type="button" class="btn btn-small" id="add-position" disabled title="Add positions when JavaScript is enabled">Add position</button></div>
+        <div class="position-list" id="position-list"><article class="position-card">
+      <div class="position-card-header"><div><h3>Content Writer</h3><p class="position-meta">Content &amp; Communications</p></div><span class="badge badge-primary">03 openings</span></div>
+      <div class="field-grid"><div class="field"><label for="position-1">Position name <span class="required">*</span></label><input id="position-1" type="text" value="Content Writer" required></div><div class="field"><label for="quota-1">Vacancy quota <span class="required">*</span></label><input id="quota-1" type="number" min="1" max="30" value="3" required></div></div>
+      <div class="field" style="margin-top:16px"><label for="description-1">Job description <span class="required">*</span></label><textarea id="description-1" rows="2" required>Write clear announcements, member stories, and recruitment updates for HCS.</textarea></div>
+      <div class="field" style="margin-top:16px"><label for="requirements-1">Requirements <span class="required">*</span></label><textarea id="requirements-1" rows="2" required>Strong Vietnamese writing, editing and teamwork; a writing sample is encouraged.</textarea></div>
+    </article><article class="position-card">
+      <div class="position-card-header"><div><h3>Visual Designer</h3><p class="position-meta">Design &amp; Media</p></div><span class="badge badge-primary">02 openings</span></div>
+      <div class="field-grid"><div class="field"><label for="position-2">Position name <span class="required">*</span></label><input id="position-2" type="text" value="Visual Designer" required></div><div class="field"><label for="quota-2">Vacancy quota <span class="required">*</span></label><input id="quota-2" type="number" min="1" max="30" value="2" required></div></div>
+      <div class="field" style="margin-top:16px"><label for="description-2">Job description <span class="required">*</span></label><textarea id="description-2" rows="2" required>Design social posts, event banners, and accessible visual assets for students.</textarea></div>
+      <div class="field" style="margin-top:16px"><label for="requirements-2">Requirements <span class="required">*</span></label><textarea id="requirements-2" rows="2" required>Portfolio with 2–3 examples; attention to typography and visual hierarchy.</textarea></div>
+    </article><article class="position-card">
+      <div class="position-card-header"><div><h3>Event Coordinator</h3><p class="position-meta">Event Operations</p></div><span class="badge badge-primary">03 openings</span></div>
+      <div class="field-grid"><div class="field"><label for="position-3">Position name <span class="required">*</span></label><input id="position-3" type="text" value="Event Coordinator" required></div><div class="field"><label for="quota-3">Vacancy quota <span class="required">*</span></label><input id="quota-3" type="number" min="1" max="30" value="3" required></div></div>
+      <div class="field" style="margin-top:16px"><label for="description-3">Job description <span class="required">*</span></label><textarea id="description-3" rows="2" required>Coordinate event logistics, volunteers, schedules and on-campus materials.</textarea></div>
+      <div class="field" style="margin-top:16px"><label for="requirements-3">Requirements <span class="required">*</span></label><textarea id="requirements-3" rows="2" required>Planning skills, reliable communication and experience supporting student activities.</textarea></div>
+    </article></div>
+      </section>
+      <section class="card" aria-labelledby="publish-heading">
+        <div class="card-heading"><div><h2 id="publish-heading">03 · Publish and continue</h2><p>Publishing represents the start of the recruitment period. Screen 2 shows separate example applications received afterward.</p></div></div>
+        <div class="notice" style="margin-bottom:20px"><strong>Prototype behavior:</strong> With JavaScript on, you can save a local draft and publish the configuration in this browser. JavaScript off: native form checks and relative navigation still work. Applications are independent sample submissions and are never generated by this action.</div>
+        <p id="campaign-feedback" class="inline-feedback" role="status" aria-live="polite" hidden></p><div class="form-actions"><div class="button-row"><button class="btn" type="button" id="save-draft" disabled title="Save draft locally when JavaScript is enabled">Save as draft</button><a class="btn btn-secondary" id="preview-button" href="#campaign-preview">Preview campaign</a></div><button class="btn btn-primary" type="submit">Publish campaign · View applications</button></div>
+      </section>
+    </form>
+    <section class="card" id="campaign-preview" aria-labelledby="preview-heading">
+      <div class="card-heading"><div><h2 id="preview-heading">Campaign preview</h2><p>A representative applicant-facing summary, without opening a fourth page.</p></div></div>
+      <details class="details-box" id="campaign-preview-details"><summary>Open applicant-facing campaign preview</summary><div class="campaign-preview"><div class="preview-banner"><span class="badge badge-primary">Recruitment 2026</span><h3>HCS Recruitment 2026 — Autumn Intake</h3><p>Applications: 02–20 November 2026 · HCMUS Creative Society (HCS)</p></div><p>Help HCS create strong campus communications, design accessible media, and organize student activities.</p><ul class="preview-list"><li>Content Writer · 3 positions</li><li>Visual Designer · 2 positions</li><li>Event Coordinator · 3 positions</li></ul><p class="hint">Applicants will provide one PDF CV and one motivation statement per position in a later product flow.</p></div></details>
+    </section>
+  </div>
+  <aside class="campaign-sidebar" aria-label="Campaign summary">
+    <section class="card"><div class="card-heading"><div><h2>Campaign snapshot</h2><p>One active campaign for one club.</p></div></div><dl><div class="meta-pair"><dt>Club</dt><dd>HCS</dd></div><div class="meta-pair"><dt>Departments</dt><dd>3</dd></div><div class="meta-pair"><dt>Positions</dt><dd>3</dd></div><div class="meta-pair"><dt>Openings</dt><dd>8</dd></div><div class="meta-pair"><dt>Application mode</dt><dd>One application per position</dd></div></dl></section>
+    <section class="card"><h2 style="margin-bottom:20px">Recruitment timeline</h2><div class="date-timeline"><div class="date-timeline-item"><strong>02 Nov 2026</strong><span>Applications open</span></div><div class="date-timeline-item"><strong>20 Nov 2026</strong><span>Applications close</span></div><div class="date-timeline-item"><strong>21 Nov 2026</strong><span>Review completed in example</span></div><div class="date-timeline-item"><strong>24 Nov 2026</strong><span>Interview date</span></div></div></section>
+  </aside>
+</div>
+      </main>
+      <footer class="page-footer"><span>ClubFlow · HCMUS Creative Society</span><span>PA#2 static prototype · sample data</span></footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "club": "HCMUS Creative Society (HCS)",
+  "campaign": "HCS Recruitment 2026 — Autumn Intake",
+  "application_open": "2026-11-02",
+  "application_close": "2026-11-20",
+  "interview_date": "2026-11-24",
+  "slot_duration_minutes": 20,
+  "applications": [
+    {
+      "id": "A001",
+      "sid": "S241001",
+      "name": "Nguyễn Trần Bảo Anh",
+      "initials": "BA",
+      "email": "baoanh.nguyen@student.hcmus.edu.vn",
+      "position": "Content Writer",
+      "team": "Content & Communications",
+      "date": "05 Nov 2026",
+      "status": "Shortlisted",
+      "statement": "I have written content for campus events and enjoy explaining complex topics in a clear, accessible way. I want to help HCS publish thoughtful campaigns that new students can trust.",
+      "notes": "Strong writing sample and portfolio. Recommended for the Content team.",
+      "cv": "Content writing, editorial planning, event coverage."
+    },
+    {
+      "id": "A002",
+      "sid": "S241001",
+      "name": "Nguyễn Trần Bảo Anh",
+      "initials": "BA",
+      "email": "baoanh.nguyen@student.hcmus.edu.vn",
+      "position": "Event Coordinator",
+      "team": "Event Operations",
+      "date": "06 Nov 2026",
+      "status": "Shortlisted",
+      "statement": "I have coordinated student volunteer sessions and learned to work with tight schedules. I would like to apply those organizational skills to HCS events.",
+      "notes": "Separate application from A001. Relevant volunteer coordination experience.",
+      "cv": "Event planning, volunteer coordination, checklists."
+    },
+    {
+      "id": "A003",
+      "sid": "S241129",
+      "name": "Võ Trần Minh Khánh Ngọc",
+      "initials": "KN",
+      "email": "khanhngoc.vo@student.hcmus.edu.vn",
+      "position": "Visual Designer",
+      "team": "Design & Media",
+      "date": "07 Nov 2026",
+      "status": "Shortlisted",
+      "statement": "I use typography, layout, and photography to communicate simple stories. I would like to support the club with visual posts and on-campus media.",
+      "notes": "Portfolio demonstrates balanced composition and accessible typography.",
+      "cv": "Figma, Canva, Adobe Illustrator, visual storytelling."
+    },
+    {
+      "id": "A004",
+      "sid": "S241211",
+      "name": "Lê Hoàng Gia Bảo",
+      "initials": "GB",
+      "email": "giabao.le@student.hcmus.edu.vn",
+      "position": "Content Writer",
+      "team": "Content & Communications",
+      "date": "07 Nov 2026",
+      "status": "Shortlisted",
+      "statement": "I enjoy interviews, research, and editing short articles. My goal is to help students discover club activities and opportunities.",
+      "notes": "Good interview sample and clear communication skills.",
+      "cv": "Campus journalism, interviewing, copy editing."
+    },
+    {
+      "id": "A005",
+      "sid": "S241258",
+      "name": "Phạm Thùy Minh Trang",
+      "initials": "MT",
+      "email": "minhtrang.pham@student.hcmus.edu.vn",
+      "position": "Visual Designer",
+      "team": "Design & Media",
+      "date": "08 Nov 2026",
+      "status": "Rejected",
+      "statement": "I would like to practice digital design with the club and learn how creative projects are coordinated.",
+      "notes": "Not shortlisted at CV stage due to insufficient relevant portfolio examples.",
+      "cv": "Personal illustration and entry-level design practice."
+    },
+    {
+      "id": "A006",
+      "sid": "S241323",
+      "name": "Trần Đình Khánh",
+      "initials": "DK",
+      "email": "dinhkhanh.tran@student.hcmus.edu.vn",
+      "position": "Event Coordinator",
+      "team": "Event Operations",
+      "date": "08 Nov 2026",
+      "status": "Rejected",
+      "statement": "I am interested in event logistics and want to contribute to campus activities.",
+      "notes": "Application needs clearer evidence of event coordination experience.",
+      "cv": "Student volunteer participation and class events."
+    },
+    {
+      "id": "A007",
+      "sid": "S241390",
+      "name": "Đặng Nhật Huy",
+      "initials": "NH",
+      "email": "nhathuy.dang@student.hcmus.edu.vn",
+      "position": "Content Writer",
+      "team": "Content & Communications",
+      "date": "09 Nov 2026",
+      "status": "Rejected",
+      "statement": "I like writing about university life and hope to meet new people through club activities.",
+      "notes": "Writing sample does not yet meet the role requirements.",
+      "cv": "Personal blog entries and school news posts."
+    },
+    {
+      "id": "A008",
+      "sid": "S241452",
+      "name": "Nguyễn Hoàng Thảo My Phương Anh",
+      "initials": "PA",
+      "email": "phuonganh.nguyen@student.hcmus.edu.vn",
+      "position": "Event Coordinator",
+      "team": "Event Operations",
+      "date": "10 Nov 2026",
+      "status": "Rejected",
+      "statement": "I want to help with event planning, operations, and communications for student activities.",
+      "notes": "Motivation statement is present, but required experience is not sufficiently demonstrated.",
+      "cv": "Volunteering, class event support, and team presentations."
+    }
+  ],
+  "draft_assignments": [
+    {
+      "id": "A001",
+      "time": "09:00–09:20",
+      "interviewer": "Phạm Quang Huy",
+      "room": "A101",
+      "status": "Proposed"
+    },
+    {
+      "id": "A002",
+      "time": "09:10–09:30",
+      "interviewer": "Trương Mỹ Duyên",
+      "room": "B203",
+      "status": "Conflict"
+    },
+    {
+      "id": "A003",
+      "time": "09:20–09:40",
+      "interviewer": "Vũ Thanh Trúc",
+      "room": "A103",
+      "status": "Proposed"
+    },
+    {
+      "id": "A004",
+      "time": "—",
+      "interviewer": "—",
+      "room": "—",
+      "status": "Unassigned"
+    }
+  ],
+  "resolved_assignments": [
+    {
+      "id": "A001",
+      "time": "09:00–09:20",
+      "interviewer": "Phạm Quang Huy",
+      "room": "A101",
+      "status": "Confirmed"
+    },
+    {
+      "id": "A002",
+      "time": "09:40–10:00",
+      "interviewer": "Trương Mỹ Duyên",
+      "room": "B203",
+      "status": "Confirmed"
+    },
+    {
+      "id": "A003",
+      "time": "09:20–09:40",
+      "interviewer": "Vũ Thanh Trúc",
+      "room": "A103",
+      "status": "Confirmed"
+    },
+    {
+      "id": "A004",
+      "time": "10:00–10:20",
+      "interviewer": "Phạm Quang Huy",
+      "room": "A101",
+      "status": "Confirmed"
+    }
+  ],
+  "interviewers": [
+    "Phạm Quang Huy",
+    "Trương Mỹ Duyên",
+    "Vũ Thanh Trúc"
+  ],
+  "rooms": [
+    "A101",
+    "A103",
+    "B203"
+  ]
+}
