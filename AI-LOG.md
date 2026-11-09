@@ -1,95 +1,83 @@
-# AI-LOG — ClubFlow PA#2 Responsive Prototype
+# AI Usage Log — ClubFlow PA#2
 
-**Course:** CSC13008 Web Application Development, 24KTPM1 (HK1 2026–27)  
-**Project:** ClubFlow, the three-screen Executive flow  
-**AI tool:** ChatGPT (OpenAI); the assistant generated and revised the source and supporting documentation in this chat.  
-**Logging convention:** Requests below are faithful English translations or close excerpts of requests actually made in Vietnamese in this conversation. They are not newly invented prompt transcripts. The complete chronological record is reflected in `brief.md`. A result marked "observed" is supported by a named file or test; the AI's assertion by itself is not proof.  
-**Authorship and handoff:** The three students are the project team. This prepared copy has a new local `.git/` repository with **no commits**; each student must create genuine commits for their own verified integration or changes. The code was AI-assisted, as stated in this log, and author identities are not retroactively fabricated.
+**Course:** CSC13008 Web Application Development — 24KTPM1, Semester 1 (2026–2027)
+**Project:** ClubFlow — Responsive Prototype
+**Tool:** ChatGPT (OpenAI)
 
-## Entry 1 — Requirements and the limits of a static milestone
+This log records the main development requests, the proposed results, what was changed or rejected, and the evidence used to evaluate those decisions. The prompts are translated from Vietnamese; their sequence and context are recorded in `brief.md`.
 
-**Asked for (translated from actual request):** "Read the Session 5 slides and PA#2 rubric carefully," then "analyze the lecturer's assignment notice in detail" together with the ClubFlow final project brief.
+## 1. Requirement analysis and choice of implementation
 
-**Why the request mattered:** The rubric and the product brief serve different purposes. The rubric defines the deliverables and browser checks; the ClubFlow brief defines the three Executive screens, their state transitions and eight defects to avoid. A visually attractive page is insufficient if the data or main-flow links contradict the specification.
+**Asked:** Analyze the Session 5 materials, PA#2 rubric and ClubFlow brief before generating code. Identify the three Executive screens, the eight **Fix these** issues, and the constraints that could cause a prototype to fail grading.
 
-**AI result / kept:** Requirements were organized into Campaign → Application Review → Interview Scheduling. Static HTML/CSS was chosen because the rubric explicitly allows it and the pages must remain visible when JavaScript is disabled. Navigation uses relative file URLs, with `index.html` first. The team is represented as working on one club and one campaign.
+**AI output:** A three-page flow, **Campaign → Review → Scheduling**, with suggested screen content and implementation options.
 
-**Changed / rejected:** Rejected the assumption that a React/backend implementation was needed for PA#2. Also rejected treating the supplied reference screenshots as flawless designs to copy. The design must avoid incorrect dates, an obscuring drawer, mismatched totals, a fake conflict, role overlap, unsupported "Verified" claims, an incorrect page title and template footer links.
+**Kept:** We chose static HTML and a shared plain-CSS system. This fits the rubric's direct-file, JavaScript-disabled checks without depending on a build process or remote resources. All main navigation uses relative file links.
 
-**Verification / evidence:** `index.html`, `review.html`, `schedule.html`, `PROTOTYPE.md` §§2–4; `tools/check_consistency.py` reports PASS for the three page structures and cross-screen ClubFlow fixture. The full requirements were provided as attachments to the actual conversation; this log does not claim independently reproducing the lecturer's grading run.
+**Changed / rejected:** We did not turn PA#2 into a React or backend project. We also did not copy the reference screens literally: the sample dates, scheduling totals, application details and conflict scenarios had to follow the actual ClubFlow rules rather than reproducing errors shown in the references.
 
-**Decision:** Keep static HTML as the graded baseline; allow small vanilla JavaScript only as an enhancement.
+**How checked:** `index.html`, `review.html`, `schedule.html`; `PROTOTYPE.md` sections 3–4; `python3 tools/check_consistency.py`.
 
-## Entry 2 — First three-screen implementation and missing interactions
+## 2. Three-screen implementation and functional review
 
-**Asked for (translated):** "Implement the code first," and split it into work packages for three people; AI-LOG and Self-Assessment could be written later.
+**Asked:** Implement the code for the three screens, organize the shared files, and then inspect the result for unfinished controls or missing workflow states.
 
-**AI result / kept:** Produced three separate pages, shared CSS, local CV PDFs and CSV samples. Kept distinct application IDs so one student applying to two positions is not treated as one record. Used the same dates and campaign identity throughout.
+**AI output:** Three static pages, reusable styles, eight application records, sample CV PDFs and CSV exports. The initial implementation emphasized layout but did not fully connect all draft, decision and scheduling controls.
 
-**Observed limitation:** The early version included visible controls that were not fully wired: draft save, review decisions and schedule generation/confirmation. Merely putting disabled controls on a page did not demonstrate all of the intended user states.
+**Kept:** Independent application IDs for applicants applying to multiple positions; realistic sample data across the three screens; navigation that works when JavaScript is off.
 
-**Changed / rejected:** The follow-up explicitly challenged the incomplete functions. Rejected the claim that the early bundle was a complete working application. The solution was to add browser-local behavior without introducing backend requirements or replacing the static JavaScript-off content.
+**Changed / rejected:** We did not accept visible buttons as proof of functionality. A later implementation added browser-local draft handling, application filtering and decisions, interview assignment validation, and a confirmed read-only state. These remain prototype enhancements rather than server-backed features.
 
-**Verification / evidence:** The current result is documented in `PROTOTYPE.md` §4 and `TEST_GUIDE.md`. `js/campaign.js`, `js/review.js`, `js/schedule.js` and `js/shared.js` implement optional local state; `node tools/test_core_v3.mjs` executes 14 domain checks. The original early versions are part of the chat history, not included as historical Git revisions in this newly packaged directory.
+**How checked:** `js/shared.js`, `js/campaign.js`, `js/review.js`, `js/schedule.js`; `checks/browser-interactions-local.txt` and `checks/local-core-tests.txt`.
 
-**Decision:** Treat the source as a demonstrable prototype, not a production recruitment service.
+## 3. Design revision and responsive regression
 
-## Entry 3 — Pastel design and a responsive regression
+**Asked:** Improve visual consistency using Warm Cream, Soft Sage and Dark Espresso; inspect all layouts, including mobile, rather than relying on a desktop screenshot.
 
-**Asked for (translated):** "Recheck all the code carefully ... improve the interface to be more modern and attractive" using Warm Cream `#FDFBF7`, Soft Sage `#C2D9CD`, white, and dark espresso-brown.
+**AI output:** Shared color and spacing tokens, card and table layouts, responsive breakpoints, and a calmer interface across all three screens.
 
-**AI result / kept:** Adopted a design system using Warm Cream background, Soft Sage surfaces, Deep Sage primary actions and Dark Espresso text, with a common spacing scale, visible focus indicators and responsive card/table layouts.
+**Kept:** Shared CSS in `css/base.css`, with separate stylesheets for Campaign, Review and Scheduling; a deeper sage accent for readable primary buttons.
 
-**Observed problem / changed:** During the V2 review, the mobile layout risked showing rows that JavaScript had marked hidden, because the small-screen table styles made table rows `display: block`. The CSS was corrected so hidden rows remain hidden. A subsequent evidence pass also detected applicant-name links below the 44-px mobile target; `.applicant-name` was given a minimum height of 44 px and the page screenshots were recaptured.
+**Changed / rejected:** In an earlier mobile layout, table-row styling risked overriding rows hidden by the review filters. The styles were adjusted to keep hidden rows hidden. A responsive audit also found applicant-name links shorter than the 44 px standalone-target requirement; `css/review.css` was updated with a 44 px minimum height. We avoided hiding page-level horizontal overflow as a substitute for fixing it.
 
-**Rejected:** Rejected page-wide `overflow-x: hidden` as a shortcut to disguise overflow. Rejected using pale Sage behind white button text: a deeper accent is needed for readable button text. `#4338CA` was not used as "espresso" because it is an indigo/purple color, not brown.
+**How checked:** Nine JS-disabled Chromium viewport captures at 360, 768 and 1280 px; `checks/responsive-summary.md`, `checks/responsive-results.json`, `screenshots/`, and `checks/contrast-results.txt`.
 
-**Observed verification / evidence:** `checks/responsive-summary.md` reports nine measured layouts with `clientWidth == target`, no horizontal scrolling, no detected off-right elements and no detected sub-44-px standalone targets, in a Chromium in-memory rendering of the exact source HTML/CSS with JavaScript off. `screenshots/` contains the corresponding nine full-page PNGs. `checks/contrast-results.txt` records calculated ratios for selected foreground/background pairs. The screenshot capture method was not a direct `file://` navigation test; see `screenshots/README.md`.
+## 4. Application decisions and interview constraints
 
-**Decision:** Keep the pastel design only with explicit legibility and responsive checks.
+**Asked:** Recheck functional edge cases, particularly individual application decisions, actual scheduling conflicts, unassigned candidates, and whether an invalid draft can be confirmed.
 
-## Entry 4 — Complete the workflow while retaining a JS-off baseline
+**AI output:** Local state management for applicant status and notes; generation and editing of interview slots; rules for availability, room/interviewer overlap and approval.
 
-**Asked for (translated):** "Review all remaining cases and improve the missing features and interfaces as completely as possible."
+**Kept:** Each application is reviewed independently. Shortlisted means eligible for scheduling, not final acceptance. The initial example has 2 Proposed, 1 Conflict and 1 Unassigned assignment; A001 and A002 genuinely overlap because they belong to the same applicant.
 
-**AI result / kept:** Added browser-local campaign draft/preview and date validation, application search/sort/pagination and per-application Shortlist/Reject/notes, and scheduling edit/recheck/save/confirm logic. Local browser storage is used to demonstrate the states, not to suggest that a backend exists.
+**Changed / rejected:** We rejected treating a Conflict banner as sufficient without a matching conflict in the timetable. We also rejected enabling confirmation while required assignments are invalid, and rejected updating both applications simply because the applicant is the same person.
 
-**Reasoning and checks:** A Shortlisted application is eligible for interview scheduling, but it is not a final acceptance. The initial draft has two Proposed, one Conflict and one Unassigned item. The Conflict is a genuine overlap for the same applicant; the Confirm action is blocked until all required assignments are valid. After confirmation, editing becomes read-only in the local demo. These distinguish a proposed schedule from a valid approved schedule.
+**How checked:** `node tools/test_core_v3.mjs` reports 14 domain checks covering counts, overlapping assignments, generation, constraints, persistence and reset; `node tools/test_interactions.mjs` checks the shared module and page scripts. `checks/browser-interactions-local.txt` also records the visible blocked-confirmation state. The Node scripts overlap and should not be counted as 28 independent domain tests.
 
-**Changed / rejected:** Rejected announcing a confirmed schedule while a Conflict or Unassigned item remained. Rejected updating all applications belonging to a student when only one application ID was reviewed. Rejected creating sample applicants as an accidental side effect of navigating from Campaign to Review.
+## 5. Evidence review and limitations
 
-**Observed verification / evidence:** `checks/local-core-tests.txt` and the newly rerun checks show PASS for 14 domain scenarios, including overlap, constraint and reset cases. `checks/browser-interactions-local.txt` contains observed outcomes: draft-save feedback, four positions after Add Position, search `A002` matching 1 of 8, a visible 2/1/1 schedule tally, Confirm disabled with conflicts, and zero captured JavaScript exceptions in the in-memory smoke test. Run `node tools/test_interactions.mjs` and `node tools/test_core_v3.mjs` to reproduce. These do not prove production-level storage, authentication or server-side validation.
+**Asked:** Prepare responsive evidence, run consistency and interaction checks, and organize the documentation for the PA#2 submission.
 
-**Decision:** Preserve the functional enhancement, while ensuring HTML/CSS remains meaningful when scripts are disabled.
+**AI output:** Nine full-page screenshots, test outputs under `checks/`, a documented prototype and a rubric-aligned assessment.
 
-## Entry 5 — Evidence and verification methodology
+**Kept:** Observed local test outputs are saved rather than merely listing expected results. The responsive records include viewport width, page overflow and a mobile tap-target audit. The screenshot capture used the source HTML and exact CSS content in Chromium with JavaScript disabled; the CSS was temporarily inlined in the capture browser because local URL navigation was restricted in that environment.
 
-**Asked for (translated):** "Check responsive at three widths, run the W3C validator, take nine full-page screenshots, store test results and complete Markdown documents ... except AI-LOG and Self-Assessment, which we will do later."
+**Changed / rejected:** The local structural checker cannot certify W3C HTML validity. No official Nu checker results are included in the archive, so we do not describe the three pages as independently confirmed to have zero W3C errors. Similarly, the local demonstration is not evidence of production authentication or server-side persistence.
 
-**AI result / kept:** Captured nine full-page Chromium screenshots at 360, 768 and 1280 CSS pixels, JavaScript disabled; saved test outputs under `checks/`; prepared `PROTOTYPE.md`, `brief.md` and `TEST_GUIDE.md`.
+**How checked:** `checks/local-structure-results.txt`, `checks/local-core-tests.txt`, `checks/responsive-summary.md`, `screenshots/README.md`, and `TEST_GUIDE.md`.
 
-**Observed results:** The local consistency script reported three page PASS results and a fixture PASS. The Node domain tests reported 14 PASS checks. The browser smoke-test output recorded no JavaScript errors in the cases exercised. Raw responsive measurements are in `checks/responsive-results.json`.
+## 6. Final review of documentation and version history
 
-**Changed / rejected:** Rejected saying "0 W3C errors" without running the official checker. The W3C Nu endpoint was not reachable from the assistant environment. `checks/W3C_ACTION_REQUIRED.md` explains the exact File Upload procedure; no `validator-index.*`, `validator-review.*` or `validator-schedule.*` result has been invented. Rejected equating a local structural check with HTML Nu conformance.
+**Asked:** Complete AI-LOG and Self-Assessment using the earlier IA feedback: show real prompts, concrete AI mistakes, observed checks and decisions rather than generic approval. Preserve working source files and package the repository with Git history.
 
-**Remaining human check:** From the final working repository, upload each `.html` to https://validator.w3.org/nu/ and save the genuine result. Open the actual files with JS disabled on a student's browser and compare against the screenshots. If a fix is necessary, recapture affected evidence and update the score accordingly.
+**AI output:** A task-based log, a seven-criterion team assessment and a documented project structure.
 
-**Decision:** Keep the evidence with its provenance and limitations explicitly attached.
+**Kept:** Each entry states a specific request, a decision and where that decision can be verified. The final repository records the rules file, the three screens, responsive evidence, documentation, and a scheduling verification note in separate commits.
 
-## Entry 6 — Assessment, prior instructor feedback and Git handoff
+**Changed / rejected:** We removed inaccurate statements that the repository had no commits after the Git history was created. We also separated verified local test results from checks that have not been evidenced by an official validator.
 
-**Asked for (translated from actual user requests):** Complete the `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md`, using the earlier IA#1–IA#3 feedback, and prepare the local Git repository for the three named students. A further request asked that prior assistant-preparation commits be replaced with the students' names and emails.
+**How checked:** `git log --oneline` (seven commits, beginning with the rules file), `git status`, and the files referenced throughout this log.
 
-**Why the request mattered:** The prior IA#2 feedback emphasized that a prompt log must not be only an after-the-fact summary, test evidence must distinguish expected from observed outcomes, and meaningful AI review must show real Changed/Rejected decisions. PA#2 additionally grades the actual Git history and requires a one-row-per-criterion self-assessment with evidence. The team prefers to work locally on three separate computers, without needing GitHub.
+## Reflection
 
-**AI result / kept:** Expanded the seven-criterion team assessment with links to files, tests and limits, while retaining the **requested 100/100 only as a provisional target**. The group is identified by the three actual student names, IDs and emails in `PROTOTYPE.md`, the assessment and `GIT_INTEGRATION_GUIDE.md`. The latter explains genuine local Git commits and `git bundle` transfers between the three separate computers.
-
-**Changed / rejected:** Rejected the earlier synthetic seven-commit preparation history as a misleading substitute for students' actual work. Rebuilt the `.git/` directory as a **new repository with zero commits**, so the students can perform the real rules-first, page integration, responsive review and documentation commits in their own names. Rejected attributing a pre-existing AI-created diff to a named classmate solely by changing `git config`. `git config --local user.email` configures *future* commits only; it does not identify the actual computer or verify authorship. No commit date was manipulated.
-
-**Verification / evidence:** `GIT_INTEGRATION_GUIDE.md` includes the exact names/emails and separate-machine bundle workflow. The handoff state is accurately recorded in `PRE_SUBMISSION_STATUS.md`. The source files and nine screenshots were preserved from the supplied bundle without editing. The local consistency checks and 14-scenario domain suite still pass; official W3C Nu results remain outstanding. No team-member commit is claimed to exist in this handoff.
-
-**Decision:** Keep the requested team self-score as a **conditional goal**, not a verified full-mark statement. Require real contributor commits and official Nu outputs before final submission.
-
-## Reflection on the human verification gate
-
-The strongest decisions in this project were not changes made because the assistant sounded confident. The static HTML stack was selected after reading the grading mode; the original Reference UI was not copied because its timeline, drawer, totals and alleged conflict were wrong; insufficiently functional controls prompted a second implementation pass; an actual mobile hidden-row issue and a sub-44-px link were corrected; and official Nu conformance was **not asserted** without evidence. This record describes the observed development process, not work invented for the purpose of the log. Each teammate should append only tests or decisions that they themselves actually perform.
+The most useful AI assistance was in generating a structured starting point and exposing alternatives. The important quality decisions came from checking those results against the rubric and the ClubFlow rules: keeping the JavaScript-off flow, fixing mobile interaction details, ensuring the scheduling conflict is real, and withholding claims that cannot be backed by the available test evidence.

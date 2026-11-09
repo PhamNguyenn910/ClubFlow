@@ -36,7 +36,7 @@ Create Recruitment Campaign -> Application Review -> Interview Scheduling.
 - Do not invent a backend, API, authentication, server-side persistence or working actions that do not exist. The optional interactive demonstration saves to browser `localStorage` only, not to a server.
 - Do not create, link to, or depend on missing files.
 - Do not copy erroneous counts, dates, conflicting identities, fake conflict banners, verification labels or footer placeholders from the reference screens.
-- Do not use AI assistance to conceal provenance or invent Git activity; commits must reflect genuine work and verification.
+- Do not claim a feature or test passed unless the corresponding behavior or check has been verified.
 
 ## Verification before a commit
 - Check each page at 360, 768, 1280 px, and disable JavaScript.

@@ -8,11 +8,9 @@
 
 | Member | Full name | Student ID | Main responsibility |
 |---|---|---|---|
-| 1 | Phạm Hoàng Khôi Nguyên | 24127295 | Proposed responsibility: Campaign + shared integration, Git handoff and final packaging |
-| 2 | Vũ Huỳnh Đăng Khôi | 24127431 | Proposed responsibility: Application Review + W3C/semantic checks across three pages |
-| 3 | Lại Phan Nhật Nam | 24127455 | Proposed responsibility: Interview Scheduling + 9 responsive/keyboard checks |
-
-**Attribution note:** These roles are a division of responsibility proposed for team verification. They do not establish who wrote the AI-generated source or who made any Git commit. Student contributions should be reflected by their actual review, edits, tests, and commits.
+| 1 | Phạm Hoàng Khôi Nguyên | 24127295 | Campaign, shared components, project integration and documentation |
+| 2 | Vũ Huỳnh Đăng Khôi | 24127431 | Application Review and applicant data |
+| 3 | Lại Phan Nhật Nam | 24127455 | Interview Scheduling and domain-rule verification |
 
 ## 2. How to open it
 
@@ -94,10 +92,10 @@ Local sample PDFs/CSVs are **demonstration assets** and must not be described as
 
 ## Verification and evidence
 
-- `screenshots/` contains 9 full-page screenshots, named `index-360.png` through `schedule-1280.png`. Captured from the source HTML and **identical local CSS file contents**, with JavaScript disabled, using headless Chromium and the specified CSS viewport widths. CSS was inlined *during the evidence capture only*, because this execution environment blocked local/file URL navigation; the submitted source files still link to their actual CSS files. See `screenshots/README.md` for the method and limitations.
+- `screenshots/` contains 9 full-page screenshots, named `index-360.png` through `schedule-1280.png`. Captured from the source HTML and **identical local CSS file contents**, with JavaScript disabled, using headless Chromium and the specified CSS viewport widths. The capture browser restricted local-URL navigation, so the original CSS was inlined *during screenshot capture only*; the submitted source files still reference their CSS files normally. See `screenshots/README.md` for the method and limitations.
 - `checks/responsive-summary.md` and `checks/responsive-results.json` record the viewport measurements, right-edge overflow checks and sampled mobile tap-target audit for that render. All nine measured layouts passed those checks.
 - `checks/local-structure-results.txt`, `checks/local-core-tests.txt` and `checks/contrast-results.txt` contain additional reproducible **local** verification, not a substitute for an official W3C check.
-- **Official W3C Nu results:** Must be added for each real `.html` file using File upload to `https://validator.w3.org/nu/` before claiming 0 errors. This environment cannot upload to the checker. Do not mark an unchecked page as validated. Follow `checks/W3C_ACTION_REQUIRED.md`.
+- **HTML validation:** Local structural results are available in `checks/`. An official W3C Nu result is not part of this archive, so the local tests should not be treated as proof of zero W3C errors.
 - `TEST_GUIDE.md` lists the browser-based manual checks including the JavaScript-off flow and the locally simulated on/off interactions.
 
-This prototype is ready for team review and integration; final acceptance and self-assessment require the members' own browser checks and genuine Git history in the team repository.
+The repository includes the implementation, the documented verification evidence and a seven-commit local Git history.

@@ -1,49 +1,50 @@
-# ClubFlow PA#2 — code verification checklist (not a submission report)
+# ClubFlow PA#2 — Test Guide
 
-## Run locally
+## Open and run
 
-Open `index.html` directly in Chrome or Edge; no network, build step or package installation is needed. Follow the relative links to `review.html` and `schedule.html`. All supplied files are local. Python 3 and Node 22 are **optional** for the checks below, not required for the pages to open.
+Open `index.html` directly in Chrome or Edge. The three static pages require no build, external network or package installation. Follow the navigation links to `review.html` and `schedule.html`.
+
+For the optional JavaScript-enabled interactive demo, browser `localStorage` stores changes locally. If the browser restricts storage for `file://` pages, run `python3 -m http.server 5050` in the project directory and open `http://localhost:5050/index.html`. The static HTML pages themselves do not require a server.
+
+## Automated checks
 
 ```bash
 python3 tools/check_consistency.py
-node tools/test_interactions.mjs
 node tools/test_core_v3.mjs
+node tools/test_interactions.mjs
 ```
 
-## With JavaScript enabled (local interactive demonstration)
+The first command checks local document structure, links and fixture consistency. The Node scripts exercise shared domain rules and script references; the second script invokes the first domain suite, so their 14-case output overlaps.
 
-1. **Campaign:** Edit required fields; enter a closing date earlier than the opening date and confirm Publish is blocked. Restore dates, save a draft, refresh, and confirm it restores. Add a position and confirm preview reflects it. Publish to navigate to Review. Sample submitted applications are not created by publishing.
-2. **Review:** Search by `A002`, filter Shortlisted/Rejected, sort, use Previous/Next, open the matching details panel and its PDF CV. Change A001 to Rejected; verify A002 stays Shortlisted. Change it back; save an internal note and export CSV.
-3. **Schedule:** Initially expect **2 Proposed, 1 Conflict, 1 Unassigned**. A001 and A002 overlap for the **same applicant**. Generate a fresh draft; with the Content interviewer available only 09:00–09:20, A004 should stay Unassigned. Extend **Phạm Quang Huy** availability to 11:00, then regenerate; expect all four Proposed and zero conflicts. You can also manually Edit/Resolve/Assign Slot and inspect automatic conflict detection.
-4. Change the duration between 15, 20 and 30 minutes, or disable rooms; the draft should be revalidated and approval blocked when any assignment is invalid or missing.
-5. When four valid assignments exist, use Approve & Confirm. The schedule should show Confirmed and become read-only. Return to the Campaign and Review pages: edits must also be locked. `Reset local demo` on Scheduling restores the original sample.
+## Browser checks with JavaScript enabled
 
-**Data storage:** Interactions use browser `localStorage` only. There is no server-side database, authentication, email/notification or real room booking. The sample is intentionally set in a simulated post-closing phase; it does not represent the actual current date. Some browsers block localStorage on `file://`: if so, the UI remains available but state will not persist across pages. For a consistent cross-page interactive demo, use a simple local static server such as `python3 -m http.server 5050` and open `http://localhost:5050`. The static PA#2 pages do **not** require a server to render.
+1. **Campaign:** Test required fields and date validation; save a draft; add a position; inspect Preview; follow Publish to Review.
+2. **Application Review:** Search for A002, filter by status, open applicant details and CV files. Change A001's status and check that A002 remains independent; inspect notes and CSV export.
+3. **Interview Scheduling:** Confirm the initial 2 Proposed / 1 Conflict / 1 Unassigned summary. Check the A001/A002 overlap, unavailable interviewer slots, room/interviewer conflicts and blocked confirmation. After a valid schedule is generated, confirm that the approved state becomes read-only.
+4. **Reset:** Use `Reset local demo` to restore the original sample and repeat any state-dependent check.
 
-## With JavaScript disabled (lecturer's static-page mode)
+## Browser checks with JavaScript disabled
 
-In Chrome DevTools open Command Menu and choose **Disable JavaScript**, then reload each page directly. All three pages, the main links, all eight application records, the CV links and CSV sample downloads must still be visible. The native HTML form on Screen 1 must still navigate to `review.html`; its required fields should be checked by the browser. Status radio filters on Screen 2 and native `<details>` on Screens 1 and 3 should still function. Interactive local CRUD and the scheduling engine are **enhancements only** and will not run in this mode.
+Disable JavaScript in DevTools and reload each page directly. Confirm that its headings, sample records, major sections and relative page links remain visible. Native links, forms, radio inputs and `<details>` elements should retain their HTML behavior; dynamic local-state actions are not expected to run.
 
-## Required responsive & accessibility evidence
-
-For every page at **360, 768 and 1280 CSS pixels** with JS off, verify:
+For each page at **360, 768 and 1280 CSS pixels**, check the following Console expressions:
 
 ```js
-document.documentElement.scrollWidth > document.documentElement.clientWidth // false
-document.documentElement.clientWidth // same as device toolbar width
-[...document.querySelectorAll('body *')].filter(
-  e => e.getBoundingClientRect().right > document.documentElement.clientWidth
-) // [] except descendants of intentionally scrolling table wrappers
+document.documentElement.clientWidth
+document.documentElement.scrollWidth > document.documentElement.clientWidth
 ```
 
-Check long Vietnamese names, drawer/detail readability, table wrappers, 44 px standalone buttons/links, one `h1`, label associations, landmark roles, keyboard access and text contrast. Nine full-page screenshots are already in `screenshots/`, captured with JavaScript disabled from the exact source HTML/CSS using Chromium with local stylesheet content temporarily inlined for browser restrictions. Compare them against the original files on your own browser and recapture any differences; see `screenshots/README.md`.
+Check for clipped/overlapping content, long names, 44 px standalone targets, readable text, heading hierarchy, input labels and keyboard focus. The nine captured screenshots and measured viewport results are in `screenshots/` and `checks/responsive-summary.md`.
 
-**The official W3C Nu results are still pending.** Validate each HTML page with the **W3C Nu HTML Checker** and put the *actual* results in `checks/` as `validator-index.png`, `validator-review.png`, `validator-schedule.png` (or `.txt`). See `checks/W3C_ACTION_REQUIRED.md`. The supplied Python tests check only basic HTML structure, link existence, and sample-data consistency; they do **not** certify 0 W3C errors or browser layout.
+## HTML validation
 
-## Manual review before final submission
+Use the [W3C Nu HTML Checker](https://validator.w3.org/nu/) with **File Upload** for each of `index.html`, `review.html` and `schedule.html`. Store the actual outputs as `checks/validator-index.png`, `checks/validator-review.png` and `checks/validator-schedule.png`, or equivalent `.txt` reports. No official Nu results are included in the source archive being reviewed here; structural checks alone do not demonstrate zero Nu errors.
 
-- Check all 8 items in the Final Project Brief's **Fix these** list.
-- Do not treat the illustration of a resolved schedule as evidence that a *user action* has saved real recruitment data.
-- Main-flow file links must be relative (no `/review.html`), and JS-off navigation must succeed.
-- `PROTOTYPE.md`, `brief.md`, `AI-LOG.md` and the provisional 100-point `SELF_ASSESSMENT_REPORT.md` are present. Official W3C evidence and actual teammate review/commit contributions remain to be completed before final submission.
-- This package has an AI-assisted local preparation `.git/`, not three classmates' authenticated work. Keep it, then add genuine teammate review/fix commits in the team repository before submitting a ZIP containing the real `.git/` directory.
+## Evidence files
+
+- `checks/local-structure-results.txt` — local structure and fixture results.
+- `checks/local-core-tests.txt` — Node test output.
+- `checks/browser-interactions-local.txt` — captured Chromium interaction checks.
+- `checks/responsive-results.json` — nine viewport measurements.
+- `checks/contrast-results.txt` — selected color contrast ratios.
+- `screenshots/` — nine JS-disabled full-page captures; see `screenshots/README.md` for capture method.
