@@ -1,0 +1,15 @@
+Repository: /home/claude/work/out/ClubFlow_PA3_Phase09_1_Work
+Finding 1 — MOCK_FIXTURE=clean, windows 09:00–09:10, 10:00–10:10, 11:00–11:10
+  POST /api/campaign/publish -> 400 ["availabilityWindows[0].endTime: This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 09:00–09:15.","availabilityWindows[1].endTime: This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 10:00–10:15.","availabilityWindows[2].endTime: This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 11:00–11:15."]
+
+Finding 4 — default fixture: publish with opensOn 2026-11-02 and closesOn 2026-11-11
+  GET /api/campaign -> serverTime 2026-11-12T09:00:00+07:00, applicationState open
+  GET /api/campaign/draft -> serverTime 2026-11-12T09:00:00+07:00, locks.closesOn false
+  POST /api/campaign/publish -> 400 ["closesOn: The closing date cannot be before today (2026-11-12)."]
+Phase 09.1 validate(form, "publish", { today: "2026-11-12" }) with closesOn 2026-11-11: {"closesOn":"The closing date cannot be before today (2026-11-12)."}
+Phase 09.1 the same with the closing date locked (applications closed): {}
+Phase 09.1 validate(form, "publish") with windows 09:00–09:10, 10:00–10:10, 11:00–11:10: {
+ "availabilityWindows[0].endTime": "This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 09:00–09:15.",
+ "availabilityWindows[1].endTime": "This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 10:00–10:15.",
+ "availabilityWindows[2].endTime": "This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 11:00–11:15."
+}

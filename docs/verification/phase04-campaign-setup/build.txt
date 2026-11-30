@@ -1,0 +1,38 @@
+Phase 04 build. 2026-11-30T01:53:08Z
+node v22.23.5, npm 10.9.9
+
+$ cd client && npm ci
+
+added 66 packages in 1s
+
+$ npm run build
+
+> clubflow-client@0.3.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 81 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:  0.36 kB
+dist/assets/index-BUF-DFPF.css   14.87 kB │ gzip:  3.55 kB
+dist/assets/index-CqTa8BTm.js   238.72 kB │ gzip: 73.29 kB
+✓ built in 706ms
+
+$ find client/dist -type f | sort   (with sha256)
+86491d056243c22d6b8ab784ee8eb4e4b8775a7aa63cafe4bda5bda50eca4842  dist/assets/index-BUF-DFPF.css
+a4a7d7a4c7efb779a0a5c6ffd60fee23b14a342acd6f44d5247b37bf86ff0c67  dist/assets/index-CqTa8BTm.js
+fdd8c2947b35ab690486fc5979c19a8ff09f65343abd05b1770d03f6d3b2390e  dist/favicon.svg
+c8d64d4caf2728726ad584b745b086872fdcb885eefa62b45daeb85fa558c47b  dist/index.html
+
+The same source built with Node v18.20.8 into a temporary folder:
+rendering chunks...
+computing gzip size...
+<temporary folder>/index.html                   0.60 kB │ gzip:  0.36 kB
+<temporary folder>/assets/index-BUF-DFPF.css   14.87 kB │ gzip:  3.55 kB
+<temporary folder>/assets/index-CqTa8BTm.js   238.72 kB │ gzip: 73.29 kB
+✓ built in 875ms
+
+$ diff -r client/dist <temporary folder>
+identical

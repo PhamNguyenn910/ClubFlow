@@ -1,0 +1,68 @@
+C8 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T04:31:57.427Z
+
+The seeded draft
+PASS  the address opens the screen directly: title, one h1, the draft with its parameters and timestamps as the API sent them
+PASS  the statistics are counted from the API's rows and add up: 4 shortlisted = 1 proposed + 1 unassigned + 2 conflict
+PASS  every row as the API sent it: the unassigned reason, and each conflict names the other application and the interviewer
+PASS  the blockers are the API's, in its order, each with where it is cleared; Approve & Confirm Schedule is off and says why  [
+      c8 seeded draft @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 seeded draft @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 seeded draft @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Resolve from the blocker opens the editor; a check is shown as unsaved and stores nothing: savedAt stays 11 Nov 15:20; Discard goes back
+
+Generating through the screens
+PASS  Application Review: A01 and A02 shortlisted in the drawer; Continue to Interview Scheduling; both are rows of their own, unassigned with the API's reason
+PASS  invalid parameters: an end before the start is refused before sending; a window with no slot is refused by the API on its field; the values and the draft stay  [
+      c8 generate refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 generate refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 generate refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Generate Draft asks first (a draft exists), sends exactly date, window and duration, and shows the new draft at once: no overlap, A06 unassigned with its reason
+PASS  a new slot duration: generating with 30 minutes changes every row and the setup, and Interview setup shows 30 at once; 20 again afterwards
+
+Editing by hand: Edit, Resolve, + Assign Slot, removal
+PASS  Edit A02 onto A01's slot: the server marks both rows as conflict, the same applicant and the same room, each naming the other; nothing is stored
+PASS  a second edit (A05 onto A03's interviewer and room): the check sends both unsaved changes; an interviewer conflict and a room conflict appear  [
+      c8 unsaved conflicts @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 unsaved conflicts @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 unsaved conflicts @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  a refused assignment: the API's 400 is shown on the field (rows[2] of the check), the choices stay, the list and the earlier changes are as they were  [
+      c8 editor refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=31 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 editor refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=31 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 editor refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=31 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Resolve both conflicts by moving A02 and A05 back; the conflicts disappear from every row
+PASS  + Assign Slot gives A06 a slot outside the generation window (15:00) with the one interviewer for Event Coordinator
+PASS  Remove the interview sends all three values null; A04 becomes unassigned with the API's reason and stays shortlisted
+PASS  leaving with unsaved changes asks first: Stay keeps everything; a reload asks the browser's own question
+PASS  Export CSV while changes are unsaved: the file is the saved draft, as the server wrote it, and the screen says the changes are not in it
+PASS  Save Changes sends every unsaved change in one PUT and shows the stored draft: conflicts gone, A04 unassigned, A06 at 15:00; a reload shows the same
+PASS  a draft with a conflict can be saved: the conflict stays stored and blocks confirmation
+PASS  TEST-ONLY 500 and TEST-ONLY delay: a failed export downloads nothing and Export CSV tries again; while an export is out the button is off and a second press sends nothing
+
+PASS  what the pages sent during the whole run  [62 requests, all of: GET /api/applications, GET /api/applications/A01, GET /api/applications/A01/cv, GET /api/applications/A02, GET /api/applications/A02/cv, GET /api/auth/me, GET /api/campaign, GET /api/exports/schedule, GET /api/interview-setup, GET /api/schedule, PATCH /api/applications/A01, PATCH /api/applications/A02, POST /api/auth/login, POST /api/schedule/draft/check, POST /api/schedule/generate, PUT /api/schedule/draft]
+
+Requests that changed something, as the mock logged them:
+  POST /api/auth/login 200
+  POST /api/schedule/draft/check 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 400
+  POST /api/schedule/generate 200
+  POST /api/schedule/generate 200
+  POST /api/schedule/generate 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 400
+  POST /api/schedule/draft/check 400
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  PUT /api/schedule/draft 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  PUT /api/schedule/draft 200
+
+21 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

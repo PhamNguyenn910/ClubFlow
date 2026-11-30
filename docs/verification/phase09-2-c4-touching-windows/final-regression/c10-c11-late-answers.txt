@@ -1,0 +1,35 @@
+Late and failed answers, TEST-ONLY interception. App: http://localhost:4173; mock API started by this script. 2026-11-30T11:56:52.225Z
+
+Interview detail while GET /api/campaign fails (whether the results are published is not known)
+PASS  TEST-ONLY GET /api/campaign answered 500: the interview still loads; neither the assessment nor the outcome can be recorded; Retry restores both once the campaign answers
+
+Answers that arrive after the screen moved on
+PASS  TEST-ONLY a late answer for A01 after moving to A04: the detail shows A04 only
+PASS  TEST-ONLY the late answer of A04's assessment, after moving to A01: A01 shows neither the notice nor A04's assessment; the server recorded it for A04
+PASS  TEST-ONLY the same inside one document: a late assessment answer of A01 after moving to A04 by the app's links is not shown on A04
+
+Final Results
+PASS  TEST-ONLY a late reading of the results after a decision: nothing else can be changed or published until it arrives, so no older reading can replace a newer change
+PASS  TEST-ONLY a late answer to a decision after leaving Final Results: no error on the next screen; Final Results opened again shows the server's state
+PASS  TEST-ONLY the reading after a decision answered 500: the statistics and the blockers say they may be out of date and nothing can be published; Load the latest results restores the screen
+PASS  TEST-ONLY a late answer of Final Results after signing out and in as Student A: nothing of it reaches Student A's screen
+
+Requests that changed something in this mock run, as it logged them:
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  POST /api/auth/login 200
+  POST /api/interviews/A04/assessment 201
+  POST /api/interviews/A01/assessment 201
+  POST /api/auth/login 200
+  PUT /api/results/A05 200
+  PUT /api/results/A06 200
+  PUT /api/results/A05 200
+  POST /api/auth/login 200
+
+8 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

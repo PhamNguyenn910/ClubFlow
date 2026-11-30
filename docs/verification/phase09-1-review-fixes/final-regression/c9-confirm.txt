@@ -1,0 +1,70 @@
+C9 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T10:24:35.310Z
+
+Every blocker, produced and cleared through the screens
+PASS  a campaign change saved as a draft in Manage campaign adds UNPUBLISHED_CAMPAIGN_CHANGES to the four blockers of the seeded draft  [
+      c9 five blockers @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 five blockers @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 five blockers @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=28 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Resolve A05 and + Assign Slot A06 (15:00), then Save Changes: the conflict and the unassigned blockers go
+PASS  Review A01 from the blocker: the drawer opens in Application Review filtered on submitted; A01 and A02 shortlisted there become two rows to assign
+PASS  + Assign Slot to A01 and A02 from the blocker, one after the other for the same student; Save Changes
+PASS  the campaign blockers are cleared in Manage campaign: Publish Campaign, then Close Applications; nothing blocks confirmation any more
+
+A confirmation refused because the screen is out of date
+PASS  TWO TABS: a campaign change saved in another tab after this screen loaded: Approve & Confirm Schedule is refused by the server (409 CONFIRMATION_BLOCKED) with its blocker  [
+      c9 confirmation refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmation refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmation refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  the other tab discards its unpublished change; Load the latest schedule shows that nothing blocks confirmation again
+
+Confirming
+PASS  Approve & Confirm Schedule shows the summary first, then one POST with no body; the confirmed schedule is shown at once, read-only  [
+      c9 confirmation summary @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3 2] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmation summary @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3 2] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmation summary @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 3 3 2 3 3 3 2] inputs=4 unlabelled=0 standalone targets=24 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmed @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmed @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      c9 confirmed @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  the confirmed schedule survives a reload and a direct address; Continue to Final Results leads to the next stage
+PASS  Export CSV of the confirmed schedule: the server's file, six rows marked confirmed, UTF-8 names
+
+The other screens after the confirmation
+PASS  STALE Interview Scheduling with an unsaved change: Save Changes is refused (409 SCHEDULE_CONFIRMED); the change stays visible; the confirmed schedule can be loaded
+PASS  STALE Manage campaign: Save as Draft is refused with the API's message and the typed value stays; reloaded, the campaign is read-only
+PASS  STALE Interview setup: Save Changes is refused and the ticked room stays; reloaded, the setup is read-only
+PASS  STALE Application Review: Save note is refused and the note stays; opened again, screening is read-only and the CV still opens
+PASS  the pages sent exactly one confirmation that was accepted, after the one refused by the other tab's change
+
+What applicants see
+PASS  Student A sees A01 and A02 as two interviews of their own, with date, time, room and interviewer; nothing of other applicants
+
+PASS  what the pages sent during the whole run  [114 requests, all of: GET /api/applications, GET /api/applications/A01, GET /api/applications/A01/cv, GET /api/applications/A02, GET /api/applications/A02/cv, GET /api/applications/A03, GET /api/applications/A03/cv, GET /api/auth/me, GET /api/campaign, GET /api/campaign/draft, GET /api/exports/schedule, GET /api/interview-setup, GET /api/my/applications, GET /api/my/applications/A01, GET /api/my/applications/A02, GET /api/my/applications/A03, GET /api/results, GET /api/schedule, PATCH /api/applications/A01, PATCH /api/applications/A02, PATCH /api/applications/A03, POST /api/auth/login, POST /api/campaign/close-applications, POST /api/campaign/publish, POST /api/schedule/confirm, POST /api/schedule/draft/check, PUT /api/campaign/draft, PUT /api/interview-setup, PUT /api/schedule/draft]
+
+Requests that changed something, as the mock logged them:
+  POST /api/auth/login 200
+  PUT /api/campaign/draft 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  PUT /api/schedule/draft 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/draft/check 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/publish 200
+  POST /api/campaign/close-applications 200
+  PUT /api/campaign/draft 200
+  POST /api/schedule/confirm 409
+  PUT /api/campaign/draft 200
+  POST /api/schedule/draft/check 200
+  POST /api/schedule/confirm 200
+  PUT /api/schedule/draft 409
+  PUT /api/campaign/draft 409
+  PUT /api/interview-setup 409
+  PATCH /api/applications/A03 409
+  POST /api/auth/login 200
+
+17 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

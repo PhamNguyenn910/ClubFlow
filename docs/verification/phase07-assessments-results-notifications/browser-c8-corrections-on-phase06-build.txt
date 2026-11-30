@@ -1,0 +1,21 @@
+Corrections of Interview Scheduling. App: http://localhost:4174; mock API (default fixture) started by this script. 2026-11-30T06:05:27.318Z
+
+Known invalid assignments are not sent; valid overlaps are
+FAIL  a slot outside the applicant's windows: refused before sending, the message on the field, the choice kept, focus on it
+      nothing sent: expected [[],"Lê Hoàng Gia Bảo is not available at 09:00–09:20 (chosen windows: 10:00–11:00, 11:00–12:00, 14:00–15:00).","09:00","startTime"], got [["POST /api/schedule/draft/check"],"Lê Hoàng Gia Bảo is not available at 09:00–09:20 (chosen windows: 10:00–11:00, 11:00–12:00, 14:00–15:00).","09:00","startTime"]
+FAIL  an interviewer whose one availability span does not hold the whole slot: refused before sending
+      nothing sent: expected [[],null,"Phạm Quang Huy is not available at 11:20–11:40 (available: 09:00–11:00).","interviewerId"], got [["POST /api/schedule/draft/check"],null,"Phạm Quang Huy is not available at 11:20–11:40 (available: 09:00–11:00).","interviewerId"]
+PASS  an empty choice: refused before sending with the field named
+PASS  a valid slot outside the generation window stays selectable and is checked by the server (+ Assign Slot A06 at 15:00)
+PASS  a valid assignment whose interviewer and room are busy at that time is sent, and the server marks the overlap (A05 into A03's room at 09:00)
+PASS  data out of date: a room deselected in another session is still offered here; the server refuses it with a real 400 on the field
+
+A screen loaded before the confirmation stays read-only after 409 SCHEDULE_CONFIRMED
+PASS  a change checked before the confirmation, then the schedule confirmed through the API by another session
+FAIL  the next change gets the real 409: every change is switched off and stays off, the unsaved change is kept for reference, viewing and export stay
+      right after the 409: expected {"rowActions":0,"generate":true,"save":true,"discard":true,"approve":true,"apply":0,"export":false}, got {"rowActions":4,"generate":false,"save":false,"discard":false,"approve":true,"apply":1,"export":false}
+PASS  Load the confirmed schedule shows the server's confirmed rows, without asking about the unsaved change
+
+6 passed, 3 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

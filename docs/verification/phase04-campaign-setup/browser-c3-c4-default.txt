@@ -1,0 +1,72 @@
+C3 and C4 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every address except localhost is blocked. 2026-11-30T01:53:44.832Z
+
+C3 Manage campaign
+PASS  opened directly: sign-in returns to the screen, which loads with one GET of the working copy and one of the published campaign
+PASS  reload: the session is kept, the same three GETs are sent, each with the Bearer token
+PASS  the form shows the working copy; locked fields and positions with applications follow the API
+PASS  rows: Add moves the focus into the new row; Remove keeps the other rows' values and moves the focus on
+PASS  Save as Draft with an incomplete new row: one PUT with the whole form, new row id null; the public campaign does not change
+PASS  the public campaign page does not show the saved draft
+PASS  Preview Campaign: no request; shows the form values, saved or not, also incomplete ones; Back to editing keeps everything  [
+      c3 preview @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4 3 4 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"
+      c3 preview @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4 3 4 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"
+      c3 preview @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4 3 4 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"]
+PASS  Publish Campaign with invalid values: nothing is sent; each message is next to its field; values are kept; focus goes to the first one  [
+      c3 form with messages @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=42 unlabelled=0 standalone targets=21 min height=44px title="Manage campaign | ClubFlow"
+      c3 form with messages @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=42 unlabelled=0 standalone targets=21 min height=44px title="Manage campaign | ClubFlow"
+      c3 form with messages @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=42 unlabelled=0 standalone targets=21 min height=44px title="Manage campaign | ClubFlow"]
+PASS  after the first attempt the messages follow the typing, and a new row is checked at once
+PASS  Publish Campaign refused by the API (400, closing date before the server's date): one POST; the message is on the closing date; values kept
+PASS  Publish Campaign: one POST with the whole form, no separate save; success message with the ways on; the public campaign shows the values
+PASS  reload keeps the published values; the link to the public campaign navigates without a page load and sends the token
+PASS  Discard unsaved edits: asks first, sends nothing, shows the saved working copy again
+PASS  Discard unpublished changes: GET /api/campaign, then one PUT of the published configuration; the indicator is cleared
+PASS  keyboard only: Enter on Add position adds a row, Space on its Remove button removes it; a dialog takes the focus, keeps it off the page behind, closes on Escape and gives the focus back  [focus while the dialog was open: Cancel | Discard unsaved edits | outside the page | Cancel]
+PASS  Close Applications with unpublished changes: unavailable while edits are unsaved; asks first; one POST without a body; the answer's closing time is shown; the changes stay unpublished
+PASS  a page that still shows the campaign as open: closing again is refused (409) with the API's message; nothing else changes
+PASS  publishing after the closing publishes the pending changes and does not reopen applications
+PASS  TEST-ONLY intercepted answer (409 with fields on rows and details): messages stay with their rows, details are listed, values are kept
+
+C4 Interview setup
+PASS  opened directly: one GET of the setup and one of the published campaign, with the token; the screen shows the API's data
+PASS  editing sends nothing: several positions for one interviewer, spans added and removed with the focus following, a room added
+PASS  Save Changes with invalid values: nothing is sent; messages next to the spans and the rooms; they follow the corrections  [
+      c4 form with messages @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=22 min height=44px title="Interview setup | ClubFlow"
+      c4 form with messages @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=22 min height=44px title="Interview setup | ClubFlow"
+      c4 form with messages @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=22 min height=44px title="Interview setup | ClubFlow"]
+PASS  Save Changes (only additions): no question; one PUT with slotMinutes, roomIds and every interviewer once; the screen follows the answer; reload keeps it
+PASS  a new slot duration: the warning is on the screen, Save Changes asks first, Cancel sends nothing, confirming sends one PUT and the draft assignments are cleared  [5 assignments before, 0 after]
+PASS  taking a room away asks first; adding one does not
+PASS  TEST-ONLY intercepted answer (400 with fields): the messages are placed on the span, the room group and the position group; values are kept
+PASS  the screens at 360, 768 and 1280 px  [
+      c4 interview setup @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=21 min height=44px title="Interview setup | ClubFlow"
+      c4 interview setup @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=21 min height=44px title="Interview setup | ClubFlow"
+      c4 interview setup @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=36 unlabelled=0 standalone targets=21 min height=44px title="Interview setup | ClubFlow"
+      c3 manage campaign closed early @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=42 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"
+      c3 manage campaign closed early @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=42 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"
+      c3 manage campaign closed early @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=42 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"]
+
+PASS  what the pages sent during the whole run  [44 requests, all of: GET /api/auth/me, GET /api/campaign, GET /api/campaign/draft, GET /api/interview-setup, POST /api/auth/login, POST /api/campaign/close-applications, POST /api/campaign/publish, PUT /api/campaign/draft, PUT /api/interview-setup]
+
+Requests that changed something, as the mock logged them (the PATCH and schedule lines are the preparation of the draft schedule by this script):
+  POST /api/auth/login 200
+  PUT /api/campaign/draft 200
+  POST /api/campaign/publish 400
+  POST /api/campaign/publish 200
+  PUT /api/campaign/draft 200
+  PUT /api/campaign/draft 200
+  PUT /api/campaign/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/campaign/close-applications 409
+  POST /api/campaign/publish 200
+  PUT /api/interview-setup 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/interview-setup 200
+  PUT /api/interview-setup 200
+
+28 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

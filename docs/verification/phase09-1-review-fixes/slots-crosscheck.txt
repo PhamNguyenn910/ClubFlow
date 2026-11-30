@@ -1,0 +1,1 @@
+3000 random window sets; 9000 slot lists compared with the mock (15, 20, 30 minutes); 15107 windows checked against the 15-minute slots; mismatches: 0

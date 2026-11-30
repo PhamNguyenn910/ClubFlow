@@ -1,0 +1,99 @@
+UI interactions of the walkthrough, in order (step, account, what was done):
+C1   visitor      opens the app at /
+C1   visitor      clicks Apply on Content Writer
+C1   visitor      fills E-mail and Password of Student A, presses Sign in
+C2   exec         opens the app at /
+C2   exec         clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   exec         presses Sign out
+C2   exec         clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   studentA     clicks Home in the navigation
+C2   studentA     presses Sign out
+C2   studentA     clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   studentB     opens the app at /
+C2   studentB     clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   studentB     presses Sign out
+C2   studentB     clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-content  opens the app at /
+C2   int-content  clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-content  presses Sign out
+C2   int-content  clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-comms    opens the app at /
+C2   int-comms    clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-comms    presses Sign out
+C2   int-comms    clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-design   opens the app at /
+C2   int-design   clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C2   int-design   presses Sign out
+C2   int-design   clicks "Sign in" in the navigation, fills E-mail and Password, presses Sign in
+C3   exec         clicks Manage campaign in the navigation
+C3   exec         clicks Add position, types a title in the new row, clicks its Remove
+C3   exec         adds a sentence to Description, presses Save as Draft
+C3   exec         presses Preview Campaign, then Back to editing
+C3   exec         empties Campaign name, presses Publish Campaign
+C3   exec         types the name back, sets Closing date to 2026-11-10, presses Publish Campaign
+C3   exec         sets Closing date back to 2026-11-20, presses Publish Campaign
+C3   studentA     clicks Campaign in the navigation
+C4   exec         clicks Continue to Interview setup in the publication message
+C4   exec         clicks Add span for the second interviewer, types 14:00–15:00, ticks room A103, presses Save Changes
+C4   exec         reloads the page
+C5   studentB     clicks Campaign, then Apply on pos-design
+C5   studentB     writes the statement, ticks windows 09:00–10:00, 10:00–11:00, 14:00–15:00, chooses a 60 KB PDF, presses Submit application
+C5   studentB     clicks Campaign, then Apply on pos-events
+C5   studentB     writes the statement, ticks windows 11:00–12:00, 14:00–15:00, 15:00–16:00, chooses an 80 KB PDF, presses Submit application
+C5   studentB     clicks Campaign, then Apply on pos-design
+C6   studentB     clicks My applications in the navigation
+C6   studentB     clicks Visual Designer
+C6   studentA     clicks My applications in the navigation
+C6   studentB     direct address /applicant/applications/A01 (privacy check)
+C6   studentB     clicks My applications in the navigation
+C7   exec         clicks Applications in the navigation
+C7   exec         types "bao anh" in Search
+C7   exec         empties Search, chooses Status: Submitted, then Order: applicant name
+C7   exec         clicks row A01
+C7   exec         types an internal note, presses Save note
+C7   exec         presses Shortlist Candidate
+C7   exec         clicks row A02, presses Shortlist Candidate
+C7   exec         clicks Close application A02
+C7   exec         clicks row A09, presses Shortlist Candidate
+C7   exec         clicks row A10, types a message for the applicant, presses Reject, then Reject in the dialog
+C7   exec         clicks Close application A10
+C7   exec         chooses Status: All
+C7   exec         clicks Next page, then Page 1
+C7   exec         presses Export CSV
+C7   exec         clicks Continue to Interview Scheduling
+C8   exec         sets the window 09:00–12:00 and 20 minutes, presses Generate Draft, then Generate Draft in the dialog
+C8   exec         clicks Edit on A02, chooses 09:00 and A01's room, presses Apply and check
+C8   exec         clicks Resolve on A02, chooses 09:20 and its room again, presses Apply and check
+C8   exec         clicks + Assign Slot on A06, chooses 15:00, Trương Mỹ Duyên and A101, presses Apply and check
+C8   exec         clicks Edit on A04, chooses 09:00, presses Apply and check, then Cancel
+C8   exec         presses Save Changes
+C8   exec         reloads the page
+C8   exec         presses Export CSV
+C9   studentB     clicks Campaign, then Apply on pos-comms
+C9   studentB     fills the form for Communications Officer (statement, three windows, a 70 KB PDF) without submitting
+C9   exec         clicks the link of the blocker "applications open", presses Close Applications, then Close Applications in the dialog
+C9   studentB     presses Submit application
+C9   exec         clicks Schedule in the navigation
+C9   exec         presses Approve & Confirm Schedule, reads the summary, presses Approve & Confirm Schedule in the dialog
+C9   exec         clicks Manage campaign, then Interview setup in the navigation
+C9   studentA     clicks My applications, then Content Writer, All my applications, Communications Officer
+C10  int-content  clicks My interviews in the navigation
+C10  int-content  clicks A01, reads the CV, writes the assessment, gives 5/4/5 and Recommend pass, presses Submit Assessment twice (form and dialog)
+C10  int-content  clicks My interviews, then A04, writes a long assessment without scores, submits it
+C10  int-comms    clicks My interviews in the navigation
+C10  int-comms    clicks A02, writes the assessment, gives 2/3/4 and Recommend fail, submits it
+C10  int-comms    clicks My interviews, then A06, types a note, presses Mark A06 as no-show, then Record no-show
+C10  int-design   clicks My interviews in the navigation
+C10  int-design   clicks A03, presses Mark A03 completed
+C10  int-design   clicks My interviews, then A09, writes the assessment, submits it
+C10  int-design   direct address /interviewer/interviews/A01 (privacy check)
+C11  exec         clicks Results in the navigation
+C11  exec         types a note on A05, presses Mark A05 completed
+C11  exec         presses Record Pass for A01
+C11  exec         presses Record Fail for A02
+C11  exec         presses Record Pass for A03, Pass for A04, Fail for A05, Fail for A06, Pass for A09
+C11  studentA     clicks My applications, then Notifications
+C11  exec         presses Publish Results, reads the summary, presses Publish Results in the dialog
+C11  exec         reloads the page
+C11  studentA     clicks Notifications, Open application A01, Back, Open application A02
+C11  studentB     clicks Notifications, Open application A09; then My applications, Event Coordinator

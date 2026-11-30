@@ -1,0 +1,38 @@
+Phase 05 build. 2026-11-30T03:02:41Z
+node v22.23.5, npm 10.9.9
+
+$ cd client && npm ci
+
+added 66 packages in 1s
+
+$ npm run build
+
+> clubflow-client@0.3.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 94 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:  0.36 kB
+dist/assets/index-D0Tb9bN_.css   20.21 kB │ gzip:  4.33 kB
+dist/assets/index-BEb3Z4wI.js   288.84 kB │ gzip: 86.27 kB
+✓ built in 1.09s
+
+$ find client/dist -type f | sort   (with sha256)
+a365da4e857566d51a698bcb284a64c804a6a30d8df5c1dbc324d104e8da93db  dist/assets/index-BEb3Z4wI.js
+7a3f46d172f3c723d3a1401f30a16c8935d58ea993de1b4f2ba334d7ae7d0593  dist/assets/index-D0Tb9bN_.css
+fdd8c2947b35ab690486fc5979c19a8ff09f65343abd05b1770d03f6d3b2390e  dist/favicon.svg
+1ba12b5ff5b16009d50fd291e31d5faa5a4ac188d77f1a169a43413ef5deb06a  dist/index.html
+
+The same source built with Node v18.20.8 into a temporary folder:
+rendering chunks...
+computing gzip size...
+<temporary folder>/index.html                   0.60 kB │ gzip:  0.36 kB
+<temporary folder>/assets/index-D0Tb9bN_.css   20.21 kB │ gzip:  4.33 kB
+<temporary folder>/assets/index-BEb3Z4wI.js   288.84 kB │ gzip: 86.27 kB
+✓ built in 1.22s
+
+$ diff -r client/dist <temporary folder>
+identical

@@ -1,0 +1,32 @@
+Endpoints of docs/api/README.md section 8, with the status codes the mock answered during the walkthrough (pages and the script's read-only GETs together):
+POST /api/auth/login                             200×12
+GET /api/auth/me                                 200×12
+GET /api/campaign                                200×54
+GET /api/campaign/draft                          200×5
+PUT /api/campaign/draft                          200×1
+POST /api/campaign/publish                       200×1 400×1
+POST /api/campaign/close-applications            200×1
+GET /api/interview-setup                         200×9
+PUT /api/interview-setup                         200×1
+GET /api/my/applications                         200×18
+POST /api/my/applications                        201×2 409×1
+GET /api/my/applications/:id                     200×11 403×1
+GET /api/applications/:id/cv                     200×20
+GET /api/applications                            200×22
+GET /api/applications/:id                        200×11
+PATCH /api/applications/:id                      200×5
+GET /api/exports/applications                    200×1
+GET /api/schedule                                200×8
+POST /api/schedule/generate                      200×1
+POST /api/schedule/draft/check                   200×3
+PUT /api/schedule/draft                          200×1
+POST /api/schedule/confirm                       200×1
+GET /api/exports/schedule                        200×1
+GET /api/interviews                              200×7
+GET /api/interviews/:applicationId               200×12 403×1
+POST /api/interviews/:applicationId/assessment   201×4
+PUT /api/interviews/:applicationId/outcome       200×3
+GET /api/results                                 200×16
+PUT /api/results/:applicationId                  200×7
+POST /api/results/publish                        200×1
+GET /api/notifications                           200×8

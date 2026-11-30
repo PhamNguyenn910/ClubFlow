@@ -1,0 +1,10 @@
+node v18.20.8, npm 10.9.9
+  npm audit fix --force
+
+Run `npm audit` for details.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.36 kB
+dist/assets/index-Cx2hTDcQ.css   24.21 kB │ gzip:   4.85 kB
+dist/assets/index-B4b76rtS.js   384.37 kB │ gzip: 111.11 kB
+✓ built in 1.86s

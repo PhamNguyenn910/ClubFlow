@@ -238,6 +238,10 @@
           "right": 344
         },
         {
+          "width": 286,
+          "right": 323
+        },
+        {
           "width": 0,
           "right": 0
         },
@@ -246,7 +250,7 @@
           "right": 344
         }
       ],
-      "fullHeight": 5334
+      "fullHeight": 6390
     }
   },
   {
@@ -272,6 +276,10 @@
           "right": 744
         },
         {
+          "width": 678,
+          "right": 723
+        },
+        {
           "width": 0,
           "right": 0
         },
@@ -280,7 +288,7 @@
           "right": 744
         }
       ],
-      "fullHeight": 3155
+      "fullHeight": 3787
     }
   },
   {
@@ -306,6 +314,10 @@
           "right": 1248
         },
         {
+          "width": 934,
+          "right": 1227
+        },
+        {
           "width": 0,
           "right": 0
         },
@@ -314,7 +326,7 @@
           "right": 1248
         }
       ],
-      "fullHeight": 2659
+      "fullHeight": 3223
     }
   }
 ]

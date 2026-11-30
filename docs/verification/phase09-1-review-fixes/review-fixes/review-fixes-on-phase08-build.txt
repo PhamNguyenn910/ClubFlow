@@ -1,0 +1,73 @@
+The findings of the review of the final build. App: http://localhost:4174; the mock API is restarted by this script for each case. 2026-11-30T10:11:53.841Z
+
+Finding 2 — the date of the scheduling form (default fixture)
+FAIL  2 the interview date is a field that can be chosen; another date is refused next to it before anything is sent, with the API's own words
+      the date field: expected [null,true,"2026-11-24","2026-11-24","2026-11-24"], got ["",false,null,null,"2026-11-24"]
+
+Finding 5 — the promise of Notifications (default fixture, before publication)
+FAIL  5 Notifications promise one notification per application with a published final decision, none for one rejected at CV screening
+      "one notification for each application with a published final decision" is not on the screen: STEP C11
+      
+      Notifications
+      
+      Messages from the club about your applications. You receive one for each application when the final results are published.
+      
+      No notifications
+      
+
+Finding 4 — the closing date against the server's date
+FAIL  4 default fixture: a closing date before the date of serverTime is refused before sending, as the API refuses it
+      nothing sent, the message: expected [[],"The closing date cannot be before today (2026-11-12)."], got [["POST /api/campaign/publish"],"The closing date cannot be before today (2026-11-12)."]
+FAIL  4 clean fixture, never published: the working copy gives the server's date, so the same rule is checked before sending
+      nothing sent, the message: expected [[],"The closing date cannot be before today (2026-11-12)."], got [["POST /api/campaign/publish"],"The closing date cannot be before today (2026-11-12)."]
+
+Finding 1 — windows that hold no interview slot (clean fixture)
+FAIL  1 C3: three windows of 10 minutes are refused before sending, one message at the end of each window, the API's words
+      requests: expected [], got ["POST /api/campaign/publish"]
+PASS  1 C3: windows of 15 minutes on the grid of the earliest window are published
+  prepared through the API: Student A applied (201, A01) with the three windows, shortlisted (200); the setup keeps 20 minutes
+FAIL  1 C4: a duration that fits no window is pointed out at once; 15 minutes fits every window
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for getByText('No 20-minute slot fits the availability windows') to be visible[22m
+      
+FAIL  3 C8, normal mode: an empty `slots` is not a missing part; the screen says no 20-minute slot fits and generation stays open
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for getByText('No interview slot of 20 minutes fits the availability windows') to be visible[22m
+      
+FAIL  1 C8: 20 minutes is refused before sending with the API's words; 15 minutes generates a draft with slots
+      locator.click: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for getByRole('button', { name: 'Generate Draft', exact: true })[22m
+      [2m    - locator resolved to <button type="submit" class="btn btn-primary">Generate Draft</button>[22m
+      [2m  - attempting click action[22m
+      [2m    2 × waiting for element to be visible, enabled and stable[22m
+      [2m      - element is not enabled[22m
+      [2m    - retrying click action[22m
+
+Finding 3 — empty answers (MOCK_MODE=empty, default fixture)
+FAIL  3 /applicant/apply/pos-design: the empty answer is an empty message ("No positions to apply for"), not an error or a warning
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for locator('.state-empty').filter({ hasText: 'No positions to apply for' }) to be visible[22m
+      
+FAIL  3 /executive/campaign: the empty answer is an empty message ("No positions or availability windows to edit"), not an error or a warning
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for locator('.state-empty').filter({ hasText: 'No positions or availability windows to edit' }) to be visible[22m
+      
+FAIL  3 /executive/interview-setup: the empty answer is an empty message ("No rooms or interviewers to set up"), not an error or a warning
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for locator('.state-empty').filter({ hasText: 'No rooms or interviewers to set up' }) to be visible[22m
+      
+FAIL  3 /executive/schedule: the empty answer is an empty message ("Nothing to schedule in this answer"), not an error or a warning
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for locator('.state-empty').filter({ hasText: 'Nothing to schedule in this answer' }) to be visible[22m
+      
+
+1 passed, 12 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

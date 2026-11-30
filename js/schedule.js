@@ -5,6 +5,8 @@
   'use strict';
   const demo=window.ClubFlowDemo;if(!demo)return;
   const s=demo.state, $=id=>document.getElementById(id), esc=demo.escapeHTML;
+  const staticGuide=document.getElementById('static-assignment-guide');
+  if(staticGuide)staticGuide.hidden=true;
   const date=$('interview-date'),windowSelect=$('time-window'),duration=$('slot-duration');
   const availabilityGrid=$('availability-grid'),tbody=$('draft-schedule-table').tBodies[0];
   const box=$('manual-assignment'),form=$('assignment-form');

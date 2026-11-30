@@ -1,0 +1,40 @@
+C3 and C4 in the slow, error and empty modes. App: http://localhost:4173; the mock API is restarted by this script for each mode.
+Every address except localhost is blocked. 2026-11-30T04:36:53.086Z
+
+MOCK_MODE=slow
+PASS  Manage campaign: a loading state while the two requests are out, then the form; each request once
+PASS  Save as Draft: the button says Saving…, the form is switched off while the request is out, and submitting again sends nothing more
+PASS  Close Applications: while the request is out the dialog stays, both its buttons are switched off, and one POST is sent
+PASS  Interview setup: a loading state, then the form; Save Changes says Saving… and sends one PUT
+
+MOCK_MODE=error (every answer is 500 INTERNAL_ERROR; the session of the page stays)
+PASS  Manage campaign: an error with Retry instead of the form; still signed in; Retry sends the requests again without a page load  [
+      error Manage campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Manage campaign | ClubFlow"
+      error Manage campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Manage campaign | ClubFlow"
+      error Manage campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Manage campaign | ClubFlow"]
+PASS  Interview setup: an error with Retry instead of the form; still signed in; Retry sends the requests again without a page load  [
+      error Interview setup @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      error Interview setup @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      error Interview setup @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"]
+PASS  Manage campaign, requests that fail: Save as Draft and Publish Campaign each show the error; the values stay; no reload, no sign-in screen  [
+      The draft was not saved The server could not handle the request. Try again in a moment. Yo
+      The campaign was not published The server could not handle the request. Try again in a mom]
+PASS  when the server answers again, Save as Draft works from the same page, without signing in again
+PASS  Close Applications that fails: the dialog closes, the error is shown on the page, the campaign stays as it was
+PASS  Interview setup, Save Changes that fails: the error is shown, the values stay; it works when the server answers again
+
+MOCK_MODE=empty (every list of an answer is empty)
+PASS  Manage campaign, default fixture: a published campaign that comes back without its lists is shown as incomplete; nothing that would overwrite it is offered  [
+      empty c3 manage campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      empty c3 manage campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      empty c3 manage campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"]
+PASS  Interview setup, default fixture: without rooms and interviewers the setup is shown as incomplete, with empty messages and no Save Changes  [
+      empty c4 interview setup @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      empty c4 interview setup @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      empty c4 interview setup @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"]
+PASS  nothing was changed in empty mode: the pages sent only GETs
+PASS  clean fixture: the same empty lists are a valid start, so the form stays editable; the setup asks for a published campaign
+
+14 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

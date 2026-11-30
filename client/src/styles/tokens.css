@@ -1,0 +1,40 @@
+/* ClubFlow design tokens, kept from the PA#2 prototype (css/base.css): warm cream, soft sage,
+   white and dark espresso, deep sage for primary actions, and the 4–40 px spacing scale.
+   No remote font: the system font stack is used. */
+:root {
+  color-scheme: light;
+  --color-canvas: #fdfbf7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f7f1;
+  --color-sage: #c2d9cd;
+  --color-sage-soft: #eaf2ed;
+  --color-border: #d8e4d9;
+  --color-border-warm: #e7e2d8;
+  --color-text: #3e2723;
+  --color-muted: #62534d;
+  --color-primary: #315847;
+  --color-primary-dark: #244538;
+  --color-primary-soft: #eaf2ed;
+  --color-success: #25573e;
+  --color-success-soft: #e5f3e9;
+  --color-warning: #76521d;
+  --color-warning-soft: #fff3df;
+  --color-danger: #943d3a;
+  --color-danger-soft: #fff1ee;
+  --color-focus: #bd8150;
+  --shadow-card: 0 14px 48px rgb(61 66 51 / 5%), 0 3px 12px rgb(61 66 51 / 3%);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --tap: 44px; /* the smallest height of a link or button that stands on its own */
+  --content-width: 1120px;
+  --sidebar-width: 272px;
+}

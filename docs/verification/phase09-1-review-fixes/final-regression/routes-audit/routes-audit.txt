@@ -1,0 +1,116 @@
+Phase 08 routes audit: every path of the Routes table of FRONTEND.md, freshly started mock, default fixture, normal mode.
+App: http://localhost:4173 (the built client behind vite preview). Every network address except localhost is blocked. 2026-11-30T10:17:25.662Z
+PASS  the paths of the Routes table of FRONTEND.md are the paths audited here, all with ids of the fresh mock (no :placeholder)  [17 paths]
+PASS  / (public): opened signed out, directly at three widths, after a reload, and by another role  [h1 "HCS Recruitment 2026 — Autumn Intake"; reload kept
+      route / @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      route / @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      route / @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  /login (public): opened signed out, directly at three widths, after a reload, and by another role  [h1 "Sign in"; reload kept
+      route /login @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2] inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"
+      route /login @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2] inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"
+      route /login @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2] inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  /executive (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Welcome, Đỗ Ngọc Minh Thư"; reload kept; studentA turned away, still signed in
+      route /executive @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 3 3 3 3 3] inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"
+      route /executive @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 3 3 3 3 3] inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"
+      route /executive @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 3 3 3 3 3] inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"]
+PASS  /applicant (studentA): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Welcome, Nguyễn Trần Bảo Anh"; reload kept; int-content turned away, still signed in
+      route /applicant @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 3 3] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"
+      route /applicant @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 3 3] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"
+      route /applicant @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 3 3] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"]
+PASS  /interviewer (int-content): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Welcome, Phạm Quang Huy"; reload kept; exec turned away, still signed in
+      route /interviewer @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 3] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"
+      route /interviewer @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 3] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"
+      route /interviewer @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 3] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"]
+PASS  /executive/campaign (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Manage campaign"; reload kept; studentA turned away, still signed in
+      route /executive/campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=37 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"
+      route /executive/campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=37 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"
+      route /executive/campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=37 unlabelled=0 standalone targets=18 min height=44px title="Manage campaign | ClubFlow"]
+PASS  /executive/interview-setup (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Interview setup"; reload kept; studentA turned away, still signed in
+      route /executive/interview-setup @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=29 unlabelled=0 standalone targets=19 min height=44px title="Interview setup | ClubFlow"
+      route /executive/interview-setup @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=29 unlabelled=0 standalone targets=19 min height=44px title="Interview setup | ClubFlow"
+      route /executive/interview-setup @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=29 unlabelled=0 standalone targets=19 min height=44px title="Interview setup | ClubFlow"]
+PASS  /applicant/apply/pos-design (studentA): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Apply for Visual Designer"; reload kept; int-content turned away, still signed in
+      route /applicant/apply/pos-design @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"
+      route /applicant/apply/pos-design @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"
+      route /applicant/apply/pos-design @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"]
+PASS  /applicant/applications (studentA): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "My applications"; reload kept; int-content turned away, still signed in
+      route /applicant/applications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      route /applicant/applications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      route /applicant/applications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"]
+PASS  /applicant/applications/A01 (studentA): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Content Writer"; reload kept; int-content turned away, still signed in
+      route /applicant/applications/A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"
+      route /applicant/applications/A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"
+      route /applicant/applications/A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"]
+PASS  /executive/applications (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Application Review"; reload kept; studentA turned away, still signed in
+      route /executive/applications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"
+      route /executive/applications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"
+      route /executive/applications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"]
+PASS  /executive/applications/A01 (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Application Review"; reload kept; studentA turned away, still signed in
+      route /executive/applications/A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      route /executive/applications/A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      route /executive/applications/A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  /executive/schedule (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Interview Scheduling"; reload kept; studentA turned away, still signed in
+      route /executive/schedule @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      route /executive/schedule @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      route /executive/schedule @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  /interviewer/interviews (int-content): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "My interviews"; reload kept; exec turned away, still signed in
+      route /interviewer/interviews @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      route /interviewer/interviews @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      route /interviewer/interviews @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"]
+PASS  /executive/results (exec): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Final Results"; reload kept; studentA turned away, still signed in
+      route /executive/results @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      route /executive/results @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      route /executive/results @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"]
+PASS  /applicant/notifications (studentA): opened signed out, directly at three widths, after a reload, and by another role  [signed out → sign-in → back; h1 "Notifications"; reload kept; int-content turned away, still signed in
+      route /applicant/notifications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      route /applicant/notifications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      route /applicant/notifications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"]
+PASS  an unknown path shows the not-found screen, signed out and signed in  [
+      route unknown path @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Page not found | ClubFlow"
+      route unknown path @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Page not found | ClubFlow"
+      route unknown path @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Page not found | ClubFlow"]
+PASS  a 403 of the API keeps the session: Student B opening A01 is told it is not theirs and stays signed in  [
+      route applicant 403 kept session @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      route applicant 403 kept session @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      route applicant 403 kept session @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"]
+PASS  /interviewer/interviews/A01 before C9: a message, not a blank screen  [h1 "Interview not found"; STEP C10 Interview not found There is no confirmed interview for A01 Interviews exist for the applications of the confirmed schedule only. All my interviews]
+
+After C9: PREPARED THROUGH THE API (not a UI walkthrough): A01 and A02 shortlisted, a draft generated, A06 assigned, applications closed, the schedule confirmed;
+then long texts added through the API: a 1,990-character assessment of A04, a 1,000-character internal note on A01.
+PASS  preparation through the API
+PASS  /interviewer/interviews/A01 after C9 (int-content), with the long texts: three widths, the two Console lines  [
+      after c9 /interviewer/interviews/A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      after c9 /interviewer/interviews/A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      after c9 /interviewer/interviews/A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"]
+PASS  /interviewer/interviews/A04 after C9 (int-content), with the long texts: three widths, the two Console lines  [
+      after c9 /interviewer/interviews/A04 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A04 | ClubFlow"
+      after c9 /interviewer/interviews/A04 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A04 | ClubFlow"
+      after c9 /interviewer/interviews/A04 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A04 | ClubFlow"]
+PASS  /interviewer/interviews after C9 (int-content), with the long texts: three widths, the two Console lines  [
+      after c9 /interviewer/interviews @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"
+      after c9 /interviewer/interviews @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"
+      after c9 /interviewer/interviews @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"]
+PASS  /executive/results after C9 (exec), with the long texts: three widths, the two Console lines  [
+      after c9 /executive/results @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=5 unlabelled=0 standalone targets=44 min height=44px title="Final Results | ClubFlow"
+      after c9 /executive/results @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=5 unlabelled=0 standalone targets=44 min height=44px title="Final Results | ClubFlow"
+      after c9 /executive/results @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=5 unlabelled=0 standalone targets=44 min height=44px title="Final Results | ClubFlow"]
+PASS  /executive/schedule after C9 (exec), with the long texts: three widths, the two Console lines  [
+      after c9 /executive/schedule @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      after c9 /executive/schedule @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      after c9 /executive/schedule @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 3 3 3 3 3 3 2 3 3] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  /executive/applications/A01 after C9 (exec), with the long texts: three widths, the two Console lines  [
+      after c9 /executive/applications/A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"
+      after c9 /executive/applications/A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"
+      after c9 /executive/applications/A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"]
+PASS  /applicant/applications/A01 after C9 (studentA), with the long texts: three widths, the two Console lines  [
+      after c9 /applicant/applications/A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"
+      after c9 /applicant/applications/A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"
+      after c9 /applicant/applications/A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A01 | ClubFlow"]
+PASS  /applicant/applications after C9 (studentA), with the long texts: three widths, the two Console lines  [
+      after c9 /applicant/applications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      after c9 /applicant/applications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      after c9 /applicant/applications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"]
+
+29 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

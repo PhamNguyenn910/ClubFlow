@@ -1,0 +1,132 @@
+
+authentication and tokens
+  ok    each demo account signs in and gets its fixed token
+  ok    the e-mail is trimmed and compared without regard to case; the password exactly
+  ok    400 comes before 401, names both fields, and a body that is not JSON is rejected on `body`
+  ok    an applicant of the fixture who is not a demo account can neither sign in nor be impersonated by a token
+  ok    a token is accepted only in the Authorization header
+  ok    unknown paths and methods answer 404 in the error shape; garbage on the socket does not stop the server
+
+authorization of every endpoint
+  ok    29 protected endpoints answer 401 without a token and 403 to every role that is not listed
+  ok    the two public endpoints need no token
+  ok    an applicant reads only their own applications and CVs; 404 comes before the owner check
+  ok    the internal screening note reaches the Executive only
+
+state: kept in memory, reset by a restart, tokens survive
+  ok    a change is visible to later requests and gone after a restart; the token still works
+  ok    one line per request with method, path and status
+
+default fixture
+  ok    campaign, positions, windows and the demo time
+  ok    eight applications of seven students; A01 and A02 of Student A are submitted; Student B has none
+  ok    each seeded CV is a real PDF whose size is cvSizeBytes and whose text names its application
+  ok    the saved draft holds a real conflict, a proposed row and an unassigned row
+
+clean-start fixture: a campaign created from nothing, then the whole flow
+  ok    the first answers are the documented empty state
+  ok    publishing the empty working copy fails field by field and stores nothing
+  ok    Save as Draft keeps an unfinished campaign; rows get ids; nobody else sees it
+  ok    publication checks dates, rows and windows
+  ok    the first valid publication creates the campaign: open, nothing locked
+  ok    the first application activates the locks; a position with applications cannot be removed
+  ok    screening, schedule, interview, decision, publication and notification work on the new campaign
+
+mode: normal and slow
+  ok    normal answers after about 150 ms, slow after about 2 s, with the same answers
+  ok    slow mode keeps the business behaviour: a write is applied
+
+mode: error
+  ok    sign-in still works, also its own 400 and 401
+  ok    every other request answers 500 INTERNAL_ERROR in the error shape, with or without a token
+  ok    restarted in normal mode, the token from before works and the refused writes left nothing behind
+
+mode: empty
+  ok    single objects answer, every list in them is []
+  ok    collections are empty and their totals are 0
+  ok    error answers are not emptied; exports are the header line only; a CV is still a file
+
+applications: submission, validation, duplicates
+  ok    a valid form with new values creates A09 with the account's identity and the form's contact details
+  ok    the content decides what a PDF is, not the name or the declared type
+  ok    the size limit is 5 242 880 bytes of the file itself
+  ok    every other part is checked and all problems are reported together, in the order of the table
+  ok    a second application for the same position leads to the existing one, whatever else is in the form
+  ok    an upload that starts like a PDF but is no complete document is accepted and answered as a small valid page
+
+review: list, search, sort, pages, decisions, export
+  ok    search ignores case and Vietnamese diacritics and looks at id, name, student ID, position and department
+  ok    filters, the four orders and paging
+  ok    a note alone decides nothing; decisions are per application and visible to the applicant at once
+  ok    PATCH validation: empty body, wrong types, a message without a rejection, too long
+  ok    the CSV export follows the filters and the order, on all pages, and leaves the note out
+
+closing: natural, at the instant
+  ok    one second before 00:00 of the day after closesOn the campaign is open and accepts an application
+  ok    at exactly closesAt it is closed, with nothing written: closedEarly stays false
+  ok    after a natural close the deadline is locked and republishing does not reopen
+  ok    before opensAt the campaign is upcoming: no application, nothing to close
+
+closing: early, with unpublished changes in the working copy
+  ok    while open the deadline can be moved, not into the past
+  ok    an early close replaces a waiting deadline change and keeps every other waiting change
+  ok    the unpublished change blocks confirmation; confirmation neither publishes nor drops it
+  ok    the Executive resolves it by discarding (saving the published configuration) or by publishing; neither reopens
+
+scheduling: First-Fit
+  ok    generation is first fit in order of submission, and the same every time
+  ok    generation replaces assignments made by hand, including conflicts
+  ok    with rooms to spare an interviewer still takes one interview at a time; rooms are tried in order of id
+  ok    the three slot durations cut the same windows; the setup shows the duration of the last generation
+  ok    the three reasons for an unassigned row
+  ok    generation validation and the window with no slot
+
+scheduling: manual edits, overlaps, invalid assignments
+  ok    a check shows the result without storing it
+  ok    applicant overlap: both rows are conflict and name each other
+  ok    interviewer overlap and room overlap, also both at once
+  ok    slots that touch do not overlap
+  ok    an assignment that breaks availability, qualification or the room selection is refused, not saved as a conflict
+  ok    a slot outside the time window can be assigned by hand; three nulls take the interview away
+  ok    a screening decision changes the rows: rejected leaves the draft, shortlisted joins it unassigned
+
+scheduling: slot duration and setup changes
+  ok    changing the duration in the setup clears every assignment and cuts the slots again
+  ok    generation sets the duration back; the same value in the setup clears nothing
+  ok    an unselected room, a lost position and a shorter availability each clear exactly the assignments they break
+  ok    setup validation: every interviewer once, known rooms and positions, spans that do not overlap
+
+scheduling: the stored draft follows changes made elsewhere
+  ok    a setup that breaks no assignment leaves the draft and its savedAt alone
+  ok    rejecting a scheduled application removes its assignment, which ends the overlap it was part of
+  ok    unselecting a room clears the one assignment in it and sets savedAt
+
+confirmation: blockers one by one, then read-only
+  ok    each blocker disappears when its cause is removed, and only then
+  ok    confirmation makes every row official and opens the next steps
+  ok    afterwards the campaign, the setup, the screening decisions and the schedule are read-only
+
+demo clock: step
+  ok    confirming writes confirmedAt first, then the clock stands at 09:00 on the day after the interviews
+  ok    the clock never moves backward: started after the interview date it stays where it is
+  ok    start-up options that are not valid stop the mock with a message
+
+demo clock: fixed, the interview-end precondition
+  ok    after confirmation the clock has not moved and no interview is finished
+  ok    an assessment and an outcome are refused with INTERVIEW_NOT_FINISHED, by the interviewer and by the Executive
+  ok    a decision has no time condition, but publication waits for the outcomes
+  ok    an interview is finished at exactly its end, not a slot earlier
+
+interviews: assigned only, one assessment, outcomes
+  ok    an interviewer sees only their own interviews and CVs; no e-mail, phone or internal note
+  ok    scores and recommendation are optional; left out and null are the same; invalid values are refused
+  ok    an outcome can change between completed and no_show; a no-show takes no assessment
+
+results: decisions, publication, notifications
+  ok    before confirmation nothing can be decided or published
+  ok    a decision needs no assessment and no outcome, can be changed, and is not shown to the applicant
+  ok    publication is blocked by a missing decision and by a pending interview, not by a missing assessment
+  ok    publishing shows each result to its applicant and creates one notification per decided application, once
+  ok    after publication assessments, outcomes and decisions are read-only
+
+88 passed, 0 failed, 122.3 s

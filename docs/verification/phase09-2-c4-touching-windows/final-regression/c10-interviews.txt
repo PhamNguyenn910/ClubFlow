@@ -1,0 +1,85 @@
+C10 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T11:57:33.217Z
+
+Before the schedule is confirmed (the fixture has a draft schedule)
+PASS  My interviews says the schedule is not confirmed yet and lists nothing (the API: scheduleConfirmedAt null, items [])  [
+      c10 before confirmation @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      c10 before confirmation @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      c10 before confirmation @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"]
+PASS  an application of the draft schedule (A04, drafted with Phạm Quang Huy): no interview detail and no CV request; the API refuses its CV  [GET /api/interviews/A04, GET /api/campaign, GET /api/auth/me]
+
+Preparation through the API (not a browser walkthrough of C7 to C9): an internal note on A01, then the confirmed schedule
+PASS  preparation: the note saved, A01 and A02 shortlisted, a draft generated, A06 assigned, applications closed, the schedule confirmed  [int-content: A01 09:00 A101, A04 10:00 A101; int-comms: A02 09:20 A101, A06 15:00 A101; int-design: A03 09:00 B203, A05 09:20 B203]
+
+Interviewer checks
+PASS  1 each Interviewer sees only their own interviews, in the API's order, with the facts, the outcome and the assessment state  [{"int-content":["A01","A04"],"int-comms":["A02","A06"],"int-design":["A03","A05"]}
+      c10 my interviews @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"
+      c10 my interviews @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"
+      c10 my interviews @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My interviews | ClubFlow"]
+PASS  2 the detail by its link, a reload, Back and Forward, a direct address; the facts are the API's
+PASS  2 privacy: no e-mail, phone, internal note or final decision on the interviewer's screen or in its API answer
+PASS  3 another Interviewer's interview is refused (403) and its CV is not requested; an unknown one is not found (404)  [GET /api/interviews/A02, GET /api/campaign, GET /api/auth/me
+      c10 interview of another interviewer @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Interview | ClubFlow"
+      c10 interview of another interviewer @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Interview | ClubFlow"
+      c10 interview of another interviewer @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Interview | ClubFlow"]
+PASS  4 the assigned CV is fetched with the Bearer token and shown from memory; Download CV saves the real file
+PASS  4 switching from A01 to A04 shows A04's CV only and frees the address of A01's
+PASS  5 another Interviewer's CV is refused by the API (403); its own interviewer gets it
+PASS  6 an assessment without its written part is refused before sending: the message on the field, focus there, nothing sent  [
+      c10 assessment refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      c10 assessment refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      c10 assessment refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"]
+PASS  9 invalid scores are refused before sending, the values kept; the API refuses such a score with the same words
+PASS  8 and 10 a full assessment (scores and a recommendation) is accepted; two presses of the dialog's Submit Assessment send one request
+PASS  11 the submission set the outcome to Completed, on the detail, in the list and in the API
+PASS  12 the assessment cannot be edited: no form, after a reload too; nothing more can be recorded; the API refuses a second one  [
+      c10 assessment submitted @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"
+      c10 assessment submitted @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"
+      c10 assessment submitted @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"]
+PASS  7 an assessment with the written part only is accepted (A04): scores and recommendation are sent as null, never 0, and shown as not given
+PASS  13 a No-show is recorded with a note after a question (A05, Vũ Thanh Trúc); the API's answer is shown  [
+      c10 no-show recorded @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=1 unlabelled=0 standalone targets=10 min height=44px title="Interview A05 | ClubFlow"
+      c10 no-show recorded @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=1 unlabelled=0 standalone targets=10 min height=44px title="Interview A05 | ClubFlow"
+      c10 no-show recorded @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=1 unlabelled=0 standalone targets=10 min height=44px title="Interview A05 | ClubFlow"]
+PASS  14 a No-show takes no assessment: no form here; a tab opened before the no-show is refused with APPLICANT_ABSENT, its text kept, and can load the current state  [
+      c10 stale assessment refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A05 | ClubFlow"
+      c10 stale assessment refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A05 | ClubFlow"
+      c10 stale assessment refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A05 | ClubFlow"]
+PASS  the outcome changes both ways before publication, each change asked first: No-show to Completed (the form comes back), then No-show again
+PASS  15 Completed without an assessment stays open for one (A03): Mark completed is not asked from Outcome pending, the form stays, an assessment is accepted
+PASS  the outcome note is limited to 300 characters before anything is sent; the API keeps the same limit  [
+      c10 interview with the form @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A06 | ClubFlow"
+      c10 interview with the form @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A06 | ClubFlow"
+      c10 interview with the form @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A06 | ClubFlow"]
+PASS  role guards: an Interviewer opening Final Results or Notifications is turned away without a request for their data; the address and the session stay
+PASS  the interviewer screens use only the interviewer endpoints, each request with the Bearer token of its account  [97 requests, all of: GET /api/applications/A01/cv, GET /api/applications/A03/cv, GET /api/applications/A04/cv, GET /api/applications/A05/cv, GET /api/applications/A06/cv, GET /api/auth/me, GET /api/campaign, GET /api/interviews, GET /api/interviews/A01, GET /api/interviews/A02, GET /api/interviews/A03, GET /api/interviews/A04, GET /api/interviews/A05, GET /api/interviews/A06, GET /api/interviews/A99, POST /api/auth/login, POST /api/interviews/A01/assessment, POST /api/interviews/A03/assessment, POST /api/interviews/A04/assessment, POST /api/interviews/A05/assessment, PUT /api/interviews/A03/outcome, PUT /api/interviews/A05/outcome]
+
+DEMO_CLOCK=fixed: the server's clock stays on 12 Nov 2026, before the interviews of 24 Nov (the mock restarted, the schedule confirmed again through the API)
+PASS  preparation with the fixed clock
+PASS  interviews that have not ended: "Not ended yet", no assessment form and no outcome action, although the browser's clock is set after them  [
+      c10 interview not ended @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"
+      c10 interview not ended @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"
+      c10 interview not ended @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Interview A01 | ClubFlow"]
+PASS  the real INTERVIEW_NOT_FINISHED answers, through the API: the assessment and the outcome, for the Interviewer and the Executive
+PASS  Final Results with the fixed clock: a decision is allowed before the interview ends, its outcome is not offered  [
+      c11 results before the interviews end @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=34 min height=44px title="Final Results | ClubFlow"
+      c11 results before the interviews end @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=34 min height=44px title="Final Results | ClubFlow"
+      c11 results before the interviews end @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=34 min height=44px title="Final Results | ClubFlow"]
+
+Requests that changed something in the last mock run, as it logged them:
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  POST /api/auth/login 200
+  POST /api/interviews/A01/assessment 409
+  PUT /api/interviews/A01/outcome 409
+  PUT /api/interviews/A01/outcome 409
+  POST /api/auth/login 200
+  PUT /api/results/A01 200
+
+27 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

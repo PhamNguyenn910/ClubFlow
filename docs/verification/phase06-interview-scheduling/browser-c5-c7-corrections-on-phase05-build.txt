@@ -1,0 +1,19 @@
+Corrections of Application Review and of answers kept with their query. App: http://localhost:4174; mock API (default fixture) started by this script. 2026-11-30T04:37:19.820Z
+
+Save note and the message for the applicant
+FAIL  Save note on a shortlisted application sends only the note and keeps the message typed for a later rejection
+      the boxes after the save: expected ["Portfolio checked; note saved while a message is typed.","Typed for a possible rejection, not sent yet."], got ["Portfolio checked; note saved while a message is typed.",""]
+FAIL  the unsaved message stays for the rest of the visit: it comes back when A03 is opened again
+      A03 again: expected "Typed for a possible rejection, not sent yet.", got ""
+PASS  a Shortlist Candidate that was sent still asks first and then removes the message (A01, submitted)
+
+Answers kept with the query or the application they were asked for
+FAIL  TEST-ONLY delay: a new status filter shows its own loading state, never the rows of the previous query, until its answer arrives
+      while the answer for ?status=rejected is out: expected {"rows":[],"loading":1,"url":"?status=rejected"}, got {"rows":["A01","A02","A03","A04","A05"],"loading":0,"url":"?status=rejected"}
+PASS  TEST-ONLY delay: a refresh of the same query after a decision keeps its rows on the screen, marked as updating
+PASS  TEST-ONLY delay: an earlier query that answers after a later one never replaces it; the earlier request is cancelled
+PASS  TEST-ONLY delay: My applications, Back and Forward faster than the answers: no screen ever shows another application than its address  [4 changes of the page recorded]
+
+4 passed, 3 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

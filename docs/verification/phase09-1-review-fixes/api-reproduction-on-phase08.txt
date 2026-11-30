@@ -1,0 +1,17 @@
+Repository: /home/claude/work/out/ClubFlow_PA3_Phase08_Final_Verified_Source
+Finding 1 — MOCK_FIXTURE=clean, windows 09:00–09:10, 10:00–10:10, 11:00–11:10
+  POST /api/campaign/publish -> 200
+  POST /api/my/applications (Student A, the three windows) -> 201 A01
+  PATCH /api/applications/A01 shortlisted -> 200
+  POST /api/schedule/generate 15 min -> 400 ["windowEnd: No interview slot of 15 minutes lies between 09:00 and 11:10."]
+  POST /api/schedule/generate 20 min -> 400 ["windowEnd: No interview slot of 20 minutes lies between 09:00 and 11:10."]
+  POST /api/schedule/generate 30 min -> 400 ["windowEnd: No interview slot of 30 minutes lies between 09:00 and 11:10."]
+  GET /api/campaign/draft -> locks.availabilityWindows = true
+  GET /api/schedule -> slots = [], rows = 1, blockers = APPLICATIONS_OPEN, UNASSIGNED_INTERVIEWS
+
+Finding 4 — default fixture: publish with opensOn 2026-11-02 and closesOn 2026-11-11
+  GET /api/campaign -> serverTime 2026-11-12T09:00:00+07:00, applicationState open
+  GET /api/campaign/draft -> serverTime (no such field), locks.closesOn false
+  POST /api/campaign/publish -> 400 ["closesOn: The closing date cannot be before today (2026-11-12)."]
+Phase 08 validate(form, "publish") with opensOn 2026-11-02, closesOn 2026-11-11: {}
+Phase 08 validate(form, "publish") with windows 09:00–09:10, 10:00–10:10, 11:00–11:10: {}

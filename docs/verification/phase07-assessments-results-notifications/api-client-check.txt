@@ -1,0 +1,20 @@
+ok    a request made with auth: false sends no Authorization header, even while a token is held
+ok    the public campaign wrapper, signed out: the campaign comes back and no Authorization header is sent
+ok    the public campaign wrapper, signed in: the same campaign, with Authorization: Bearer <token>
+ok    a JSON POST sets Content-Type and returns the body: sign-in
+ok    an authenticated request carries Authorization: Bearer <token>
+ok    query parameters go through URLSearchParams; empty ones are left out
+ok    the error shape is kept whole: code, message, fields, details (400 with two fields)
+ok    a 409 keeps its details (the confirmation blockers)
+ok    401 INVALID_CREDENTIALS does not end a session; 401 UNAUTHENTICATED ends the one whose token was refused
+ok    403 and 404 are plain errors: the session handler is not called
+ok    multipart: FormData is sent as it is, without a Content-Type of ours
+ok    a protected PDF is fetched with the header and comes back as a Blob with its file name
+ok    a CSV export comes back as a Blob with its file name
+ok    a refused file is an ApiError, never a Blob: another student's CV (403), no token (401), no such application (404)
+ok    a cancelled request fails as "aborted", which screens do not show
+ok    no answer at all is a "network" error with a message for the user
+ok    an answer that is not the API's (HTML where JSON is expected, a bare 502) is "unavailable", not a crash
+ok    a path that is not relative to /api is refused before anything is sent
+
+18 passed, 0 failed

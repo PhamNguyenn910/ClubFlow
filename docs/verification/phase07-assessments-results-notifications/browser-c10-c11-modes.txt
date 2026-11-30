@@ -1,0 +1,61 @@
+C10 and C11 in the slow, error and empty modes. App: http://localhost:4173; the mock API is restarted by this script for each mode.
+
+MOCK_MODE=slow (every answer about 2 s late); the confirmed schedule prepared through the API
+PASS  slow: My interviews, the interview, its CV, Final Results and Notifications each show their loading state first  [
+      c10 slow detail loaded @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      c10 slow detail loaded @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"
+      c10 slow detail loaded @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=12 min height=44px title="Interview A01 | ClubFlow"]
+PASS  slow: Submitting… and Recording… while the assessment and the outcome are out; a second press sends nothing more
+PASS  slow: a decision and the publication show Recording… and Publishing…; one request each
+
+MOCK_MODE=error (every answer but sign-in is 500 INTERNAL_ERROR)
+PASS  error: My interviews, an interview, Final Results and Notifications say they could not be loaded and offer Retry; Retry asks again; the session is kept  [
+      c10 error list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="My interviews | ClubFlow"
+      c10 error list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="My interviews | ClubFlow"
+      c10 error list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="My interviews | ClubFlow"
+      c10 error detail @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interview | ClubFlow"
+      c10 error detail @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interview | ClubFlow"
+      c10 error detail @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interview | ClubFlow"
+      c11 error results @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      c11 error results @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      c11 error results @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      c11 error notifications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      c11 error notifications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      c11 error notifications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"]
+
+Failures while values are typed: the screens loaded in normal mode, then the mock restarted in error mode underneath
+PASS  TEST-ONLY intercepted answer: the interviewer's CV answered 500 shows an error with Retry, never a download; Retry loads it
+PASS  a 500 from the assessment, the outcome, a decision and the publication: every value stays, nothing is recorded, no sign-out, no reload  [
+      c10 failures kept @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=10 min height=44px title="Interview A04 | ClubFlow"
+      c10 failures kept @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=10 min height=44px title="Interview A04 | ClubFlow"
+      c10 failures kept @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=10 min height=44px title="Interview A04 | ClubFlow"
+      c11 failures kept @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=30 min height=44px title="Final Results | ClubFlow"
+      c11 failures kept @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=30 min height=44px title="Final Results | ClubFlow"
+      c11 failures kept @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=30 min height=44px title="Final Results | ClubFlow"]
+
+MOCK_MODE=empty (every list of an answer is []); the confirmed schedule prepared through the API
+PASS  empty: My interviews of a confirmed schedule with no item returned says so; it is not an error  [
+      c10 empty mode @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      c10 empty mode @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"
+      c10 empty mode @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=6 min height=44px title="My interviews | ClubFlow"]
+PASS  empty: a confirmed result without items is not taken for decisions ready to publish; zero counts, nothing to decide or publish  [
+      c11 empty mode @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Final Results | ClubFlow"
+      c11 empty mode @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Final Results | ClubFlow"
+      c11 empty mode @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Final Results | ClubFlow"]
+PASS  empty: Notifications with no item returned
+PASS  nothing was changed by the screens in empty mode: only the preparation and the sign-ins
+
+Requests that changed something in the last mock run, as it logged them:
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  POST /api/auth/login 200
+  POST /api/auth/login 200
+  POST /api/auth/login 200
+
+10 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

@@ -1,0 +1,13 @@
+ok    the review's example, 30 minutes: 09:00–09:15 and 09:15–09:30 share 09:00–09:30; 10:00–10:15 holds none
+ok    the same windows, 20 minutes: 09:00–09:20 lies across the first two; 10:00–10:15 holds none
+ok    a chain of three windows of 20 minutes, 30 minutes: each slot needs the two windows it lies across
+ok    a window with no slot of its own next to one that has one: the slot across both is named with both windows
+ok    no note when every window holds a slot of its own, even with a slot across two windows
+ok    no slot at all: every window is named, and no duration gives each window a slot of its own
+ok    two windows that touch and still hold no slot together are named as touching (15-minute windows, 20 minutes)
+ok    the windows of the default fixture hold a slot of their own with every duration
+ok    windows that cannot be read are left out, and an empty list gives no note
+ok    2000 random campaigns, 15, 20 and 30 minutes: the slots, the note and the publication rule agree with the mock
+      checked: 30414 windows with a duration, 8607 of them without a slot of their own, 8156 slots across windows, 1021 windows no slot reaches
+
+10 passed, 0 failed

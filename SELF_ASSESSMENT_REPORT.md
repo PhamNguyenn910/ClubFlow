@@ -1,104 +1,136 @@
-# Self-Assessment Report — ClubFlow PA#2
+# Self-assessment report — ClubFlow PA#3
 
 **Course:** CSC13008 Web Application Development — 24KTPM1, Semester 1 (2026–2027)
-**Milestone:** PA#2 — Responsive Prototype
+**Milestone:** PA#3 — Front end in React
 **Team:** Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431), Lại Phan Nhật Nam (24127455)
-**Team self-assessment:** **100/100**
 
-## 1. Rubric scorecard
+> **STATUS: PROVISIONAL — PENDING TEAM CONFIRMATION.** The marks below are a reasoned proposal,
+> not yet the team's claim. Criteria 5, 8 and 9 depend on the team's own Git history, which was not
+> available when this report was drafted; criterion 7 depends on the team confirming `brief.md`.
+> The team fills in the column *Claimed*, and its total is the number in the file name
+> `24127295-24127431-24127455_<total>.zip`.
 
-| Criterion | Self-score | Evidence | Assessment |
-|---|---:|---|---|
-| Three linked screens | **20/20** | `index.html`, `review.html`, `schedule.html`, `PROTOTYPE.md`, `checks/local-structure-results.txt` | The three Executive screens follow the intended main flow, use relative links, and share consistent campaign/application data. |
-| Responsive at 360, 768 and 1280 px | **25/25** | `screenshots/` (9 PNGs), `checks/responsive-results.json`, `checks/responsive-summary.md` | All nine recorded Chromium viewport measurements show no page-level horizontal overflow or off-right elements in the documented capture setup. |
-| Semantic and valid HTML | **20/20** | Three HTML files; `checks/local-html-*.txt`, `checks/local-structure-results.txt` | Local checks passed for landmarks, headings, labels, IDs and resource links. Official W3C Nu results are not included in this archive; validity remains a limitation of this self-score. |
-| Design you can check | **10/10** | `css/`, `checks/contrast-results.txt`, `PROTOTYPE.md` section 6 | One CSS system, consistent spacing and typography, a readable palette and selected contrast checks. |
-| Brief and rules file | **10/10** | `brief.md`, `AGENTS.md` | Task-specific requests, technical constraints and team implementation rules are documented. |
-| AI-LOG.md | **10/10** | `AI-LOG.md`, `checks/`, `brief.md` | Six task entries describe AI suggestions, concrete revisions or rejections and supporting checks. |
-| Commit history | **5/5** | `.git/` history: `72177bb`, `adf19c2`, `568d4ae`, `2230ba0`, `3b370b4`, `e2bd220`, `215916d` | Seven named commits cover the rules file, shared foundation, each screen, evidence, documentation and scheduling verification. |
-| **Total** | **100/100** | | **Team self-assessment** |
+The Classroom template was not among the materials; this report follows the rubric's own
+requirement: one row per criterion, the marks claimed, evidence pointing at a file, a route, a
+contract example or a commit, and what we did not manage. Paths under `docs/verification/` are
+outputs of checks run in the AI assistant's Linux environment (each folder's `README.md` says so),
+not on the team's machines.
 
-## 2. Evidence and reasoning by criterion
+## 1. Scorecard
 
-### 2.1 Three linked screens — 20/20
+`P8/` stands for `docs/verification/phase08-final-audit/` and `R9/` for
+`docs/verification/phase09-1-review-fixes/`: the corrections made after a review of the Phase 08
+build, and the whole browser regression run again on the final build (`R9/final-regression/`).
 
-We chose three independent entry pages because the static PA#2 marking mode opens the HTML files directly with JavaScript disabled. `index.html` covers campaign creation, `review.html` covers application review, and `schedule.html` covers interview planning and confirmation. The HTML contains meaningful sample content without waiting for a previous action or JavaScript initialization. Navigation uses relative `.html` links and real form actions.
+| # | Criterion | Max | History not checked | History and documents verified | Claimed | Evidence |
+|---|---|---:|---:|---:|---:|---|
+| 1 | The whole main flow, in React | 25 | 24 | 24 | `[TEAM]` | `P8/walkthrough-c1-c11/walkthrough-c1-c11.txt` (C1–C11 through the screens only, six demo accounts, 55 checks; 98 UI interactions in `walkthrough-ui-actions.txt`); `P8/walkthrough-clean-start/walkthrough-clean-start.txt` (a campaign created from nothing, 10 checks); both again on the final build in `R9/final-regression/`; the C8 date field in `R9/review-fixes/review-fixes.txt`; the routes of `FRONTEND.md` §4 |
+| 2 | Routing, sign-in and shared state | 10 | 10 | 10 | `[TEAM]` | `P8/routes-audit/routes-audit.txt` (17 paths directly and after a reload at 360/768/1280 px, signed out → sign-in → back, another role turned away, unknown path, a 403 keeps the session); `P8/final-regression/phase03-flow.txt` (Back and Forward, real `<a href>`, sign-out); the Bearer check of `walkthrough-c1-c11.txt`; `client/src/auth/AuthContext.jsx` (`useAuth`); `P8/final-regression/c7-review.txt` (filters kept when the drawer closes) |
+| 3 | Data from the API | 10 | 10 | 10 | `[TEAM]` | `P8/final-regression/phase03-modes.txt`, `c3-c4-modes.txt`, `c5-c7-modes.txt`, `c8-c9-modes.txt`, `c10-c11-modes.txt` (slow, error with Retry, empty with counts 0, one mock process per mode), again in `R9/final-regression/`; empty answers shown as empty messages on C3, C4, C5 and C8 in `R9/review-fixes/review-fixes.txt`; `P8/walkthrough-c1-c11/walkthrough-mock-log.txt`; the debounced search in `c7-review.txt` |
+| 4 | Forms | 10 | 10 | 10 | `[TEAM]` | `P8/final-regression/c3-c4-default.txt` (messages inside the rows of positions), `c5-c6-applicant.txt` (a non-PDF, a file over 5 MB and a statement over 300 words refused before sending), `c5-api-errors.txt` (API 400 on the fields, TEST-ONLY), `c8-corrections.txt` (a real 400 on its field); the closing date against the server's date and windows without a slot, refused before sending, in `R9/review-fixes/review-fixes.txt`; the C3 checks of `walkthrough-c1-c11.txt`; labels in `P8/routes-audit/routes-landmarks.json` |
+| 5 | The contract and the mock | 15 | 8 | 15 | `[TEAM]` | `docs/api/README.md` §1–3 and §8 (base path, auth header, error shape, 31 endpoints with roles); `docs/api/01-auth.md` … `09-notifications.md` (124 examples); `P8/contract-mock/contract-check.txt` (124/124, 31/31, 0 FAIL, exit 0); `P8/walkthrough-c1-c11/walkthrough-endpoints.txt`; `P8/contract-mock/api-test.txt`, `mock-behaviour.txt`; after the review changes `R9/contract-mock/` (the same 124/124 and 31/31, the mock's tests with two new groups); `## Changes` of each contract file, including the lines of the changes made after the front-end code; commit order: `[TEAM: git log -- docs/api mock client]` |
+| 6 | Responsive, semantic, valid | 5 | 5 | 5 | `[TEAM]` | `P8/routes-audit/routes-audit.txt` and `routes-landmarks.json` (three widths, the two Console lines, landmarks, one h1, headings, labels, tap targets); `P8/routes-audit/nu-result.json` (W3C Nu on 26 rendered screens in `routes-audit/html/`: 0 errors, 1 warning); `R9/` the same audit on the final build and Nu on the 8 changed screens (0 messages) |
+| 7 | The brief and the rules file | 10 | 9 | 10 | `[TEAM]` | `brief.md` (requests 1–11 as sent, request 11 with a marked English translation, and an index of where each rule of criterion 7 is stated); `AGENTS.md` §3 (stack), §10 (never list), §11 (how done is checked) |
+| 8 | AI-LOG.md | 10 | 4 | 8 | `[TEAM]` | `AI-LOG.md`, `## PA#3`, entries 1–11, for example entries 4–7 (what the assistant got wrong, the check, what we told it), 9 (D1–D3 with their failing runs on the Phase 07 build) and 11 (five findings of a review, each reproduced on the Phase 08 build before it was fixed) |
+| 9 | Commit history | 5 | 2 | 5 | `[TEAM]` | `[TEAM: git log --all --format='%h %ad %an %s' --date=iso-strict]` |
+| | **Total** | **100** | **82** | **97** | **`[TEAM]`** | |
 
-The sample follows one club and one campaign. There are eight applications from seven students; A001 and A002 are different applications by the same student, so their review decisions remain independent. The dates are consistent, and the initial Scheduling page shows 2 Proposed, 1 Conflict and 1 Unassigned among the four shortlisted applications. The conflict is a real overlap for the same applicant, not a decorative warning. We also avoided the other reference defects: incorrect page heading, list-obscuring details, inconsistent totals, overlapping applicant/interviewer identities, unsupported verification claims and template footer links.
+## 2. Reasoning by criterion
 
-**Evidence:** `PROTOTYPE.md` sections 3–4; `data/clubflow-fixture.json`; `checks/local-structure-results.txt`; and the three pages.
+**1. The whole main flow — 24.** Every step from C1 to C11 passed in one run of the default
+fixture, through the app's own links and buttons, with the brief's example data: every change the
+mock received came from a page, and each role saw only its own screens. A01 and A02 stayed apart
+from the first screen to the notifications (separate interviews, A01 Pass, A02 Fail, two
+notifications). For the *Fix these* list (`AGENTS.md` §9), the walkthrough compares the counts, the
+conflicts and the drawer with the API, and the rendered screens of `P8/routes-audit/html/` carry
+their own `<h1>`, no template footer and no "verified" wording. The C8 date is a field that can
+be chosen; only the campaign's interview date is accepted, as the product owners' locks require
+(PO-03, PO-06). One point is kept
+back: the run was in the assistant's Chromium, not the grader's container or the team's machines,
+the grader's button names are not known (the screens use the brief's), and no recorded check saw
+a CV drawn by a PDF viewer.
 
-### 2.2 Responsive behavior — 25/25
+**2. Routing, sign-in and shared state — 10.** Each route of the rubric's 9–10 description has a
+check: direct opening and reload, return after sign-in, another role, unknown path, Back, one
+context with a hook, sign-out, the Bearer token on every request after sign-in, updates without a
+reload, filters kept. Back and Forward are not intercepted while schedule changes are unsaved; the
+rubric does not ask for that.
 
-Our layout uses fluid widths, wrapping, responsive grids and mobile-specific table/card presentation instead of fixed desktop widths. At 360 px the Review application rows become readable stacked cards; larger viewports use additional columns where there is room. Standalone actions use minimum heights appropriate for touch interaction. No global overflow-hiding rule is used to disguise clipping.
+**3. Data from the API — 10.** Each data screen was opened in slow, error and empty mode on a
+freshly started mock: loading shown, the error with Retry loading again without a page reload
+and without signing in again, empty lists with a message and counts at 0. The mock's log shows one
+request per thing loaded and a debounced, cancelled search. Since the review of the final build,
+an answer that lists nothing is shown as an empty message on every data screen, not as a warning.
 
-Nine full-page screenshots were captured with JavaScript disabled. The recorded `clientWidth` and `scrollWidth` match the requested viewport for every page at 360, 768 and 1280 px, and the audit found no measured off-right elements or undersized standalone targets. The capture browser temporarily inlined the actual local CSS contents because its sandbox restricted file URL navigation; this is documented, not presented as a direct `file://` test.
+**4. Forms — 10.** Visible labels on every input at every width, one message per field tied with
+`aria-describedby` (also inside rows), values kept, one request while one is out, the CV and
+statement limits before sending, the closing date against the server's date, and windows that hold
+no interview slot. Since the forms check before sending every rule they can check from the data
+they hold, the API's `400` placed on fields is mostly shown TEST-ONLY; a real `400` is shown for
+scheduling, where the screen's data is out of date (a room deselected in another session).
 
-**Evidence:** `screenshots/`, `checks/responsive-summary.md`, `checks/responsive-results.json`, `css/`.
+**5. The contract and the mock — 8 or 15.** Everything the 14–15 description asks of the contents
+is verified: the README, fields, limits, errors and examples of every endpoint, every request of
+the walk in the contract, every example answered as written, a mock with Node's built-in modules
+and the four modes. What only the team's history can show is that each endpoint was committed to
+`docs/api/` before the first front-end code calling it, and that every later change has its line in
+`## Changes`. Until `git log` shows that order, the rubric's band for a contract that arrived with
+or after the code (4–8) cannot be excluded, hence 8; if it shows the order, 15. In the assistant's
+packages `docs/api/` and `mock/` stayed unchanged from Phase 02 to Phase 08, as the team's reviews in
+`brief.md` (requests 4–10) record and as `P8/contract-mock/frozen-paths-phase07.sha256` and
+`frozen-paths-phase08.sha256` show for the last step. The later changes are the documentation fix
+of Phase 09 and the changes asked for after a review of the final build (a publication rule,
+`serverTime` in the working copy, two clarifications), each with its `## Changes` line.
 
-### 2.3 Semantic HTML and validity — 20/20
+**6. Responsive, semantic, valid — 5.** No horizontal scroll at 360, 768 and 1280 px on any
+route, standalone targets of at least 44 px at 360 px, landmarks, one `<h1>`, no skipped level,
+`<button>` and `<a href>`, and 0 errors of the W3C checker on the rendered HTML. The two Console
+lines were measured as PA#2's `TEST_GUIDE.md` records them; their wording against the PA#2 rubric
+is not confirmed (`AGENTS.md` §11, item 17).
 
-Each page uses semantic page regions, one `h1`, organized section headings, actual anchors for navigation and associated visible labels for form fields. The local structural checks found no duplicate IDs, missing local link targets or unmatched label references in the pages inspected. This reduces the risk of an interface that looks correct but is difficult to navigate or understand.
+**7. The brief and the rules file — 9 or 10.** `brief.md` is the requests as sent, in order, not a
+summary; together they state each item of the 9–10 description (its index points to each).
+`AGENTS.md` records the stack and a never list for React and the contract. 10 once the team confirms
+that `brief.md` holds every request it gave an assistant for PA#3; 9 until then.
 
-**Validation limitation:** These checks are not equivalent to the W3C Nu HTML Checker, and no official three-page Nu output is included in this ZIP. The self-score assumes the pages meet the HTML validity requirement, but that specific requirement has not been independently evidenced by the official checker here. This is the principal outstanding verification item for the claimed 20 points.
+**8. AI-LOG.md — 4 or 8.** One entry per request, each naming the tool and the request; several
+record what the assistant got wrong, the check that caught it and what we told it (the public
+campaign token, the adjacent spans, the lost rejection message, the stale data, the account
+change, invalid assignments sent, the stale confirmed screen, D1–D3, and the five findings of a
+review of the final build in entry 11). But entries 1 to 10 were assembled at the documentation
+stage, which the rubric's 1–4 band names ("clearly written after the fact"), and the commit
+references are not filled in yet: 4 on that reading. 8 if the commits are referenced and match
+the entries; not 9–10, because the late assembly stays visible.
 
-**Evidence:** `checks/local-html-index.txt`, `checks/local-html-review.txt`, `checks/local-html-schedule.txt`, `checks/local-structure-results.txt`.
+**9. Commit history — 2 or 5.** The `.git` folder inside the assistant's packages is the stale PA#2
+history (8 commits, last `8ef8ea0`) and is not evidence for PA#3. The requests say that the team
+commits after reviewing each package (`brief.md`, request 1, section 3; request 2, §8.5), but that
+is not shown here. 5 only if the team's log shows the contract, then the mock, each before the
+front-end code that uses it, at least one commit per step or group of steps with messages that say
+what changed, a commit before each request, and each member under their own name; 2 is the lowest
+mark for a real but unverified history. A history rebuilt after the work does not count.
 
-### 2.4 Design you can check — 10/10
+## 3. What is still needed to finalise the total
 
-The design uses Warm Cream `#FDFBF7` for the page background, Soft Sage `#C2D9CD` for supporting surfaces, Dark Espresso `#3E2723` for text and Deep Sage `#315847` for prominent actions. This gives the three screens a consistent hierarchy while keeping core text legible. Shared tokens in `css/base.css` and a spacing scale of 4, 8, 12, 16, 20, 24, 32 and 40 px reduce unexplained variations. Page-specific CSS is isolated in the other three stylesheet files.
+1. The team's `git log` (commands in the readiness report): it decides criteria 5 and 9 and the
+   commit references of `AI-LOG.md` (criterion 8).
+2. The links of the product owners' posts in `FRONTEND.md` §5 (no mark depends on them directly,
+   but the rubric requires them).
+3. The tool used for each of the team's reviews, or "none", in `AI-LOG.md`.
+4. The team's confirmation that `brief.md` is complete (criterion 7).
+5. The team's own run of the checks on its machines (build and preview, six accounts, routes
+   directly at three widths, a CV drawn by the PDF viewer, the CSV opened, the official checker, the
+   four modes). A failure there lowers the affected criterion before the total is set.
+6. The agreed total, written in *Claimed* and in the file name.
 
-The design review resulted in concrete corrections: hidden Review rows stay hidden at mobile breakpoints, applicant-name links meet the 44 px minimum, and foreground/background pairs were checked rather than relying on the appearance of pastel colors alone. Sampled contrast results are stored in `checks/contrast-results.txt`; they do not constitute a universal accessibility certification of every interaction state.
+## 4. What we did not manage
 
-**Evidence:** `css/base.css`, `css/campaign.css`, `css/review.css`, `css/schedule.css`, `checks/contrast-results.txt`.
-
-### 2.5 Brief and rules file — 10/10
-
-The requests specify the ClubFlow flow, static JavaScript-off behavior, responsive grading widths, semantic HTML, relative links, consistent sample data, accessible targets, spacing/contrast guidance, and the eight reference issues to avoid. They also show a deliberate second-pass request to review incomplete functionality instead of accepting the first generated version. `AGENTS.md` captures the team's stack, implementation constraints and verification expectations.
-
-Because the original requests were made in Vietnamese, `brief.md` provides English translations of the relevant requests in order. It does not present the reference documents themselves as invented user messages.
-
-**Evidence:** `brief.md`, `AGENTS.md`.
-
-### 2.6 AI-LOG — 10/10
-
-We evaluated suggestions against the requirements rather than treating generated code as automatically correct. The initial screens emphasized visual coverage but left some interactions incomplete; this led to browser-local draft, review and scheduling behavior. Mobile review exposed a CSS conflict with hidden rows, and a separate tap-target check exposed applicant-name links below 44 px. Scheduling review required the Conflict state to correspond to an actual overlap and kept confirmation blocked while assignments were invalid. We also distinguished local HTML checks from official W3C validation instead of reporting an unsupported result.
-
-The log names the request, the decision and supporting files for each task. It separates observed checks from intended behavior, including the overlap between the two Node test commands.
-
-**Evidence:** `AI-LOG.md`, `checks/local-core-tests.txt`, `checks/browser-interactions-local.txt`, `checks/responsive-results.json`.
-
-### 2.7 Commit history — 5/5
-
-The repository contains seven commits. The first establishes `AGENTS.md`; separate commits add the shared Campaign work, Application Review and Interview Scheduling. Later commits record responsive/browser evidence, assessment documentation and scheduling verification. The commit subjects describe their scope, and the Git folder is included in the submission archive.
-
-The history records Khôi Nguyên as the integration committer, with author entries for Đăng Khôi's Application Review contribution and Nhật Nam's Scheduling verification note. We use the actual commit metadata as evidence; it does not by itself establish the amount of work performed on each person's computer. The responsive evidence is a distinct commit, although no separate CSS-only responsive-fix commit is present in this history.
-
-**Evidence:** `git log --format='%h %an <%ae> %s'`; `72177bb`, `adf19c2`, `568d4ae`, `2230ba0`, `3b370b4`, `e2bd220`, `215916d`.
-
-## 3. Team responsibilities
-
-| Member | Main responsibility and review scope |
-|---|---|
-| **Phạm Hoàng Khôi Nguyên (24127295)** | Campaign and shared UI architecture; repository integration, supporting documents and evidence packaging. |
-| **Vũ Huỳnh Đăng Khôi (24127431)** | Application Review screen, application-level decisions, applicant/CV sample data and list-detail readability. |
-| **Lại Phan Nhật Nam (24127455)** | Interview Scheduling verification, conflicts and constraints, proposed/confirmed states and related test notes. |
-
-This is a team-level assessment; the rubric does not require separate 100-point tables for individual members.
-
-## 4. Recorded checks
-
-| Check | Recorded observation |
-|---|---|
-| Local structure and data consistency | Three pages and fixture passed (`checks/local-structure-results.txt`). |
-| Scheduling model | 14 domain checks passed (`checks/local-core-tests.txt`, `checks/scheduling-verification.md`). |
-| Module/script wiring | All three screens reference the shared local state and page enhancements (`tools/test_interactions.mjs`). |
-| JavaScript-enabled local smoke test | Draft feedback, A002 search, initial 2/1/1 status and blocked invalid confirmation were observed (`checks/browser-interactions-local.txt`). |
-| Responsive layout | Nine measured JavaScript-disabled viewport cases passed in the documented Chromium capture method. |
-| Selected contrast pairs | Ratios recorded in `checks/contrast-results.txt` met the 4.5:1 threshold for those pairs. |
-
-## 5. Not completed within this milestone
-
-Production authentication, database persistence, secure CV upload/storage, real notifications, interviewer-assessment screens and external calendar/room integration are not implemented. These are outside the three-screen static PA#2 prototype. Interactive data changes use browser-local storage rather than a deployed service.
-
-Official W3C Nu output for the three HTML files is not included in the supplied verification evidence. The other local checks do not replace this requirement.
+- The product owners' post links are not yet in `FRONTEND.md` §5.
+- `AI-LOG.md` for PA#3 was assembled at the end, not entry by entry as each task ended.
+- No check has been recorded on the team's machines, in Safari, Firefox or on a real phone; the
+  drawing of a CV by a PDF viewer was not observed; the grading container was approximated (one
+  CPU, no 512 MB limit).
+- Back, Forward and *Sign out* are not intercepted while Interview Scheduling has unsaved changes.
+- The npm advisories of the approved versions remain (two moderate ones in the bundle, the others
+  development-only): every fix is a major upgrade that was not approved.
+- The wording of the two PA#2 Console lines is not confirmed against the PA#2 rubric.

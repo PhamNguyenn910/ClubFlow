@@ -1,0 +1,14 @@
+# Dependencies are installed with `npm ci`, never committed.
+node_modules/
+
+# client/dist/ is NOT ignored: the build is part of what is handed in.
+
+# Local files and caches
+.DS_Store
+Thumbs.db
+*.log
+.vite/
+.cache/
+*.tmp
+.env
+.env.*

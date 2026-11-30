@@ -1,0 +1,86 @@
+Phase 08 walkthrough of C1–C11 through the UI only. Default fixture, mock in normal mode, started once and never restarted.
+App: http://localhost:4173 (the built client behind vite preview). Every network address except localhost is blocked. 2026-11-30T07:55:29.451Z
+
+C1 Visitor: the published campaign, and Apply asks the visitor to sign in
+PASS  C1 the public campaign shows the API's description, dates, instructions, departments and positions with quotas and requirements  [4 positions in 3 departments]
+PASS  C1 Apply on Content Writer leads to sign-in and back: Student A, who applied already (A01), is shown that application
+
+C2 Everyone: sign in with each demo account, land on the home of that role, sign out
+PASS  C2 exec: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Đỗ Ngọc Minh Thư → /executive]
+PASS  C2 studentA: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Nguyễn Trần Bảo Anh → /applicant]
+PASS  C2 studentB: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Huỳnh Lê Minh Quân → /applicant]
+PASS  C2 int-content: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Phạm Quang Huy → /interviewer]
+PASS  C2 int-comms: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Trương Mỹ Duyên → /interviewer]
+PASS  C2 int-design: signs in, lands on the home of the role with only its own screens, signs out, signs in again  [Vũ Thanh Trúc → /interviewer]
+
+C3 Executive: edit the campaign, rows added and removed, Save as Draft, Preview, refused publications, Publish Campaign
+PASS  C3 Manage campaign from the navigation shows the working copy of the API
+PASS  C3 a position row added and removed again; the other rows keep their values
+PASS  C3 Save as Draft keeps the edited description in the working copy only; the public campaign does not change
+PASS  C3 Preview Campaign shows the unpublished text without a request; Back to editing keeps the form
+PASS  C3 Publish Campaign without a name: refused before sending, the message at the field, the other values kept
+PASS  C3 Publish Campaign with a closing date before the server's date: the real 400 of the API, at the field, values kept
+PASS  C3 Publish Campaign with valid values: published; the public page shows the new description
+
+C4 Executive: interview setup
+PASS  C4 Continue to Interview setup: the API's interviewers (one with two positions), rooms and slot duration
+PASS  C4 a span added for Phạm Quang Huy and room A103 chosen; Save Changes stores them; a reload shows them
+
+C5 Applicant (Student B): two applications, then the same position again
+PASS  C5 Apply for Visual Designer: the student fields come from the account; a valid form creates A09
+PASS  C5 a second position (Event Coordinator) is a separate application, A10
+PASS  C5 Apply for Visual Designer again opens A09; nothing is sent
+
+C6 Applicant: My applications, one row per application, only their own
+PASS  C6 Student B: A09 and A10 as two rows, submitted; A09 opens with its statement and CV
+PASS  C6 Student A: A01 and A02 as two rows of their own; nothing of Student B
+PASS  C6 direct address (privacy check): Student B opening A01 is told it is not theirs; no CV is asked for
+
+C7 Executive: Application Review
+PASS  C7 statistics, search, status filter and order follow the API
+PASS  C7 the drawer beside the list: A01 with its CV and statement; Save note; Shortlist Candidate changes A01 only
+PASS  C7 Shortlist Candidate on A02; closing the drawer keeps the search parameters and the list
+PASS  C7 A09 shortlisted; A10 rejected with a message after the question
+PASS  C7 every status again: statistics, pages and the CSV export of all applications follow the API  [10 rows]
+PASS  C7 Continue to Interview Scheduling opens the schedule
+
+C8 Executive: Interview Scheduling
+PASS  C8 the seeded draft and the new shortlisted rows: statuses, the conflict, the unassigned reasons and the counts are the API's  [blockers: APPLICATIONS_OPEN, UNASSIGNED_INTERVIEWS, SCHEDULE_CONFLICTS]
+PASS  C8 Generate Draft (09:00–12:00, 20 minutes) after the question: the server's draft, no overlap, A06 unassigned with its reason  [{"A01":"09:00 u-int-content room-a101","A02":"09:20 u-int-comms room-a101","A03":"09:00 u-int-design room-a103","A04":"10:00 u-int-content room-a101","A05":"09:20 u-int-design room-a103","A06":null,"A09":"09:40 u-int-design room-a101"}]
+PASS  C8 Edit A02 onto A01's time and room: the server marks both rows as conflict (same applicant, same room), naming each other
+PASS  C8 Resolve A02 back to its slot; + Assign Slot gives A06 15:00 with Trương Mỹ Duyên in A101
+PASS  C8 an invalid assignment is refused before sending (A04 at 09:00, outside its windows); Cancel keeps the list
+PASS  C8 Save Changes stores the draft; a reload shows it; Export CSV is the stored draft
+
+C9 Executive: Approve & Confirm Schedule (and the C5 case of a campaign closed while a form is open)
+PASS  C9 refused while applications are open: Approve & Confirm Schedule is off and the blocker says where to clear it
+PASS  C5 a form open while the Executive closes applications: 409 CAMPAIGN_CLOSED, every value kept
+PASS  C9 nothing blocks confirmation; the summary first, then one confirmation; the schedule is Confirmed and read-only
+PASS  C9 the campaign and the interview setup are read-only after the confirmation
+PASS  C9/C6 Student A sees two interviews, each on its own application, with the API's date, time, room and interviewer  [A01: Tue, 24 Nov 2026, 09:00–09:20, room A101, with Phạm Quang Huy.; A02: Tue, 24 Nov 2026, 09:20–09:40, room A101, with Trương Mỹ Duyên.]
+
+C10 Interviewers: their own interviews, the CVs of those only, one assessment each
+PASS  C10 Phạm Quang Huy (int-content): A01 and A04 only; A01 assessed with scores and a recommendation, A04 with the written part only  [A04 comments: 1241 characters]
+PASS  C10 Trương Mỹ Duyên (int-comms): A02 and A06; A02 assessed (Recommend fail), A06 recorded as a no-show with a note after a question
+PASS  C10 Vũ Thanh Trúc (int-design): A03 marked completed without an assessment, A09 assessed (written part only), A05 left pending
+PASS  C10 direct address (privacy check): Vũ Thanh Trúc opening A01 is refused and no CV of A01 is asked for
+
+C11 Executive, then Applicants: decisions, publication, the result on each application and the notifications
+PASS  C11 Final Results: one card per confirmed application; the blockers and the warning are the API's
+PASS  C11 the Executive records A05 completed with a note; the warning now names A03 and A05
+PASS  C11 decisions, each changing only its own application: A01 Pass and A02 Fail stay apart
+PASS  C11 before publication Student A sees no result and no notification
+PASS  C11 Publish Results: the summary with the warning, one publication; then read-only, after a reload too
+PASS  C11 Student A: two notifications, each opening its own application with its own result  [A01 Passed, A02 Not selected]
+PASS  C11 Student B: one notification (A09 Passed); A10 stays rejected at CV screening, without a notification
+
+What the mock received, and from whom
+PASS  every request the mock received is an endpoint of the contract table (docs/api/README.md section 8)  [263 requests, 31 of 31 endpoints used]
+PASS  every change the mock received came from a page: its non-GET lines are exactly the pages' non-GET requests; the script sent GETs only  [46 changes, all from the pages; 54 read-only GETs by the script]
+PASS  every request of a signed-in page carried the Bearer token of its own account; only the public campaign went without one, while signed out  [179 requests with the account's token, 12 sign-ins, 1 GET /api/campaign without a token: C1 visitor]
+PASS  the answers that were not 2xx are the expected refusals of the flow  [C3 exec POST /api/campaign/publish 400; C6 studentB GET /api/my/applications/A01 403; C9 studentB POST /api/my/applications 409; C10 int-design GET /api/interviews/A01 403]
+UI interactions recorded: 98; page requests: 192; mock log lines: 263
+
+55 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

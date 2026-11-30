@@ -1,0 +1,68 @@
+===== MOCK_MODE=normal node mock/server.mjs
+POST /api/auth/login            -> 200 in 0.155747s  token-u-exec
+GET  /api/campaign              -> 200 in 0.153364s  name="HCS Recruitment 2026 — Autumn Intake" positions=4 windows=5
+GET  /api/applications          -> 200 in 0.152296s  items=5 pagination={"page":1,"pageSize":5,"totalItems":8,"totalPages":2} stats=[8,7,2,4,2]
+GET  /api/schedule              -> 200 in 0.153446s  state=draft rows=4 blockers=4 slots=15
+POST /api/schedule/confirm      -> 409 in 0.152576s  CONFIRMATION_BLOCKED details=4
+GET  /api/exports/applications  -> 200 in 0.152717s  9 line(s), 1116 bytes
+GET  /api/applications/A01/cv   -> 200 in 0.153710s  44542 bytes, starts %PDF-1.3
+--- request log of the mock:
+ClubFlow mock API on http://localhost:3001/api  mode=normal fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+POST /api/auth/login 200
+GET /api/campaign 200
+GET /api/applications 200
+GET /api/schedule 200
+POST /api/schedule/confirm 409
+GET /api/exports/applications 200
+GET /api/applications/A01/cv 200
+===== MOCK_MODE=slow node mock/server.mjs
+POST /api/auth/login            -> 200 in 2.007449s  token-u-exec
+GET  /api/campaign              -> 200 in 2.003396s  name="HCS Recruitment 2026 — Autumn Intake" positions=4 windows=5
+GET  /api/applications          -> 200 in 2.004067s  items=5 pagination={"page":1,"pageSize":5,"totalItems":8,"totalPages":2} stats=[8,7,2,4,2]
+GET  /api/schedule              -> 200 in 2.003665s  state=draft rows=4 blockers=4 slots=15
+POST /api/schedule/confirm      -> 409 in 2.003873s  CONFIRMATION_BLOCKED details=4
+GET  /api/exports/applications  -> 200 in 2.003265s  9 line(s), 1116 bytes
+GET  /api/applications/A01/cv   -> 200 in 2.002805s  44542 bytes, starts %PDF-1.3
+--- request log of the mock:
+ClubFlow mock API on http://localhost:3001/api  mode=slow fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+POST /api/auth/login 200
+GET /api/campaign 200
+GET /api/applications 200
+GET /api/schedule 200
+POST /api/schedule/confirm 409
+GET /api/exports/applications 200
+GET /api/applications/A01/cv 200
+===== MOCK_MODE=error node mock/server.mjs
+POST /api/auth/login            -> 200 in 0.155531s  token-u-exec
+GET  /api/campaign              -> 500 in 0.152464s  INTERNAL_ERROR: The server could not handle the request. Try again in a moment.
+GET  /api/applications          -> 500 in 0.152248s  INTERNAL_ERROR
+GET  /api/schedule              -> 500 in 0.152122s  INTERNAL_ERROR
+POST /api/schedule/confirm      -> 500 in 0.152189s  INTERNAL_ERROR details=0
+GET  /api/exports/applications  -> 500 in 0.151715s  1 line(s), 136 bytes
+GET  /api/applications/A01/cv   -> 500 in 0.152124s  136 bytes, starts {"error"
+--- request log of the mock:
+ClubFlow mock API on http://localhost:3001/api  mode=error fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+POST /api/auth/login 200
+GET /api/campaign 500
+GET /api/applications 500
+GET /api/schedule 500
+POST /api/schedule/confirm 500
+GET /api/exports/applications 500
+GET /api/applications/A01/cv 500
+===== MOCK_MODE=empty node mock/server.mjs
+POST /api/auth/login            -> 200 in 0.157568s  token-u-exec
+GET  /api/campaign              -> 200 in 0.152374s  name="HCS Recruitment 2026 — Autumn Intake" positions=0 windows=0
+GET  /api/applications          -> 200 in 0.152656s  items=0 pagination={"page":1,"pageSize":5,"totalItems":0,"totalPages":0} stats=[]
+GET  /api/schedule              -> 200 in 0.152378s  state=draft rows=0 blockers=0 slots=0
+POST /api/schedule/confirm      -> 409 in 0.152576s  CONFIRMATION_BLOCKED details=4
+GET  /api/exports/applications  -> 200 in 0.153923s  1 line(s), 100 bytes
+GET  /api/applications/A01/cv   -> 200 in 0.152237s  44542 bytes, starts %PDF-1.3
+--- request log of the mock:
+ClubFlow mock API on http://localhost:3001/api  mode=empty fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+POST /api/auth/login 200
+GET /api/campaign 200
+GET /api/applications 200
+GET /api/schedule 200
+POST /api/schedule/confirm 409
+GET /api/exports/applications 200
+GET /api/applications/A01/cv 200

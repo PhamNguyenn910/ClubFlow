@@ -1,0 +1,13 @@
+UI interactions of the clean-start walkthrough, in order:
+visitor    opens the app at /
+exec       opens the app at /, clicks Sign in, signs in
+exec       clicks Manage campaign, types the name, presses Save as Draft, then Preview Campaign and Back to editing
+exec       presses Publish Campaign
+exec       fills Description, Instructions and the three dates; adds three positions and removes the third; adds five windows and removes the fifth
+exec       sets Closing date to 2026-11-09, presses Publish Campaign; then 2026-11-11, presses Publish Campaign
+exec       sets Closing date to 2026-11-20, presses Publish Campaign
+visitor    clicks Campaign in the navigation
+exec       clicks Continue to Interview setup; ticks A101 and B203; gives each interviewer positions and a span 09:00–11:00; presses Save Changes
+exec       reloads the page
+visitor    clicks Apply on Content Writer, signs in as Student A, fills the form, presses Submit application
+exec       clicks Manage campaign in the navigation

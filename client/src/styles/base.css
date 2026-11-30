@@ -1,0 +1,39 @@
+/* Element defaults. Mobile first; wider layouts are added in layout.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { margin: 0; min-width: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, input, select, textarea { touch-action: manipulation; }
+a { color: var(--color-primary); text-underline-offset: 3px; }
+a:hover { color: var(--color-primary-dark); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+main:focus { outline: none; } /* focused by the app after a change of screen, not by the user */
+img, svg { max-width: 100%; height: auto; }
+p { margin: 0 0 var(--space-4); }
+ul { margin: 0; padding: 0; list-style: none; }
+dl, dd { margin: 0; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.22; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.75rem, 1.35rem + 1.65vw, 2.45rem); font-weight: 800; }
+h2 { font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.55rem); font-weight: 760; }
+h3 { font-size: 1.12rem; font-weight: 730; }
+h4 { font-size: 1.05rem; font-weight: 720; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94em; overflow-wrap: anywhere; }
+time { white-space: nowrap; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.muted { color: var(--color-muted); }
+.lead { font-size: 1.06rem; color: var(--color-muted); margin: 0; max-width: 70ch; }
+.prose { white-space: pre-line; overflow-wrap: anywhere; max-width: 75ch; }
+.eyebrow { margin: 0; font-size: 0.9rem; font-weight: 720; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms; scroll-behavior: auto; }
+}

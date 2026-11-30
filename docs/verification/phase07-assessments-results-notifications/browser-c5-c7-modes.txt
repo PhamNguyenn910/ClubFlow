@@ -1,0 +1,71 @@
+C5, C6 and C7 in the slow, error and empty modes. App: http://localhost:4173; the mock API is restarted by this script for each mode.
+Every network address except localhost is blocked. 2026-11-30T06:03:09.415Z
+
+MOCK_MODE=slow (every answer about 2 s late)
+PASS  C5 form: a loading state while the campaign and the applications load, then the form
+PASS  C5 submission: "Submitting…" with the form switched off; a second submission sends nothing
+PASS  C6 detail and CV: their own loading states
+PASS  C7 list, statistics, drawer and CV: their own loading states
+PASS  C7 note and decision: "Saving the note…" and "Shortlisting…"; two clicks send one request
+PASS  C7 export: "Exporting…"; two clicks send one request
+
+MOCK_MODE=error (every answer but sign-in is 500 INTERNAL_ERROR; the session of the page stays)
+PASS  /applicant/apply/pos-design: an error with Retry; still signed in; Retry asks again without a page load  [Retry sent GET /api/campaign, GET /api/my/applications
+      error c5 form @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      error c5 form @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      error c5 form @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"]
+PASS  /applicant/applications: an error with Retry; still signed in; Retry asks again without a page load  [Retry sent GET /api/my/applications
+      error c6 list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      error c6 list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      error c6 list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"]
+PASS  /applicant/applications/A01: an error with Retry; still signed in; Retry asks again without a page load  [Retry sent GET /api/my/applications/A01, GET /api/campaign
+      error c6 detail @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My application | ClubFlow"
+      error c6 detail @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My application | ClubFlow"
+      error c6 detail @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My application | ClubFlow"]
+PASS  /executive/applications: an error with Retry; still signed in; Retry asks again without a page load  [Retry sent GET /api/applications
+      error c7 list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=14 min height=44px title="Application Review | ClubFlow"
+      error c7 list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=14 min height=44px title="Application Review | ClubFlow"
+      error c7 list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=14 min height=44px title="Application Review | ClubFlow"]
+PASS  C7 drawer opened directly: its own error with Retry beside the list's; the statistics are not made up  [
+      error c7 drawer @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2] inputs=5 unlabelled=0 standalone targets=16 min height=44px title="Application Review | ClubFlow"
+      error c7 drawer @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2] inputs=5 unlabelled=0 standalone targets=16 min height=44px title="Application Review | ClubFlow"
+      error c7 drawer @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2] inputs=5 unlabelled=0 standalone targets=16 min height=44px title="Application Review | ClubFlow"]
+PASS  C5 submission answered 500: the error is shown and every value stays, the CV included; it is sent once the server answers
+PASS  C7 note and decision answered 500: the text stays; both work once the server answers
+PASS  C7 export answered 500 (a real failure, no interception): an error, nothing downloaded; it works once the server answers
+PASS  C7 drawer that failed: Retry loads the application and its CV once the server answers (real 500, no interception)
+
+MOCK_MODE=empty (every list of an answer is [], the totals of a page are 0)
+PASS  C6 list: the empty answer is shown as such  [
+      empty c6 list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      empty c6 list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"
+      empty c6 list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My applications | ClubFlow"]
+PASS  C5 form: a campaign without positions is not a form, and nothing can be sent  [
+      empty c5 form @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      empty c5 form @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      empty c5 form @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"]
+PASS  C7: the statistics are zero, the list is empty, Continue to Interview Scheduling is unavailable, no position is offered  [
+      empty c7 list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=12 min height=44px title="Application Review | ClubFlow"
+      empty c7 list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=12 min height=44px title="Application Review | ClubFlow"
+      empty c7 list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=12 min height=44px title="Application Review | ClubFlow"]
+PASS  C7 export in empty mode: the CSV header line only
+PASS  one application opened directly, by the Executive and by its applicant: it is shown; its empty list of windows is not filled in  [
+      empty c7 drawer @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=18 min height=44px title="Application Review | ClubFlow"
+      empty c7 drawer @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=18 min height=44px title="Application Review | ClubFlow"
+      empty c7 drawer @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=18 min height=44px title="Application Review | ClubFlow"]
+PASS  nothing was changed in empty mode: only GET requests, and the sign-in of the applicant who opened A01
+
+Campaign states that a fresh default fixture does not have
+PASS  clean start, no campaign published: the form says so; Application Review is empty and cannot continue  [
+      clean c5 no campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      clean c5 no campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"
+      clean c5 no campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Apply for a position | ClubFlow"]
+PASS  before the opening date (DEMO_NOW 1 Nov): the form is not offered and says when applications open  [
+      upcoming c5 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Apply: Visual Designer | ClubFlow"
+      upcoming c5 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Apply: Visual Designer | ClubFlow"
+      upcoming c5 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2] inputs=0 unlabelled=0 standalone targets=7 min height=44px title="Apply: Visual Designer | ClubFlow"]
+PASS  after the closing date (DEMO_NOW 21 Nov): the form is not offered; closed by date, not early
+
+24 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

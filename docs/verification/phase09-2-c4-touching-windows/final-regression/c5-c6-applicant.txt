@@ -1,0 +1,67 @@
+C5 and C6 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T12:02:42.605Z
+
+C6: Student A, before anything changes
+PASS  My applications: A01 and A02 of the same student are two separate cards, oldest first, with their own positions  [
+      c6 my applications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      c6 my applications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"
+      c6 my applications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="My applications | ClubFlow"]
+PASS  A01 opens on its own page, directly and after a reload, with its own statement and CV  [GETs: GET /api/my/applications/A01, GET /api/campaign, GET /api/auth/me, GET /api/applications/A01/cv]
+PASS  A02 opens on its own page, directly and after a reload, with its own statement and CV  [GETs: GET /api/my/applications/A02, GET /api/campaign, GET /api/auth/me, GET /api/applications/A02/cv]
+PASS  Download CV saves the real file of A02 under its own name  [
+      c6 application detail @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"
+      c6 application detail @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"
+      c6 application detail @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"]
+PASS  another student's application: 403 is shown as not available, and no CV is asked for  [
+      c6 forbidden application @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My application | ClubFlow"
+      c6 forbidden application @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My application | ClubFlow"
+      c6 forbidden application @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="My application | ClubFlow"]
+PASS  an application that does not exist: a not-found state
+
+C5: Student B applies
+PASS  Student B starts with an empty list that links to the campaign  [
+      c6 empty list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      c6 empty list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      c6 empty list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  1–2 the public campaign's Apply leads a signed-out visitor through sign-in to the form of that position
+PASS  3 the five student fields come from the account: name, student ID and faculty read-only; e-mail and phone editable
+PASS  4 missing and invalid values: nothing is sent; each message is next to its field; focus on the first  [
+      c5 form with messages @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"
+      c5 form with messages @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"
+      c5 form with messages @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Visual Designer | ClubFlow"]
+PASS  5 a file that is not a PDF is refused before anything is sent, whatever its name and declared type says
+PASS  6 a PDF one byte over 5 MB is refused before anything is sent
+PASS  7 a PDF of exactly 5 MB (5 242 880 bytes) is accepted by the form; Remove the file empties the input
+PASS  8 a statement of 301 words is refused before sending; the count is the contract's (whitespace of any kind)
+PASS  9 fewer than three windows are refused before sending
+PASS  10–11 a valid application: one POST with exactly the six multipart parts; the server's id is opened  [A09; 8 parts]
+PASS  12 the application stays after a reload; the success message is not repeated  [
+      c6 submitted application @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A09 | ClubFlow"
+      c6 submitted application @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A09 | ClubFlow"
+      c6 submitted application @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A09 | ClubFlow"]
+PASS  13 a second position: a separate application; the account and the first application keep their own phone  [A09 and A10]
+PASS  14 applying again for a position already applied for opens the existing application; nothing is sent
+PASS  15 a real 409 DUPLICATE_APPLICATION: a form left open while the same position was applied for in another tab leads to that application  [existing A11]
+PASS  16–17 applications closed by the Executive while the form was open: 409 CAMPAIGN_CLOSED, the form stays with every value, the CV included  [
+      c5 refused closed @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=9 min height=44px title="Apply: Content Writer | ClubFlow"
+      c5 refused closed @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=9 min height=44px title="Apply: Content Writer | ClubFlow"
+      c5 refused closed @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=12 unlabelled=0 standalone targets=9 min height=44px title="Apply: Content Writer | ClubFlow"]
+PASS  after the closing: the form is not offered; the existing applications stay open
+
+PASS  what the pages sent during the whole run  [82 requests, all of: GET /api/applications/A01/cv, GET /api/applications/A02/cv, GET /api/applications/A09/cv, GET /api/applications/A10/cv, GET /api/applications/A11/cv, GET /api/auth/me, GET /api/campaign, GET /api/campaign/draft, GET /api/my/applications, GET /api/my/applications/A01, GET /api/my/applications/A02, GET /api/my/applications/A03, GET /api/my/applications/A09, GET /api/my/applications/A10, GET /api/my/applications/A11, GET /api/my/applications/A99, POST /api/auth/login, POST /api/campaign/close-applications, POST /api/my/applications]
+
+Requests that changed something, as the mock logged them:
+  POST /api/auth/login 200
+  POST /api/auth/login 200
+  POST /api/auth/login 200
+  POST /api/my/applications 201
+  POST /api/my/applications 201
+  POST /api/my/applications 201
+  POST /api/my/applications 409
+  POST /api/auth/login 200
+  POST /api/campaign/close-applications 200
+  POST /api/my/applications 409
+
+23 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

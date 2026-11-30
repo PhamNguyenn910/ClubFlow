@@ -1,0 +1,7 @@
+C5, a restored session corrected by GET /api/auth/me. App: http://localhost:4173; mock API (default fixture) started by this script. 2026-11-30T10:26:12.242Z
+PASS  TEST-ONLY delay: the same account with outdated details: the read-only fields and the untouched e-mail follow the API; the edited phone, the motivation, the windows and the CV stay
+PASS  TEST-ONLY delay: the stored user was another student: the form starts again for the account, keeps nothing entered under the other identity and says so
+
+2 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

@@ -1,0 +1,1 @@
+400 random publications (windows never overlapping, 1599 pairs of windows that touch); 328 refused by the mock with 648 window messages; the form's checks before sending give the same fields and the same messages in every case but 0

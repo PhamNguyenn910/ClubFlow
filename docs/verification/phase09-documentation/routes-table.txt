@@ -1,0 +1,21 @@
+The Routes table of FRONTEND.md section 4, read with the same expression as client/tests/browser/routes-audit.mjs (line 67-68), compared with the ROUTES list of that script.
+
+same  /
+same  /login
+same  /executive
+same  /applicant
+same  /interviewer
+same  /executive/campaign
+same  /executive/interview-setup
+same  /applicant/apply/pos-design
+same  /applicant/applications
+same  /applicant/applications/A01
+same  /executive/applications
+same  /executive/applications/A01
+same  /executive/schedule
+same  /interviewer/interviews
+same  /interviewer/interviews/A01
+same  /executive/results
+same  /applicant/notifications
+
+17 paths in the table, 17 in the script; identical: true

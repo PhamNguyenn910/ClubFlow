@@ -1,0 +1,14 @@
+Phase 03 — development server. App: http://localhost:5173 (npm run dev). Mock: normal mode. 2026-11-30T00:39:11.392Z
+
+PASS  server.proxy: the campaign loads through the dev server  [2 GET /api/campaign reached the mock for this one load in development]
+PASS  the components preview exists in development and passes the same measurements  [
+      components @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 2 2 2] header/nav/main=1/1/1 inputs=4 unlabelled=0 standalone targets=11 min height=44px title="Components | ClubFlow"
+      components @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 2 2 2] header/nav/main=1/1/1 inputs=4 unlabelled=0 standalone targets=11 min height=44px title="Components | ClubFlow"
+      components @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 2 2 2] header/nav/main=1/1/1 inputs=4 unlabelled=0 standalone targets=11 min height=44px title="Components | ClubFlow"]
+PASS  a field in a repeated row: label, id, aria-invalid and aria-describedby from its API path
+PASS  Retry in the error state calls its handler once per press
+PASS  the confirmation dialog: opens as a modal with a name, keeps the focus, Escape cancels, focus returns to the button
+
+5 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

@@ -1,0 +1,16 @@
+Corrections of Application Review and of answers kept with their query. App: http://localhost:4173; mock API (default fixture) started by this script. 2026-11-30T06:01:31.805Z
+
+Save note and the message for the applicant
+PASS  Save note on a shortlisted application sends only the note and keeps the message typed for a later rejection
+PASS  the unsaved message stays for the rest of the visit: it comes back when A03 is opened again
+PASS  a Shortlist Candidate that was sent still asks first and then removes the message (A01, submitted)
+
+Answers kept with the query or the application they were asked for
+PASS  TEST-ONLY delay: a new status filter shows its own loading state, never the rows of the previous query, until its answer arrives
+PASS  TEST-ONLY delay: a refresh of the same query after a decision keeps its rows on the screen, marked as updating
+PASS  TEST-ONLY delay: an earlier query that answers after a later one never replaces it; the earlier request is cancelled
+PASS  TEST-ONLY delay: My applications, Back and Forward faster than the answers: no screen ever shows another application than its address  [4 changes of the page recorded]
+
+7 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

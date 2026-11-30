@@ -1,0 +1,73 @@
+W3C Nu HTML Checker (vnu.jar 26.11.28 (c15d66a), run locally) on the rendered HTML of the screens and
+states the browser checks saved: document.documentElement.outerHTML behind <!DOCTYPE html>. 2026-11-30T03:12:22Z
+Command per file: java -jar vnu.jar --format json <file>
+
+C3 to C7 (saved by client/tests/browser at 1280 px, and loading states as they were on the screen):
+  c3-form-with-messages.html                      21393 bytes  errors=0 warnings=0 exit=0
+  c3-manage-campaign-closed-early.html            19637 bytes  errors=0 warnings=0 exit=0
+  c3-preview.html                                  6416 bytes  errors=0 warnings=0 exit=0
+  c4-form-with-messages.html                      17605 bytes  errors=0 warnings=0 exit=0
+  c4-interview-setup.html                         16405 bytes  errors=0 warnings=0 exit=0
+  c5-form-with-messages.html                       7575 bytes  errors=0 warnings=0 exit=0
+  c5-refused-closed.html                           7176 bytes  errors=0 warnings=0 exit=0
+  c6-application-detail.html                       4359 bytes  errors=0 warnings=0 exit=0
+  c6-empty-list.html                               5230 bytes  errors=0 warnings=0 exit=0
+  c6-forbidden-application.html                    1754 bytes  errors=0 warnings=0 exit=0
+  c6-my-applications.html                          3023 bytes  errors=0 warnings=0 exit=0
+  c6-published-result.html                         4332 bytes  errors=0 warnings=0 exit=0
+  c6-submitted-application.html                    6441 bytes  errors=0 warnings=1 exit=0
+       info 2 This document appears to be written in Afrikaans but the “html” start tag has “lang="en"”. Consider using “lang="af"” (or variant) instead.
+  c7-drawer-a01.html                              13776 bytes  errors=0 warnings=0 exit=0
+  c7-drawer-note-saved.html                       14089 bytes  errors=0 warnings=0 exit=0
+  c7-drawer-rejected.html                         14460 bytes  errors=0 warnings=0 exit=0
+  c7-read-only.html                               13150 bytes  errors=0 warnings=0 exit=0
+  c7-review-list.html                              8837 bytes  errors=0 warnings=0 exit=0
+  clean-c3-empty-form.html                         8085 bytes  errors=0 warnings=0 exit=0
+  clean-c3-preview-incomplete.html                 3773 bytes  errors=0 warnings=0 exit=0
+  clean-c3-published.html                         14147 bytes  errors=0 warnings=0 exit=0
+  clean-c4-prerequisite.html                       2223 bytes  errors=0 warnings=0 exit=0
+  clean-c4-saved-setup.html                       10694 bytes  errors=0 warnings=0 exit=0
+  clean-c5-no-campaign.html                        1698 bytes  errors=0 warnings=0 exit=0
+  empty-c3-manage-campaign.html                    9274 bytes  errors=0 warnings=0 exit=0
+  empty-c4-interview-setup.html                    5841 bytes  errors=0 warnings=0 exit=0
+  empty-c5-form.html                               1806 bytes  errors=0 warnings=0 exit=0
+  empty-c6-list.html                               1847 bytes  errors=0 warnings=0 exit=0
+  empty-c7-drawer.html                            10218 bytes  errors=0 warnings=0 exit=0
+  empty-c7-list.html                               5349 bytes  errors=0 warnings=0 exit=0
+  error-c5-form.html                               1704 bytes  errors=0 warnings=0 exit=0
+  error-c6-detail.html                             1802 bytes  errors=0 warnings=0 exit=0
+  error-c6-list.html                               1838 bytes  errors=0 warnings=0 exit=0
+  error-c7-drawer.html                             5762 bytes  errors=0 warnings=0 exit=0
+  error-c7-list.html                               5236 bytes  errors=0 warnings=0 exit=0
+  error-interview-setup.html                       2037 bytes  errors=0 warnings=0 exit=0
+  error-manage-campaign.html                       1896 bytes  errors=0 warnings=0 exit=0
+  read-only-c3-manage-campaign.html               17618 bytes  errors=0 warnings=0 exit=0
+  read-only-c4-interview-setup.html               12571 bytes  errors=0 warnings=0 exit=0
+  slow-c5-loading.html                             1594 bytes  errors=0 warnings=0 exit=0
+  slow-c6-detail-loading.html                      1590 bytes  errors=0 warnings=0 exit=0
+  slow-c6-list-loading.html                        1714 bytes  errors=0 warnings=0 exit=0
+  slow-c7-drawer-loading.html                      9270 bytes  errors=0 warnings=0 exit=0
+  slow-c7-list-loading.html                        4810 bytes  errors=0 warnings=0 exit=0
+  upcoming-c5.html                                 2686 bytes  errors=0 warnings=0 exit=0
+
+C1 and C2 regression (the Phase 03 checks, run again on this build):
+  applicant-home.html                              2820 bytes  errors=0 warnings=0 exit=0
+  apply-form.html                                  6472 bytes  errors=0 warnings=0 exit=0
+  campaign-as-applicant.html                       5212 bytes  errors=0 warnings=0 exit=0
+  campaign.html                                    5230 bytes  errors=0 warnings=0 exit=0
+  executive-home.html                              3591 bytes  errors=0 warnings=0 exit=0
+  forbidden.html                                   1698 bytes  errors=0 warnings=0 exit=0
+  interviewer-home.html                            2388 bytes  errors=0 warnings=0 exit=0
+  not-found.html                                   1274 bytes  errors=0 warnings=0 exit=0
+  review-drawer-A01.html                          13749 bytes  errors=0 warnings=0 exit=0
+  sign-in-with-errors.html                         2244 bytes  errors=0 warnings=0 exit=0
+  sign-in.html                                     1846 bytes  errors=0 warnings=0 exit=0
+  state-campaign-empty.html                        2660 bytes  errors=0 warnings=0 exit=0
+  state-campaign-error.html                        1876 bytes  errors=0 warnings=0 exit=0
+  state-campaign-loading.html                      1254 bytes  errors=0 warnings=0 exit=0
+  state-campaign-none-published.html               1407 bytes  errors=0 warnings=0 exit=0
+
+60 files checked: 0 errors, 1 warnings in all.
+
+Negative control: the same checker on a copy of c7-drawer-a01.html with a duplicate id and a <div> inside a <p> added by hand
+reported 2 errors, so an empty result above is a real one.

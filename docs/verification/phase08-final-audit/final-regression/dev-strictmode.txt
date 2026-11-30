@@ -1,0 +1,13 @@
+Phase 07 — development server check. App: http://localhost:5173 (npm run dev, React StrictMode). 2026-11-30T07:46:31.383Z
+PASS  C5 under the dev server: a refused attempt, a file check, a submission
+PASS  C6 under the dev server: the list and back to the application
+PASS  C7 under the dev server: search, a drawer, a note, a decision, another drawer, close, export
+PASS  C8 under the dev server: the schedule, a check, Save Changes, Generate Draft, the export, a reload
+PASS  C10 and C11 under the dev server: the schedule confirmed through the API, an assessment, an outcome, decisions, the publication, the notifications
+PASS  no React warning or error was written to the console  [12 console line(s) in all, of kinds that are not about the app]
+  console: ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_st
+  console: ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath`
+
+6 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

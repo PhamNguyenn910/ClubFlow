@@ -1,0 +1,8 @@
+C5, a restored session corrected by GET /api/auth/me. App: http://localhost:4174; mock API (default fixture) started by this script. 2026-11-30T04:37:34.103Z
+PASS  TEST-ONLY delay: the same account with outdated details: the read-only fields and the untouched e-mail follow the API; the edited phone, the motivation, the windows and the CV stay
+FAIL  TEST-ONLY delay: the stored user was another student: the form starts again for the account, keeps nothing entered under the other identity and says so
+      what was entered before, after the correction: expected {"email":"studentb@clubflow.test","phone":"0901234502","motivation":"","windows":[],"cv":false}, got {"email":"studentb@clubflow.test","phone":"0901234502","motivation":"Typed before the account was confirmed by the server.","windows":["window-win-1","window-win-2"],"cv":true}
+
+1 passed, 1 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

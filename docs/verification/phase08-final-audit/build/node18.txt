@@ -1,0 +1,8 @@
+node v18.20.8, npm 10.9.9
+
+added 66 packages in 2s
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.36 kB
+dist/assets/index-Cx2hTDcQ.css   24.21 kB │ gzip:   4.85 kB
+dist/assets/index-Bq89i7Wg.js   378.91 kB │ gzip: 109.15 kB
+✓ built in 1.31s

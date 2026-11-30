@@ -41,7 +41,7 @@ The signed-in user is a **Club Executive** managing **one club and one recruitme
 |---|---|---|---|
 | `index.html` | Screen 1 — Create Recruitment Campaign | Campaign name, host, description, instructions, opening/closing dates, departments, positions, quotas, descriptions, requirements; Save as Draft, Preview, Publish | **Publish campaign · View applications** uses form `action="review.html"`; **Preview campaign** jumps to its on-page preview (`#campaign-preview`); sidebar points to both other HTML files |
 | `review.html` | Screen 2 — Application Review | Application statistics; eight sample applications; status filter; applicant detail/CV; individual notes and decisions; CSV sample export; browser-local search, sort and pagination | **Continue to interview scheduling** opens `schedule.html`; **Review** and applicant names open an on-page detail section (`#detail-A001`, etc.); CV links open supplied PDF files; sidebar returns to `index.html` or continues to `schedule.html` |
-| `schedule.html` | Screen 3 — Interview Scheduling | Interview date, window, 15/20/30-minute slot duration, interviewer availability, room choices; Proposed/Conflict/Unassigned draft; editable schedule and conflict reasons; CSV sample export; confirmation criteria, Confirmed example | **Back to Application Review** opens `review.html`; **Confirmed example** expands an on-page `<details>` section; export links open supplied local CSV files; sidebar links to both other HTML files |
+| `schedule.html` | Screen 3 — Interview Scheduling | Interview date, window, 15/20/30-minute slot duration, interviewer availability, room choices; Proposed/Conflict/Unassigned draft; editable schedule and conflict reasons; CSV sample export; confirmation criteria, Confirmed example | **Back to Application Review** opens `review.html`; **Draft actions** open on-page editing, conflict-resolution and assignment previews with JavaScript disabled; **Confirmed example** expands an on-page `<details>` section; export links open supplied local CSV files; sidebar links to both other HTML files |
 
 **Main-flow links always use relative HTML file paths.** Nothing requires client-side routing or `onclick` navigation.
 
@@ -67,7 +67,7 @@ The signed-in user is a **Club Executive** managing **one club and one recruitme
 
 ### Notes on prototype functionality
 
-When JavaScript is enabled, the interface additionally supports local draft persistence, campaign-date validation, applicant search/sort/pagination, individual Shortlist/Reject decisions and notes, scheduling changes, conflict detection, schedule approval constraints and read-only confirmation. These are **browser-local simulations**, not an operational club-recruitment service. With JavaScript disabled, native/static content remains accessible and navigation still works; dynamic data modification is intentionally unavailable.
+When JavaScript is enabled, the interface additionally supports local draft persistence, campaign-date validation, applicant search/sort/pagination, individual Shortlist/Reject decisions and notes, scheduling changes, conflict detection, schedule approval constraints and read-only confirmation. These are **browser-local simulations**, not an operational club-recruitment service. With JavaScript disabled, the Edit, Resolve and Assign slot links lead to concrete on-page workflow examples, and the native Confirmed example can be expanded. With JavaScript enabled, those rows are replaced by operational local edit buttons. Backend data modification remains outside this prototype.
 
 ## 5. Not wired yet
 
@@ -95,7 +95,7 @@ Local sample PDFs/CSVs are **demonstration assets** and must not be described as
 - `screenshots/` contains 9 full-page screenshots, named `index-360.png` through `schedule-1280.png`. Captured from the source HTML and **identical local CSS file contents**, with JavaScript disabled, using headless Chromium and the specified CSS viewport widths. The capture browser restricted local-URL navigation, so the original CSS was inlined *during screenshot capture only*; the submitted source files still reference their CSS files normally. See `screenshots/README.md` for the method and limitations.
 - `checks/responsive-summary.md` and `checks/responsive-results.json` record the viewport measurements, right-edge overflow checks and sampled mobile tap-target audit for that render. All nine measured layouts passed those checks.
 - `checks/local-structure-results.txt`, `checks/local-core-tests.txt` and `checks/contrast-results.txt` contain additional reproducible **local** verification, not a substitute for an official W3C check.
-- **HTML validation:** Local structural results are available in `checks/`. An official W3C Nu result is not part of this archive, so the local tests should not be treated as proof of zero W3C errors.
+- **HTML validation:** Local structural results are available in `checks/`. For formal HTML validation, the three official W3C Nu reports are generated by `python3 tools/validate_w3c.py` and saved as `checks/validator-<page>.txt` when the checker is reachable. Local tests are not proof of zero Nu errors.
 - `TEST_GUIDE.md` lists the browser-based manual checks including the JavaScript-off flow and the locally simulated on/off interactions.
 
-The repository includes the implementation, the documented verification evidence and a seven-commit local Git history.
+The repository includes the implementation, documented verification evidence and a local Git history beginning with the project rules file.

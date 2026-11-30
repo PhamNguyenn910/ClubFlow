@@ -1,0 +1,24 @@
+W3C Nu HTML Checker (vnu.jar 26.11.28 (c15d66a)), run locally with Java on the HTML of each screen as rendered
+by Chrome at 1280 px (document.documentElement.outerHTML after the screen loaded), production preview.
+The four files named state-… are the campaign screen while loading (slow mode), with its error (error mode),
+with no positions (empty mode) and with no campaign published (clean fixture).
+Command: java -jar vnu.jar --verbose <files>   (--verbose prints each file it checks; errors and warnings would follow it)
+
+applicant-home.html
+campaign-as-applicant.html
+campaign.html
+executive-home.html
+forbidden.html
+interviewer-home.html
+not-found.html
+placeholder-applicant-apply.html
+placeholder-executive-applications-A01.html
+sign-in-with-errors.html
+sign-in.html
+state-campaign-empty.html
+state-campaign-error.html
+state-campaign-loading.html
+state-campaign-none-published.html
+exit code: 0
+
+errors: 0   warnings: 0   files: 15

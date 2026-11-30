@@ -1,0 +1,62 @@
+Phase 03 — the four mock modes. App: http://localhost:4173 (vite preview of client/dist). The mock is restarted by this script.
+Chrome driven by Playwright; every address except localhost blocked. 2026-11-30T00:39:58.255Z
+
+MOCK_MODE=slow
+PASS  the campaign shows a loading state while the request is out, then the content; one request  [loading visible after 129 ms, content after 2453 ms
+      campaign loading @360: clientWidth=360 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign loading @768: clientWidth=768 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign loading @1280: clientWidth=1280 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="Recruitment campaign | ClubFlow"]
+PASS  sign-in shows a pending state for the whole wait and sends one request
+PASS  a protected route reloaded in slow mode shows itself at once, not the sign-in screen
+PASS  leaving a screen while its request is out cancels it: no error message appears anywhere
+
+MOCK_MODE=error (mock restarted while the Executive is signed in)
+PASS  the campaign shows the API's error with Retry; nothing is retried by itself; Retry sends one request  [
+      campaign error @360: clientWidth=360 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign error @768: clientWidth=768 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign error @1280: clientWidth=1280 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Recruitment campaign | ClubFlow"]
+PASS  the signed-in user keeps the session through the 500s, on reload too; no redirect, no request loop
+PASS  sign-in still works in error mode
+PASS  back in normal mode, Retry loads the campaign: no reload, no new sign-in
+
+The mock stopped (no answer), then started again
+PASS  with the mock down the session is kept and the screen shows its error with Retry; after the restart Retry recovers  [message shown while down: "The server did not answer as expected (HTTP 500). Try again in a moment."]
+PASS  no network at all (the browser is offline): the same, with the network message; Retry recovers when it is back  [message: "The server could not be reached. Check the connection and try again."]
+
+MOCK_MODE=empty
+PASS  the campaign itself is shown; the position list is empty with a message, the counts are 0, no card is invented  [
+      campaign empty @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 2] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      campaign empty @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 2] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      campaign empty @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 2] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=4 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  sign-in and the home work in empty mode
+
+MOCK_FIXTURE=clean (no campaign published)
+PASS  404 NOT_FOUND from the campaign is shown as "no campaign published", not as a failure  [
+      campaign none published @360: clientWidth=360 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=5 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign none published @768: clientWidth=768 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=5 min height=44px title="Recruitment campaign | ClubFlow"
+      campaign none published @1280: clientWidth=1280 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=5 min height=44px title="Recruitment campaign | ClubFlow"]
+
+Requests the mocks received in this run, by endpoint and status:
+    7  GET /api/campaign 200
+    3  POST /api/auth/login 200
+    4  GET /api/auth/me 200
+    3  GET /api/campaign 500
+    4  GET /api/auth/me 500
+    2  GET /api/campaign 404
+
+13 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 13
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/executive: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/executive: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+  console http://localhost:4173/: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+  console http://localhost:4173/: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 404 (Not Found)
+  console http://localhost:4173/: Failed to load resource: the server responded with a status of 404 (Not Found)

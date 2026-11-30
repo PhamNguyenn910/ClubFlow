@@ -1,0 +1,13 @@
+ok    the reported case: 09:00-10:00 split into 09:00-09:30 and 09:30-10:00 asks (an interview at 09:20-09:40 no longer fits)
+ok    the same split given in the other order asks too
+ok    a span split with a gap asks
+ok    a shortened span asks
+ok    a removed span asks
+ok    a span moved to another time asks
+ok    unchanged spans do not ask, in any order
+ok    a widened span does not ask
+ok    two touching spans joined into one span do not ask (each old span lies inside the new one)
+ok    an added span does not ask
+ok    the other risks are unchanged: a new slot duration, a room or a position taken away
+
+11 passed, 0 failed

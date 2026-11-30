@@ -1,0 +1,14 @@
+[
+  {"id":"u-exec","role":"executive","fullName":"Đỗ Ngọc Minh Thư","email":"exec@clubflow.test","password":"exec-demo","studentId":null,"faculty":null,"phone":null},
+  {"id":"u-studenta","role":"applicant","fullName":"Nguyễn Trần Bảo Anh","email":"studenta@clubflow.test","password":"studenta-demo","studentId":"S241001","faculty":"Information Technology","phone":"0901234501"},
+  {"id":"u-studentb","role":"applicant","fullName":"Huỳnh Lê Minh Quân","email":"studentb@clubflow.test","password":"studentb-demo","studentId":"S241507","faculty":"Mathematics and Computer Science","phone":"0901234502"},
+  {"id":"u-s241129","role":"applicant","fullName":"Võ Trần Minh Khánh Ngọc","email":"khanhngoc.vo@clubflow.test","password":null,"studentId":"S241129","faculty":"Physics and Engineering Physics","phone":"0901234503"},
+  {"id":"u-s241211","role":"applicant","fullName":"Lê Hoàng Gia Bảo","email":"giabao.le@clubflow.test","password":null,"studentId":"S241211","faculty":"Information Technology","phone":"0901234504"},
+  {"id":"u-s241258","role":"applicant","fullName":"Phạm Thùy Minh Trang","email":"minhtrang.pham@clubflow.test","password":null,"studentId":"S241258","faculty":"Chemistry","phone":"0901234505"},
+  {"id":"u-s241323","role":"applicant","fullName":"Trần Đình Khánh","email":"dinhkhanh.tran@clubflow.test","password":null,"studentId":"S241323","faculty":"Electronics and Telecommunications","phone":"0901234506"},
+  {"id":"u-s241390","role":"applicant","fullName":"Đặng Nhật Huy","email":"nhathuy.dang@clubflow.test","password":null,"studentId":"S241390","faculty":"Biology and Biotechnology","phone":"0901234507"},
+  {"id":"u-s241452","role":"applicant","fullName":"Nguyễn Hoàng Thảo My Phương Anh","email":"phuonganh.nguyen@clubflow.test","password":null,"studentId":"S241452","faculty":"Environmental Science","phone":"0901234508"},
+  {"id":"u-int-comms","role":"interviewer","fullName":"Trương Mỹ Duyên","email":"int-comms@clubflow.test","password":"int-comms-demo","studentId":null,"faculty":null,"phone":null},
+  {"id":"u-int-content","role":"interviewer","fullName":"Phạm Quang Huy","email":"int-content@clubflow.test","password":"int-content-demo","studentId":null,"faculty":null,"phone":null},
+  {"id":"u-int-design","role":"interviewer","fullName":"Vũ Thanh Trúc","email":"int-design@clubflow.test","password":"int-design-demo","studentId":null,"faculty":null,"phone":null}
+]

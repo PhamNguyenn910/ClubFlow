@@ -1,0 +1,85 @@
+C11 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T07:35:04.865Z
+
+Before the schedule is confirmed
+PASS  Final Results before the confirmation: the prerequisite in the API's words, a link to Interview Scheduling, no item and no control  [
+      c11 results before confirmation @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      c11 results before confirmation @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"
+      c11 results before confirmation @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Final Results | ClubFlow"]
+PASS  Notifications before publication: none, in the API and on the screen, with a way to the applications  [
+      c11 notifications before publication @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      c11 notifications before publication @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"
+      c11 notifications before publication @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Notifications | ClubFlow"]
+
+Preparation through the API (not a browser walkthrough): the confirmed schedule, then four kinds of interview
+PASS  preparation: Student B's application rejected at screening; A01 and A02 assessed by their interviewers, A04 completed without an assessment, A05 a no-show, A03 and A06 left pending  [Student B's application: A09]
+
+Executive checks
+PASS  1 every confirmed shortlisted application has its own card, by application id; none rejected at CV screening; Student A's two are apart  [
+      c11 results with four kinds @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=37 min height=44px title="Final Results | ClubFlow"
+      c11 results with four kinds @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=37 min height=44px title="Final Results | ClubFlow"
+      c11 results with four kinds @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=37 min height=44px title="Final Results | ClubFlow"]
+PASS  2 the assessments as the API gives them: comments, scores out of 5, the recommendation as advice and never as the decision
+PASS  3 the four cases are told apart; a missing score is never 0, a missing recommendation never Fail; the counts add up
+PASS  8 and 9 missing decisions and pending outcomes block publication: the API's blockers with their applications; the missing assessment is only a warning
+PASS  4 Pass without an assessment (A04, completed without one): only the decision is sent; the item is updated, then the results are read again
+PASS  5 decisions while the outcome is pending (A06) and after a no-show (A05)
+PASS  6 a decision changes (A04 Pass to Fail) but is never removed: no control for it, and the API refuses null
+PASS  the blockers lead to their controls: Decide A01 moves the focus to A01's decision; Pass for A01, Fail for A02
+PASS  7 applicants do not see unpublished decisions: Student A's screens and API, and no notification
+PASS  10 the Executive records outcomes without creating an assessment: A03 completed with a note, A06 a no-show after a question; the results are read again
+PASS  11 and 12 the last decision clears the last blocker; the missing assessments stay a warning and do not stop publication  [
+      c11 results ready to publish @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Final Results | ClubFlow"
+      c11 results ready to publish @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Final Results | ClubFlow"
+      c11 results ready to publish @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Final Results | ClubFlow"]
+
+Screens opened before the publication (other tabs of the same accounts)
+PASS  the stale screens are loaded: two Final Results tabs ready to publish; A03 open for an assessment; A06 offering Mark completed
+
+Publication
+PASS  14 the confirmation summary: totals, pass and fail, the warning with its applications, what follows, and that it happens once
+PASS  15 publication: two presses send one POST without a body; the answer replaces the results; publishedAt and the notifications are told
+PASS  16 read-only after publication: no decision, outcome or publication control; assessments and decisions stay readable, after a reload too; the API refuses every change  [
+      c11 results published @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Final Results | ClubFlow"
+      c11 results published @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Final Results | ClubFlow"
+      c11 results published @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Final Results | ClubFlow"]
+
+The stale screens after the publication
+PASS  a stale Final Results tab: Publish Results is answered RESULTS_PUBLISHED; it locks at once and offers the published results  [
+      c11 stale results refused @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=13 min height=44px title="Final Results | ClubFlow"
+      c11 stale results refused @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=13 min height=44px title="Final Results | ClubFlow"
+      c11 stale results refused @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=13 min height=44px title="Final Results | ClubFlow"]
+PASS  a stale Final Results tab: a decision is refused with RESULTS_PUBLISHED; a note typed in another card stays for reference
+PASS  a stale interviewer tab (A03): the assessment is refused with RESULTS_PUBLISHED; the text stays, nothing more can be submitted or recorded  [
+      c10 stale interview after publication @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=11 min height=44px title="Interview A03 | ClubFlow"
+      c10 stale interview after publication @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=11 min height=44px title="Interview A03 | ClubFlow"
+      c10 stale interview after publication @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2] inputs=8 unlabelled=0 standalone targets=11 min height=44px title="Interview A03 | ClubFlow"]
+PASS  a stale interviewer tab (A06): the outcome is refused with RESULTS_PUBLISHED; the note stays
+PASS  after publication an interviewer's screen is read-only from the start (A01: the assessment stays readable)
+
+Applicants after the publication
+PASS  Student A: A01 "Passed" and A02 "Not selected", each on its own application
+PASS  Student A has two notifications, in the API's order, each opening its own application  [
+      c11 notifications published @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Notifications | ClubFlow"
+      c11 notifications published @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Notifications | ClubFlow"
+      c11 notifications published @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Notifications | ClubFlow"]
+PASS  nothing private reaches the applicant: no assessment, recommendation, outcome note or internal note on the screens or in the API
+PASS  Student B: no notification for the application rejected at CV screening, which stays "Rejected at CV screening"; none of Student A's results
+PASS  one notification per decided application of each account that can sign in, none for staff, no duplicate after the repeated attempts
+PASS  the Executive and applicant screens used only their documented endpoints, with the token of their account  [100 requests, all of: GET /api/applications, GET /api/applications/A01/cv, GET /api/applications/A02/cv, GET /api/applications/A03/cv, GET /api/applications/A06/cv, GET /api/applications/A09/cv, GET /api/auth/me, GET /api/campaign, GET /api/interview-setup, GET /api/interviews/A01, GET /api/interviews/A03, GET /api/interviews/A06, GET /api/my/applications, GET /api/my/applications/A01, GET /api/my/applications/A02, GET /api/my/applications/A09, GET /api/notifications, GET /api/results, GET /api/schedule, POST /api/auth/login, POST /api/interviews/A03/assessment, POST /api/results/publish, PUT /api/interviews/A03/outcome, PUT /api/interviews/A06/outcome, PUT /api/results/A01, PUT /api/results/A02, PUT /api/results/A03, PUT /api/results/A04, PUT /api/results/A05, PUT /api/results/A06]
+
+A real 409 PUBLICATION_BLOCKED on a screen that is out of date
+The mock is restarted under a loaded Final Results screen. It then holds the default fixture again (a draft schedule), so
+its answer is the real server's answer to a screen whose data is out of date. No answer is intercepted.
+PASS  preparation through the API: every interview completed (no assessment) and every application decided; the screen offers Publish Results
+PASS  the mock restarted underneath: Publish Results gets the real 409 PUBLICATION_BLOCKED; the screen lists error.details with where to go, nothing is published  [
+      c11 publication blocked @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=31 min height=44px title="Final Results | ClubFlow"
+      c11 publication blocked @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=31 min height=44px title="Final Results | ClubFlow"
+      c11 publication blocked @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 2 3 2 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 2] inputs=6 unlabelled=0 standalone targets=31 min height=44px title="Final Results | ClubFlow"]
+
+Requests that changed something in the last mock run, as it logged them:
+  POST /api/results/publish 409
+
+31 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

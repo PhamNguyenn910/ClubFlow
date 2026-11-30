@@ -12,4 +12,4 @@
 
 The corresponding full-page screenshots are in `../screenshots/`.
 
-The local HTML structure tests do not replace the W3C Nu checker. No official W3C Nu result file is included in this archive.
+The local HTML structure tests do not replace the W3C Nu checker. For the official checker, run `python3 tools/validate_w3c.py` from the repository root with an Internet connection. This saves the actual service responses as `checks/validator-index.txt`, `checks/validator-review.txt` and `checks/validator-schedule.txt`. Keep the results only if the request succeeds and the errors have been reviewed.

@@ -1,0 +1,36 @@
+{
+  "campaign": {
+    "id": "camp-new",
+    "savedAt": null,
+    "publishedAt": null,
+    "nextPositionNumber": 1,
+    "nextWindowNumber": 1,
+    "published": null,
+    "workingCopy": {
+      "name": "",
+      "club": "HCMUS Creative Society (HCS)",
+      "description": "",
+      "instructions": "",
+      "opensOn": null,
+      "closesOn": null,
+      "interviewDate": null,
+      "positions": [],
+      "availabilityWindows": []
+    }
+  },
+  "interviewSetup": {
+    "slotMinutes": 20,
+    "selectedRoomIds": [],
+    "interviewers": []
+  },
+  "applications": [],
+  "nextApplicationNumber": 1,
+  "schedule": {
+    "state": "none",
+    "windowStart": null,
+    "windowEnd": null,
+    "generatedAt": null,
+    "savedAt": null,
+    "assignments": {}
+  }
+}

@@ -1,0 +1,44 @@
+C3 and C4 from a clean start (MOCK_FIXTURE=clean, mock time 2026-11-12 09:00 +07:00). App: http://localhost:4173; mock API started by this script.
+Every address except localhost is blocked. 2026-11-30T06:04:31.945Z
+PASS  1 Manage campaign with nothing published: an empty, editable form; draft status; nothing to discard or close  [
+      clean c3 empty form @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      clean c3 empty form @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      clean c3 empty form @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"]
+PASS  2 Interview setup before publication: a prerequisite message with a link to Manage campaign; no form and no invented data  [
+      clean c4 prerequisite @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview setup | ClubFlow"
+      clean c4 prerequisite @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview setup | ClubFlow"
+      clean c4 prerequisite @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview setup | ClubFlow"]
+PASS  3 Save as Draft with only a name: accepted; nothing is public
+PASS  4 Preview Campaign of the incomplete draft: no request, placeholders for what is missing, one h1  [
+      clean c3 preview incomplete @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"
+      clean c3 preview incomplete @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"
+      clean c3 preview incomplete @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Campaign preview | ClubFlow"]
+PASS  5 Publish Campaign while incomplete: nothing is sent; messages on the fields and on both lists; focus on the first
+PASS  6 filling the form: date order, quota, duplicate, end before start and overlapping windows are caught next to their fields
+PASS  7 Publish Campaign: one POST, new rows sent with id null; the server gives the ids and the times; status and ways on are shown  [
+      clean c3 published @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=23 unlabelled=0 standalone targets=27 min height=44px title="Manage campaign | ClubFlow"
+      clean c3 published @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=23 unlabelled=0 standalone targets=27 min height=44px title="Manage campaign | ClubFlow"
+      clean c3 published @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=23 unlabelled=0 standalone targets=27 min height=44px title="Manage campaign | ClubFlow"]
+PASS  8 a visitor who is not signed in sees the published campaign; the request carries no Authorization header
+PASS  9 reload: the published campaign is still in the form
+PASS  10 Interview setup after publication: the API's interviewers and rooms, the published positions, nothing selected yet
+PASS  11 Save Changes without a room: nothing is sent; the message is on the room group
+PASS  12 rooms, positions, spans and a new slot duration are chosen and, after the question about the duration, saved in one PUT
+PASS  13 reload: the saved setup is shown  [
+      clean c4 saved setup @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=17 unlabelled=0 standalone targets=16 min height=44px title="Interview setup | ClubFlow"
+      clean c4 saved setup @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=17 unlabelled=0 standalone targets=16 min height=44px title="Interview setup | ClubFlow"
+      clean c4 saved setup @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=17 unlabelled=0 standalone targets=16 min height=44px title="Interview setup | ClubFlow"]
+PASS  14 a position removed from the campaign and published leaves the interviewers (the server's rule), and the setup screen follows
+
+PASS  what the pages sent during the whole run  [24 requests, all of: GET /api/auth/me, GET /api/campaign, GET /api/campaign/draft, GET /api/interview-setup, POST /api/auth/login, POST /api/campaign/publish, PUT /api/campaign/draft, PUT /api/interview-setup]
+
+Requests that changed something, as the mock logged them:
+  POST /api/auth/login 200
+  PUT /api/campaign/draft 200
+  POST /api/campaign/publish 200
+  PUT /api/interview-setup 200
+  POST /api/campaign/publish 200
+
+15 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

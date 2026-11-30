@@ -1,0 +1,73 @@
+C7 with the default fixture. App: http://localhost:4173 (the built client behind vite preview); mock API started by this script.
+Every network address except localhost is blocked. 2026-11-30T12:03:26.759Z
+
+The list
+PASS  1 the five statistics are the API's counts of the whole campaign; title and h1  [
+      c7 review list @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"
+      c7 review list @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"
+      c7 review list @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2] inputs=5 unlabelled=0 standalone targets=19 min height=44px title="Application Review | ClubFlow"]
+PASS  2 search, with or without Vietnamese diacritics, by name or by student ID: one request after typing, statistics unchanged
+PASS  3 status filter: the three statuses and All
+PASS  4 position filter: the options are the published positions; Content Writer gives A01, A04, A07
+PASS  5 the four orders give the API's order  [-submittedAt: A08 A07 A06 A05 A04; applicantName: A07 A04 A08 A01 A02; -applicantName: A03 A06 A05 A02 A01; submittedAt: A01 A02 A03 A04 A05]
+PASS  6 pages: Next, a page number, the page size; a page past the last and invalid values in the address are corrected
+PASS  7 TEST-ONLY delay: a slow answer to an earlier search never replaces the answer to the later one; the earlier request is cancelled  [khanh: A03 A06; the ngoc request: net::ERR_ABORTED]
+
+The drawer
+PASS  8 a row opens its application in the drawer beside the list: the list stays, the focus moves to the drawer's heading  [list 370 px, drawer 554 px beside it at 1280; below the list at 360
+      c7 drawer A01 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      c7 drawer A01 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      c7 drawer A01 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  9 the address of an application opens it directly, even when it does not match the filters of the list
+PASS  10 closing the drawer keeps the search, both filters, the order, the page and the page size, and returns the focus to the row  [?q=a&status=submitted&positionId=pos-content&sort=-applicantName&pageSize=10: A01; ?q=a&sort=-applicantName&page=2: A08 A04 A07]
+PASS  11 Back and Forward move between the list and the applications opened from it  [/executive/applications/A07?sort=applicantName Application A07 → /executive/applications?sort=applicantName no drawer → /executive/applications/A07?sort=applicantName Application A07]
+PASS  12 the CV is fetched with the token and shown from memory; Download CV saves the real file
+PASS  13 TEST-ONLY delay: switching from A03 to A04 while A03's CV is out shows A04's CV only; the old address is freed  [A03 CV request: net::ERR_ABORTED]
+PASS  TEST-ONLY intercepted answer: a CV request answered 500 shows an error with Retry, never a download; Retry loads it
+PASS  an application that does not exist: the drawer says so beside the list
+
+Notes and decisions
+PASS  14 Save note sends only the note; the status and the statistics do not change  [
+      c7 drawer note saved @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      c7 drawer note saved @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"
+      c7 drawer note saved @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  16 (before 15) a note typed for A02 and not saved is kept while A01 is open, and comes back with A02
+PASS  15 Shortlist Candidate on A01 changes A01 only; the list and the statistics are read again, the drawer stays
+PASS  16 Reject on A02 asks first, sends the status, the message and the unsaved note, and changes A02 only  [
+      c7 drawer rejected @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=26 min height=44px title="Application Review | ClubFlow"
+      c7 drawer rejected @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=26 min height=44px title="Application Review | ClubFlow"
+      c7 drawer rejected @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] inputs=7 unlabelled=0 standalone targets=26 min height=44px title="Application Review | ClubFlow"]
+PASS  a decision that takes the open application out of the filtered list says so and keeps it open
+PASS  17–18 the applicant sees each decision on the right application, the message with the rejection, never the internal notes
+PASS  20 Export CSV: every matching application on all pages, in the chosen order, UTF-8 names, no internal notes  [8 rows, then 2 rows]
+PASS  21 Continue to Interview Scheduling follows the shortlisted count of the API and leads to the schedule screen
+PASS  an Applicant cannot open Application Review: the screen is not offered and no application is listed
+
+After the schedule is confirmed
+PASS  preparation through the API: generate, adjust, close applications, confirm the schedule
+PASS  22 a drawer loaded before the confirmation: Save note is refused (409 SCHEDULE_CONFIRMED), the text is kept, the current state can be loaded
+PASS  22 opened after the confirmation: read-only screening; the CV and the export still work  [
+      c7 read-only @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"
+      c7 read-only @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"
+      c7 read-only @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3] inputs=5 unlabelled=0 standalone targets=22 min height=44px title="Application Review | ClubFlow"]
+
+PASS  what the pages sent during the whole run  [147 requests, all of: GET /api/applications, GET /api/applications/A01, GET /api/applications/A01/cv, GET /api/applications/A02, GET /api/applications/A02/cv, GET /api/applications/A03, GET /api/applications/A03/cv, GET /api/applications/A04, GET /api/applications/A04/cv, GET /api/applications/A05, GET /api/applications/A05/cv, GET /api/applications/A06, GET /api/applications/A06/cv, GET /api/applications/A07, GET /api/applications/A07/cv, GET /api/applications/A08, GET /api/applications/A08/cv, GET /api/applications/A99, GET /api/auth/me, GET /api/campaign, GET /api/exports/applications, GET /api/interview-setup, GET /api/my/applications, GET /api/my/applications/A01, GET /api/my/applications/A02, GET /api/schedule, PATCH /api/applications/A01, PATCH /api/applications/A02, PATCH /api/applications/A03, PATCH /api/applications/A08, POST /api/auth/login]
+
+Requests that changed something, as the mock logged them (the schedule lines are the preparation by this script):
+  POST /api/auth/login 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  PATCH /api/applications/A08 200
+  PATCH /api/applications/A08 200
+  POST /api/auth/login 200
+  POST /api/auth/login 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  PATCH /api/applications/A03 409
+
+28 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

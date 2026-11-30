@@ -1,0 +1,39 @@
+Coordination of changes, MOCK_MODE=slow. App: http://localhost:4173; mock API started by this script. 2026-11-30T11:55:44.003Z
+
+An interview: the assessment and the outcome share one change at a time
+PASS  while the assessment of A04 is out, its outcome buttons are not available (the open dialog also covers them) and nothing else is sent  [outcome buttons pressed while the assessment was out: false,false]
+PASS  while the outcome of A01 is out, its assessment cannot be submitted
+
+Final Results: one change at a time, and no publication while a change or its reading is out
+PASS  while the outcome of A03 is out, and while the results are read after it, Publish Results and the decisions are not available
+PASS  TEST-ONLY programmatic click behind the open dialog: a decision started while the publication dialog is open is not followed by a publication; the handler checks again
+PASS  afterwards the publication goes through the dialog once, with the summary of the results now loaded
+
+Requests that changed something in this mock run, as it logged them:
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  POST /api/auth/login 200
+  POST /api/interviews/A04/assessment 201
+  PUT /api/interviews/A01/outcome 200
+  PUT /api/interviews/A02/outcome 200
+  PUT /api/interviews/A03/outcome 200
+  PUT /api/interviews/A05/outcome 200
+  PUT /api/interviews/A06/outcome 200
+  PUT /api/results/A01 200
+  PUT /api/results/A02 200
+  PUT /api/results/A03 200
+  PUT /api/results/A04 200
+  PUT /api/results/A05 200
+  PUT /api/results/A06 200
+  POST /api/auth/login 200
+  PUT /api/interviews/A03/outcome 200
+  PUT /api/results/A01 200
+  POST /api/results/publish 200
+
+5 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

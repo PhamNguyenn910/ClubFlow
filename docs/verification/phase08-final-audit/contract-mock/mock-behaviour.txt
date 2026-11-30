@@ -1,0 +1,23 @@
+Mock behaviour checks, 2026-11-30T14:26:47+07:00. Each start is a new process.
+PORT=3201: ClubFlow mock API on http://localhost:3201/api  mode=normal fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+  GET /api/campaign on 3201 -> 200
+PORT=abc: exit 1 : PORT=abc is not a port number.
+MOCK_MODE=fast: exit 1 : MOCK_MODE=fast is not valid. Use normal, slow, error, empty.
+default: ClubFlow mock API on http://localhost:3001/api  mode=normal fixture=default clock=2026-11-12T09:00:00+07:00 (step)
+  login studentA -> token-u-studenta applicant
+  my applications of Student A -> ['A01 Content Writer', 'A02 Communications Officer']
+  PATCH A01 shortlisted -> 200
+  A01 status now -> shortlisted
+  after a restart, A01 status -> submitted (memory reset); login exec token -> token-u-exec (stable)
+  bad token -> 401; no token on a protected endpoint -> 401; unknown /api path -> 404
+clean: ClubFlow mock API on http://localhost:3001/api  mode=normal fixture=clean clock=2026-11-12T09:00:00+07:00 (step)
+  GET /api/campaign -> 404; applications -> 0
+slow: ClubFlow mock API on http://localhost:3001/api  mode=slow fixture=default clock=2026-11-12
+  GET /api/applications -> 200 in 2019 ms; body: {"items":[{"id":"A01","applicantName":"Nguyễn Trần Bảo Anh","studentId":"S241001","positionId":"pos-content","positionTitle":"Content 
+  POST /api/auth/login -> 200
+error: ClubFlow mock API on http://localhost:3001/api  mode=error fixture=default clock=2026-11-1
+  GET /api/applications -> 500 in 166 ms; body: {"error":{"code":"INTERNAL_ERROR","message":"The server could not handle the request. Try again in a moment.","fields":[],"details":[]}}
+  POST /api/auth/login -> 200
+empty: ClubFlow mock API on http://localhost:3001/api  mode=empty fixture=default clock=2026-11-1
+  GET /api/applications -> 200 in 165 ms; body: {"items":[],"pagination":{"page":1,"pageSize":5,"totalItems":0,"totalPages":0},"stats":[]}
+  POST /api/auth/login -> 200

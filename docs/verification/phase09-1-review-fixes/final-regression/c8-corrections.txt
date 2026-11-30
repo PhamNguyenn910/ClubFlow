@@ -1,0 +1,24 @@
+Corrections of Interview Scheduling. App: http://localhost:4173; mock API (default fixture) started by this script. 2026-11-30T10:20:24.178Z
+
+Known invalid assignments are not sent; valid overlaps are
+PASS  a slot outside the applicant's windows: refused before sending, the message on the field, the choice kept, focus on it  [
+      c8 assignment refused before sending @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=30 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 assignment refused before sending @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=30 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 assignment refused before sending @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=30 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  an interviewer whose one availability span does not hold the whole slot: refused before sending
+PASS  an empty choice: refused before sending with the field named
+PASS  a valid slot outside the generation window stays selectable and is checked by the server (+ Assign Slot A06 at 15:00)
+PASS  a valid assignment whose interviewer and room are busy at that time is sent, and the server marks the overlap (A05 into A03's room at 09:00)
+PASS  data out of date: a room deselected in another session is still offered here; the server refuses it with a real 400 on the field
+
+A screen loaded before the confirmation stays read-only after 409 SCHEDULE_CONFIRMED
+PASS  a change checked before the confirmation, then the schedule confirmed through the API by another session
+PASS  the next change gets the real 409: every change is switched off and stays off, the unsaved change is kept for reference, viewing and export stay  [
+      c8 locked after confirmation elsewhere @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=23 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 locked after confirmation elsewhere @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=23 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 locked after confirmation elsewhere @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=23 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Load the confirmed schedule shows the server's confirmed rows, without asking about the unsaved change
+
+9 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

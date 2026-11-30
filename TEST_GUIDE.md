@@ -38,7 +38,7 @@ Check for clipped/overlapping content, long names, 44 px standalone targets, rea
 
 ## HTML validation
 
-Use the [W3C Nu HTML Checker](https://validator.w3.org/nu/) with **File Upload** for each of `index.html`, `review.html` and `schedule.html`. Store the actual outputs as `checks/validator-index.png`, `checks/validator-review.png` and `checks/validator-schedule.png`, or equivalent `.txt` reports. No official Nu results are included in the source archive being reviewed here; structural checks alone do not demonstrate zero Nu errors.
+Use the [W3C Nu HTML Checker](https://validator.w3.org/nu/) with **File Upload** for each of `index.html`, `review.html` and `schedule.html`. Alternatively, run `python3 tools/validate_w3c.py` from the repository root while online to save all three official responses to `checks/validator-<page>.txt`. The output is an official result only when it comes from a successful Nu response for the matching source file; the recorded source SHA-256 identifies the checked version. Structural checks alone do not demonstrate zero Nu errors.
 
 ## Evidence files
 

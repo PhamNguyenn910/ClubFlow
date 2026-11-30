@@ -1,0 +1,14 @@
+GET / -> 200 text/html; charset=utf-8 <!doctype html>
+GET /executive/applications/A01 -> 200 text/html; charset=utf-8 <!doctype html>
+GET /interviewer/interviews/A01 -> 200 text/html; charset=utf-8 <!doctype html>
+GET /no/such/screen -> 200 text/html; charset=utf-8 <!doctype html>
+GET /favicon.svg -> 200 image/svg+xml <svg xmlns="htt
+GET /assets/index-Bq89i7Wg.js -> 200 text/javascript; charset=utf-8
+GET /api/campaign with no mock -> 502
+walkthrough-c1-c11 exit 0 55 passed, 0 failed in 55 s; requests to addresses other than localhost: 0; browser console errors and page errors: 0
+routes-audit exit 0 29 passed, 0 failed in 79 s; requests to addresses other than localhost: 0; browser console errors and page errors: 0
+peak resident memory of a mock process during the runs: 60328 kB
+mock pid 26409: pid 26409's current affinity list: 0
+static stand-in pid 26352: pid 26352's current affinity list: 0
+chrome pid 26428: pid 26428's current affinity list: 0
+done

@@ -1,0 +1,10 @@
+Section 3 (Demo accounts) of FRONTEND.md compared with the Phase 08 FRONTEND.md:
+  diff of the lines from '## 3. Demo accounts' to '## 4. Routes': no difference (byte-identical).
+
+Each row of the table matched to one record of mock/data/accounts.json (e-mail and password in the same record):
+  exec         exec@clubflow.test           match  role in mock: executive
+  studentA     studenta@clubflow.test       match  role in mock: applicant
+  studentB     studentb@clubflow.test       match  role in mock: applicant
+  int-content  int-content@clubflow.test    match  role in mock: interviewer
+  int-comms    int-comms@clubflow.test      match  role in mock: interviewer
+  int-design   int-design@clubflow.test     match  role in mock: interviewer

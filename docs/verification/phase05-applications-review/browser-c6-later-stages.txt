@@ -1,0 +1,37 @@
+C6 and the later stages, prepared through the API. App: http://localhost:4173; mock API (default fixture) started by this script.
+Every network address except localhost is blocked. 2026-11-30T03:03:48.595Z
+PASS  shortlisted A01 and A02: each shows "Shortlisted", which is not presented as an admission or an appointment
+PASS  a draft schedule is not shown: the applicant sees no interview time while the schedule is a draft  [draft time of A01: 09:00, not shown]
+PASS  after the confirmation each application shows its own interview, as the API gives it  [A01 09:00 A101 Phạm Quang Huy; A02 09:20 A101 Trương Mỹ Duyên]
+PASS  final decisions that are recorded and not published are not shown  [A01 pass, A02 fail, A03 pass, A04 pass, A05 pass, A06 pass]
+PASS  after publication: A01 "Passed" and A02 "Not selected", each on its own application; the result comes first  [
+      c6 published result @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"
+      c6 published result @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"
+      c6 published result @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 3 3 3 2 2 2 2] inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Application A02 | ClubFlow"]
+PASS  the CV of the applicant's own application still opens after publication
+
+Requests that changed something, as the mock logged them (all of them are the preparation by this script):
+  POST /api/auth/login 200
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  PUT /api/schedule/draft 200
+  POST /api/campaign/close-applications 200
+  POST /api/schedule/confirm 200
+  PUT /api/results/A01 200
+  PUT /api/results/A02 200
+  PUT /api/results/A03 200
+  PUT /api/results/A04 200
+  PUT /api/results/A05 200
+  PUT /api/results/A06 200
+  PUT /api/interviews/A01/outcome 200
+  PUT /api/interviews/A02/outcome 200
+  PUT /api/interviews/A03/outcome 200
+  PUT /api/interviews/A04/outcome 200
+  PUT /api/interviews/A05/outcome 200
+  PUT /api/interviews/A06/outcome 200
+  POST /api/results/publish 200
+
+6 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

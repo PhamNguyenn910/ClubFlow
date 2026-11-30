@@ -1,0 +1,17 @@
+Interview setup, a split availability span. App: http://localhost:4173; mock API (default fixture) started by this script. 2026-11-30T10:28:39.939Z
+PASS  preparation through the API: a draft schedule with an interview inside one span of its interviewer  [A01 09:00–09:20 with u-int-content, inside 09:00–11:00; split at 09:10]
+PASS  the span split into two spans that touch: Save Changes asks first, because the interview no longer fits in one span
+PASS  confirming saves the two spans, and the mock clears the assignment the screen warned about  [A01: {"status":"unassigned","startTime":null}]
+PASS  the same two spans joined back into one span take nothing away: Save Changes does not ask
+
+Requests that changed something, as the mock logged them (PATCH and generate are the preparation by this script):
+  PATCH /api/applications/A01 200
+  PATCH /api/applications/A02 200
+  POST /api/schedule/generate 200
+  POST /api/auth/login 200
+  PUT /api/interview-setup 200
+  PUT /api/interview-setup 200
+
+4 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

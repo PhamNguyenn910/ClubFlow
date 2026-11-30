@@ -1,0 +1,722 @@
+[
+ {
+  "path": "/",
+  "who": "visitor",
+  "h1": "HCS Recruitment 2026 — Autumn Intake",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 HCS Recruitment 2026 — Autumn Intake",
+   "h2 Dates",
+   "h2 How to apply",
+   "h2 Positions",
+   "h3 Content & Communications",
+   "h4 Content Writer",
+   "h4 Communications Officer",
+   "h3 Design & Media",
+   "h4 Visual Designer",
+   "h3 Event Operations",
+   "h4 Event Coordinator"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/login",
+  "who": "visitor",
+  "h1": "Sign in",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Sign in",
+   "h2 Your account"
+  ],
+  "labels": [
+   "E-mail",
+   "Password"
+  ],
+  "buttons": [
+   "Sign in"
+  ]
+ },
+ {
+  "path": "/executive",
+  "who": "exec",
+  "h1": "Welcome, Đỗ Ngọc Minh Thư",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Welcome, Đỗ Ngọc Minh Thư",
+   "h2 Your account",
+   "h2 Your screens",
+   "h3 Manage campaign",
+   "h3 Interview setup",
+   "h3 Applications",
+   "h3 Schedule",
+   "h3 Results",
+   "h3 Published campaign"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/applicant",
+  "who": "studentA",
+  "h1": "Welcome, Nguyễn Trần Bảo Anh",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Welcome, Nguyễn Trần Bảo Anh",
+   "h2 Your account",
+   "h2 Your screens",
+   "h3 My applications",
+   "h3 Notifications",
+   "h3 Published campaign"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/interviewer",
+  "who": "int-content",
+  "h1": "Welcome, Phạm Quang Huy",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Welcome, Phạm Quang Huy",
+   "h2 Your account",
+   "h2 Your screens",
+   "h3 My interviews",
+   "h3 Published campaign"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/executive/campaign",
+  "who": "exec",
+  "h1": "Manage campaign",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Manage campaign",
+   "h2 Campaign status",
+   "h2 Basic information",
+   "h2 Recruitment timeline",
+   "h2 Positions and requirements",
+   "h2 Applicant availability windows",
+   "h2 Publication and management actions",
+   "h3 Application period"
+  ],
+  "labels": [
+   "Campaign name",
+   "Club",
+   "Description",
+   "Application instructions",
+   "Opening date",
+   "Closing date",
+   "Interview date",
+   "Department",
+   "Position title",
+   "Quota",
+   "Description",
+   "Requirements",
+   "Department",
+   "Position title",
+   "Quota",
+   "Description",
+   "Requirements",
+   "Department",
+   "Position title",
+   "Quota",
+   "Description",
+   "Requirements",
+   "Department",
+   "Position title",
+   "Quota",
+   "Description",
+   "Requirements",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time"
+  ],
+  "buttons": [
+   "Add position",
+   "Save as Draft",
+   "Preview Campaign",
+   "Publish Campaign",
+   "Close Applications"
+  ]
+ },
+ {
+  "path": "/executive/interview-setup",
+  "who": "exec",
+  "h1": "Interview setup",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Interview setup",
+   "h2 Interview day",
+   "h2 Slot duration",
+   "h2 Rooms",
+   "h2 Interviewers",
+   "h3 Trương Mỹ Duyên",
+   "h4 Availability on the interview day",
+   "h3 Phạm Quang Huy",
+   "h4 Availability on the interview day",
+   "h3 Vũ Thanh Trúc",
+   "h4 Availability on the interview day",
+   "h2 Save the setup"
+  ],
+  "labels": [
+   "15 minutes",
+   "20 minutes",
+   "30 minutes",
+   "A101",
+   "A103",
+   "B203",
+   "C305",
+   "Content Writer (Content & Comm",
+   "Communications Officer (Conten",
+   "Visual Designer (Design & Medi",
+   "Event Coordinator (Event Opera",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time",
+   "Content Writer (Content & Comm",
+   "Communications Officer (Conten",
+   "Visual Designer (Design & Medi",
+   "Event Coordinator (Event Opera",
+   "Start time",
+   "End time",
+   "Content Writer (Content & Comm",
+   "Communications Officer (Conten",
+   "Visual Designer (Design & Medi",
+   "Event Coordinator (Event Opera",
+   "Start time",
+   "End time",
+   "Start time",
+   "End time"
+  ],
+  "buttons": [
+   "Remove span 1",
+   "Remove span 2",
+   "Add availability span",
+   "Remove span 1",
+   "Add availability span",
+   "Remove span 1",
+   "Remove span 2",
+   "Add availability span",
+   "Save Changes"
+  ]
+ },
+ {
+  "path": "/applicant/apply/pos-design",
+  "who": "studentA",
+  "h1": "Apply for Visual Designer",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Apply for Visual Designer",
+   "h2 The position",
+   "h2 Your details",
+   "h2 Motivation statement",
+   "h2 Availability on the interview day",
+   "h2 CV",
+   "h2 Send the application"
+  ],
+  "labels": [
+   "Full name",
+   "Student ID",
+   "Faculty",
+   "E-mail",
+   "Phone",
+   "Why do you want to join as Vis",
+   "09:00–10:00",
+   "10:00–11:00",
+   "11:00–12:00",
+   "14:00–15:00",
+   "15:00–16:00",
+   "CV file (PDF)"
+  ],
+  "buttons": [
+   "Submit application"
+  ]
+ },
+ {
+  "path": "/applicant/applications",
+  "who": "studentA",
+  "h1": "My applications",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 My applications",
+   "h2 Content Writer",
+   "h2 Communications Officer"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/applicant/applications/A01",
+  "who": "studentA",
+  "h1": "Content Writer",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Content Writer",
+   "h2 Progress",
+   "h3 CV screening: Submitted",
+   "h3 Interview: Not scheduled",
+   "h3 Final result: Not published",
+   "h2 What you sent",
+   "h2 Motivation statement",
+   "h2 Availability you chose",
+   "h2 CV"
+  ],
+  "labels": [],
+  "buttons": [
+   "Download CV"
+  ]
+ },
+ {
+  "path": "/executive/applications",
+  "who": "exec",
+  "h1": "Application Review",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main|Pages of the application list",
+  "main": 1,
+  "headings": [
+   "h1 Application Review",
+   "h2 Campaign statistics",
+   "h3 Next step",
+   "h2 Search and filters",
+   "h2 Applications"
+  ],
+  "labels": [
+   "Search",
+   "CV screening status",
+   "Position",
+   "Sort by",
+   "Applications per page"
+  ],
+  "buttons": [
+   "Export CSV"
+  ]
+ },
+ {
+  "path": "/executive/applications/A01",
+  "who": "exec",
+  "h1": "Application Review",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main|Pages of the application list",
+  "main": 1,
+  "headings": [
+   "h1 Application Review",
+   "h2 Campaign statistics",
+   "h3 Next step",
+   "h2 Search and filters",
+   "h2 Applications",
+   "h2 Application A01Nguyễn Trần Bảo Anh",
+   "h3 Applicant",
+   "h3 Application",
+   "h3 Motivation statement",
+   "h3 CV",
+   "h3 CV screening",
+   "h4 Decision"
+  ],
+  "labels": [
+   "Search",
+   "CV screening status",
+   "Position",
+   "Sort by",
+   "Applications per page",
+   "Internal note (private)",
+   "Message for the applicant (sen"
+  ],
+  "buttons": [
+   "Export CSV",
+   "Download CV",
+   "Save note",
+   "Shortlist Candidate",
+   "Reject"
+  ]
+ },
+ {
+  "path": "/executive/schedule",
+  "who": "exec",
+  "h1": "Interview Scheduling",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Interview Scheduling",
+   "h2 Scheduling parameters",
+   "h2 Schedule status",
+   "h3 Interviews by status",
+   "h2 Before confirming",
+   "h2 Interviews",
+   "h3 A03 Võ Trần Minh Khánh Ngọc",
+   "h3 A04 Lê Hoàng Gia Bảo",
+   "h3 A05 Phạm Thùy Minh Trang",
+   "h3 A06 Trần Đình Khánh",
+   "h2 Save, export and confirm",
+   "h3 Save Changes",
+   "h3 Export CSV",
+   "h3 Approve & Confirm Schedule"
+  ],
+  "labels": [
+   "Interview date",
+   "Time window from",
+   "Time window until",
+   "Slot duration"
+  ],
+  "buttons": [
+   "Generate Draft",
+   "+ Assign Slot to A06",
+   "Resolve A03",
+   "Resolve A05",
+   "Resolve",
+   "Edit",
+   "Resolve",
+   "+ Assign Slot",
+   "Save Changes",
+   "Discard unsaved changes",
+   "Load the latest schedule",
+   "Export CSV",
+   "Approve & Confirm Schedule"
+  ]
+ },
+ {
+  "path": "/interviewer/interviews",
+  "who": "int-content",
+  "h1": "My interviews",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 My interviews"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/executive/results",
+  "who": "exec",
+  "h1": "Final Results",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Final Results"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/applicant/notifications",
+  "who": "studentA",
+  "h1": "Notifications",
+  "console": "360: [360,false]; 768: [768,false]; 1280: [1280,false]",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Notifications"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/interviewer/interviews/A01 (after C9)",
+  "who": "int-content",
+  "h1": "Nguyễn Trần Bảo Anh",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Nguyễn Trần Bảo Anh",
+   "h2 The interview",
+   "h2 Applicant",
+   "h2 Motivation statement",
+   "h2 CV",
+   "h2 Assessment",
+   "h2 Outcome"
+  ],
+  "labels": [
+   "Written assessment (required)",
+   "Position fit (optional)",
+   "Communication (optional)",
+   "Motivation (optional)",
+   "No recommendation",
+   "Recommend pass",
+   "Recommend fail",
+   "Note with the outcome of A01 ("
+  ],
+  "buttons": [
+   "Download CV",
+   "Submit Assessment",
+   "Mark A01 completed",
+   "Mark A01 as no-show"
+  ]
+ },
+ {
+  "path": "/interviewer/interviews/A04 (after C9)",
+  "who": "int-content",
+  "h1": "Lê Hoàng Gia Bảo",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Lê Hoàng Gia Bảo",
+   "h2 The interview",
+   "h2 Applicant",
+   "h2 Motivation statement",
+   "h2 CV",
+   "h2 Assessment",
+   "h2 Outcome"
+  ],
+  "labels": [],
+  "buttons": [
+   "Download CV"
+  ]
+ },
+ {
+  "path": "/interviewer/interviews (after C9)",
+  "who": "int-content",
+  "h1": "My interviews",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 My interviews",
+   "h2 A01 · Nguyễn Trần Bảo Anh",
+   "h2 A04 · Lê Hoàng Gia Bảo"
+  ],
+  "labels": [],
+  "buttons": []
+ },
+ {
+  "path": "/executive/results (after C9)",
+  "who": "exec",
+  "h1": "Final Results",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Final Results",
+   "h2 Statistics",
+   "h3 Final decisions",
+   "h3 Interview outcomes",
+   "h2 Before publishing",
+   "h2 Applications awaiting a final decision",
+   "h3 A01 Nguyễn Trần Bảo Anh",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h3 A02 Nguyễn Trần Bảo Anh",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h3 A03 Võ Trần Minh Khánh Ngọc",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h3 A04 Lê Hoàng Gia Bảo",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h3 A05 Phạm Thùy Minh Trang",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h3 A06 Trần Đình Khánh",
+   "h4 Assessment",
+   "h4 Interview outcome",
+   "h4 Final decision",
+   "h2 Publish Results"
+  ],
+  "labels": [
+   "Note with the outcome of A01 (",
+   "Note with the outcome of A02 (",
+   "Note with the outcome of A03 (",
+   "Note with the outcome of A05 (",
+   "Note with the outcome of A06 ("
+  ],
+  "buttons": [
+   "Decide A01",
+   "Decide A02",
+   "Decide A03",
+   "Decide A04",
+   "Decide A05",
+   "Decide A06",
+   "Record the outcome of A01",
+   "Record the outcome of A02",
+   "Record the outcome of A03",
+   "Record the outcome of A05",
+   "Record the outcome of A06",
+   "Mark A01 completed",
+   "Mark A01 as no-show",
+   "Record Pass",
+   "Record Fail",
+   "Mark A02 completed",
+   "Mark A02 as no-show",
+   "Record Pass",
+   "Record Fail",
+   "Mark A03 completed",
+   "Mark A03 as no-show",
+   "Record Pass",
+   "Record Fail",
+   "Record Pass",
+   "Record Fail",
+   "Mark A05 completed",
+   "Mark A05 as no-show",
+   "Record Pass",
+   "Record Fail",
+   "Mark A06 completed",
+   "Mark A06 as no-show",
+   "Record Pass",
+   "Record Fail",
+   "Publish Results"
+  ]
+ },
+ {
+  "path": "/executive/schedule (after C9)",
+  "who": "exec",
+  "h1": "Interview Scheduling",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Interview Scheduling",
+   "h2 Scheduling parameters",
+   "h2 Schedule status",
+   "h3 Interviews by status",
+   "h2 Interviews",
+   "h3 A01 Nguyễn Trần Bảo Anh",
+   "h3 A02 Nguyễn Trần Bảo Anh",
+   "h3 A03 Võ Trần Minh Khánh Ngọc",
+   "h3 A04 Lê Hoàng Gia Bảo",
+   "h3 A05 Phạm Thùy Minh Trang",
+   "h3 A06 Trần Đình Khánh",
+   "h2 The confirmed schedule",
+   "h3 Export CSV",
+   "h3 Next step"
+  ],
+  "labels": [],
+  "buttons": [
+   "Export CSV"
+  ]
+ },
+ {
+  "path": "/executive/applications/A01 (after C9)",
+  "who": "exec",
+  "h1": "Application Review",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main|Pages of the application list",
+  "main": 1,
+  "headings": [
+   "h1 Application Review",
+   "h2 Campaign statistics",
+   "h3 Next step",
+   "h2 Search and filters",
+   "h2 Applications",
+   "h2 Application A01Nguyễn Trần Bảo Anh",
+   "h3 Applicant",
+   "h3 Application",
+   "h3 Motivation statement",
+   "h3 CV",
+   "h3 CV screening"
+  ],
+  "labels": [
+   "Search",
+   "CV screening status",
+   "Position",
+   "Sort by",
+   "Applications per page"
+  ],
+  "buttons": [
+   "Export CSV",
+   "Download CV"
+  ]
+ },
+ {
+  "path": "/applicant/applications/A01 (after C9)",
+  "who": "studentA",
+  "h1": "Content Writer",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 Content Writer",
+   "h2 Progress",
+   "h3 CV screening: Shortlisted",
+   "h3 Interview: Confirmed",
+   "h3 Final result: Not published",
+   "h2 What you sent",
+   "h2 Motivation statement",
+   "h2 Availability you chose",
+   "h2 CV"
+  ],
+  "labels": [],
+  "buttons": [
+   "Download CV"
+  ]
+ },
+ {
+  "path": "/applicant/applications (after C9)",
+  "who": "studentA",
+  "h1": "My applications",
+  "console": "clientWidth = width, overflow false at 360, 768, 1280",
+  "header": 1,
+  "nav": "Main",
+  "main": 1,
+  "headings": [
+   "h1 My applications",
+   "h2 Content Writer",
+   "h2 Communications Officer"
+  ],
+  "labels": [],
+  "buttons": []
+ }
+]
