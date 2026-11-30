@@ -198,8 +198,8 @@ What Interview Scheduling needs before each action, as the API decides it:
   for it, and it is locked from the first application (PO-03, PO-06). The field therefore accepts
   only that date, and another date is refused next to the field before anything is sent. At least
   one slot of the duration must lie in the time window. When no slot of the current duration fits the availability windows, the screen says so
-  and *Generate Draft* stays available with a shorter duration: every window holds a 15-minute
-  slot;
+  and *Generate Draft* stays available with a shorter duration: the note names the durations
+  with which every window holds a slot of its own;
 - shortlisted applications: without any, *Generate Draft* is off and the screen links to
   *Application Review*;
 - a generated draft before *Edit*, *Resolve* and *+ Assign Slot* (the API answers
@@ -251,8 +251,8 @@ What the C10 and C11 screens need, as the API decides it:
    Campaign* makes the form public in one step. After publishing, the links *View the public
    campaign*, *Continue to Interview setup* and *Continue to Application review* lead on.
    *Close Applications* is offered while applications are open. Before publishing, the form also
-   checks that the closing date is not before the server's date (`serverTime`) and that every
-   availability window holds an interview slot of 15 minutes.
+   checks that the closing date is not before the server's date (`serverTime`) and that one slot
+   duration of 15, 20 or 30 minutes gives every availability window an interview slot of its own.
 4. C4: *Interview setup* in the navigation. It needs a published campaign and says so, with a
    link back to *Manage campaign*, while there is none. *Save Changes* stores the slot duration,
    the rooms and every interviewer's positions and availability. When the chosen duration leaves a
@@ -373,14 +373,17 @@ results, which happens once for the whole campaign (PO-09).
 interview date, set by the Executive and locked from the first valid application, comes from the
 product owners (PO-03, PO-06). That the scheduling form shows this date in a date field which
 accepts nothing else is our own interface decision, so that C8's "choose the date" is an action on
-the screen without breaking that rule. No product owner asked for the field.
+the screen without breaking that rule. No product owner asked for the field. The brief states
+the same scope: "one interview date per campaign" (section 4, *Scope*), while Step 4 of its main
+flow has the Executive select "a date, time window, and interview duration"; the field is that
+selection, limited to the one date.
 
 **Team decisions where the brief and the product owners leave room** (not product-owner
 requirements; the list with where each applies is `docs/api/README.md`, section 12): a published
 version and an Executive working copy of the campaign; *Close Applications* sets the closing date
 to the day of the close, and applications are never reopened; saved but unpublished campaign
-changes block confirmation; every published availability window holds at least one 15-minute
-interview slot; an assignment that breaks availability or qualification is refused, one that only
+changes block confirmation; one slot duration of 15, 20 or 30 minutes gives every published
+availability window an interview slot of its own; an assignment that breaks availability or qualification is refused, one that only
 overlaps another is saved as a conflict; generating a draft replaces hand-made assignments and a
 new slot duration clears the draft; an interview has an outcome (pending, completed, no-show)
 beside its optional assessment; no sign-out endpoint and fixed demo tokens. The demo clock and the
@@ -409,7 +412,7 @@ The versions are pinned in `client/package.json` and resolved in `client/package
 **Missing mandatory functionality.** None known. Every step from C1 to C11 has its screens. It was
 walked through the app's own links and buttons on a freshly started mock, in the assistant's
 environment, last on the final build
-(`docs/verification/phase09-2-c4-touching-windows/final-regression/walkthrough-c1-c11/`).
+(`docs/verification/phase09-3-third-review/final-regression/walkthrough-c1-c11/`).
 
 **Left out on purpose (optional or outside the scope).** Editing or withdrawing an application and
 editing an assessment (PO-12); automated e-mail (PO-13); what the brief lists under *Not
@@ -437,7 +440,8 @@ token, as the rubric asks; the app is not production-secure.
 
 **An interpretation the marker may read differently.** C8 asks to "choose the date". Our date
 field accepts only the campaign's one interview date (PO-03, PO-06; section 5), so in practice
-there is a single valid choice.
+there is a single valid choice. The brief's own scope has "one interview date per campaign"
+(section 4).
 
 **Not verified.**
 

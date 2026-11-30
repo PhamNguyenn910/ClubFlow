@@ -13,27 +13,29 @@ sent.
     `contract-check-README.md`, `contract-check(1).mjs` and the PA#2 submission ZIP.
   - Requests 2 to 10 and request 14 were sent as texts attached to a message, with no other text
     in that message.
-  - Requests 11 and 12 were typed into their messages, in Vietnamese.
+  - Requests 11, 12, 15 and 17 were typed into their messages, in Vietnamese, and so was request
+    16, with a review made with GPT pasted after it in the same message.
   - Request 13 was typed in Vietnamese, with one attached text.
   - The times are the times of those messages (UTC+7).
 - **Where the texts come from.**
-  - Requests 1, 11 and 12, and the typed part of request 13, are copied from the conversation's
-    record of those messages.
+  - Requests 1, 11, 12 and 15 to 17, and the typed part of request 13, are copied from the
+    conversation's record of those messages.
   - Requests 2 to 10, the attachment of request 13 and request 14 are the attached texts
     themselves.
   - Nothing was reworded, shortened or added.
   - The Vietnamese requests are followed by an English translation, and the review attached to
-    request 13 by an English summary; both are marked as made for this file.
+    request 13 by an English summary; request 16 is translated whole, review included. All are
+    marked as made for this file.
   - Earlier requests refer to files by the names they had then (for example `PHASE01_REPORT.md`, a
     report the assistant returned with a phase). Those reports are not part of this repository.
 - **Reviews made with another assistant.** ChatGPT helped review packages and prepare requests
-  that the student submitted to Claude. Requests 11 and 13 forward GPT reviews, not Claude's
-  work; `AI-LOG.md` gives them their own entries (11 and 14). The exact original GPT review
+  that the student submitted to Claude. Requests 11, 13 and 16 forward reviews made with GPT,
+  not with Claude; `AI-LOG.md` gives them their own entries (11, 14 and 17). The exact original GPT review
   prompts for those two reviews are not reproduced here; the forwarded findings are preserved
   in those Claude requests. The Claude request blocks below remain unchanged.
 - **When this file was put together.** It was first assembled at the documentation stage (request
   10) from those texts. Requests 11 to 14 were added later, the last at the final documentation
-  request. The PA#2 brief that this file replaces is kept in the Git history.
+  request; requests 15 to 17 at the end of request 17 (Phase 09.3). The PA#2 brief that this file replaces is kept in the Git history.
 - **The way of working the requests set.** Request 1 asked us to review and commit each package
   before the next request. Our available Git history does not establish that sequence:
   the completed PA#3 source was integrated in `6759c70` on 30 November 2026.
@@ -57,6 +59,9 @@ sent.
 | 12 | Phase 09.1, follow-up — the complete source as one ZIP (in Vietnamese, with a translation) | 30 Nov 2026, 17:55 |
 | 13 | Phase 09.2 — a second review of the final build: weigh it and complete the source logic (in Vietnamese, with GPT's review attached; a translation and a summary) | 30 Nov 2026, 18:15 |
 | 14 | Final documentation completion, Git verification and submission preparation | 30 Nov 2026, 19:52 |
+| 15 | Git and submission, follow-up — the terminal commands from the start (in Vietnamese, with a translation) | 30 Nov 2026, 20:10 |
+| 16 | A third review of the final build: weigh it, without changing code (in Vietnamese, with GPT's review in the same message; a translation) | 30 Nov 2026, 20:31 |
+| 17 | Phase 09.3 — fix the code findings of the third review (in Vietnamese, with a translation) | 30 Nov 2026, 20:35 |
 
 ## Where the rules of the PA#3 rubric (criterion 7) are stated
 
@@ -10041,3 +10046,82 @@ claude vừa trả về cho tôi file source code mới bạn coi đã hoàn thi
 English meaning: review the new source archive from Claude and check whether it is complete.
 
 For the final documentation integration, the student provided the terminal history and the class Q&A link and asked for terminal-based completion and commit instructions. The resulting documentation corrections are recorded in `AI-LOG.md`, entry 16.
+
+## 15. Git and submission, follow-up — the terminal commands from the start
+
+Sent 30 Nov 2026, 20:10 (UTC+7); typed in the message, in Vietnamese. The request as sent is the
+first block; an English translation made for this file follows it. The answer was a walkthrough in
+the conversation; it changed no file of the repository.
+
+````text
+Vậy giờ tôi phải commit lệnh vào terminal từ đầu như thế nào đây. Hướng dẫn từ đầu cho tới khi hoàn thiện bước cuối cùng đi
+````
+
+English translation, made for this file:
+
+````text
+So now how do I commit from the terminal, starting from the beginning? Guide me from the start until the last step is finished.
+````
+
+## 16. A third review of the final build: weigh it, without changing code
+
+Sent 30 Nov 2026, 20:31 (UTC+7); typed in the message, in Vietnamese: the request, followed in the
+same message by a review of the Phase 09.2 source made with GPT. The message as sent is the first
+block; an English translation of all of it, made for this file, follows it. The answer was an
+analysis in the conversation; no file was changed.
+
+````text
+GPT trả về nhận xét thế này cho cái zip code phase 9 final 2 của bạn này bạn phân tích thử coi nhận xét trên có phù hợp hay không rồi trả về phân tích đồng ý hay không đồng ý của bạn, chưa sửa code gì hết
+Cao · C3 từ chối một lịch 20 phút hợp lệ
+
+Tạo ba khung 09:00–09:20, 10:20–10:40, 11:00–11:20. Chính hàm xếp lịch của mock tạo được đủ 3 slot 20 phút, nhưng Publish Campaign trả 400 vì khung thứ hai không chứa slot 15 phút theo mốc 09:00. Bản mới đã xử lý lỗi cũ cho phép publish ba khung 10 phút, nhưng điều kiện sửa đang quá chặt.
+
+Để React và mock dùng cùng quy tắc kiểm tra các thời lượng được phép 15, 20, 30 phút. Ca ba khung 10 phút vẫn phải bị từ chối, còn ví dụ ba khung 20 phút ở đây phải publish được. Hai chỗ chính là client/src/utils/slots.js và mock/lib/campaign.mjs.
+
+Vừa · C5 tự kéo người dùng về màn hồ sơ sau khi đã chuyển trang
+
+Trong MOCK_MODE=slow, mình đăng nhập Student B, bấm Submit application, rồi bấm Notifications khi request đang chờ. Trình duyệt đã đến /applicant/notifications. Ngay khi API trả 201, ứng dụng tự chuyển sang /applicant/applications/A09.
+
+Trong client/src/pages/apply/ApplicationForm.jsx, chỉ gọi navigate() nếu người dùng vẫn đang ở đúng form đã gửi. Hồ sơ vẫn được tạo thành công và xuất hiện trong My applications. Kiểm tra cả nhánh tạo mới ở dòng 144 và nhánh hồ sơ trùng ở dòng 148.
+
+C8 còn một điểm cần bằng chứng từ Product Owner. Ô ngày đã bỏ readOnly, nhưng min và max đều bằng ngày phỏng vấn của chiến dịch. Người dùng chỉ chọn được một ngày. FRONTEND.md giải thích rằng PO-03 và PO-06 yêu cầu khóa ngày sau hồ sơ đầu tiên. Nếu đúng nguyên văn quyết định của PO, nhóm nên giữ hành vi này và gắn link bài đăng. Hiện cả hai link vẫn là [TEAM: link], trong khi rubric ghi Executive được chọn ngày ở C8.
+
+Ba vấn đề khác của lần trước đã được sửa: các màn hình hiển thị trạng thái rỗng, C3 kiểm tra ngày đóng theo serverTime trước khi gửi, và C11 mô tả đúng hồ sơ nào nhận thông báo.
+````
+
+English translation, made for this file:
+
+````text
+GPT sent back this review of your phase 9 final 2 code zip. Analyse whether the review above is right, and send back your analysis of whether you agree or disagree; do not change any code yet.
+High · C3 refuses a valid 20-minute schedule
+
+Create three windows 09:00–09:20, 10:20–10:40, 11:00–11:20. The mock's own scheduling function creates all 3 slots of 20 minutes, but Publish Campaign returns 400 because the second window does not hold a 15-minute slot on the grid from 09:00. The new version fixed the old bug that let three 10-minute windows be published, but the condition of the fix is too strict.
+
+Let React and the mock use the same rule, checking the allowed durations 15, 20 and 30 minutes. The case of three 10-minute windows must still be refused, while the example of three 20-minute windows here must be publishable. The two main places are client/src/utils/slots.js and mock/lib/campaign.mjs.
+
+Medium · C5 pulls the user back to the application screen after they have moved to another page
+
+In MOCK_MODE=slow, I signed in as Student B, pressed Submit application, then pressed Notifications while the request was pending. The browser reached /applicant/notifications. As soon as the API answered 201, the application moved on its own to /applicant/applications/A09.
+
+In client/src/pages/apply/ApplicationForm.jsx, call navigate() only if the user is still on the very form that was sent. The application is still created and appears in My applications. Check both the new-application branch at line 144 and the duplicate-application branch at line 148.
+
+C8 still has one point that needs evidence from the Product Owner. The date field no longer has readOnly, but min and max both equal the campaign's interview date. The user can choose only one date. FRONTEND.md explains that PO-03 and PO-06 require locking the date after the first application. If that is the PO's decision word for word, the team should keep this behaviour and attach the link to the post. At the moment both links are still [TEAM: link], while the rubric says the Executive chooses the date at C8.
+
+The three other problems of last time have been fixed: the screens show empty states, C3 checks the closing date against serverTime before sending, and C11 describes correctly which applications receive a notification.
+````
+
+## 17. Phase 09.3 — fix the code findings of the third review
+
+Sent 30 Nov 2026, 20:35 (UTC+7); typed in the message, in Vietnamese, after the analysis of
+request 16. The request as sent is the first block; an English translation made for this file
+follows it.
+
+````text
+Vậy bạn hãy điều chỉnh lại các file code cần sửa lại đi lát sẽ dùng terminal ghi đè lệnh file mới lên để cập nhật, vì cái zip hiện tại tôi đang commit git với add mấy file md vào ấy nên bạn sửa độc lập trước đi
+````
+
+English translation, made for this file:
+
+````text
+Then please adjust the code files that need fixing. Later I will overwrite them with the new files from the terminal to update, because I am committing the current zip to Git and adding those md files, so please fix them separately first.
+````

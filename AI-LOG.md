@@ -775,3 +775,82 @@ verification note was added in `f1d3c5c` and corrected during final documentatio
 - **Evidence:** `docs/verification/final-documentation/`, `docs/verification/team-final-check/README.md`, `6759c70`, `56a4f3c`, `0cd11af`, `f1d3c5c`.
 - **Commit reference:** this entry is committed together with the final documents (see `git log --
   AI-LOG.md`); it cannot name its own commit.
+
+### 17. Third GPT review, of the Phase 09.2 source
+
+- **Task:** An outside review of `ClubFlow_PA3_Phase09_2_Final_Source.zip`.
+- **Tool:** GPT
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** The original GPT prompt is not reproduced here. The forwarded review is preserved in request 16 of `brief.md`.
+- **AI output:** the review is pasted, word for word, in our request 16 (`brief.md`). In short:
+  - C3, rated high: the windows 09:00–09:20, 10:20–10:40 and 11:00–11:20 were refused by
+    *Publish Campaign* (`400` on the second window, which holds no 15-minute slot counted from
+    09:00), although the mock's own scheduling cuts three 20-minute slots from them;
+  - C5, rated medium: with `MOCK_MODE=slow`, Student B sent an application, opened Notifications
+    while it was being sent, and was taken to `/applicant/applications/A09` when the `201` came;
+  - C8: keep the single date if that is the product owners' decision, and link their posts
+    (PO-03, PO-06), whose links were still to be filled in;
+  - the three other findings of the second review were fixed.
+- **Kept:** the C3 and C5 findings; the single interview date of C8.
+- **Changed:** None. We forwarded the review as GPT wrote it.
+- **Rejected:** None.
+- **How checked:** we first asked Claude to weigh the review without changing any code (request
+  16). Claude reproduced C3 with the client's and the mock's own functions and a scratch mock,
+  confirmed C5 by reading `ApplicationForm.jsx`, and pointed out that the brief itself backs the
+  single date: its section 4 (*Scope*) has "one interview date per campaign". It rated C5 lower
+  than GPT did, since the applicant has to leave during the two seconds of a slow answer. Entry 18
+  reproduces both findings in the browser.
+- **Evidence:** `brief.md`, request 16;
+  `docs/verification/phase09-3-third-review/review-fixes/review-fixes-on-phase09-2-build.txt`.
+- **Commit reference:** No commit of its own: a review changes no file.
+
+### 18. Phase 09.3 — the two code findings of the third review
+
+- **Task:** Fix C3 and C5 in the code, apart from the documents we were committing, so that the
+  changed files could be copied over our repository afterwards.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `brief.md`, request 17 (30 Nov 2026, 20:35), typed in Vietnamese after the analysis
+  of request 16.
+- **AI output:**
+  - the publication rule of `docs/api/02-campaign.md`: a campaign is published when one slot
+    duration of 15, 20 or 30 minutes gives every window an interview slot of its own (before, 15
+    minutes had to), with a new message. The same rule in `mock/lib/campaign.mjs` and
+    `client/src/utils/slots.js`; `## Changes` lines in `02-campaign.md`, `06-schedule.md` and
+    `README.md`;
+  - the C8 note in `client/src/pages/schedule/ScheduleWorkspace.jsx` names the durations that give
+    every window a slot of its own, instead of always 15 minutes;
+  - `client/src/pages/apply/ApplicationForm.jsx`: once the answer comes, the form moves the
+    applicant only while it is still open, for a new application and for `409
+    DUPLICATE_APPLICATION`;
+  - tests: two new cases in `mock/test/api-test.mjs`; three fixed cases and 1000 random
+    campaigns on a 20- or 30-minute grid in `client/tests/slots.check.mjs`; six new checks in
+    `client/tests/browser/review-fixes.mjs`;
+  - a new build (`client/dist/assets/index-CFOZkQ4U.js`) and
+    `docs/verification/phase09-3-third-review/`.
+- **Kept:** Accepted the C3 and C5 fixes, synchronized contract, C8 note, regression tests and new build.
+- **Changed:**
+  - *Claude, own run*: in the first version of the new C8 check, Student A chose only
+    10:20–10:40. The mock refused the application with `400`, because an applicant chooses at
+    least three windows. Student A now chooses the three windows, and the interviewer is free
+    only from 10:20 to 10:40, so the interview can only be placed in the middle window.
+  - *Claude, own run*: the first random campaigns on a grid in `slots.check.mjs` gave only two
+    campaigns that 20 or 30 minutes alone could publish, because their choices came from the low
+    bits of the generator, which repeat. They now come from its high bits: 98 such campaigns.
+  - The documentation integration was corrected to preserve the completed team documents; no additional source changes during integration.
+- **Rejected:** None.
+- **How checked:** by Claude.
+  - `review-fixes.mjs`: 22 passed on the new build. On the Phase 09.2 build, 17 passed and 5
+    failed: the C3 publication from the form, the C8 note, the two C5 checks, and the first C3
+    check, whose message changed wording.
+  - `slots.check.mjs`: 13/13; on 3000 random campaigns the rule agrees with where the mock places
+    an applicant, and 98 of the 1507 campaigns that can be published need 20 or 30 minutes.
+  - The form's checks before publishing gave the same fields and messages as the mock on 600
+    random publications, 43 of them published only because of 20 or 30 minutes.
+  - Checker 124/124 and 31/31; with `--strict-values` the same five file answers as before.
+    Mock tests 95/0 (the 93 of before and the two new cases); full regression 31 runs, 513
+    checks passed, 0 failed; Nu 0 messages on the two new screens and 0 errors on the 26 screens of
+    the routes audit; the build identical on Node 18 and 22.
+- **Local verification:** The terminal log records 13/13 slot checks, 12/12 publication tests, and a matching Vite production rebuild on the team Mac (Node v24.18.1). The full 95-test mock suite and browser regression results above are Claude's saved evidence.
+- **Evidence:** `docs/verification/phase09-3-third-review/`.
+- **Commit reference:** `1bfe4b1`
