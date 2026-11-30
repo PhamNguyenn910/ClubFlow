@@ -14,7 +14,7 @@ the rubric's own wording:
 - what we did not manage.
 
 The phase verification evidence in `docs/verification/` was written and run by Claude in its
-Linux environment; we also used ChatGPT for package reviews. On 30 November 2026, a MacBook Air
+Linux environment; we also used ChatGPT for package reviews. For Phase 09.2, on 30 November 2026, a MacBook Air
 M3 running macOS (Node v24.18.1, npm 11.16.0) passed the slot checks (10/10), setup checks
 (11/11), official checker (124/124, 31/31 endpoints) and a production rebuild matching `dist`.
 Vite preview started; a full manual browser walk was not recorded. We interrupted the local
@@ -84,10 +84,11 @@ The total of 95 is our optimistic self-assessment. The claims for criteria 5 and
 **5. The contract and the mock — 14.**
 
 - The API contract, built-in Node mock and examples are present, and the official checker passes on the final source. The technical evidence is strong, but the contract-first commit requirement is not established.
-- The contract was changed after the front-end code twice, each time with a dated line in
+- The contract was changed after the front-end code three times, each time with a dated line in
   `## Changes`:
   - Phase 09.1 added a publication rule and `serverTime`;
-  - the final documentation reworded two explanatory sentences.
+  - the final documentation reworded two explanatory sentences;
+  - Phase 09.3 corrected the publication rule for 15, 20 and 30-minute slots.
 - Our available `git log` has `6759c70` as the first PA#3 contract, mock and frontend commit.
   The retained phase archives provide additional evidence of contract-first development.
   See `docs/verification/phase-archive-evidence/README.md`, commit `019c1e4`.
@@ -135,3 +136,10 @@ The total of 95 is our optimistic self-assessment. The claims for criteria 5 and
 - Nobody has watched a browser's PDF viewer draw a CV. We did not test Safari, Firefox or a real
   phone. The grading container was only approximated (one CPU, no 512 MB limit).
 - We have not confirmed the wording of the two PA#2 Console lines against the PA#2 rubric.
+
+## 4. Phase 09.3 final update
+
+- Phase 09.3 integration commit: `1bfe4b1`.
+- Updated evidence: `docs/verification/phase09-3-third-review/`.
+- The previous Git chronology limitations remain unchanged.
+- The team retains its optimistic self-assessment of 95/100.
