@@ -1,0 +1,10 @@
+SELF_ASSESSMENT_REPORT.md: 9 criterion rows; maximum 100; claimed 95; total row: **100** / **95**
+  1 The whole main flow, in React: 24 of 25
+  2 Routing, sign-in and shared state: 10 of 10
+  3 Data from the API: 10 of 10
+  4 Forms: 10 of 10
+  5 The contract and the mock: 15 of 15
+  6 Responsive, semantic, valid: 5 of 5
+  7 The brief and the rules file: 10 of 10
+  8 AI-LOG.md: 6 of 10
+  9 Commit history: 5 of 5

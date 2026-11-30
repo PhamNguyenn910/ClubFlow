@@ -5,23 +5,36 @@ is not a summary. Every request is pasted below unchanged, inside a text block; 
 and the short lines above each block were added here, to say which request it is and when it was
 sent.
 
-- **Assistant:** Claude (Anthropic), used in the claude.ai app with file and code tools, in one
-  conversation for the whole of PA#3. The model version of each phase is not recorded here.
-- **How the requests were sent.** Phase 01 was typed into the first message, which also carried the
-  lecturer's materials: `PA3-rubric-react-front-end.pdf`, `ClubFlow-final-project-brief(1).pdf`,
-  `contract-check-README.md`, `contract-check(1).mjs` and the PA#2 submission ZIP. Requests 2 to 10
-  were sent as texts attached to a message, with no other text in that message. Request 11 was
-  typed into its message, in Vietnamese. The times are the times of those messages (UTC+7).
-- **Where the texts come from.** Requests 1 and 11 are copied from the conversation's record of
-  those messages; requests 2 to 10 are the attached texts themselves. Nothing was reworded,
-  shortened or added; request 11 is followed by an English translation, marked as such. Earlier
-  requests refer to files by the names they had then (for example `PHASE01_REPORT.md`, a report the
-  assistant returned with a phase); those reports are not part of this repository.
-- **This file was put together at the documentation stage (Phase 09)** from those texts, and
-  request 11 was added after it. The PA#2 brief that this file replaces is kept in the Git history.
-- The requests set the way of working: the team reviews each package and commits it before the next
-  request (request 1, section 3). The commits themselves are in the team's Git history, not in this
-  file.
+- **Assistant:** Claude, used in the claude.ai app with file and code tools, in one conversation
+  for the whole of PA#3. Every request below was submitted directly to Claude by the student.
+- **How the requests were sent.**
+  - Request 1 (Phase 01) was typed into the first message. That message also carried the
+    lecturer's materials: `PA3-rubric-react-front-end.pdf`, `ClubFlow-final-project-brief(1).pdf`,
+    `contract-check-README.md`, `contract-check(1).mjs` and the PA#2 submission ZIP.
+  - Requests 2 to 10 and request 14 were sent as texts attached to a message, with no other text
+    in that message.
+  - Requests 11 and 12 were typed into their messages, in Vietnamese.
+  - Request 13 was typed in Vietnamese, with one attached text.
+  - The times are the times of those messages (UTC+7).
+- **Where the texts come from.**
+  - Requests 1, 11 and 12, and the typed part of request 13, are copied from the conversation's
+    record of those messages.
+  - Requests 2 to 10, the attachment of request 13 and request 14 are the attached texts
+    themselves.
+  - Nothing was reworded, shortened or added.
+  - The Vietnamese requests are followed by an English translation, and the review attached to
+    request 13 by an English summary; both are marked as made for this file.
+  - Earlier requests refer to files by the names they had then (for example `PHASE01_REPORT.md`, a
+    report the assistant returned with a phase). Those reports are not part of this repository.
+- **Reviews made with another assistant.** Requests 11 and 13 forward reviews made with GPT, not
+  with Claude; `AI-LOG.md` gives them their own entries (11 and 14). The prompts we gave GPT are
+  not in this file: `[TEAM: paste each prompt given to GPT under its request below, marked as
+  such, or write here that it was not kept]`.
+- **When this file was put together.** It was first assembled at the documentation stage (request
+  10) from those texts. Requests 11 to 14 were added later, the last at the final documentation
+  request. The PA#2 brief that this file replaces is kept in the Git history.
+- **The way of working the requests set.** We review each package and commit it before the next
+  request (request 1, section 3). The commits themselves are in our Git history, not in this file.
 
 ## Requests, in order
 
@@ -38,6 +51,9 @@ sent.
 | 9 | Phase 08 — Final integration testing, rubric compliance audit, targeted corrections and final build | 30 Nov 2026, 13:28 |
 | 10 | Phase 09 — Final documentation, AI usage log, self-assessment and submission readiness | 30 Nov 2026, 15:24 |
 | 11 | Phase 09.1 — A review of the final build: five findings to check and fix (in Vietnamese, with a translation) | 30 Nov 2026, 16:54 |
+| 12 | Phase 09.1, follow-up — the complete source as one ZIP (in Vietnamese, with a translation) | 30 Nov 2026, 17:55 |
+| 13 | Phase 09.2 — a second review of the final build: weigh it and complete the source logic (in Vietnamese, with GPT's review attached; a translation and a summary) | 30 Nov 2026, 18:15 |
+| 14 | Final documentation completion, Git verification and submission preparation | 30 Nov 2026, 19:52 |
 
 ## Where the rules of the PA#3 rubric (criterion 7) are stated
 
@@ -8923,4 +8939,1089 @@ The form already places the API's error next to the field, but criterion 4 also 
 C11 promises a notification for every application. NotificationsPage.jsx lines 21 and 33 say "each application". According to docs/api/09-notifications.md and publishResults(), an application rejected at CV screening receives no final-result notification.
 
 Someone demonstrating with an application rejected at CV screening will see guidance that does not match the behaviour. It is enough to change the text to "You receive one notification for each application with a published final decision."
+````
+
+## 12. Phase 09.1, follow-up — the complete source as one ZIP
+
+Sent 30 Nov 2026, 17:55 (UTC+7); typed in the message, in Vietnamese. The request as sent is the
+first block; an English translation made for this file follows it.
+
+````text
+Bạn trả về file zip của source code hoàn chỉnh giúp tôi đi. Hình như phản hồi trên chưa có mà đúng không
+````
+
+English translation, made for this file:
+
+````text
+Please send me the zip file of the complete source code. It looks as if the reply above did not include it, right?
+````
+
+## 13. Phase 09.2 — a second review of the final build
+
+Sent 30 Nov 2026, 18:15 (UTC+7); typed in the message, in Vietnamese, with one attached text: a
+review of the Phase 09.1 source made with GPT. The typed request is the first block and the
+attached text the second, both as sent; an English translation of the typed request and an
+English summary of the review, both made for this file, follow them.
+
+````text
+Tôi vừa nhờ GPT kiểm tra một lần nữa file final zip code phase 9 bạn trả về. Hãy cân nhắc, phân tích cho thật kĩ nhận định của gpt và chỉnh sửa, hoàn thiện logic source code lại giúp tôi những điểm chưa hoàn thiện, riêng phần commit git và các file md chưa bàn tới. Coi kĩ và trả về file zip code hoàn chỉnh giúp tôi:
+````
+
+The text attached to the same message:
+
+````text
+Tôi đã giải nén và kiểm tra trực tiếp bản mới ClubFlow_PA3_Phase09_1_Final_Source.zip, đồng thời so sánh với source Phase 08, API Contract và yêu cầu C1–C11 trong rubric gốc của giảng viên.
+
+Nhận định ban đầu: bản Phase 09.1 đã có những thay đổi thực sự trong source code để xử lý cả năm phát hiện của bạn bạn. Tuy nhiên, riêng vấn đề chọn ngày phỏng vấn tại C8 vẫn còn điểm cần xem xét về cách đáp ứng rubric.
+
+Ngoài ra, tôi phát hiện một vấn đề quan trọng về cấu trúc ZIP: bản Phase 09.1 không chứa thư mục .git/. Điều này không ảnh hưởng đến việc chạy ứng dụng, nhưng bạn không được nộp nguyên ZIP này vì giảng viên yêu cầu lịch sử Git.
+
+1. Tổng quan kết quả kiểm tra năm phát hiện
+
+STT	Vấn đề được phát hiện	Đánh giá source Phase 09.1
+1	Publish campaign có availability không thể xếp lịch	Đã sửa logic ở cả frontend và mock
+2	Không được chọn ngày tại C8	Đã bỏ readOnly, nhưng vẫn giới hạn đúng một ngày
+3	Empty state bị diễn giải thành lỗi tải dữ liệu	Đã sửa các trường hợp được nêu
+4	Thiếu validation ngày đóng đơn theo thời gian server	Đã sửa ở cả campaign đã publish và clean-start
+5	Nội dung Notifications không đúng nghiệp vụ	Đã sửa hoàn toàn
+
+Bản mới không chỉ chỉnh sửa giao diện hoặc thông báo. Claude đã cập nhật đồng bộ API Contract, Mock Server, React source, regression tests và production build. Tôi đang phân biệt những phần được xác nhận bằng đọc code với những phần được kiểm chứng bằng cách thực thi lại.
+
+2. Kiểm tra lại từng lỗi mà bạn của bạn phát hiện
+
+2.1. Lỗi 1 — Campaign có thể publish nhưng không thể xếp lịch
+
+Kết quả: Đã sửa đúng lỗi nghiệp vụ.
+
+Đây là lỗi nghiêm trọng nhất trong năm lỗi vì có thể khiến toàn bộ C8–C11 không thể tiếp tục sau khi Applicant nộp hồ sơ.
+
+Claude đã bổ sung quy tắc mới: mỗi availability window phải chứa ít nhất một interview slot hợp lệ có thời lượng 15 phút, tính theo cùng lưới thời gian mà thuật toán First-Fit sử dụng.
+
+Các file liên quan đã được cập nhật:
+
+File	Nội dung sửa
+mock/lib/campaign.mjs	Từ chối publish các window không hợp lệ
+client/src/utils/slots.js	Tính slot theo quy tắc của server
+client/src/utils/campaignForm.js	Validation trước khi gửi request
+client/src/pages/setup/SetupEditor.jsx	Cảnh báo khi duration không phù hợp
+client/src/pages/schedule/ScheduleWorkspace.jsx	Cho phép thay đổi duration khi không có slot
+docs/api/02-campaign.md	Bổ sung quy tắc nghiệp vụ và Changes
+
+Tôi đã trực tiếp chạy lại bộ kiểm thử mới trên Mock Server của Phase 09.1.
+
+Tình huống	Kết quả thực tế
+Ba window dài 10 phút như bạn mô tả	HTTP 400, không publish
+Window dài 15 phút nhưng lệch lưới thời gian	HTTP 400
+Save as Draft với window chưa hợp lệ	HTTP 200
+Ba window 15 phút hợp lệ	Publish thành công
+Generate với duration 20 phút khi không có slot tương ứng	HTTP 400
+Generate với duration 30 phút khi không có slot tương ứng	HTTP 400
+Đổi sang duration 15 phút	HTTP 200, tạo được slot
+
+Ví dụ:
+
+Trước khi sửa — Campaign không thể xếp lịch
+
+Phase 08 vẫn cho Publish, sau đó các window bị khóa khi có application.
+
+Sau khi sửa — Campaign có thể sử dụng duration 15 phút
+
+Phase 09.1 kiểm tra trước khi Publish và vẫn cho chọn lại duration tại C8.
+
+Cách sửa này tốt hơn việc chỉ kiểm tra độ dài của từng window, vì Claude còn tính đến lưới thời gian được sử dụng bởi thuật toán xếp lịch.
+
+Tuy nhiên, quy tắc bắt buộc mọi window phải chứa một slot 15 phút nghiêm ngặt hơn yêu cầu ban đầu là chỉ cần campaign có ít nhất một slot hợp lệ. Đây là quyết định bổ sung của nhóm nhằm tránh Applicant lựa chọn những window không thể dùng được. Claude đã ghi rõ quyết định này trong Contract, không tự nhận đó là yêu cầu nguyên văn của Product Owner.
+
+Cần lưu ý rằng quy tắc mới bảo đảm có slot về mặt thời gian, chứ không bảo đảm tất cả Applicant luôn xếp được lịch nếu thiếu Interviewer hoặc Room. Unassigned vẫn là một trạng thái hợp lệ theo đề bài.
+
+2.2. Lỗi 2 — C8 không cho Executive chọn ngày
+
+Kết quả: Đã sửa về mặt giao diện, nhưng chưa loại bỏ hoàn toàn rủi ro khi đối chiếu rubric.
+
+Tôi đã đọc trực tiếp hai tài liệu gốc:
+
+* Rubric C8: “Scheduling: choose the date, time window and duration”.
+* Project Brief Step 4: yêu cầu Executive chọn date, time window và interview duration.
+
+Nhưng Project Brief ở mục Scope cũng quy định mỗi campaign chỉ có một interview date. Theo giải đáp Product Owner trước đây, ngày phỏng vấn và các availability windows bị khóa từ application hợp lệ đầu tiên.
+
+Claude đã xử lý như sau:
+
+<Field
+  label="Interview date"
+  name="date"
+  type="date"
+  value={form.date}
+  min={interviewDate || undefined}
+  max={interviewDate || undefined}
+  onChange={(event) => onChange('date', event.target.value)}
+  error={errors.date}
+/>
+
+So sánh hai phiên bản:
+
+Tiêu chí	Phase 08	Phase 09.1
+Ô chọn ngày	Read-only	Date input có thể chỉnh sửa
+onChange	Không cho thay đổi ngày	Có
+Ngày hợp lệ	Ngày của campaign	Ngày của campaign
+Chọn ngày khác	Không chỉnh được	Bị validation từ chối
+Giải thích cho Executive	Hạn chế	Có giải thích nghiệp vụ
+
+Điểm quan trọng là min và max vẫn bằng cùng một ngày. Nghĩa là ở Phase 09.1, Executive có thể tương tác với ô ngày nhưng chỉ có đúng một ngày hợp lệ để lựa chọn.
+
+Nếu xét theo nghiệp vụ đã thống nhất với Product Owner, cách triển khai này hợp lý. Nếu giảng viên hiểu C8 là phải cho chọn một ngày khác với ngày cấu hình ban đầu, bản sửa vẫn chưa đáp ứng cách hiểu đó.
+
+Tôi không khuyến nghị mở khóa ngày phỏng vấn một cách tùy tiện vì sẽ mâu thuẫn với availability mà Applicant đã đăng ký.
+
+Nên giữ cách triển khai hiện tại và giải thích rõ quy tắc ngày phỏng vấn duy nhất trong FRONTEND.md, trừ khi giảng viên có xác nhận yêu cầu khác.
+
+2.3. Lỗi 3 — Empty state bị diễn giải thành lỗi tải
+
+Kết quả: Đã sửa các trường hợp bạn nêu, bao gồm trường hợp C8 không có slot trong normal mode.
+
+Tôi đã đối chiếu nội dung cũ và mới trong source code:
+
+Màn hình	Nội dung Phase 08	Nội dung Phase 09.1
+C3 – Manage Campaign	The campaign came back incomplete	No positions or availability windows to edit
+C4 – Interview Setup	The interview setup came back incomplete	No rooms or interviewers to set up
+C5 – Apply	The positions of the campaign could not be loaded	No positions to apply for
+C8 – Scheduling	Parts of the schedule were not returned	Nothing to schedule in this answer
+C11 – Final Results	The results came without their items	No results to decide in this answer
+
+Claude còn sửa thêm Final Results, mặc dù màn hình này không nằm trong danh sách lỗi ban đầu. Tôi đồng ý với thay đổi đó.
+
+Quan trọng hơn, trong ScheduleWorkspace.jsx, Claude đã loại bỏ điều kiện xem slots: [] là dữ liệu bị thiếu.
+
+Bây giờ hệ thống phân biệt được:
+
+Trường hợp	Cách xử lý
+Mock trả HTTP 500	Error state và Retry
+Mock empty trả danh sách rỗng	Empty state
+Campaign có window hợp lệ nhưng duration không phù hợp	Thông báo không có slot phù hợp, cho đổi duration
+Không có application được Shortlist	Thông báo chưa có hồ sơ để xếp lịch
+Thiếu dữ liệu cần thiết để xác nhận	Khóa Confirmation để tránh thao tác sai
+
+Đây là cách xử lý phù hợp hơn với Criterion 3 của rubric.
+
+2.4. Lỗi 4 — C3 thiếu validation ngày đóng đơn
+
+Kết quả: Đã sửa đúng ở cả frontend, mock và API Contract.
+
+Trước đây, GET /api/campaign/draft không trả về serverTime. Vì vậy, form tạo campaign mới không có đủ dữ liệu để xác định ngày hiện tại theo đồng hồ nghiệp vụ của server.
+
+Claude đã bổ sung trường này vào working copy.
+
+{
+  "serverTime": "2026-11-12T09:00:00+07:00"
+}
+
+Frontend sử dụng vietnamDateOf() để chuyển thời gian server thành ngày theo múi giờ Việt Nam, sau đó thực hiện validation:
+
+if (today && !closesOnLocked && form.closesOn < today) {
+  add(
+    'closesOn',
+    `The closing date cannot be before today (${today}).`
+  );
+}
+
+Tôi đánh giá cách sửa này đúng vì không sử dụng ngày giờ trên máy người dùng để thay thế đồng hồ nghiệp vụ của Mock Server.
+
+Ngày đóng đơn	Ngày server	Kết quả theo validation mới
+11/11/2026	12/11/2026	Không hợp lệ
+12/11/2026	12/11/2026	Hợp lệ nếu thỏa mãn các điều kiện khác
+20/11/2026	12/11/2026	Hợp lệ nếu thỏa mãn các điều kiện khác
+
+Claude cũng xử lý ngoại lệ khi deadline đã bị khóa do campaign đóng đơn, tránh việc Executive không thể publish những thay đổi hợp lệ khác chỉ vì ngày đóng đơn đã nằm trong quá khứ.
+
+Các API examples liên quan đến serverTime đã được cập nhật và có ghi nhận trong ## Changes.
+
+2.5. Lỗi 5 — Notifications hứa gửi thông báo cho mọi hồ sơ
+
+Kết quả: Đã sửa hoàn toàn.
+
+Trong NotificationsPage.jsx, cả phần mô tả đầu trang và phần Empty State đều đã được sửa.
+
+Nội dung mới:
+
+You receive one notification for each application with a published final decision; an application rejected at CV screening gets none.
+
+Điều này nhất quán với nghiệp vụ đã thống nhất:
+
+Application	Nhận thông báo kết quả cuối?
+Shortlisted, Final Decision = Pass	Có
+Shortlisted, Final Decision = Fail	Có
+Chưa công bố Final Decision	Chưa
+Rejected at CV screening	Không
+
+Không cần sửa thêm phần này.
+
+3. Tôi phát hiện thêm một lỗi nhỏ trong bản Phase 09.1
+
+Sau khi kiểm tra cả những đoạn code mới được bổ sung, tôi phát hiện một trường hợp biên mà bộ kiểm thử hiện tại chưa bao quát.
+
+C4 có thể cảnh báo sai khi các availability windows tiếp giáp nhau
+
+Mức độ: Thấp — ảnh hưởng nội dung cảnh báo, không làm sai thuật toán xếp lịch.
+
+Các file liên quan:
+
+client/src/utils/slots.js
+client/src/pages/setup/SetupEditor.jsx
+
+Giả sử campaign có ba availability windows:
+
+Window	Bắt đầu	Kết thúc
+W1	09:00	09:15
+W2	09:15	09:30
+W3	10:00	10:15
+
+Executive chọn duration 30 phút.
+
+Theo Contract, hai availability windows tiếp giáp của Applicant có thể được gộp thành một khoảng liên tục.
+
+Applicant chọn cả W1 và W2 thì có thể tham gia một interview kéo dài 30 phút.
+
+Tôi đã trực tiếp chạy các hàm JavaScript trong bản Phase 09.1 với bộ dữ liệu trên.
+
+Hàm kiểm tra	Kết quả
+windowsWithoutSlot()	Không có lỗi publication
+daySlots(windows, 30)	Có slot 09:00–09:30
+applicantFree()	true
+validateGeneration()	Không có lỗi
+windowsLeftWithoutSlot()	Liệt kê cả ba window
+
+Vấn đề nằm ở việc C4 kiểm tra từng window riêng lẻ và hiển thị cảnh báo rằng Applicant chỉ chọn những window đó sẽ không thể được xếp lịch.
+
+Trong ví dụ này, Applicant chọn cả W1 và W2 vẫn có thể được xếp lịch 30 phút.
+
+Thuật toán First-Fit và validation assignment không bị sai. Chỉ có nội dung cảnh báo tại C4 chưa chính xác trong trường hợp này.
+
+Nếu muốn hoàn thiện hơn, chỉ cần yêu cầu Claude điều chỉnh nội dung cảnh báo, nói rõ rằng mỗi window riêng lẻ không chứa đủ một slot, nhưng các window tiếp giáp được Applicant lựa chọn có thể kết hợp với nhau.
+
+Không cần sửa lại Contract hoặc thuật toán Mock Server vì lỗi này.
+
+4. Kết quả kiểm thử độc lập của tôi
+
+Tôi đã trực tiếp chạy lại các bộ kiểm thử sau từ ZIP Phase 09.1 vừa giải nén, trên Node.js 22.16.0.
+
+Official contract-check
+
+124/124
+
+31/31 endpoints, exit code 0
+
+Mock behaviour tests
+
+93/93
+
+0 failed
+
+API Client
+
+18/18
+
+0 failed
+
+Setup Risks
+
+11/11
+
+0 failed
+
+Tôi cũng chạy riêng năm test mới về publication và serverTime. Kết quả 5/5, không có lỗi. Năm test này đã nằm trong tổng số 93 mock behaviour tests.
+
+4.1. Đối chiếu kết quả kiểm thử của Claude
+
+Trong ZIP có thư mục mới:
+
+docs/verification/phase09-1-review-fixes/
+
+Tôi đã đọc các log kiểm thử được lưu tại đây.
+
+Kiểm thử	Phase 08	Phase 09.1
+Mock behaviour tests	88/88	93/93
+Official contract-check	124/124	124/124
+Endpoint coverage	31/31	31/31
+Review fixes tests	Chưa có	13/13
+Browser regression	491 checks	504 checks
+C1–C11 walkthrough	55/55	55/55
+Clean-start walkthrough	10/10	10/10
+Route audit	29/29	29/29
+
+Claude có cập nhật kỳ vọng của một số test cũ, bởi những trường hợp trước đây được gửi đến API rồi nhận HTTP 400 nay đã bị từ chối ngay tại Frontend. Tôi đã đối chiếu lý do thay đổi này và thấy hợp lý. Các lần chạy chưa đạt ban đầu và những lần chạy lại sau đó vẫn được ghi nhận trong log.
+
+Giới hạn kiểm chứng của tôi: tôi đã thử chạy browser test độc lập nhưng Chromium trong môi trường hiện tại chặn truy cập địa chỉ localhost. Việc cài dependencies bằng cache offline cũng thiếu một package. Vì vậy, tôi chưa tự tái lập được toàn bộ 504 browser checks hoặc production build trong lần kiểm tra này. Các kết quả trình duyệt và build trong bảng trên là bằng chứng do Claude thực hiện.
+
+5. Kiểm tra tính nhất quán của API Contract
+
+Đây là vấn đề cần chú ý vì Phase 09.1 đã sửa Contract và Mock sau khi Frontend được triển khai.
+
+File	Thay đổi
+docs/api/README.md	Bổ sung quyết định về slot 15 phút và serverTime
+docs/api/02-campaign.md	Quy tắc publication và trường serverTime
+docs/api/06-schedule.md	Làm rõ ngày phỏng vấn và trường hợp slots rỗng
+mock/lib/campaign.mjs	Hiện thực hai quy tắc mới
+mock/test/api-test.mjs	Bổ sung năm test
+tools/contract-check.mjs	Không thay đổi
+
+Tôi xác nhận:
+
+* Những thay đổi nghiệp vụ đều có ghi nhận trong ## Changes.
+* Các API examples đã được cập nhật tương ứng.
+* Không phát sinh endpoint ngoài Contract.
+* Official checker vẫn giống từng byte file gốc của giảng viên.
+* Không bổ sung dependency mới.
+
+Như vậy, việc sửa Contract lần này có lý do chính đáng là khắc phục thiếu sót trong đặc tả ban đầu, không phải sửa Contract để che giấu lỗi của Frontend.
+
+6. Kiểm tra cấu trúc ZIP và production build
+
+Hạng mục	Kết quả
+ZIP giải nén bình thường	Đạt
+Tổng số entry	672
+React source code C1–C11	Đầy đủ
+Mock Server và dữ liệu	Đầy đủ
+API Contract	Đầy đủ
+Production build mới	Có
+Asset JavaScript Phase 08 cũ	Đã loại bỏ
+Dependency versions	Không thay đổi
+Tài liệu Phase 09	Có
+Verification evidence mới	Có
+node_modules/	Không chứa
+.git/	Không chứa
+
+Checksum thực tế của ZIP:
+
+00592c639ecf52c861cbfa2590eb8710f0d0ce83395a6edd589e8f79f68bc7e0
+
+Production JavaScript mới:
+
+client/dist/assets/index-Lj2YfNoL.js
+
+Checksum của file build khớp với bằng chứng được Claude lưu trong ZIP.
+
+6.1. Các tài liệu vẫn chưa hoàn thiện để nộp
+
+Mặc dù tên ZIP là Final Source, tôi kiểm tra thấy các mục sau vẫn còn placeholder:
+
+Tài liệu	Vấn đề còn lại
+FRONTEND.md	14 nguồn Product Owner chưa được điền link
+AI-LOG.md	Review tools và commit references chưa điền
+SELF_ASSESSMENT_REPORT.md	Vẫn ở trạng thái PROVISIONAL
+.git/	Cần sử dụng repository thực tế của nhóm
+
+Những vấn đề này không ảnh hưởng khả năng chạy ứng dụng nhưng ảnh hưởng trực tiếp đến điểm bài nộp.
+
+7. Kết luận cuối cùng
+
+Vấn đề	Mức độ	Trạng thái
+Campaign có windows không thể xếp lịch	Cao	Đã sửa
+Chọn ngày tại C8	Cao theo phát hiện ban đầu	Đã sửa giao diện, còn rủi ro cách hiểu rubric
+Empty state không chính xác	Trung bình	Đã sửa
+Validation ngày đóng đơn	Trung bình	Đã sửa
+Notifications sai nội dung	Thấp	Đã sửa
+Cảnh báo C4 với các window tiếp giáp	Thấp	Còn lỗi nhỏ mới phát hiện
+Git history	Quan trọng khi nộp	Chưa có trong ZIP
+Tài liệu và Self-assessment	Quan trọng khi nộp	Cần hoàn thiện
+
+Tôi đề xuất sử dụng Phase 09.1 thay cho Phase 08 làm bản source code chính thức của nhóm. Bản mới khắc phục được lỗi nghiệp vụ nghiêm trọng mà bạn của bạn phát hiện, đồng thời không làm thất bại bất kỳ bộ kiểm thử API nào tôi đã chạy lại.
+
+Nếu gửi thêm prompt cho Claude, chỉ nên yêu cầu sửa nội dung cảnh báo C4 đối với các window tiếp giáp và bổ sung regression test tương ứng. Không cần mở thêm một phase audit toàn bộ ứng dụng hoặc thay đổi kiến trúc.
+
+Riêng vấn đề chọn ngày tại C8, tôi nghiêng về giữ nguyên quy tắc một ngày phỏng vấn duy nhất đã thống nhất với Product Owner, thay vì mở khóa ngày rồi gây mâu thuẫn với availability của Applicant.
+
+Source code hiện tại đủ cơ sở để chốt về mặt kỹ thuật sau bản sửa nhỏ trên. Tuy nhiên, chưa nên nộp nguyên ZIP Phase 09.1 vì thiếu .git và các tài liệu vẫn còn những mục cần nhóm xác nhận.
+````
+
+English translation of the typed request, made for this file:
+
+````text
+I have just asked GPT to check once more the final zip of the Phase 9 code that you returned. Please weigh GPT's assessment and analyse it very carefully, then fix and complete the logic of the source code for me at the points that are not yet complete; the Git commit part and the md files have not been discussed yet. Look carefully and return the complete code zip file to me:
+````
+
+English summary of the attached review, made for this file:
+
+````text
+Summary of the attached review, made for this file. It is not a translation; the review itself is the block above.
+
+GPT unzipped ClubFlow_PA3_Phase09_1_Final_Source.zip and compared it with the Phase 08 source, the API contract and steps C1–C11 of the rubric.
+
+1. It confirmed that the five findings of request 11 were corrected in the source, the mock and the contract. It quoted the main code: the date field of C8, the closing-date check with vietnamDateOf(), the empty messages of C3, C4, C5, C8 and C11, and the notification text. It called the 15-minute rule stricter than the original need but accepted it as a documented team decision.
+2. On C8 it noted that the date field accepts only the campaign's interview date. It recommended keeping the single interview date agreed with the product owners, and explaining it in FRONTEND.md, unless the lecturer asks for something else.
+3. It reported one new problem, of low severity. With windows 09:00–09:15, 09:15–09:30 and 10:00–10:15 and a duration of 30 minutes, the note of Interview setup listed all three windows as holding no slot. Yet an applicant who chose both 09:00–09:15 and 09:15–09:30 can be scheduled at 09:00–09:30. It ran windowsWithoutSlot(), daySlots(), applicantFree(), validateGeneration() and windowsLeftWithoutSlot() to show this. It suggested correcting the note's wording and adding a regression test, with no change to the contract or the mock.
+4. It ran contract-check again (124/124, 31/31, exit 0), with the mock tests (93/93), the API module (18/18) and setup risks (11/11), on Node.js 22.16.0. It could not run the browser checks or the build: its Chromium blocked localhost, and its offline package cache lacked a package.
+5. It noted that the ZIP has no .git folder and must not be submitted as it is. It also noted that FRONTEND.md, AI-LOG.md and SELF_ASSESSMENT_REPORT.md still had placeholders.
+````
+
+## 14. Final documentation completion, Git verification and submission preparation
+
+Sent 30 Nov 2026, 19:52 (UTC+7); attached text.
+
+````text
+# ClubFlow PA#3 — Final Documentation Completion, Git Verification and Submission Preparation
+
+## 1. Final approved baseline
+
+The final approved technical implementation is:
+
+`ClubFlow_PA3_Phase09_2_Final_Source.zip`
+
+The application is now considered technically complete within the verified project scope. Do not start another implementation phase.
+
+The latest independent review confirmed:
+
+- All C1–C11 main-flow features are implemented.
+- Official contract-check: 124/124 examples, 31/31 endpoints, exit code 0.
+- Mock behaviour tests: 93/93.
+- Shared API-client tests: 18/18.
+- Setup-risk tests: 11/11.
+- Slot-coverage tests: 10/10.
+- Production-build checksums match the recorded evidence.
+- Final browser regression in your environment: 507 checks, zero failures.
+- Complete UI-only C1–C11 walkthrough: 55/55.
+- Clean-start walkthrough: 10/10.
+- Route audit: 29/29.
+
+The six issues identified during the subsequent review of Phase 08 and Phase 09.1 have been addressed:
+
+1. Campaign publication could accept availability windows that did not support valid interview slots.
+2. The interview date was read-only on the scheduling screen. It is now an interactive date input restricted to the campaign's single valid interview date.
+3. Some legitimate empty API responses were presented as loading failures.
+4. Campaign publication lacked client-side validation of the closing date against server time.
+5. Notification instructions incorrectly implied that every application receives a final-result notification.
+6. Interview Setup warnings did not correctly distinguish individually insufficient availability windows from adjacent windows that can jointly contain an interview slot.
+
+Phase 09.2 is the final technical baseline.
+
+Your task is now to complete all required Markdown documentation and provide a complete, practical Git and submission workflow.
+
+## 2. Team information
+
+This is a three-member student team:
+
+| Student ID | Full name |
+|---|---|
+| 24127295 | Phạm Hoàng Khôi Nguyên |
+| 24127431 | Vũ Huỳnh Đăng Khôi |
+| 24127455 | Lại Phan Nhật Nam |
+
+Use these exact names and student IDs consistently throughout the documents.
+
+The team intends to distribute its work fairly across the three members so from phase 1-3 will be assigned for 24127295, phase 4-6 for 24127431, phase 7-9 for 24127455, last review and double check source code is for 24127295 and 24127431, and check for md files in general is 24127455. This contribution is based on real assignment for each member during group work
+
+
+
+## 3. Freeze the final technical implementation
+
+Do not modify:
+
+- `client/src/`
+- `client/dist/`
+- `client/package.json`
+- `client/package-lock.json`
+- `client/vite.config.js`
+- `mock/`
+- `tools/`
+- Existing test scripts.
+- Existing genuine verification evidence.
+
+Do not change any business rule, API endpoint, request or response format.
+
+Do not change dependency versions.
+
+Do not rebuild or redesign the application unnecessarily.
+
+Preserve the latest Phase 09.2 API Contract, including all actual Changes entries introduced during Phase 09, Phase 09.1 and Phase 09.2.
+
+This request concerns documentation and submission preparation only.
+
+## 4. Read the original assignment requirements again
+
+Review the original:
+
+- PA#3 rubric.
+- ClubFlow final project brief.
+- Official contract-check instructions.
+- Product Owner clarifications.
+- Existing Phase 09 documentation.
+- Phase 09.1 and Phase 09.2 corrections.
+- Actual requests and responses throughout this Claude conversation.
+- Existing PA#2 documentation and lecturer feedback, wherever available.
+
+The lecturer's actual rubric remains authoritative.
+
+Do not use a previous AI-generated summary as a substitute for the original requirements.
+
+## 5. Writing style for all documentation
+
+Write all submission documentation in English, as required by the lecturer.
+
+The documents must sound like they were prepared by university students reflecting on their actual software development experience.
+
+Use natural, clear and straightforward English.
+
+For reflective sections, use the first-person plural, such as:
+
+- We implemented...
+- We initially overlooked...
+- During our review, we noticed...
+- We decided to keep...
+- We asked Claude to revise...
+- We checked the corrected behaviour by...
+- One limitation we still have is...
+
+Avoid:
+
+- Excessively formal corporate language.
+- Audit-report language where a simple student explanation is sufficient.
+- Generic AI-generated reflections.
+- Unnecessary repetition.
+- Inflated claims about engineering quality.
+- Decorative icons, emojis and unnecessary badges.
+- Claims that the application is flawless.
+- Claims that every member performed the same amount of work without evidence.
+
+Keep the documentation sufficiently detailed to satisfy the rubric, but concise enough for a lecturer to review efficiently.
+
+Do not reduce required technical evidence merely to make the documents shorter.
+
+## 6. Correctly represent how we used Claude
+
+The student alone themselves directly submitted the implementation requests to Claude throughout the project.
+
+Claude was the primary implementation assistant used for:
+
+- Requirement analysis.
+- API Contract preparation.
+- Mock Server implementation.
+- React implementation.
+- Debugging.
+- Automated testing.
+- Regression corrections.
+- Documentation preparation.
+
+For the actual Claude implementation tasks, use:
+
+`Tool: Claude`
+
+Do not invent or include Claude model names or versions (only Claude is fine for the declarement of using which AI during the progress)
+
+Describe the prompts as requests submitted directly by the student to Claude.
+
+
+Where another AI tool was actually used for review, verification or prompt preparation, distinguish that assistance from Claude's implementation work. Do not incorrectly attribute another tool's findings or tests to Claude.
+
+Do not describe AI-generated tests as tests manually performed by the student.
+
+The documentation should accurately reflect that the student reviewed the implementation, received feedback, selected corrections and submitted further instructions to Claude.
+
+## 7. Complete FRONTEND.md
+
+Return the fully revised `FRONTEND.md` containing exactly the required seven main sections.
+
+### 7.1 Team
+
+Include the three members and student IDs listed in Section 2 of this request.
+
+### 7.2 How to run it
+
+Provide accurate commands for:
+
+- Starting the Node.js mock.
+- Installing client dependencies.
+- Running the development server.
+- Building the production version.
+- Running the production preview.
+- Running the official contract checker.
+- Running the mock in normal, slow, error and empty modes.
+- Starting with the clean fixture.
+
+Explain that the mock must be restarted before running tests that depend on the initial fixture.
+
+Use the final Phase 09.2 source and build.
+
+### 7.3 Demo accounts
+
+Preserve the existing six demo accounts and their actual credentials.
+
+Do not change this table unnecessarily because the official checker reads it.
+
+### 7.4 Routes
+
+Preserve the 17 concrete browser routes using actual seeded IDs.
+
+Retain the applicable roles, endpoints, C1–C11 references and preconditions.
+
+Do not replace concrete paths with placeholders such as `:applicationId`.
+
+Update the workflow instructions to reflect the final Phase 09.2 behaviour.
+
+### 7.5 Product Owner decisions
+
+Preserve the 14 decisions supported by the actual Product Owner discussions.
+
+Use only genuine source URLs supplied by the student.
+
+Several decisions may reference the same Facebook discussion.
+
+If the source links have not been supplied, clearly identify the remaining cells that require the student's input.
+
+Do not invent Facebook URLs or claim that a team implementation decision was explicitly mandated by a Product Owner.
+
+Clearly distinguish the single-interview-date rule from the scheduling interface's date selection.
+
+### 7.6 Libraries
+
+Describe the actual approved libraries and the reasons for using them.
+
+Keep dependency versions consistent with the final package.
+
+### 7.7 Not done
+
+Distinguish optional out-of-scope features from actual limitations.
+
+
+## 8. Complete brief.md
+
+This document is strictly based on the lecturer's requirement that brief.md contains what was actually given to the assistant.
+
+Include all actual Claude implementation requests in chronological order:
+
+- Phase 01.
+- Phase 01.1.
+- Phase 02.
+- Phase 03.
+- Phase 04.
+- Phase 05.
+- Phase 06.
+- Phase 07.
+- Phase 08.
+- Phase 09.
+- Phase 09.1.
+- Phase 09.2.
+- This final documentation request.
+
+Include any additional requests or clarifications actually submitted during the conversation.
+
+Preserve the original wording of the requests.
+
+Do not rewrite earlier prompts to make them look better.
+
+Do not reconstruct prompts from implementation reports.
+
+The heading or introductory note may state that the requests were submitted directly to Claude by the student.
+
+Where a relevant prompt from another assistant is required by the lecturer's AI-disclosure rules, preserve its actual text or identify it as information the student must supply.
+
+Do not silently fabricate a missing request.
+
+Ensure the actual prompts collectively cover all Criterion 7 requirements.
+
+## 9. Complete AGENTS.md
+
+Review the current rules file against the final application and the original rubric.
+
+Preserve the approved React, Vite, React Router, controlled forms and plain CSS decisions.
+
+Ensure the file covers:
+
+- Contract-first development.
+- API boundaries.
+- Relative API URLs.
+- Authentication and authorization.
+- Loading, error and empty states.
+- Form validation.
+- Responsive and semantic requirements.
+- Dependency restrictions.
+- Testing requirements.
+- The lecturer's Fix these list.
+- Git practices.
+- A clear Never list.
+
+Do not invent the exact PA#2 Console expressions if the original instructions remain unavailable.
+
+Only make necessary documentation corrections.
+
+## 10. Complete AI-LOG.md
+
+Preserve the existing PA#2 section.
+
+Use the required heading:
+
+`## PA#3`
+
+Record every actual implementation task in chronological order, including the most recent Phase 09.1 and Phase 09.2 corrections and the final documentation request.
+
+Use a consistent structure:
+
+- Task.
+- Tool.
+- Request.
+- AI output.
+- Kept.
+- Changed.
+- Rejected.
+- How checked.
+- Evidence.
+- Commit reference.
+
+Use `Tool: Claude` for the actual Claude implementation tasks.
+
+Where separate assistant-review tasks occurred, record their actual tool and scope accurately.
+
+Use natural student reflection, not generic explanations.
+
+For example, explain what was wrong, how it was found, what correction we requested and what the new result showed.
+
+The Changed entries must include the genuine review findings throughout the project, particularly:
+
+- Contract lifecycle corrections.
+- Authorization header correction.
+- Adjacent interviewer availability spans.
+- Preservation of unsaved rejection messages.
+- Dependency-keyed asynchronous data.
+- Applicant form identity correction.
+- Client-side scheduling validation.
+- Stale confirmed schedule locking.
+- Assessment and outcome mutation coordination.
+- Publication mutation and refresh coordination.
+- Refreshing a screen when its own navigation link is pressed again.
+- Concrete route IDs in FRONTEND.md.
+- Preventing publication of unschedulable campaign availability windows.
+- Corrected scheduling date interaction.
+- Correct empty states.
+- Closing-date validation using server time.
+- Correct notification instructions.
+- Phase 09.2 adjacent-window warning correction.
+
+Use the actual source files and verification evidence.
+
+For the final adjacent-window correction, include the comparison between Phase 09.1 and Phase 09.2, the new slot-coverage tests, and the final regression results.
+
+Clearly distinguish:
+
+- Bugs observed in real UI interactions.
+- Bugs found by source-code inspection.
+- TEST-ONLY scenarios.
+- Claude's own corrections during implementation.
+- Student or teammate review findings.
+- Independent AI-assisted review findings.
+
+Do not invent Rejected cases.
+
+If nothing was rejected, write `None` and explain what was checked.
+
+
+For commit references, use real hashes obtained from the team's actual Git repository.
+
+Do not invent hashes or represent the original PA#2 commits as PA#3 commits.
+
+## 11. Complete SELF_ASSESSMENT_REPORT.md
+
+The team's selected self-assessment target for this assignment is:
+
+**95/100**
+
+Do not replace this target with the previous 82/100 or 97/100 scenarios.
+
+Do not automatically change it to 100/100.
+
+Use the following proposed allocation:
+
+| Criterion | Maximum | Target |
+|---|---:|---:|
+| The whole main flow, in React | 25 | 24 |
+| Routing, sign-in and shared state | 10 | 10 |
+| Data from the API | 10 | 10 |
+| Forms | 10 | 10 |
+| The contract and the mock | 15 | 15 |
+| Responsive, semantic, valid | 5 | 5 |
+| The brief and the rules file | 10 | 10 |
+| AI-LOG.md | 10 | 6 |
+| Commit history | 5 | 5 |
+| Total | 100 | 95 |
+
+Use the lecturer's original self-assessment structure and provide one row per criterion.
+
+For every row, include concise, concrete evidence from actual files, routes, tests and commits.
+
+Use the latest Phase 09.2 verification results rather than outdated Phase 08 figures where they have been superseded.
+
+Relevant results include:
+
+- 124/124 official contract examples.
+- 31/31 endpoint coverage.
+- 93/93 mock behaviour tests.
+- 18/18 shared API-client tests.
+- 11/11 setup-risk checks.
+- 10/10 slot-coverage tests.
+- 507 browser regression checks.
+- 55/55 UI-only main-flow walkthrough.
+- 10/10 clean-start walkthrough.
+- 29/29 route audit.
+
+Include a concise, natural "What we did not manage" section.
+
+The requested score of 95 must remain the team's target, but do not manufacture evidence to justify it.
+
+Do not return another competing target score unless explicitly asked.
+
+## 12. Provide a complete Git workflow for all three members
+
+This is an important part of the request.
+
+The team uses macOS Terminal and needs a clear, practical guide from the beginning.
+
+Provide the exact commands and explanations for the following stages.
+
+### 12.1 Locate the repository
+
+Explain how to:
+
+- Find the real ClubFlow repository in Finder.
+- Open Terminal in that directory.
+- Verify the current directory.
+- Verify whether the folder contains a real Git repository.
+- Check the current branch, status and history.
+
+The final Phase 09.2 ZIP does not contain `.git`.
+
+Explain how to apply its updated source files to the team's existing repository without replacing the actual Git history.
+
+If the team has not retained a repository, explain the legitimate recovery options without fabricating PA#3 history.
+
+### 12.2 Configure the actual contributor
+
+Provide commands for each member to configure their own Git identity on the repository copy they actually work on.
+
+Use the following names:
+
+- Phạm Hoàng Khôi Nguyên (24127295)
+- Vũ Huỳnh Đăng Khôi (24127431)
+- Lại Phan Nhật Nam (24127455)
+
+Explain how each member sets their own real email address.
+
+Use repository-local Git configuration where appropriate.
+
+
+### 12.3 Inspect existing development history
+
+Provide commands to inspect:
+
+- The complete PA#3 commit history.
+- The API Contract history.
+- The Mock Server history.
+- The React frontend history.
+- Documentation history.
+- Contributors.
+- Actual author identities.
+- Commit chronology.
+
+Explain how to determine whether the contract and mock were committed before the frontend code that uses them.
+
+### 12.4 Organize legitimate remaining team contributions
+
+Provide a suggested division of the remaining verification, documentation and submission work among three members.
+
+The division should be reasonably balanced and practical.
+
+Distinguish already completed work from newly assigned tasks.
+
+Do not retroactively assign earlier phases to people who did not perform them.
+
+For every suggested task, identify:
+
+- The responsible member.
+- Actual files or evidence they should review or produce.
+- Appropriate Git staging commands.
+- A descriptive commit message.
+- Verification before committing.
+
+
+Do not create empty commits or artificially split completed work merely to increase the commit count.
+
+### 12.5 Commit commands
+
+Show how to use:
+
+- `git status`
+- `git diff`
+- `git add` with specific paths.
+- `git diff --cached --stat`
+- `git diff --cached`
+- `git commit -m`
+- `git log`
+- `git show`
+- `git shortlog`
+
+Explain what each command does.
+
+Provide commit-message suggestions that match actual changes, such as:
+
+- Integration of the final source corrections.
+- Contract documentation changes.
+- Verification evidence.
+- Final documentation.
+- Self-assessment.
+
+Do not execute or fabricate those commits.
+
+### 12.6 Fill the actual commit references into Markdown files
+
+Explain how to retrieve the short commit hashes and identify the files changed by each commit.
+
+Provide instructions for inserting real references into:
+
+- `AI-LOG.md`.
+- `SELF_ASSESSMENT_REPORT.md`.
+- Other documents where a Git reference is required.
+
+Avoid circular references to a documentation commit whose hash does not exist yet.
+
+If an earlier task has no separate historical commit, state that honestly rather than inventing one.
+
+### 12.7 Final Git verification
+
+Provide the exact commands for checking:
+
+- The final working tree.
+- Repository integrity.
+- Actual commit history.
+- Actual contributions from the three members.
+- Tracked production-build files.
+- Required Markdown files.
+- Absence of tracked `node_modules`.
+- The latest contract documentation changes.
+
+Explain which outputs the student should send back to you for final verification.
+
+## 13. Preserve the latest API documentation
+
+Include the entire latest `docs/api/` Markdown directory in the documentation package.
+
+Preserve the Phase 09.2 version.
+
+Do not revert to the Phase 08 or Phase 09 API Contract.
+
+Ensure the documentation reflects the latest rules concerning:
+
+- Valid 15-minute slots.
+- Server-time closing-date validation.
+- The single valid interview date.
+- Empty slot collections.
+- All actual Changes entries.
+
+Do not change executable examples merely for stylistic purposes.
+
+Verify that the official checker still passes against the final source.
+
+## 14. Required deliverables
+
+Return two downloadable files.
+
+### Deliverable 1 — Complete Markdown documentation package
+
+Filename:
+
+`ClubFlow_PA3_Final_MD_Documentation_95.zip`
+
+Organize the files using their actual repository-relative paths.
+
+Include:
+
+- `FRONTEND.md`
+- `brief.md`
+- `AGENTS.md`
+- `AI-LOG.md`
+- `SELF_ASSESSMENT_REPORT.md`
+- All latest Markdown files inside `docs/api/`.
+- Relevant README files required for running and understanding the final project.
+- Any other Markdown document explicitly required by the lecturer.
+
+Preserve existing historical PA#2 material where applicable.
+
+Do not include:
+
+- A replacement `.git` directory.
+- Another copy of the React source.
+- Another copy of the Mock Server.
+- `node_modules`.
+- Obsolete production builds.
+- Temporary reports that are not part of the submission.
+
+The package should be ready to apply to the Phase 09.2 repository.
+
+### Deliverable 2 — Git and submission guide
+
+Filename:
+
+`ClubFlow_PA3_Git_And_Final_Submission_Guide.md`
+
+Write this guide in Vietnamese so that the team can follow the Terminal commands easily.
+
+Include:
+
+1. Where to start.
+2. How to locate the existing repository.
+3. How to apply the final source ZIP.
+4. How to apply the Markdown package.
+5. Git identity configuration for each actual member.
+6. Suggested balanced division of remaining work.
+7. Actual staging and commit instructions.
+8. How to inspect and verify commit history.
+9. How to fill real commit references into the documents.
+10. How to insert the Product Owner links.
+11. How to complete the remaining team confirmations.
+12. How to verify the 95-point self-assessment.
+13. How to build and run the final application.
+14. How to run the official contract checker.
+15. How to create and inspect the final submission ZIP.
+
+This guide is for the team and does not need to be included in the official submission.
+
+## 15. Final submission filename
+
+The intended final submission filename, after the team verifies and approves its 95-point self-assessment, is:
+
+`24127295-24127431-24127455_95.zip`
+
+The archive must include:
+
+- The complete Phase 09.2 source.
+- The final production build.
+- Mock Server and its data.
+- The latest API Contract.
+- The lecturer's original contract checker.
+- All mandatory Markdown documents.
+- Referenced verification evidence.
+- The team's actual `.git` history.
+
+Exclude node_modules, caches, temporary archives, .DS_Store and __MACOSX.
+
+Do not present a documentation-only ZIP as the complete submission.
+
+## 16. Final consistency check
+
+Before returning the documentation package, verify:
+
+- All required Markdown files are present.
+- All submission documents are in English.
+- Student names and IDs are correct.
+- Claude is correctly identified for Claude's implementation tasks.
+- The prompts are the actual requests submitted.
+- AI Log includes the latest Phase 09.2 correction.
+- Test results match genuine evidence.
+- API documentation matches Phase 09.2.
+- The target self-assessment totals exactly 95.
+- Every outstanding source link or commit reference is explicitly identified.
+- No contributor identity, Git commit, source link or verification result was invented.
+
+Do not leave unnoticed placeholders.
+
+Where essential information is available only to the team, provide a precise fill-in instruction rather than fabricating it.
+
+The final technical implementation must remain unchanged.
+
+Return the actual downloadable documentation ZIP and the Vietnamese Git and submission guide, not merely a description of the documents.
 ````

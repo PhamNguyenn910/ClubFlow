@@ -1,0 +1,18 @@
+FRONTEND.md section 4 parsed as client/tests/browser/routes-audit.mjs parses it: 17 paths
+/
+/login
+/executive
+/applicant
+/interviewer
+/executive/campaign
+/executive/interview-setup
+/applicant/apply/pos-design
+/applicant/applications
+/applicant/applications/A01
+/executive/applications
+/executive/applications/A01
+/executive/schedule
+/interviewer/interviews
+/interviewer/interviews/A01
+/executive/results
+/applicant/notifications

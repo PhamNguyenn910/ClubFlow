@@ -84,107 +84,160 @@ The most useful AI assistance was in generating a structured starting point and 
 
 ## PA#3
 
-**Tool** for every request below: Claude (Anthropic), in the claude.ai app; the model version was
-not recorded. The requests are pasted as sent in `brief.md`; each entry gives its number there.
-The assistant's checks ran in its own Linux environment (Node 22.23.5 and 18.20.8, Chrome for
-Testing 153 driven by Playwright 1.63.0, `vnu.jar` 26.11.28), not on the team's machines; the
-`README.md` of each folder of `docs/verification/` says so. Labels as in
-`docs/verification/phase08-final-audit/README.md`: *UI-only* (every change made through the
-screens), *Integration* (no answer changed), *TEST-ONLY* (one answer changed, held back or forced,
-or a control pressed by a script), *Inspection* (read in the source, not run).
+**Tools.** Claude was our implementation assistant for PA#3. Every request in `brief.md` was
+submitted directly to Claude by the student, in one claude.ai conversation, and every entry below
+that says **Tool: Claude** is one of those requests. Twice we used GPT, separately, to review a
+package Claude had returned (entries 11 and 14). Those entries say so, and we have kept GPT's
+findings apart from Claude's work. If another tool helped us review an earlier package or draft
+a request, the entry's *How checked* line names it where we wrote `[TEAM: review tool]`.
 
-**How this part was written.** Entries 1 to 10 were assembled on 30 November 2026, during the
-documentation request (entry 10), from the requests in `brief.md`, the assistant's phase reports
-(kept outside the repository) and the outputs in `docs/verification/`; they were not written entry
-by entry as each task ended, as `AGENTS.md` §12 asks. Entry 11 was written at the end of its own
-task. "The team's review" in an entry is what the team wrote about
-its review in the next request.
+**Who was responsible.** We split the work by phase: Phases 01 to 03 (entries 1–4) Phạm Hoàng
+Khôi Nguyên (24127295); Phases 04 to 06 (entries 5–7) Vũ Huỳnh Đăng Khôi (24127431); Phases 07
+to 09 (entries 8–10) Lại Phan Nhật Nam (24127455). The final review and double-check of the source
+code (entries 11–15) was done by Nguyên and Khôi, and the final check of the Markdown files
+(entry 16) by Nam.
 
-> **PENDING TEAM ACTION.** (1) Replace each `[TEAM: commit]` with the hash or hashes from
-> `git log`. (2) Replace each `[TEAM: review tool]` with the tool used for that review (for
-> example ChatGPT), or "none". A review made with another assistant is a task of its own: give it
-> its own entry, with its actual prompt and output. (3) Fill in entries 10 and 11 after reading the
-> packages.
+**How this part was written.** We assembled entries 1 to 10 on 30 November 2026, during the
+documentation request (entry 10), from our requests in `brief.md`, Claude's phase reports (kept
+outside the repository) and the outputs in `docs/verification/`. We did not write them one by one
+as each task ended, as `AGENTS.md` §12 asks. Entry 12 was written at the end of its own task.
+Entries 11 and 13 to 16 were written during the final documentation request (entry 16).
+
+**How to read the entries.** Each item under *Changed* says how the problem was found:
+
+- *our review*: we found it when we read the package Claude returned, and we sent it back in the
+  next request;
+- *GPT review*: GPT found it (entries 11 and 14);
+- *Claude, own run*: Claude found and fixed it in the same task, without an instruction from us.
+
+The labels for checks are those of `docs/verification/phase08-final-audit/README.md`:
+
+- *UI-only*: every change was made through the screens;
+- *Integration*: no answer was changed;
+- *TEST-ONLY*: one answer was changed, held back or forced, or a control was pressed by a script;
+- *Inspection*: read in the source, not run.
+
+Every check that names Claude ran in Claude's own Linux environment (Node 22.23.5 and 18.20.8,
+Chrome for Testing 153 driven by Playwright 1.63.0, `vnu.jar` 26.11.28), not on our machines. The
+`README.md` of each folder of `docs/verification/` says so. These are tests the assistant wrote
+and ran; we read their outputs.
+
+**Commit references.** `[TEAM: commit]` stands for the short hash of the commit that holds the
+work of that entry, taken from our own `git log` (`ClubFlow_PA3_Git_And_Final_Submission_Guide.md`,
+section 9). Where a task has no commit of its own, we write which commit holds it, or "no commit
+of its own", rather than a hash.
 
 ### 1. Phase 01 — requirement analysis, PA#2 audit and API contract
 
-- **Task:** Analyse the rubric, the brief, the product owners' decisions and the PA#2 repository;
-  write the API contract in `docs/api/` and the PA#3 rules file before any mock or front-end code.
+- **Task:** Analyse the rubric, the brief, the product owners' decisions and our PA#2 repository,
+  then write the API contract in `docs/api/` and the PA#3 rules file, before any mock or front-end
+  code.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
 - **Request:** `brief.md`, request 1 (29 Nov 2026, 17:25, UTC+7).
-- **AI output:** `docs/api/README.md` and `01-auth.md` … `09-notifications.md` (31 endpoints, 114
-  executable examples); `AGENTS.md` rewritten for React and the contract; `FRONTEND.md` started
-  (Demo accounts final, the other sections placeholders, the decisions without links); a report
-  with an audit of PA#2 and 14 points for the team. No mock, no front end, no commit.
-- **Kept:** the endpoint structure, one error shape, the demo accounts and privacy rules, genuine
-  First-Fit, applications closed before confirmation, a published version beside a working copy,
-  sign-out in the client with no endpoint, and immediate visibility of a screening decision as a
+- **AI output:**
+  - `docs/api/README.md` and `01-auth.md` … `09-notifications.md` (31 endpoints, 114 executable
+    examples);
+  - `AGENTS.md` rewritten for React and the contract;
+  - `FRONTEND.md` started: Demo accounts final, the other sections placeholders, the decisions
+    without links;
+  - a report with an audit of PA#2 and 14 points for us.
+
+  No mock, no front end, no commit.
+- **Kept:** the endpoint structure; one error shape; the demo accounts and privacy rules; genuine
+  First-Fit; applications closed before confirmation; a published version beside a working copy;
+  sign-out in the client with no endpoint; and immediate visibility of a screening decision as a
   provisional team decision (request 2, §8.1 items 1, 2 and 4–10).
-- **Changed:** the team's review ("an independent review has identified several issues", request 2)
-  sent back eight issues: no way to create a campaign from nothing for C3 (01); when CV screening
-  results become visible was not stated (02); the demo clock's step at confirmation was written as
-  a business rule, and an interview could be assessed before it had ended (03); the working copy
-  and the published version did not follow the same rules (04); required, optional and nullable
-  were mixed up (05); the slot duration could change in two places with no rule for the draft
-  (06); a `500` or a lost connection could end the session (07); `AGENTS.md` lacked the
-  verification requirements (08). Also §8.2: natural and early closing told apart.
-- **Rejected:** (a) the report's point that PA#4's server must implement the same clock step at
-  confirmation: "PA#4 must not automatically advance real business time when a schedule is
-  confirmed" (§8.1 item 3). (b) An alternative the report offered without recommending it, that
-  *Generate* keep hand-placed rows so that a conflict shows right after generation: "Do not
-  deliberately generate overlapping assignments" (§8.1 item 1). (c) The audit line "8 commits in
-  31 minutes" about the PA#2 history as a ground for any conclusion: "Do not infer that old commits
-  were fabricated solely because their timestamps are close together" (§8.5).
-- **How checked:** by the assistant: the checker byte-identical to the lecturer's file; the
-  official checker against a throwaway replay stub, 114/114 and 31/31, which shows only that the
-  examples are well-formed (the report says so); the example payloads recomputed from the start
-  data by a scratch script. No mock existed, so no behaviour was verified. By the team: the review
-  behind request 2 (`[TEAM: review tool]`).
-- **Evidence:** `brief.md`, requests 1 and 2. The stub and the scratch script were not kept; there
-  is no evidence folder for this phase.
+- **Changed:** *our review* (request 2, "an independent review has identified several issues")
+  found eight problems in the contract's life cycle, and we sent them back:
+  - there was no way to create a campaign from nothing for C3 (01);
+  - the contract did not say when CV screening results become visible (02);
+  - the demo clock's step at confirmation was written as a business rule, and an interview could be
+    assessed before it had ended (03);
+  - the working copy and the published version did not follow the same rules (04);
+  - required, optional and nullable were mixed up (05);
+  - the slot duration could change in two places, with no rule for the draft (06);
+  - a `500` or a lost connection could end the session (07);
+  - `AGENTS.md` lacked the verification requirements (08).
+
+  We also asked it to tell natural closing and early closing apart (§8.2).
+- **Rejected:**
+  - (a) The report's point that the PA#4 server must implement the same clock step at
+    confirmation. We wrote: "PA#4 must not automatically advance real business time when a
+    schedule is confirmed" (§8.1 item 3).
+  - (b) An alternative the report offered without recommending it: that *Generate* keep rows placed
+    by hand, so that a conflict shows right after generation. We wrote: "Do not deliberately
+    generate overlapping assignments" (§8.1 item 1).
+  - (c) The audit line "8 commits in 31 minutes" about our PA#2 history, as grounds for any
+    conclusion. We wrote: "Do not infer that old commits were fabricated solely because their
+    timestamps are close together" (§8.5).
+- **How checked:**
+  - Claude: the checker byte-identical to the lecturer's file.
+  - Claude: the official checker against a throwaway replay stub gave 114/114 and 31/31. This shows
+    only that the examples are well formed, as its report said.
+  - Claude: the example payloads were recomputed from the starting data by a scratch script.
+  - No mock existed yet, so no behaviour was verified.
+  - Us: the review behind request 2 (`[TEAM: review tool]`).
+- **Evidence:** `brief.md`, requests 1 and 2. The stub and the scratch script were not kept, and
+  there is no evidence folder for this phase.
 - **Commit reference:** `[TEAM: commit]`
 
 ### 2. Phase 01.1 — contract corrections
 
-- **Task:** Correct the eight issues and apply §8.1–8.6 in the contract; no mock, no front end.
+- **Task:** Correct the eight problems and apply §8.1–8.6 to the contract; no mock, no front end.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
 - **Request:** `brief.md`, request 2 (30 Nov 2026, 04:56), two texts sent together.
-- **AI output:** the corrected contract: 31 endpoints, 124 examples, 23 error codes (new
-  `INTERVIEW_NOT_FINISHED`), new fields `closedEarly` and `finished`, start-up options
-  `MOCK_FIXTURE` and `DEMO_CLOCK`; `docs/api/README.md` §12 with the team decisions and the open
-  reading of PO-10; `AGENTS.md` §11 with the checks of "done"; each change with its line in
-  `## Changes`. The report also withdrew the Phase 01 remark on the PA#2 commit times.
-- **Kept:** all of it: "The Phase 01.1 API Contract is approved as the implementation baseline"
-  (request 3).
-- **Changed:** none.
-- **Rejected:** none.
-- **How checked:** by the assistant: static and replay-based only (124/124 and 31/31 against a
-  replay stub, a scratch lint of the ten files, table rows, error codes against the table); its
-  report says that none of it is the official verification. By the team: the review behind request
-  3 (`[TEAM: review tool]`).
-- **Evidence:** `docs/api/*.md`, sections `## Changes`; `docs/api/README.md` §12.
+- **AI output:**
+  - the corrected contract: 31 endpoints, 124 examples, 23 error codes (new
+    `INTERVIEW_NOT_FINISHED`), new fields `closedEarly` and `finished`, and the start-up options
+    `MOCK_FIXTURE` and `DEMO_CLOCK`;
+  - `docs/api/README.md` §12, with the team decisions and the open reading of PO-10;
+  - `AGENTS.md` §11, with the checks of "done";
+  - a `## Changes` line for each change.
+
+  The report also withdrew the Phase 01 remark on our PA#2 commit times.
+- **Kept:** all of it. We wrote: "The Phase 01.1 API Contract is approved as the implementation
+  baseline" (request 3).
+- **Changed:** None. We compared each of the eight problems with the corrected files and found
+  nothing to send back.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: static and replay-based only: 124/124 and 31/31 against a replay stub, a scratch lint of
+    the ten files, the table rows, the error codes against the table. Its report says that none of
+    this is the official verification.
+  - Us: the review behind request 3 (`[TEAM: review tool]`).
+- **Evidence:** `docs/api/*.md`, the `## Changes` sections; `docs/api/README.md` §12.
 - **Commit reference:** `[TEAM: commit]`
 
 ### 3. Phase 02 — mock server and official contract verification
 
-- **Task:** The stateful mock: `mock/server.mjs`, `mock/data/`, Node's built-in modules only, four
-  modes, two fixtures, the demo clock; the official checker against it; no React.
+- **Task:** The stateful mock: `mock/server.mjs` and `mock/data/`, with Node's built-in modules
+  only, the four modes, two fixtures and the demo clock; the official checker against it; no React.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
 - **Request:** `brief.md`, request 3 (30 Nov 2026, 05:20).
 - **AI output:** `mock/server.mjs`, `mock/lib/`, `mock/data/` with eight regenerated sample CVs,
-  `mock/test/api-test.mjs`, `mock/README.md`, two rows added to `AGENTS.md`; `docs/api/` unchanged.
-- **Kept:** all of it: "The mock implementation is approved"; "We accept the two additions to
-  AGENTS.md" (request 4).
-- **Changed:** none by the team. Found and fixed by the assistant in the same run, without a
-  separate instruction: a CV layout embedding two fonts, which could not keep the contracted file
-  sizes; two lines past the right margin of a CV, seen by rendering A01 to an image; a behaviour
-  test that hung because it never read its socket (a fault of the test); `readBody` waiting for
-  ever when a client disconnected in the middle of a body (by reading the code; no test covers
-  it); `savedAt` not set when a rejection removed an assignment.
-- **Rejected:** none. Request 4 told the assistant not to "fix" the five `--strict-values`
-  failures (PDF and CSV bodies) with empty files or a changed checker; it had not proposed that.
-- **How checked:** by the assistant, on Node 22.23.5 and 18.20.8: the official checker on a freshly
-  started mock 124/124, 31/31, 0 FAIL, exit 0 (5 notes on file answers); `--strict-values`
-  119/124, the 5 file answers failing; behaviour tests 88 passed. By the team (request 4): the same
-  four results "reproduced" against the delivered ZIP, the contract and the checker unchanged
-  (`[TEAM: review tool]`).
+  `mock/test/api-test.mjs`, `mock/README.md`, and two rows added to `AGENTS.md`. `docs/api/` was
+  left unchanged.
+- **Kept:** all of it. We wrote "The mock implementation is approved" and "We accept the two
+  additions to AGENTS.md" (request 4).
+- **Changed:** nothing from our side. *Claude, own run*, in the same task:
+  - a CV layout embedding two fonts, which could not keep the contracted file sizes;
+  - two lines past the right margin of a CV, seen by rendering A01 to an image;
+  - a behaviour test that hung because it never read its socket (a fault of the test);
+  - `readBody` waiting forever when a client disconnected in the middle of a body (found by reading
+    the code; no test covers it);
+  - `savedAt` not set when a rejection removed an assignment.
+- **Rejected:** None. We told Claude not to "fix" the five `--strict-values` failures (the PDF and
+  CSV bodies) with empty files or a changed checker; it had not proposed that.
+- **How checked:**
+  - Claude, on Node 22.23.5 and 18.20.8: the official checker on a freshly started mock gave
+    124/124 and 31/31, 0 FAIL, exit 0, with 5 notes on file answers.
+  - Claude: `--strict-values` gave 119/124, the 5 file answers failing.
+  - Claude: behaviour tests, 88 passed.
+  - Us (request 4): we reproduced the same four results against the delivered ZIP and checked that
+    the contract and the checker were unchanged (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase02-mock/` (`contract-check.txt`,
   `contract-check-strict-values.txt`, `api-test.txt`, `node18-contract-check.txt`,
   `node18-api-test.txt`, `modes.txt`, `mock-request-log.txt`).
@@ -192,86 +245,116 @@ its review in the next request.
 
 ### 4. Phase 03 — React foundation, routing, sign-in and the public campaign (C1–C2)
 
-- **Task:** The React app in `client/` with the approved stack; routes and role guards; sign-in,
+- **Task:** The React app in `client/` with the approved stack: routes and role guards; sign-in,
   the stored session and `returnTo`; the shared API module; C1 and C2.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
 - **Request:** `brief.md`, request 4 (30 Nov 2026, 07:18).
-- **AI output:** `client/` with `client/src/api/client.js`, `client/src/auth/AuthContext.jsx`,
-  `RequireRole.jsx`, `client/src/hooks/useApiData.js`, the loading, error and empty states, C1 and
-  C2, placeholders for C3–C11, `client/dist/` and `client/tests/api-client.check.mjs`.
+- **AI output:**
+  - `client/` with `client/src/api/client.js`, `client/src/auth/AuthContext.jsx`,
+    `RequireRole.jsx` and `client/src/hooks/useApiData.js`;
+  - the loading, error and empty states;
+  - C1 and C2, with placeholders for C3–C11;
+  - `client/dist/` and `client/tests/api-client.check.mjs`.
 - **Kept:** the architecture ("suitable for the remaining phases") and the Forbidden screen for
   another role's route (request 5).
-- **Changed:** the team's review found that `client/src/api/campaign.js` called `GET /api/campaign`
-  with `auth: false`, so a signed-in user's request carried no token, while rubric criterion 2 asks
-  for `Authorization: Bearer` on every request after sign-in. We told it to remove the override and
-  to extend the API-module test to signed-out and signed-in use (request 5, §3); done in entry 5.
-  Found and fixed by the assistant in its own run: `api/client.js` reported a wrong path in the
-  code as "The server could not be reached" (`api-client.check.mjs`, 15 of 16 on its first run);
-  two Executive links both named "Campaign" (seen on the 360 px screenshot); `PageHeader` rendering
-  a `<header>` inside `<main>`; `Object.hasOwn`, which older Safari lacks.
-- **Rejected:** none.
-- **How checked:** by the assistant: the build on Node 22 and 18, byte-identical; 32 checks of C1,
-  C2 and routing on `vite preview` and again on a plain static server; four modes, the mock
-  stopped and the browser offline (13); 11 screens at 360, 768 and 1280 px (37); Nu 0 errors on 15
-  rendered screens; API module 16/16; checker 124/124. By the team (request 5): checker 124/124 and
-  31/31, API module 16/16, contract, mock and checker unchanged, build checksums matching
-  (`[TEAM: review tool]`).
+- **Changed:**
+  - *Our review:* `client/src/api/campaign.js` called `GET /api/campaign` with `auth: false`, so a
+    signed-in user's request carried no token, while criterion 2 asks for `Authorization: Bearer`
+    on every request after sign-in. We told Claude to remove the override and to extend the
+    API-module test to signed-out and signed-in use (request 5, §3); it was done in entry 5.
+  - *Claude, own run:* `api/client.js` reported a wrong path in the code as "The server could not
+    be reached" (`api-client.check.mjs`, 15 of 16 on its first run).
+  - *Claude, own run:* two Executive links were both named "Campaign" (seen on the 360 px
+    screenshot).
+  - *Claude, own run:* `PageHeader` rendered a `<header>` inside `<main>`.
+  - *Claude, own run:* it used `Object.hasOwn`, which older Safari lacks.
+- **Rejected:** None. We read the contract, mock and checker diffs and found no change we had not
+  asked for.
+- **How checked:**
+  - Claude: the build on Node 22 and 18, byte-identical.
+  - Claude: 32 checks of C1, C2 and routing on `vite preview`, and again on a plain static server.
+  - Claude: the four modes, with the mock stopped and the browser offline (13 checks).
+  - Claude: 11 screens at 360, 768 and 1280 px (37 checks); Nu 0 errors on 15 rendered screens.
+  - Claude: API module 16/16; checker 124/124.
+  - Us (request 5): checker 124/124 and 31/31; API module 16/16; contract, mock and checker
+    unchanged; build checksums matching (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase03-frontend/`.
 - **Commit reference:** `[TEAM: commit]`
 
 ### 5. Phase 04 — Manage campaign and Interview setup (C3–C4)
 
-- **Task:** C3 and C4 on the existing foundation, and the correction of entry 4.
+- **Task:** C3 and C4 on the existing foundation, and the correction from entry 4.
+- **Tool:** Claude
+- **Member:** 24127431 Vũ Huỳnh Đăng Khôi
 - **Request:** `brief.md`, request 5 (30 Nov 2026, 08:17).
-- **AI output:** `/executive/campaign` (`client/src/pages/campaign/`: rows of positions and
-  windows, Save as Draft, Preview Campaign, Publish Campaign, Close Applications) and
-  `/executive/interview-setup` (`client/src/utils/setupForm.js`: a question before saving when the
-  stored availability may no longer cover interviews); `client/src/api/campaign.js` without
-  `auth: false`; `api-client.check.mjs` extended to 18 checks.
-- **Kept:** the six decisions the report put to the team (campaign editing, publication, keyboard
+- **AI output:**
+  - `/executive/campaign` (`client/src/pages/campaign/`): rows of positions and windows, Save as
+    Draft, Preview Campaign, Publish Campaign, Close Applications;
+  - `/executive/interview-setup` (`client/src/utils/setupForm.js`), with a question before saving
+    when the stored availability may no longer cover interviews;
+  - `client/src/api/campaign.js` without `auth: false`;
+  - `api-client.check.mjs` extended to 18 checks.
+- **Kept:** the six decisions the report put to us (campaign editing, publication, keyboard
   submission, server-time validation, setup warnings, incomplete empty-mode answers), accepted in
   request 6.
-- **Changed:** the team's review compared `stillCovers()` in `client/src/utils/setupForm.js` with
-  the availability check in `mock/lib/schedule.mjs`: the screen joined touching interviewer spans
-  (09:00–09:30 and 09:30–10:00 counted as 09:00–10:00), while the mock requires an interview to fit
-  inside one span, so an interview at 09:20–09:40 could be cleared with no warning. We told it to
-  follow the mock's rule and add a focused regression check (request 6, §3); done in entry 6.
-- **Rejected:** none.
-- **How checked:** by the assistant: the public campaign wrapper sends no `Authorization` header
-  signed out and the Bearer token signed in (`api-client.check.mjs`, 18/18); C3 and C4 in the
-  default and clean fixtures, read-only and in the four modes, three of the checks TEST-ONLY; Nu 0
-  errors on 31 screens; checker 124/124. By the team (request 6): checker 124/124, API module 18/18
-  on a freshly started mock, the correction "implemented correctly" (`[TEAM: review tool]`).
+- **Changed:** *our review* compared `stillCovers()` in `client/src/utils/setupForm.js` with the
+  availability check in `mock/lib/schedule.mjs`.
+  - The screen joined touching interviewer spans: 09:00–09:30 and 09:30–10:00 counted as
+    09:00–10:00.
+  - The mock requires an interview to fit inside one span, so an interview at 09:20–09:40 could be
+    cleared with no warning.
+  - We told Claude to follow the mock's rule and to add a focused regression check (request 6, §3).
+    It was done in entry 6.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: the public campaign wrapper sends no `Authorization` header signed out and the Bearer
+    token signed in (`api-client.check.mjs`, 18/18).
+  - Claude: C3 and C4 in the default and clean fixtures, read-only and in the four modes; three of
+    these checks are TEST-ONLY.
+  - Claude: Nu 0 errors on 31 screens; checker 124/124.
+  - Us (request 6): checker 124/124 and API module 18/18 on a freshly started mock; the correction
+    "implemented correctly" (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase04-campaign-setup/` (`api-client-check.txt`, lines 5–6;
   `browser-c3-c4-*.txt`).
 - **Commit reference:** `[TEAM: commit]`
 
 ### 6. Phase 05 — application form, My applications and Application Review (C5–C7)
 
-- **Task:** C5, C6 and C7, and the correction of entry 5.
+- **Task:** C5, C6 and C7, and the correction from entry 5.
+- **Tool:** Claude
+- **Member:** 24127431 Vũ Huỳnh Đăng Khôi
 - **Request:** `brief.md`, request 6 (30 Nov 2026, 09:16).
-- **AI output:** `client/src/pages/ApplyPage.jsx` and `apply/ApplicationForm.jsx` (multipart; a PDF
-  of at most 5 MB, checked by its content; at most 300 words; at least three windows),
-  `MyApplicationsPage.jsx`, `MyApplicationPage.jsx`, Application Review with its drawer
-  (`client/src/pages/review/`), `client/src/components/CvViewer.jsx`; `setupRisks()` no longer
-  joins touching spans; `client/tests/setup-risks.check.mjs`.
+- **AI output:**
+  - `client/src/pages/ApplyPage.jsx` and `apply/ApplicationForm.jsx`: multipart; a PDF of at most
+    5 MB, checked by its content; at most 300 words; at least three windows;
+  - `MyApplicationsPage.jsx` and `MyApplicationPage.jsx`;
+  - Application Review with its drawer (`client/src/pages/review/`);
+  - `client/src/components/CvViewer.jsx`;
+  - `setupRisks()` no longer joining touching spans, and `client/tests/setup-risks.check.mjs`.
 - **Kept:** the report's decisions on responsive lists, drawer placement, screening actions,
-  in-memory drafts, address history, page sizes and the disabled scheduling link, accepted in
-  request 7 "subject to the targeted corrections below" (the account change is one of them, 3.3).
-- **Changed:** the team's review sent back three points (request 7, §3), each with a regression
-  check that fails on the old code: `client/src/pages/review/ReviewDrawer.jsx` computed
-  `nextMessage` in `send()` from the returned status, so *Save note* on a shortlisted application
-  discarded an unsaved rejection message (3.1); in the render where its deps change,
-  `client/src/hooks/useApiData.js` could still hand out the previous id's or query's data (3.2);
-  when `/api/auth/me` names another account, `apply/ApplicationForm.jsx` could keep the previous
-  account's CV, statement, windows and contact data (3.3). Done in entry 7.
-- **Rejected:** none.
-- **How checked:** by the assistant: the adjacent-spans regression fails on the Phase 04 build
-  (2 passed, 2 failed) and passes here (4 passed); setup risks 11/11; A01 and A02 apart through
-  both decisions and the later stages (the later stages prepared through the API); the CV bytes
-  equal to the mock's files; four modes; Nu 0 errors on 60 screens, 1 warning. The form's API
-  `400` was reached only TEST-ONLY, since the form refuses the same values first. By the team
-  (request 7): checker 124/124, API module 18/18, setup risks 11/11, the correction "implemented
-  correctly" (`[TEAM: review tool]`).
+  in-memory drafts, address history, page sizes and the disabled scheduling link. We accepted them
+  in request 7 "subject to the targeted corrections below".
+- **Changed:** *our review* sent back three points (request 7, §3), each with a regression check
+  that fails on the old code. All three were done in entry 7.
+  - 3.1, preservation of an unsaved rejection message: `client/src/pages/review/ReviewDrawer.jsx`
+    computed `nextMessage` in `send()` from the returned status, so *Save note* on a shortlisted
+    application discarded an unsaved rejection message.
+  - 3.2, data keyed by its dependencies: in the render where its deps change,
+    `client/src/hooks/useApiData.js` could still hand out the previous id's or query's data.
+  - 3.3, identity in the application form: when `/api/auth/me` names another account,
+    `apply/ApplicationForm.jsx` could keep the previous account's CV, statement, windows and
+    contact data.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: the adjacent-spans regression fails on the Phase 04 build (2 passed, 2 failed) and
+    passes here (4 passed); setup risks 11/11.
+  - Claude: A01 and A02 stayed apart through both decisions and the later stages (the later stages
+    prepared through the API); the CV bytes equal the mock's files; the four modes.
+  - Claude: Nu 0 errors on 60 screens, 1 warning.
+  - The form's API `400` was reached only TEST-ONLY, because the form refuses the same values first.
+  - Us (request 7): checker 124/124, API module 18/18, setup risks 11/11; the correction
+    "implemented correctly" (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase05-applications-review/` (`browser-c4-adjacent-spans.txt`,
   `browser-c4-adjacent-spans-on-phase04-build.txt`, `setup-risks-check.txt`,
   `browser-c5-c6-applicant.txt`, `browser-c7-review.txt`).
@@ -279,34 +362,45 @@ its review in the next request.
 
 ### 7. Phase 06 — Interview Scheduling and confirmation (C8–C9)
 
-- **Task:** C8 and C9, and the three corrections of entry 6.
+- **Task:** C8 and C9, and the three corrections from entry 6.
+- **Tool:** Claude
+- **Member:** 24127431 Vũ Huỳnh Đăng Khôi
 - **Request:** `brief.md`, request 7 (30 Nov 2026, 10:38).
-- **AI output:** `/executive/schedule` (`client/src/pages/schedule/`: Generate Draft, the editor,
-  Apply and check, Save Changes, Resolve and + Assign Slot, the blockers with where each is cleared,
-  Approve & Confirm Schedule, Export CSV; `client/src/hooks/useLeaveGuard.js`); the confirmed
-  interview on the applicant's screens. Corrections: the message is cleared only when the request
-  carried it or was a Shortlist (`ReviewDrawer.jsx`); each answer is kept under a key made from the
-  deps (`useApiData.js`); the form is keyed by the account id, with a notice (`ApplyPage.jsx`,
-  `ApplicationForm.jsx`).
-- **Kept:** the schedule cards, editor placement, empty-mode restrictions and the use of the
-  statistics endpoint; and, as an accepted limitation, that Back, Forward and *Sign out* are not
-  intercepted with unsaved schedule changes, with no change of router (request 8).
-- **Changed:** the team's review sent back two points (request 8, §3): the editor let through
-  slots and interviewers that the returned data already showed to be invalid and relied on the
-  API's `400`; we asked for a local refusal that still sends valid overlaps, so that real conflicts
-  can be shown (3.1). After `409 SCHEDULE_CONFIRMED`, change controls stayed available on the stale
-  draft; we asked to lock the screen, keep the unsaved changes visible as not saved and offer
-  *Load the confirmed schedule* (3.2). Done in entry 8.
+- **AI output:**
+  - `/executive/schedule` (`client/src/pages/schedule/`): Generate Draft, the editor, Apply and
+    check, Save Changes, Resolve and + Assign Slot, the blockers with where each is cleared, Approve
+    & Confirm Schedule, Export CSV, and `client/src/hooks/useLeaveGuard.js`;
+  - the confirmed interview on the applicant's screens.
+
+  The three corrections:
+  - the message is cleared only when the request carried it or was a Shortlist (`ReviewDrawer.jsx`);
+  - each answer is kept under a key made from the deps (`useApiData.js`);
+  - the form is keyed by the account id, with a notice (`ApplyPage.jsx`, `ApplicationForm.jsx`).
+- **Kept:**
+  - the schedule cards, editor placement, empty-mode restrictions and the use of the statistics
+    endpoint;
+  - as an accepted limitation, that Back, Forward and *Sign out* are not intercepted with unsaved
+    schedule changes, with no change of router (request 8).
+- **Changed:** *our review* sent back two points (request 8, §3). Both were done in entry 8.
+  - 3.1, scheduling checks on the client: the editor let through slots and interviewers that the
+    returned data already showed to be invalid, and relied on the API's `400`. We asked for a local
+    refusal that still sends valid overlaps, so that real conflicts can be shown.
+  - 3.2, locking a stale confirmed schedule: after `409 SCHEDULE_CONFIRMED`, the change controls
+    stayed available on the stale draft. We asked Claude to lock the screen, keep the unsaved
+    changes visible as not saved, and offer *Load the confirmed schedule*.
 - **Rejected:** keeping known-invalid choices sendable "so that the server decides and its 400 is
-  shown", which the report had put to the team as a decision to confirm (request 8, §3.1).
-- **How checked:** by the assistant, each correction on this build and on the Phase 05 build:
-  `browser-c5-c7-corrections` 7 passed here, 4 passed and 3 failed on the old build (the message
-  lost on *Save note*; under `?status=rejected` the rows of the previous query, TEST-ONLY delay);
-  `browser-c5-identity` 2 passed here, 1 passed and 1 failed on the old build. The stale data of
-  `MyApplicationPage` did not show on the old build (React rendered both states in one task), so
-  that part of 3.2 rests on inspection. C8 and C9 checks, four modes, Nu 0 errors on 74 screens,
-  1 warning. By the team (request 8): checker, API module, setup risks, and "All three targeted
-  Phase 05 corrections are present in the actual source code" (`[TEAM: review tool]`).
+  shown". The report had put this to us as a decision to confirm, and we said no (request 8,
+  §3.1).
+- **How checked:** Claude checked each correction on this build and on the Phase 05 build.
+  - `browser-c5-c7-corrections`: 7 passed here; 4 passed and 3 failed on the old build (the message
+    lost on *Save note*; under `?status=rejected` the rows of the previous query, with a TEST-ONLY
+    delay).
+  - `browser-c5-identity`: 2 passed here; 1 passed and 1 failed on the old build.
+  - The stale data of `MyApplicationPage` did not show on the old build (React rendered both states
+    in one task), so that part of 3.2 rests on inspection.
+  - The C8 and C9 checks and the four modes; Nu 0 errors on 74 screens, 1 warning.
+  - Us (request 8): checker, API module and setup risks, and "All three targeted Phase 05
+    corrections are present in the actual source code" (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase06-interview-scheduling/` (`browser-c5-c7-corrections.txt`,
   `browser-c5-c7-corrections-on-phase05-build.txt`, `browser-c5-identity.txt`,
   `browser-c5-identity-on-phase05-build.txt`, `browser-c8-schedule.txt`, `browser-c9-confirm.txt`).
@@ -314,34 +408,45 @@ its review in the next request.
 
 ### 8. Phase 07 — interviews, assessments, final results and notifications (C10–C11)
 
-- **Task:** C10 and C11, and the two corrections of entry 7; no dependency change.
+- **Task:** C10 and C11, and the two corrections from entry 7; no dependency change.
+- **Tool:** Claude
+- **Member:** 24127455 Lại Phan Nhật Nam
 - **Request:** `brief.md`, request 8 (30 Nov 2026, 11:56).
-- **AI output:** `/interviewer/interviews` and an interview (`client/src/pages/InterviewPage.jsx`,
-  `interviews/AssessmentForm.jsx`, `client/src/components/OutcomeControls.jsx`),
-  `/executive/results` (`ResultsPage.jsx`, `results/ResultCard.jsx`), `/applicant/notifications`;
-  `assignmentProblems()` in `client/src/utils/schedule.js`, used by `AssignmentEditor.jsx`; a lock
-  in `ScheduleWorkspace.jsx` that stays after `SCHEDULE_CONFIRMED`.
-- **Kept:** the four decisions the report put to the team (the restart-based real
+- **AI output:**
+  - `/interviewer/interviews` and an interview (`client/src/pages/InterviewPage.jsx`,
+    `interviews/AssessmentForm.jsx`, `client/src/components/OutcomeControls.jsx`);
+  - `/executive/results` (`ResultsPage.jsx`, `results/ResultCard.jsx`) and
+    `/applicant/notifications`;
+  - `assignmentProblems()` in `client/src/utils/schedule.js`, used by `AssignmentEditor.jsx`;
+  - a lock in `ScheduleWorkspace.jsx` that stays after `SCHEDULE_CONFIRMED`.
+- **Kept:** the four decisions the report put to us, accepted in request 9: the restart-based real
   `PUBLICATION_BLOCKED` check; Interview Detail reading `GET /api/campaign` only for
-  `resultsPublishedAt`; refused forms kept and locked; the confirmation policy for outcomes),
-  accepted in request 9.
-- **Changed:** the team's review raised two concerns for the next run (request 9, §4.1 and §4.2):
-  `AssessmentForm` and `OutcomeControls` kept their pending requests apart, so find out whether an
-  assessment and an outcome could be sent together, and lock them together if so; and whether
-  *Publish Results* could stay available while an outcome or the reading after a change was out.
-  Results in entry 9. Found and fixed by the assistant in its own run: 26 Nu errors on five result
-  screens, because each card's outcome dialog `h2` sat inside the card and skipped a heading level
-  (the dialog is now rendered into `document.body` with `createPortal`); links of a warning wrapped
-  so that they counted as 20 px standalone tap targets at 360 px; text typed in the assessment form
-  lost on `RESULTS_PUBLISHED`; focus taken back by a closing dialog; a busy button's `aria-label`
-  that did not match its text.
-- **Rejected:** none.
-- **How checked:** by the assistant: `browser-c8-corrections` 9 passed here, 6 passed and 3 failed
-  on the Phase 06 build (both invalid assignments were sent; the screen still offered changes after
-  the `409`); C10 27, C11 31, the four modes 10; Nu 0 errors on 104 screens, 1 warning; `npm audit`
-  recorded, nothing upgraded, as instructed. By the team (request 9): checker, API module, setup
-  risks, the frozen files byte-identical, the JavaScript checksum, both corrections in the source
-  (`[TEAM: review tool]`).
+  `resultsPublishedAt`; refused forms kept and locked; the confirmation policy for outcomes.
+- **Changed:**
+  - *Our review* raised two concerns for the next run (request 9, §4.1 and §4.2):
+    - `AssessmentForm` and `OutcomeControls` kept their pending requests apart. We asked Claude to
+      find out whether an assessment and an outcome could be sent together, and to lock them
+      together if so.
+    - We also asked whether *Publish Results* could stay available while an outcome, or the reading
+      after a change, was still out.
+
+    The results are in entry 9.
+  - *Claude, own run:* 26 Nu errors on five result screens, because each card's outcome dialog `h2`
+    sat inside the card and skipped a heading level. The dialog is now rendered into
+    `document.body` with `createPortal`.
+  - *Claude, own run:* links in a warning wrapped, so that they counted as 20 px standalone tap
+    targets at 360 px.
+  - *Claude, own run:* text typed in the assessment form was lost on `RESULTS_PUBLISHED`.
+  - *Claude, own run:* a closing dialog took the focus back.
+  - *Claude, own run:* a busy button's `aria-label` did not match its text.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: `browser-c8-corrections` gave 9 passed here; 6 passed and 3 failed on the Phase 06 build
+    (both invalid assignments were sent, and the screen still offered changes after the `409`).
+  - Claude: C10 27, C11 31, the four modes 10; Nu 0 errors on 104 screens, 1 warning.
+  - Claude: `npm audit` recorded, nothing upgraded, as we had asked.
+  - Us (request 9): checker, API module, setup risks; the frozen files byte-identical; the
+    JavaScript checksum; both corrections in the source (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase07-assessments-results-notifications/`
   (`browser-c8-corrections.txt`, `browser-c8-corrections-on-phase06-build.txt`,
   `browser-c10-interviews.txt`, `browser-c11-results.txt`, `browser-c10-c11-modes.txt`,
@@ -350,43 +455,55 @@ its review in the next request.
 
 ### 9. Phase 08 — final integration audit, corrections and final build
 
-- **Task:** No new feature: walk C1–C11 through the screens alone, audit criteria 1–6 by running
-  the app, settle the concerns of §4.1–4.3, correct real defects, rebuild `client/dist/`.
+- **Task:** No new feature. Walk C1–C11 through the screens alone, audit criteria 1–6 by running
+  the app, settle the concerns of §4.1–4.3, correct real defects, and rebuild `client/dist/`.
+- **Tool:** Claude
+- **Member:** 24127455 Lại Phan Nhật Nam
 - **Request:** `brief.md`, request 9 (30 Nov 2026, 13:28).
 - **AI output:** the corrections below; new scripts in `client/tests/browser/` with their outputs;
   the final build.
-- **Kept:** all of it: "Phase 08 is approved as the final technical implementation baseline"
-  (request 10).
+- **Kept:** all of it. We wrote: "Phase 08 is approved as the final technical implementation
+  baseline" (request 10).
 - **Changed:**
-  - D1, observed with normal clicks in slow mode on the Phase 07 build: *Mark completed* followed by
-    *Submit Assessment* while the first request was out sent `PUT /api/interviews/A01/outcome` and
-    `POST /api/interviews/A01/assessment` together. One change lock in `InterviewPage.jsx`, taken
-    by `AssessmentForm.jsx` and `OutcomeControls.jsx`.
-  - D2, TEST-ONLY and not reachable with normal clicks: `publish()` in `ResultsPage.jsx` did not
-    check again that the reading after the last change had arrived; a decision pressed by a script
-    behind the open publication dialog let `POST /api/results/publish` go out. Now one change at a
-    time (decision, outcome, publication), eligibility checked again before sending, and "(may be
-    out of date)" when the reading after a change failed.
-  - D3, found by the UI-only walkthrough and fixed in the same run without a separate team
-    instruction: pressing the link of the screen already shown kept it with its old data
-    (Notifications still said "No notifications" after publication). `client/src/hooks/useVisit.js`
-    (the location key) is now in the deps of `CampaignPage`, `MyApplicationsPage`,
-    `NotificationsPage` and `MyInterviewsPage`.
-  - The Routes table of `FRONTEND.md`, written by the assistant in earlier phases, had
-    `:positionId` and `:applicationId` placeholders that the grading script cannot open. Found by
-    comparing it with the rubric's grading text; replaced with ids of the fresh mock, "(after C9)"
-    and what the screen shows before.
-- **Rejected:** none.
-- **How checked:** by the assistant: `c10-c11-coordination` 0 passed and 5 failed on the Phase 07
-  build, 5 passed on the final one; `revisit-refresh` 1 passed and 4 failed on the Phase 07 build,
-  5 passed; `c10-c11-late-answers` 8 passed (TEST-ONLY); the UI-only walkthrough, 55 checks (98 UI
-  interactions, every change from a page, 31/31 endpoints used, A01 and A02 apart), and the clean
-  start, 10; the routes audit, 29 (17 paths directly and after a reload at three widths; Nu 0
-  errors on 26 screens, 1 warning); a stand-in of the grading server on one CPU; the final
-  regression, 30 runs and 491 checks, 0 failed; checker 124/124 and 31/31; the 40 frozen files
-  byte-identical to Phase 07. By the team (request 10): the ZIP and JavaScript checksums, the 40
-  frozen files, the checker byte-identical, contract check 124/124 and 31/31, API module 18/18,
-  setup risks 11/11, D1–D3 present (`[TEAM: review tool]`).
+  - D1, coordinating an assessment and an outcome. Observed with normal clicks in slow mode on the
+    Phase 07 build: *Mark completed* followed by *Submit Assessment*, while the first request was
+    still out, sent `PUT /api/interviews/A01/outcome` and `POST /api/interviews/A01/assessment`
+    together. Now there is one change lock in `InterviewPage.jsx`, taken by `AssessmentForm.jsx`
+    and `OutcomeControls.jsx`.
+  - D2, coordinating publication and the refresh. TEST-ONLY, not reachable with normal clicks:
+    - `publish()` in `ResultsPage.jsx` did not check again that the reading after the last change
+      had arrived;
+    - a decision pressed by a script behind the open publication dialog let
+      `POST /api/results/publish` go out.
+
+    Now there is one change at a time (decision, outcome, publication), eligibility is checked
+    again before sending, and the screen shows "(may be out of date)" when the reading after a
+    change failed.
+  - D3, refreshing a screen when its own link is pressed. *Claude, own run*: the UI-only
+    walkthrough found it, and Claude fixed it in the same run without an instruction from us.
+    Pressing the link of the screen already shown kept the old data: Notifications still said "No
+    notifications" after publication. `client/src/hooks/useVisit.js` (the location key) is now in
+    the deps of `CampaignPage`, `MyApplicationsPage`, `NotificationsPage` and `MyInterviewsPage`.
+  - Concrete route ids in `FRONTEND.md`. *Claude, own run*, by comparing the Routes table with the
+    rubric's grading text: the table, written by Claude in earlier phases, had `:positionId` and
+    `:applicationId` placeholders that the grading script cannot open. They were replaced with ids
+    of the fresh mock, "(after C9)", and what the screen shows before.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: `c10-c11-coordination` gave 0 passed and 5 failed on the Phase 07 build, and 5 passed on
+    the final one.
+  - Claude: `revisit-refresh` gave 1 passed and 4 failed on the Phase 07 build, and 5 passed.
+  - Claude: `c10-c11-late-answers`, 8 passed (TEST-ONLY).
+  - Claude: the UI-only walkthrough, 55 checks: 98 UI interactions, every change from a page, 31/31
+    endpoints used, A01 and A02 apart; the clean start, 10.
+  - Claude: the routes audit, 29: 17 paths directly and after a reload at three widths; Nu 0 errors
+    on 26 screens, 1 warning.
+  - Claude: a stand-in of the grading server on one CPU.
+  - Claude: the final regression, 30 runs and 491 checks, 0 failed; checker 124/124 and 31/31; the
+    40 frozen files byte-identical to Phase 07.
+  - Us (request 10): the ZIP and JavaScript checksums; the 40 frozen files; the checker
+    byte-identical; contract check 124/124 and 31/31; API module 18/18; setup risks 11/11; D1–D3
+    present (`[TEAM: review tool]`).
 - **Evidence:** `docs/verification/phase08-final-audit/` (`phase08-regressions/`,
   `walkthrough-c1-c11/`, `walkthrough-clean-start/`, `routes-audit/`, `grading-stand-in/`,
   `final-regression/summary.txt`, `contract-mock/`).
@@ -395,78 +512,268 @@ its review in the next request.
 ### 10. Phase 09 — documentation and submission readiness
 
 - **Task:** Complete `FRONTEND.md`, `brief.md`, this part of `AI-LOG.md` and
-  `SELF_ASSESSMENT_REPORT.md`, and audit `AGENTS.md`; no change to the app, the contract or the mock
-  apart from the one documentation fix allowed.
+  `SELF_ASSESSMENT_REPORT.md`, and audit `AGENTS.md`. No change to the app, the contract or the
+  mock, apart from one documentation fix we allowed.
+- **Tool:** Claude
+- **Member:** 24127455 Lại Phan Nhật Nam
 - **Request:** `brief.md`, request 10 (30 Nov 2026, 15:24).
-- **AI output:** `brief.md` (requests 1–10 as sent); `FRONTEND.md` sections 1–7 (the Draft notice
-  removed, Demo accounts unchanged, preconditions added to the routes, the decisions with link
-  placeholders, Libraries, Not done); this part of the log; the PA#3 self-assessment; in
-  `AGENTS.md`, two rows of the layout table (`client/tests/`, `docs/verification/`) and the PA#2
-  row completed; the broken link `#6-validation` of `docs/api/README.md` pointed at section 6,
-  with its `## Changes` line (documentation only); `docs/verification/phase09-documentation/`.
-- **Kept / Changed / Rejected:** `[TEAM: after reading this package]`. Before delivery the
-  assistant corrected three points of its own draft, found by its consistency checks: the index of
-  `brief.md` named the wrong section of request 9 for the frozen paths; a sentence of `brief.md`
-  said that the team committed between requests, which the materials do not show; the first text
-  of `FRONTEND.md` §5 placed the product owners' answers in a named post, which the materials do not
-  state.
-- **How checked:** by the assistant: the Routes table still parses to the 17 paths of
-  `routes-audit.mjs`; the Demo accounts section byte-identical and each row matched to
-  `mock/data/accounts.json`; each block of `brief.md` compared with its source text; every file
-  cited in `FRONTEND.md`, this log and the self-assessment checked to exist; the official checker
-  on a freshly started mock after the link fix, 124/124, 31/31, 0 FAIL, exit 0. By the team:
-  `[TEAM: its review of this package]`.
+- **AI output:**
+  - `brief.md` (requests 1–10 as sent);
+  - `FRONTEND.md` sections 1–7: the Draft notice removed, Demo accounts unchanged, preconditions
+    added to the routes, the decisions with link placeholders, Libraries, Not done;
+  - this part of the log and the PA#3 self-assessment;
+  - in `AGENTS.md`, two rows of the layout table (`client/tests/`, `docs/verification/`) and the
+    PA#2 row completed;
+  - the broken link `#6-validation` of `docs/api/README.md` pointed at section 6, with its
+    `## Changes` line (documentation only);
+  - `docs/verification/phase09-documentation/`.
+- **Kept:** the structure of the four documents and Claude's corrections of its own draft (below).
+  The later requests replaced most of the text; the final version is entry 16's.
+- **Changed:** *Claude, own run*, before delivery, found by its own consistency checks:
+  - the index of `brief.md` named the wrong section of request 9 for the frozen paths;
+  - a sentence of `brief.md` said that we committed between requests, which the materials do not
+    show;
+  - the first text of `FRONTEND.md` §5 placed the product owners' answers in a named post, which
+    the materials do not state.
+- **Rejected:** None.
+- **How checked:**
+  - Claude: the Routes table still parses to the 17 paths of `routes-audit.mjs`; the Demo accounts
+    section byte-identical, and each row matched to `mock/data/accounts.json`.
+  - Claude: each block of `brief.md` compared with its source text; every file cited in the
+    documents checked to exist.
+  - Claude: the official checker on a freshly started mock after the link fix, 124/124 and 31/31,
+    0 FAIL, exit 0.
+  - Us: we did not send the package back; request 11 began from GPT's review of the source
+    instead.
 - **Evidence:** `docs/verification/phase09-documentation/` (`contract-check.txt`,
   `routes-table.txt`, `demo-accounts.txt`).
 - **Commit reference:** `[TEAM: commit]`
 
-### 11. Phase 09.1 — a review of the final build: five findings checked and fixed
+### 11. GPT review of the Phase 08 package
 
-- **Task:** Check five findings of a review of the Phase 08 package that the team forwarded, one by
-  one, and fix the real ones in the contract, the mock, the front end and the checks.
-- **Request:** `brief.md`, request 11 (30 Nov 2026, 16:54), typed in Vietnamese; the message
-  attributes the review to GPT (`[TEAM: review tool, e.g. ChatGPT, and whose account]`). The
-  review itself is a task given to another assistant; its prompt is not in these materials.
-- **AI output:** in the contract, a publication rule (every availability window holds an interview
-  slot of 15 minutes), `serverTime` in the working copy, the note that `slots` may be `[]`, and the
-  origin of the scheduling `date`, each with its `## Changes` line; the same rules in the mock
-  (`mock/lib/campaign.mjs`) and its tests; in the front end `client/src/utils/slots.js`, the checks
-  of `client/src/utils/campaignForm.js` and `client/src/utils/schedule.js`, the date field of
-  `GenerateCard.jsx`, empty messages on C3, C4, C5, C8 and C11, a duration note on C4, and the text
-  of `NotificationsPage.jsx`; a new check `client/tests/browser/review-fixes.mjs`; the build.
-- **Kept:** the single interview date (PO-03, PO-06), which the contract already enforced; the
-  server as the last word on every rule; saving and confirming switched off on an empty answer.
-- **Changed** (each finding was first reproduced; all five were real):
-  1. *Windows that hold no slot.* Reproduced through the API on the Phase 08 mock: three windows of
-     10 minutes were published (200), Student A applied (201), A01 was shortlisted (200), and
-     *Generate Draft* answered 400 for 15, 20 and 30 minutes, with the windows locked. Now
-     publication refuses such a window (400 on `availabilityWindows[i].endTime`), the form refuses
-     it before sending with the same words, Interview setup points out a duration that fits no
-     window, and Interview Scheduling refuses a window without a slot before sending.
-  2. *The date of Interview Scheduling.* `GenerateCard.jsx` showed it read-only and
+- **Task:** An outside review of the Phase 08 final source ZIP against the rubric and the brief,
+  before submission.
+- **Tool:** GPT
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `[TEAM: paste the prompt we gave GPT for this review, or write "the prompt was not
+  kept"]`
+- **AI output:** five findings, each with how GPT reproduced it. Our request 11 forwards the text
+  word for word (`brief.md`, request 11):
+  - C3 published availability windows that hold no interview slot;
+  - the C8 date could not be chosen;
+  - empty lists were shown as load failures;
+  - C3 did not check the closing date against the server's date before sending;
+  - the Notifications text promised a notification for every application.
+- **Kept:** all five findings, as written, for Claude to check one by one before changing
+  anything.
+- **Changed:** None. We forwarded the review as GPT wrote it.
+- **Rejected:** None.
+- **How checked:** Claude reproduced every finding on the Phase 08 package before fixing it
+  (entry 12).
+- **Evidence:** `brief.md`, request 11;
+  `docs/verification/phase09-1-review-fixes/api-reproduction-on-phase08.txt` and
+  `review-fixes/review-fixes-on-phase08-build.txt`.
+- **Commit reference:** No commit of its own: a review changes no file.
+
+### 12. Phase 09.1 — the five findings checked and fixed
+
+- **Task:** Check the five findings of entry 11 one by one, and fix the real ones in the contract,
+  the mock, the front end and the checks.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `brief.md`, request 11 (30 Nov 2026, 16:54), typed in Vietnamese, with GPT's review
+  pasted in.
+- **AI output:**
+  - in the contract, each with its `## Changes` line:
+    - a publication rule: every availability window holds an interview slot of 15 minutes;
+    - `serverTime` in the working copy;
+    - the note that `slots` may be `[]`;
+    - where the scheduling `date` comes from;
+  - the same rules in the mock (`mock/lib/campaign.mjs`) and its tests;
+  - in the front end:
+    - `client/src/utils/slots.js`;
+    - the checks of `client/src/utils/campaignForm.js` and `client/src/utils/schedule.js`;
+    - the date field of `GenerateCard.jsx`;
+    - empty messages on C3, C4, C5, C8 and C11;
+    - a duration note on C4;
+    - the text of `NotificationsPage.jsx`;
+  - a new check, `client/tests/browser/review-fixes.mjs`, and the build.
+- **Kept:**
+  - the single interview date (PO-03, PO-06), which the contract already enforced;
+  - the server as the last word on every rule;
+  - saving and confirming switched off on an empty answer.
+- **Changed:** all five findings were real, and Claude reproduced each one first.
+  1. *Windows that hold no slot.* Reproduced through the API on the Phase 08 mock:
+     - three windows of 10 minutes were published (200), Student A applied (201), and A01 was
+       shortlisted (200);
+     - *Generate Draft* then answered 400 for 15, 20 and 30 minutes, with the windows locked.
+
+     Now publication refuses such a window (400 on `availabilityWindows[i].endTime`), and the form
+     refuses it before sending with the same words. Interview setup points out a duration that fits
+     no window, and Interview Scheduling refuses a time window without a slot before sending.
+  2. *The date of Interview Scheduling.* `GenerateCard.jsx` showed it read-only, and
      `c8-schedule.mjs` required that. It is now a date field limited to the campaign's interview
-     date (the contract's rule, `06-schedule.md`); another date is refused next to it before
-     anything is sent, with the API's words. The check was changed to require an editable field.
-  3. *Empty answers shown as failures.* In `empty` mode C5 said "could not be loaded", and C3, C4,
-     C8 (and C11, changed in the same way) showed warnings. They now show empty messages; nothing
-     that would overwrite stored data is offered. On C8 an empty `slots` in normal mode was also
-     taken for a missing part and switched generation off: the screen now says that no slot of the
-     duration fits, and *Generate Draft* stays available with a shorter one.
-  4. *The closing date.* `validate()` returned `{}` for a closing date before the server's date and
-     the API refused it. The working copy now carries `serverTime`, and the form checks the date of
-     it before sending unless the closing date is locked. The walkthroughs and `c3-c4-default.mjs`,
-     which had shown this case as the API's 400, now expect no request.
+     date (the contract's rule, `06-schedule.md`). Another date is refused next to the field before
+     anything is sent, with the API's words, and the check now requires an editable field.
+  3. *Empty answers shown as failures.* In `empty` mode, C5 said "could not be loaded", and C3, C4
+     and C8 (and C11, changed in the same way) showed warnings. They now show empty messages, and
+     nothing that would overwrite stored data is offered. On C8, an empty `slots` in normal mode was
+     also taken for a missing part and switched generation off. The screen now says that no slot of
+     the duration fits, and *Generate Draft* stays available with a shorter one.
+  4. *The closing date.* `validate()` returned `{}` for a closing date before the server's date,
+     and the API refused it. The working copy now carries `serverTime`, and the form checks against
+     its date before sending, unless the closing date is locked. The walkthroughs and
+     `c3-c4-default.mjs`, which had shown this case as the API's 400, now expect no request.
   5. *Notifications.* The two texts now say one notification per application with a published
-     final decision, none after a rejection at CV screening.
-- **Rejected:** none of the findings. One suggestion was applied differently: the duration check
+     final decision, and none after a rejection at CV screening.
+- **Rejected:** None of the findings. One suggestion was applied differently: the duration check
   of Interview setup is a note, not a refusal, because the contract accepts every duration and a
   shorter one can be chosen when generating.
-- **How checked:** by the assistant: the API reproduction on the Phase 08 mock; `review-fixes.mjs`
-  13 passed on the new build, and 1 passed, 12 failed on the Phase 08 build (the check that passes
-  is the control: valid windows are published on both); the mock's tests with two new groups; the
-  official checker 124/124 and 31/31, and `--strict-values` with only the same 5 file answers
-  failing; the full browser regression on the new build: 31 runs, 504 checks passed, 0 failed,
-  once three scripts that had failed on their old expectations were changed and run again, as
-  `summary.txt` records. By the team: `[TEAM: its review]`.
+- **How checked:**
+  - Claude: the API reproduction on the Phase 08 mock.
+  - Claude: `review-fixes.mjs` gave 13 passed on the new build, and 1 passed, 12 failed on the
+    Phase 08 build. The check that passes there is the control: valid windows are published on both.
+  - Claude: the mock's tests with two new groups; the official checker 124/124 and 31/31;
+    `--strict-values` with only the same 5 file answers failing.
+  - Claude: the full browser regression on the new build: 31 runs, 504 checks passed, 0 failed.
+    This was after three scripts that had failed on their old expectations were changed and run
+    again, as `summary.txt` records.
+  - Us: `[TEAM: what we checked ourselves in the package, or "we relied on the second GPT review,
+    entry 14"]`.
 - **Evidence:** `docs/verification/phase09-1-review-fixes/`.
 - **Commit reference:** `[TEAM: commit]`
+
+### 13. The complete source as one ZIP
+
+- **Task:** We noticed that the Phase 09.1 reply had returned only a package of the changed files,
+  not the whole source, so we asked for the complete source code as one ZIP.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `brief.md`, request 12 (30 Nov 2026, 17:55), typed in Vietnamese.
+- **AI output:** `ClubFlow_PA3_Phase09_1_Final_Source.zip` (596 files, without `.git` and
+  `node_modules`), and a section of its report on copying it into our repository.
+- **Kept:** the ZIP, and leaving out the old PA#2 `.git` that was in Claude's working copy, since
+  it is not our PA#3 history.
+- **Changed:** None.
+- **Rejected:** None.
+- **How checked:**
+  - Claude unzipped it into an empty folder: identical to the checked working copy.
+  - `npm ci` and `npm run build` reproduced `client/dist` byte for byte.
+  - Checker 124/124; walkthrough 55/0; `review-fixes.mjs` 13/0; mock tests 93/0.
+  - Copied into a Git copy of the Phase 08 tree, it gave 30 modified files, 1 deleted and 105 new.
+- **Evidence:** none in the repository. This task changed no file; the Phase 09.2 ZIP replaced it.
+- **Commit reference:** No commit of its own.
+
+### 14. Second GPT review, of the Phase 09.1 source
+
+- **Task:** An outside review of `ClubFlow_PA3_Phase09_1_Final_Source.zip` against the Phase 08
+  source, the contract and the rubric's C1–C11.
+- **Tool:** GPT
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `[TEAM: paste the prompt we gave GPT for this review, or write "the prompt was not
+  kept"]`
+- **AI output:** the review is attached, word for word, to our request 13 (`brief.md`). In short:
+  - the five corrections were confirmed in the source;
+  - GPT ran contract-check 124/124 and 31/31, mock tests 93/93, the API module 18/18 and setup
+    risks 11/11 on Node 22.16.0. It could not run the browser checks: its Chromium blocked
+    localhost, and its offline package cache lacked one package;
+  - one new problem: the C4 note with windows that touch;
+  - a recommendation to keep the single interview date;
+  - a remark that the ZIP has no `.git` and that the documents still had placeholders.
+- **Kept:** the C4 finding; keeping the single interview date; leaving the documents and Git for
+  the final documentation step.
+- **Changed:** None. We forwarded the review as GPT wrote it.
+- **Rejected:** None.
+- **How checked:** Claude reproduced the C4 problem on the Phase 09.1 build (entry 15).
+- **Evidence:** `brief.md`, request 13.
+- **Commit reference:** No commit of its own: a review changes no file.
+
+### 15. Phase 09.2 — the C4 note with windows that touch
+
+- **Task:** Weigh the second review carefully and complete the source logic where it was still
+  incomplete. Git commits and the Markdown files were left for later.
+- **Tool:** Claude
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
+- **Request:** `brief.md`, request 13 (30 Nov 2026, 18:15), typed in Vietnamese with GPT's review
+  attached.
+- **AI output:**
+  - in `client/src/utils/slots.js`, `slotCover()` and `durationsForEveryWindow()` replace
+    `windowsLeftWithoutSlot()`;
+  - the note of Interview setup in `client/src/pages/setup/SetupEditor.jsx`;
+  - `client/tests/slots.check.mjs` (new);
+  - in `client/tests/browser/review-fixes.mjs`, three new checks, and the first C4 check now reads
+    the whole note;
+  - a new build (`client/dist/assets/index-B4b76rtS.js`);
+  - `docs/verification/phase09-2-c4-touching-windows/`.
+
+  The contract and the mock were not changed. GPT had said that no change was needed there, and the
+  checks agree.
+- **Kept:** all of it. We also kept the single interview date on C8: GPT recommended keeping it
+  too, and we did not ask Claude to change it.
+- **Changed:**
+  - *GPT review*, the C4 note with windows that touch:
+    - On the Phase 09.1 build, Interview setup with windows 09:00–09:15, 09:15–09:30 and
+      10:00–10:15 and 20 minutes said: "The availability windows 09:00–09:15, 09:15–09:30,
+      10:00–10:15 hold no interview of 20 minutes, so an applicant who chose only those cannot be
+      placed."
+    - But `06-schedule.md` counts windows that touch as one span for an applicant who chose them,
+      and the mock placed Student A, who had chosen all three, at 09:00–09:30.
+    - GPT suggested rewording the note. We asked Claude to weigh the finding and fix the logic, and
+      it changed the computation, not only the words. The note now lists each slot that lies across
+      windows that touch, with every window it needs, apart from the windows that no slot reaches,
+      and says "even together with the windows they touch" only when some windows do touch.
+  - *Claude, own run*, in the same task: its first version of one new browser check left the
+    campaign changed when that check failed. On the Phase 09.1 build, the next check then failed for
+    that reason alone. The check now publishes the first windows again in a `finally`, and the
+    script was run again.
+- **Rejected:** None.
+- **How checked:** by Claude.
+  - `review-fixes.mjs` gave 16 passed on the Phase 09.2 build and 13 passed, 3 failed on the Phase
+    09.1 build. The three are exactly the checks of the note; the check made through the API passes
+    on both, because the mock did not change.
+  - `slots.check.mjs` gave 10/10. It compares the new helpers with the mock's own functions on
+    2000 random campaigns: 8156 slots that lie across windows each took an applicant who chose all
+    their windows, and nobody who chose one fewer.
+  - The form's checks before publishing gave the same fields and messages as the mock on 400
+    random publications.
+  - Full regression: 31 runs, 507 checks passed, 0 failed. Mock tests 93/0; checker 124/124 and
+    31/31; Nu 0 errors on the two C4 screens; the build identical on Node 18 and 22.
+  - Claude also unzipped the delivered ZIP and ran the build, the checker, the mock tests and three
+    browser checks on it.
+- **Evidence:** `docs/verification/phase09-2-c4-touching-windows/` (`review-fixes/`, `unit/`,
+  `final-regression/summary.txt`, `contract-mock/`, `build/`).
+- **Commit reference:** `[TEAM: commit]`
+
+### 16. Final documentation, Git verification and submission preparation
+
+- **Task:** Complete every Markdown document for our self-assessment target of 95, and write a
+  Git and submission guide for the three of us. The technical implementation stays frozen.
+- **Tool:** Claude
+- **Member:** 24127455 Lại Phan Nhật Nam
+- **Request:** `brief.md`, request 14 (30 Nov 2026, 19:52). The request itself summarises a
+  further check of the Phase 09.2 package ("The latest independent review confirmed …"); that
+  review's text is not in our materials (`[TEAM: the tool used for it, e.g. GPT, or "none"]`).
+- **AI output:**
+  - `FRONTEND.md`, `brief.md` (requests 1–14), `AGENTS.md`, this part of the log, and
+    `SELF_ASSESSMENT_REPORT.md`;
+  - two explanatory sentences of the contract reworded, documentation only, with their
+    `## Changes` lines (`docs/api/02-campaign.md`, `docs/api/README.md`);
+  - `client/tests/browser/README.md`;
+  - `docs/verification/final-documentation/`;
+  - a Git and submission guide in Vietnamese, for us only (not in the repository).
+- **Kept:** `[TEAM: what we kept after reading the package]`
+- **Changed:** `[TEAM: what we changed, or "None"]`
+- **Rejected:** `[TEAM: what we rejected, or "None"]`
+- **How checked:** by Claude, recorded in `docs/verification/final-documentation/`:
+  - the Routes table still parses to the 17 paths of `routes-audit.mjs`;
+  - Demo accounts byte-identical;
+  - each block of `brief.md` identical to its source;
+  - the official checker on a freshly started mock after the contract wording change, 124/124 and
+    31/31;
+  - every file cited in the documents exists;
+  - the self-assessment adds up to 95.
+
+  By us: `[TEAM: our own read-through, and the guide's macOS checks]`.
+- **Evidence:** `docs/verification/final-documentation/`.
+- **Commit reference:** this entry is committed together with the final documents (see `git log --
+  AI-LOG.md`); it cannot name its own commit.

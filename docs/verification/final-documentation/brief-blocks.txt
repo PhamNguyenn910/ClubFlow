@@ -1,0 +1,22 @@
+brief.md: 20 text blocks, 20 source texts
+block  1 (request 1): identical to its source, 28321 bytes, sha256 4fb19baa9061d07f
+block  2 (request 2a): identical to its source, 19668 bytes, sha256 a9273ff35e6e953f
+block  3 (request 2b): identical to its source, 7303 bytes, sha256 434f4730721c51e4
+block  4 (request 3): identical to its source, 18757 bytes, sha256 39e7a98366b4726e
+block  5 (request 4): identical to its source, 25087 bytes, sha256 66bbde85a647807e
+block  6 (request 5): identical to its source, 30482 bytes, sha256 d32225051ef65f04
+block  7 (request 6): identical to its source, 34016 bytes, sha256 1632e1938ce92c70
+block  8 (request 7): identical to its source, 33456 bytes, sha256 8b3226b522c4b0ff
+block  9 (request 8): identical to its source, 34963 bytes, sha256 ed5006347bf13181
+block 10 (request 9): identical to its source, 33365 bytes, sha256 ce67926fc22ecd20
+block 11 (request 10): identical to its source, 26573 bytes, sha256 f0bff0dbae9a5a51
+block 12 (request 11): identical to its source, 3935 bytes, sha256 188144d15db8fc3c
+block 13 (request 11 translation): identical to its source, 3587 bytes, sha256 59afb7af2b689aa6
+block 14 (request 12): identical to its source, 132 bytes, sha256 adb5f0671c6627c0
+block 15 (request 12 translation): identical to its source, 115 bytes, sha256 1525e106ce2861fa
+block 16 (request 13 typed): identical to its source, 394 bytes, sha256 a7673488bd289bff
+block 17 (request 13 attached): identical to its source, 18754 bytes, sha256 f3aa51aec9e80332
+block 18 (request 13 translation): identical to its source, 380 bytes, sha256 26b294c72332397a
+block 19 (request 13 summary): identical to its source, 1898 bytes, sha256 49615cb9f52f7fbf
+block 20 (request 14): identical to its source, 21750 bytes, sha256 bf2c67bdc4f833d4
+all identical

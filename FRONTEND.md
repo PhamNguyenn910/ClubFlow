@@ -14,22 +14,31 @@ assistant follow are in `AGENTS.md`; the requests given to the assistant are in 
 | 24127431 | Vũ Huỳnh Đăng Khôi |
 | 24127455 | Lại Phan Nhật Nam |
 
-Who did what is recorded by the commit history of this repository, under each member's name.
+How we split the work (our team's assignment):
+
+- Phases 01 to 03 (the contract, the mock, the React foundation with C1–C2): Phạm Hoàng Khôi
+  Nguyên.
+- Phases 04 to 06 (C3–C9): Vũ Huỳnh Đăng Khôi.
+- Phases 07 to 09 (C10–C11, the final audit, the first documentation): Lại Phan Nhật Nam.
+- The final review and double-check of the source code: Nguyên and Khôi.
+- The final check of the Markdown files: Nam.
+
+`AI-LOG.md` gives the member of each task. The commit history shows who committed what, under
+each member's own name.
 
 ## 2. How to run it
 
-Node.js 18 or newer (the build was checked with 18.20.8 and 22.23.5). Two terminals, from the
-repository root.
+You need Node.js 18 or newer; the build was checked with 18.20.8 and 22.23.5. Open two terminals
+at the repository root.
 
-The API, the mock (Node's built-in modules only, no installation):
+**Terminal 1, the mock.** It uses Node's built-in modules only, so there is nothing to install. It
+answers on <http://localhost:3001/api> and prints one line per request: method, path, status.
 
 ```sh
 node mock/server.mjs
 ```
 
-It answers on <http://localhost:3001/api> and prints one line per request: method, path, status.
-
-The front end in development, at <http://localhost:5173>:
+**Terminal 2, the front end in development**, at <http://localhost:5173>:
 
 ```sh
 cd client
@@ -37,7 +46,8 @@ npm ci
 npm run dev
 ```
 
-The build, as it is marked, at <http://localhost:4173>:
+**Terminal 2, the production build and its preview**, at <http://localhost:4173>. This is the
+build that is marked:
 
 ```sh
 cd client
@@ -63,23 +73,38 @@ section 11). With nothing set it runs the configuration that is marked:
 | `DEMO_CLOCK` | `step` (default), `fixed` | The deterministic demo clock starts at `DEMO_NOW`, 12 Nov 2026 09:00 (UTC+7). With `step`, confirming the schedule moves it to 09:00 on the day after the interview date, so the interviews have ended; with `fixed` it never moves |
 | `PORT` | `3001` (default) | The port |
 
+The four modes and the clean fixture are started like this, one at a time in terminal 1. Stop the
+running mock with Ctrl+C first.
+
+```sh
+MOCK_MODE=slow node mock/server.mjs
+MOCK_MODE=error node mock/server.mjs
+MOCK_MODE=empty node mock/server.mjs
+MOCK_FIXTURE=clean node mock/server.mjs
+```
+
+`node mock/server.mjs` with nothing set is the `normal` mode and the default fixture.
+
 The mock keeps every change in memory and starts again from its fixture when it is restarted.
-Restart it before a check that expects the data of the fixture: the official contract check, for
-example, changes the data it runs against. The official check, on a freshly started mock in the
-default configuration:
+**Restart it before every check that expects the fixture's starting data.** The official
+contract check changes the data it runs against, for example, and so does a walk through the
+flow. Run the official check on a freshly started mock in the default configuration: start
+`node mock/server.mjs` in terminal 1, then run this in terminal 2, from the repository root.
 
 ```sh
-node mock/server.mjs                 # terminal 1
-node tools/contract-check.mjs        # terminal 2, from the repository root
+node tools/contract-check.mjs
 ```
 
-Optional checks, not needed to run or build the app:
+There are also optional checks, which are not needed to run or build the app:
 
-```sh
-node mock/test/api-test.mjs                # the mock's behaviour tests; they start their own mocks
-node client/tests/api-client.check.mjs     # the shared API module against a freshly started mock
-node client/tests/setup-risks.check.mjs    # when Interview setup asks before saving; no server needed
-```
+- `node mock/test/api-test.mjs` runs the mock's behaviour tests. They start their own mocks on
+  ports 3101 and up.
+- `node client/tests/api-client.check.mjs` tests the shared API module against a freshly started
+  mock.
+- `node client/tests/setup-risks.check.mjs` checks when Interview setup asks before saving. It
+  needs no server.
+- `node client/tests/slots.check.mjs` checks the slot rules of the campaign form and of Interview
+  setup against the mock's own functions. It needs no server.
 
 and the browser checks in `client/tests/browser/`, which need Playwright and a Chromium-based
 browser from outside this project (`client/tests/browser/README.md`). Their outputs, and those of
@@ -167,11 +192,12 @@ interview is sent, and the server marks the overlap as a conflict. Once a change
 What Interview Scheduling needs before each action, as the API decides it:
 
 - a published campaign: without one the screen says so and links to *Manage campaign*;
-- for *Generate Draft*: the date, the time window and the slot duration. The date can only be the
-  campaign's interview date: it is chosen in *Manage campaign*, applicants chose their windows for
-  it, and it is locked from the first application (PO-03, PO-06); another date is refused next to
-  the field before anything is sent. At least one slot of the duration must lie in the time
-  window. When no slot of the current duration fits the availability windows, the screen says so
+- for *Generate Draft*: the date, the time window and the slot duration. The Executive chooses the
+  date in a real date field, which is how this screen covers "choose the date" of C8. A campaign
+  has one interview date, though: it is set in *Manage campaign*, applicants chose their windows
+  for it, and it is locked from the first application (PO-03, PO-06). The field therefore accepts
+  only that date, and another date is refused next to the field before anything is sent. At least
+  one slot of the duration must lie in the time window. When no slot of the current duration fits the availability windows, the screen says so
   and *Generate Draft* stays available with a shorter duration: every window holds a 15-minute
   slot;
 - shortlisted applications: without any, *Generate Draft* is off and the screen links to
@@ -229,8 +255,11 @@ What the C10 and C11 screens need, as the API decides it:
    availability window holds an interview slot of 15 minutes.
 4. C4: *Interview setup* in the navigation. It needs a published campaign and says so, with a
    link back to *Manage campaign*, while there is none. *Save Changes* stores the slot duration,
-   the rooms and every interviewer's positions and availability. A duration that leaves
-   availability windows without a slot is pointed out next to it.
+   the rooms and every interviewer's positions and availability. When the chosen duration leaves a
+   window without a slot of its own, a note next to the duration says so. It lists apart the slots
+   that lie across windows that touch, which an applicant gets only by choosing every one of those
+   windows, and the windows that no slot reaches. It also names the durations with which every
+   window holds a slot of its own.
 5. C5: *Apply* on a position of the public campaign. A visitor signs in first (as Student A or B
    of section 3) and returns to the form of that position. *Submit application* sends it; the
    application's own page opens with the id the server gave it. Applying again for the same
@@ -312,12 +341,17 @@ developers; it is not in the build.
 
 ## 5. Product owner decisions
 
-> **PENDING TEAM ACTION — the links.** The rubric asks for a link to each post relied on. The
-> brief says that the product owners answer under the post *ClubFlow — questions for the product
-> owners* in the course Facebook group (#WAD24KTPM1); the team passed their answers to the
-> assistant as text, without the addresses. Before submission, replace each `[TEAM: link]` below
-> with the address of the post or comment that gave the decision; several decisions may share one
-> post. No address is written here until the real one is known.
+> **To fill in before submission: the 14 links.** The rubric asks for a link to each post we rely
+> on. The brief says that the product owners answer under the post *ClubFlow — questions for the
+> product owners* in the course Facebook group (#WAD24KTPM1); we gave their answers to our
+> assistant as text, without the addresses.
+>
+> 1. For each row below, open the post or comment that gave the decision.
+> 2. Copy its address (the link on its time stamp).
+> 3. Replace `[TEAM: link]` in the *Source* cell with it. Several decisions may share one post.
+> 4. If a decision cannot be found, write "source not found" instead of a link, and decide whether
+>    it stays a product-owner requirement or becomes a team decision.
+> 5. Then delete this note.
 
 **Confirmed product-owner requirements.** As the team received them; the contract follows them.
 
@@ -344,6 +378,12 @@ and *Reject* record the screening decision and publish it for that one applicati
 no separate publication step; saving an internal note publishes nothing. This is the team's
 reading, kept open to confirm with the product owners. It is not the publication of final
 results, which happens once for the whole campaign (PO-09).
+
+**One interview date, and the date field of Interview Scheduling.** That a campaign has a single
+interview date, set by the Executive and locked from the first valid application, comes from the
+product owners (PO-03, PO-06). That the scheduling form shows this date in a date field which
+accepts nothing else is our own interface decision, so that C8's "choose the date" is an action on
+the screen without breaking that rule. No product owner asked for the field.
 
 **Team decisions where the brief and the product owners leave room** (not product-owner
 requirements; the list with where each applies is `docs/api/README.md`, section 12): a published
@@ -376,10 +416,10 @@ The versions are pinned in `client/package.json` and resolved in `client/package
 
 ## 7. Not done
 
-**Missing mandatory functionality.** None known: every step from C1 to C11 has its screens and was
+**Missing mandatory functionality.** None known. Every step from C1 to C11 has its screens. It was
 walked through the app's own links and buttons on a freshly started mock, in the assistant's
 environment, last on the final build
-(`docs/verification/phase09-1-review-fixes/final-regression/walkthrough-c1-c11/`).
+(`docs/verification/phase09-2-c4-touching-windows/final-regression/walkthrough-c1-c11/`).
 
 **Left out on purpose (optional or outside the scope).** Editing or withdrawing an application and
 editing an assessment (PO-12); automated e-mail (PO-13); what the brief lists under *Not
@@ -404,6 +444,10 @@ token, as the rubric asks; the app is not production-secure.
   one of server-side rendering, which the app does not use). In development only: `vite` (high)
   and `esbuild` (moderate). Every fix is a major upgrade that the team has not approved; nothing
   was upgraded (`docs/verification/phase08-final-audit/dependencies/`).
+
+**An interpretation the marker may read differently.** C8 asks to "choose the date". Our date
+field accepts only the campaign's one interview date (PO-03, PO-06; section 5), so in practice
+there is a single valid choice.
 
 **Not verified.**
 

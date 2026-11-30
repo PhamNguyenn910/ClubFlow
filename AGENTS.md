@@ -67,7 +67,7 @@ without the team's explicit approval**: ask first, and record the reason in `FRO
 | `mock/server.mjs`, `mock/lib/`, `mock/data/`, `mock/test/` | The mock, its modules, its starting data and its behaviour tests; `mock/README.md` says how to run them. |
 | `docs/api/` | The contract. |
 | `tools/contract-check.mjs` | The lecturer's checker, unchanged. |
-| `client/tests/` | Optional checks, not part of the app: `api-client.check.mjs` and `setup-risks.check.mjs` run with Node alone; `browser/` needs Playwright and a Chromium-based browser from outside the project (`client/tests/browser/README.md`). |
+| `client/tests/` | Optional checks, not part of the app: `api-client.check.mjs`, `setup-risks.check.mjs` and `slots.check.mjs` run with Node alone; `browser/` needs Playwright and a Chromium-based browser from outside the project (`client/tests/browser/README.md`). |
 | `docs/verification/` | The outputs of the checks, one folder per phase, each with a `README.md` that says where and how they were produced. |
 | `FRONTEND.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `AGENTS.md` | The reports and these rules, in English. |
 | `index.html`, `review.html`, `schedule.html`, `css/`, `js/`, `data/`, `assets/`, `checks/`, `screenshots/`, `PROTOTYPE.md`, `TEST_GUIDE.md`, and the other files of `tools/` | The PA#2 static prototype, its documents and its check scripts. Reference for the design only; not part of the React app. Do not render these pages inside React and do not import from them. |
@@ -208,7 +208,9 @@ run, with the reason.
 
 1. `node mock/server.mjs` freshly started with nothing set, then
    `node tools/contract-check.mjs` from the repository root: no FAIL line, and every note read.
-   After a change in `mock/`, also `node mock/test/api-test.mjs`: `0 failed`.
+   After a change in `mock/`, also `node mock/test/api-test.mjs`: `0 failed`. After a change to
+   the slot rules of the front end (`client/src/utils/slots.js`), also
+   `node client/tests/slots.check.mjs`, which compares them with the mock's own functions.
 2. `git diff -- docs/api mock` read: no change that was not asked for.
 
 **Build**
