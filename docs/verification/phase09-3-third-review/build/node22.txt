@@ -1,0 +1,13 @@
+node v22.23.5: in client/, node node_modules/vite/bin/vite.js build --outDir <a temporary folder> --emptyOutDir,
+with the node_modules already installed (package.json and package-lock.json unchanged since Phase 09.2).
+Then diff -r <that folder> client/dist: no difference (see dist.sha256).
+
+vite v5.4.21 building for production...
+transforming...
+✓ 117 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../../../tmp/cf93-n22/index.html                   0.60 kB │ gzip:   0.36 kB
+../../../../../../tmp/cf93-n22/assets/index-Cx2hTDcQ.css   24.21 kB │ gzip:   4.85 kB
+../../../../../../tmp/cf93-n22/assets/index-CFOZkQ4U.js   385.03 kB │ gzip: 111.36 kB
+✓ built in 2.14s

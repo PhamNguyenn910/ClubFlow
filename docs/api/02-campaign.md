@@ -93,7 +93,7 @@ they accept: a draft may be unfinished, a published campaign may not.
 | `availabilityWindows` | list | not nullable; 0 to 12 rows | not nullable; 3 to 12 rows that do not overlap |
 | `availabilityWindows[].id` | string | nullable: `null` marks a new row; otherwise the id the server gave the row | the same |
 | `availabilityWindows[].startTime` | time | nullable | not nullable |
-| `availabilityWindows[].endTime` | time | nullable | not nullable; later than `startTime`; the window holds at least one interview slot of 15 minutes (below) |
+| `availabilityWindows[].endTime` | time | nullable | not nullable; later than `startTime`; with at least one slot duration, every window holds an interview slot of its own (below) |
 
 - In a draft, "not filled in yet" is `""` for a text and `null` for a date, a time or the quota.
   A text is never `null`.
@@ -102,16 +102,22 @@ they accept: a draft may be unfinished, a published campaign may not.
 - `availabilityWindows` are the windows of the interview date that applicants choose from in the
   application form (PO-06). They are not interview slots, and the slot duration never changes
   them (`06-schedule.md`).
-- **Every published window holds at least one interview slot of 15 minutes**, the shortest slot
-  duration, counted as `06-schedule.md` (*Slots*) counts slots: every 15 minutes from the start of
-  the earliest window. An applicant who chose only windows that hold none could never be
-  interviewed, and the windows are locked from the first application; with this rule every window
-  holds an interview slot of its own once 15 minutes is chosen. Whether an interview is placed
-  still depends on the interviewers and the rooms (`06-schedule.md`). The message names the
-  earliest window and a slot the window could cover:
-  `"This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from
-  09:00, the start of the earliest window. Make it cover one, for example 10:00–10:15."` on
-  `availabilityWindows[i].endTime`.
+- **At least one slot duration gives every published window an interview slot of its own.** The
+  durations are those of `06-schedule.md` (15, 20 or 30 minutes), one duration for all the
+  windows, and the slots are counted as `06-schedule.md` (*Slots*) counts them: every
+  `slotMinutes` from the start of the earliest window. An applicant who chose only windows that
+  hold no slot of the chosen duration could not be interviewed with it, and the windows are locked
+  from the first application; with this rule there is always a duration with which every window
+  holds an interview slot of its own. Whether an interview is placed still depends on the
+  interviewers and the rooms (`06-schedule.md`). When no duration does, the windows refused are
+  those without a slot of the duration that leaves the fewest of them (the shortest of the
+  durations that tie). The message names that duration, the earliest window and a slot the window
+  could cover:
+  `"No slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own. With
+  15 minutes, slots are counted every 15 minutes from 09:00, the start of the earliest window, and
+  this window holds none: make it cover one, for example 10:00–10:15."` on
+  `availabilityWindows[i].endTime`. Windows 09:00–09:20, 10:20–10:40 and 11:00–11:20 are
+  published (20 minutes), three windows of 10 minutes are refused.
 
 ### What can change, and when (PO-03)
 
@@ -999,3 +1005,4 @@ applications of this run have been received.
 | 2026-11-30 | `POST /api/campaign/publish` | New publication rule: every availability window holds at least one interview slot of 15 minutes, counted as in `06-schedule.md`; refused with `400` on `availabilityWindows[i].endTime`. Made after the front-end code, at the team's request. | Review of the final build: a campaign could be published with windows too short for any interview; after the first application they were locked and no schedule could be generated. |
 | 2026-11-30 | `GET /api/campaign/draft` and every answer with the working copy | New field `serverTime`, as in `GET /api/campaign`. Made after the front-end code, at the team's request. | Review of the final build: the form could not check "not before the server's current date" before sending, also for a campaign that was never published. |
 | 2026-11-30 | `POST /api/campaign/publish` (text only) | Two sentences that explain the 15-minute rule reworded: a window without a slot of its own can still share a slot with a window it touches, and a slot does not by itself place an interview. Documentation only: no rule, request, answer or example changed. | Final documentation review: the old wording said more than the rule does. |
+| 2026-11-30 | `POST /api/campaign/publish` | Publication rule changed: a campaign is published when at least one slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own (before: 15 minutes had to). Windows that hold a 20- or 30-minute slot of their own but no 15-minute one are now published; three windows of 10 minutes are still refused. New message on `availabilityWindows[i].endTime`. No endpoint, request or answer shape changed. Made after the front-end code, at the team's request. | Third review of the final build: the windows 09:00–09:20, 10:20–10:40 and 11:00–11:20 were refused, although 20 minutes schedules them. |

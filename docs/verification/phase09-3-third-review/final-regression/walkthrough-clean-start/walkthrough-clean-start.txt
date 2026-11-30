@@ -1,0 +1,16 @@
+Phase 08 clean start through the UI only: MOCK_FIXTURE=clean, mock in normal mode, started once and never restarted.
+App: http://localhost:4173 (the built client behind vite preview). Every network address except localhost is blocked. 2026-11-30T13:56:00.807Z
+PASS  nothing is published yet: the public page says so; the Executive signs in from it and lands on the Executive home
+PASS  C3 Manage campaign: an empty form; Save as Draft with only a name; Preview Campaign shows what is missing
+PASS  C3 Publish Campaign while incomplete: nothing is sent; messages on the fields and the lists
+PASS  C3 the details, three positions with one removed again, five windows with one removed again
+PASS  C3 impossible dates: a closing date before the opening date, and one before the server's date (from the working copy's serverTime), are refused before sending
+PASS  C3 Publish Campaign: the server gives the ids; a visitor sees the campaign
+PASS  C4 Interview setup: rooms, positions (one interviewer with both), a span each; Save Changes; a reload shows it
+PASS  C5 Student A applies for Content Writer from the public page, through sign-in: the first application, A01
+PASS  C3 after the first application: opening date, interview date and windows are locked, the position cannot be removed (the API's locks)
+PASS  every change the mock received came from a page; the script sent GETs only  [6 changes, all from the pages; 8 read-only GETs by the script]
+
+10 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

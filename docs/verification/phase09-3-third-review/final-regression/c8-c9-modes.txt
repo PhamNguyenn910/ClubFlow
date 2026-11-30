@@ -1,0 +1,45 @@
+C8 and C9 around the main flow. App: http://localhost:4173; mock API restarted by this script for each case. 2026-11-30T14:03:32.387Z
+
+Clean start
+PASS  no campaign published: the screen says what is missing and where to do it; nothing can be generated or confirmed  [
+      c8 no campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 no campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 no campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=12 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  a published campaign without applications: no row, zero counts, the API's two blockers; Generate Draft is off and says why  [
+      c8 campaign without applications @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=19 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 campaign without applications @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=19 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 campaign without applications @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=19 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  an application received but not reviewed: still no row; the counts and the blockers say why
+PASS  shortlisted but no draft generated yet: one unassigned row with the API's reason, no editing before a draft, nothing to confirm
+PASS  a first draft: Generate Draft without a question (no draft to replace); the row stays unassigned with its reason, + Assign Slot says no interviewer is assigned  [
+      c8 clean first draft @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=21 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 clean first draft @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=21 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 clean first draft @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 2 2 3 3 3] inputs=7 unlabelled=0 standalone targets=21 min height=44px title="Interview Scheduling | ClubFlow"]
+
+MOCK_MODE=empty (default fixture)
+PASS  an answer that lists nothing is shown as empty, not as an error: an empty message, zero counts, no row, nothing to generate, change or confirm  [
+      c8 empty mode @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 empty mode @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 empty mode @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  Export CSV in empty mode: the server's file with its header line only
+
+MOCK_MODE=slow (default fixture): every request shows that it is under way
+PASS  slow: loading, generating, checking, saving, confirming and exporting each show their state; one request each
+
+MOCK_MODE=error
+PASS  error: the screen says it could not be loaded and offers Retry; Retry asks again; the session is kept (a 500 is not a sign-out)  [
+      c8 error mode @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 error mode @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 error mode @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=11 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Failures while unsaved changes are on the screen (the mock restarted in error mode under a loaded screen)
+PASS  a 500 from Save Changes, Apply and check, Generate Draft and Export CSV: every value stays, nothing is downloaded, the session is kept, no reload  [
+      c8 failures kept @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=25 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 failures kept @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=25 min height=44px title="Interview Scheduling | ClubFlow"
+      c8 failures kept @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=25 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Requests that changed something in the last mock run, as it logged them:
+
+10 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

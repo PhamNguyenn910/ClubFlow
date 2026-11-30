@@ -102,6 +102,24 @@ check('windows that cannot be read are left out, and an empty list gives no note
   assert.deepEqual(slotCover(windowsOf('09:00-09:30', '10:00-09:00').concat([{ id: 'x', startTime: '', endTime: '' }]), 30), { slots: [{ startTime: '09:00', endTime: '09:30' }], across: [], none: [], touching: [] });
   assert.deepEqual(durationsForEveryWindow([], DURATIONS), []);
 });
+check('publication: the 20-minute windows of the third review are accepted; the mock places in the middle window alone a slot of 20 minutes, none of 15', () => {
+  const w = windowsOf('09:00-09:20', '10:20-10:40', '11:00-11:20');
+  assert.deepEqual(windowsWithoutSlot(w), {});
+  assert.deepEqual(durationsForEveryWindow(w, DURATIONS), [20]);
+  assert.equal(placeable(w, 20, [w[1]], '10:20'), true, 'placed at 10:20 with 20 minutes');
+  assert.equal(daySlots(w, 15).some((s) => placeable(w, 15, [w[1]], s.startTime)), false, 'with 15 minutes the middle window alone holds none');
+});
+check('publication: three 20-minute windows that touch are accepted; three 10-minute windows are refused, each with its 15-minute example', () => {
+  assert.deepEqual(windowsWithoutSlot(windowsOf('09:00-09:20', '09:20-09:40', '09:40-10:00')), {});
+  const refused = windowsWithoutSlot(windowsOf('09:00-09:10', '10:00-10:10', '11:00-11:10'));
+  assert.deepEqual(Object.keys(refused), ['0', '1', '2']);
+  assert.ok(refused[1].endsWith('With 15 minutes, slots are counted every 15 minutes from 09:00, the start of the earliest window, and this window holds none: make it cover one, for example 10:00–10:15.'), refused[1]);
+});
+check('publication: every window fits some duration, but no one duration fits them all, so the window that 15 minutes misses is refused', () => {
+  const w = windowsOf('09:00-09:20', '10:45-11:00', '11:20-11:40');
+  assert.deepEqual(durationsForEveryWindow(w, DURATIONS), []);
+  assert.deepEqual(Object.keys(windowsWithoutSlot(w)), ['2']);
+});
 
 // Random campaigns: windows that never overlap (02-campaign.md), often touching.
 let seed = 11;
@@ -121,13 +139,34 @@ function randomWindows() {
   }
   return windows;
 }
+// the high bits of the same sequence: its low bits repeat too soon for the choices below
+const pick = (n) => {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  return Math.floor(seed / 65536) % n;
+};
+/** Windows on a grid of 20 or 30 minutes from the first start, one or two steps long, now and then moved by 5 or 10 minutes. */
+function gridWindows() {
+  const windows = [];
+  const step = pick(2) === 0 ? 20 : 30;
+  let start = 8 * 60 + pick(12) * 5;
+  const n = 3 + pick(6);
+  for (let i = 0; i < n && start < 21 * 60; i += 1) {
+    const steps = pick(3) === 0 ? 2 : 1;
+    let [a, b] = [start, start + step * steps];
+    if (pick(8) === 0) a += 5 * (1 + pick(2));
+    if (pick(8) === 0) b -= 5 * (1 + pick(2));
+    windows.push({ id: `win-${i + 1}`, startTime: t(a), endTime: t(Math.max(b, a + 5)) });
+    start += step * (steps + pick(3));
+  }
+  return windows;
+}
 
-const seen = { windows: 0, withoutOwnSlot: 0, across: 0, none: 0 };
-check('2000 random campaigns, 15, 20 and 30 minutes: the slots, the note and the publication rule agree with the mock', () => {
+const seen = { windows: 0, withoutOwnSlot: 0, across: 0, none: 0, published: 0, publishedWithout15: 0 };
+check('3000 random campaigns (1000 of them on a 20- or 30-minute grid), 15, 20 and 30 minutes: the slots, the note and the publication rule agree with the mock', () => {
   const problems = [];
   const fail = (what, windows, minutes) => problems.length < 5 && problems.push(`${what} (${minutes} min): ${windows.map(label).join(', ')}`);
-  for (let k = 0; k < 2000; k += 1) {
-    const windows = randomWindows();
+  for (let k = 0; k < 3000; k += 1) {
+    const windows = k < 2000 ? randomWindows() : gridWindows();
     for (const minutes of DURATIONS) {
       const slots = daySlots(windows, minutes);
       if (JSON.stringify(slots) !== JSON.stringify(mockDaySlots(state(windows, minutes), minutes))) fail('slots differ from the mock', windows, minutes);
@@ -162,16 +201,21 @@ check('2000 random campaigns, 15, 20 and 30 minutes: the slots, the note and the
       const touchingNow = windows.filter((w) => windows.some((v) => v !== w && (v.endTime === w.startTime || v.startTime === w.endTime))).map(label);
       if (JSON.stringify(cover.touching) !== JSON.stringify(touchingNow)) fail('touching', windows, minutes);
     }
-    // the publication rule: a window is refused exactly when it holds no 15-minute slot of its own
+    // the publication rule: refused exactly when no duration gives every window a slot of its own
+    // (one where the mock places an applicant who chose that window alone); then the windows
+    // refused are those without one with the duration that leaves fewest (the shortest that ties)
     const refused = windowsWithoutSlot(windows);
-    windows.forEach((w, i) => {
-      const own = daySlots(windows, 15).some((s) => overlap(w, s) && placeable(windows, 15, [w], s.startTime));
-      if (own === (i in refused)) fail(`publication rule for ${label(w)}`, windows, 15);
-    });
+    const missing = DURATIONS.map((minutes) => windows.filter((w) => !daySlots(windows, minutes).some((s) => overlap(w, s) && placeable(windows, minutes, [w], s.startTime))));
+    const fewest = Math.min(...missing.map((list) => list.length));
+    const expected = fewest === 0 ? [] : missing.find((list) => list.length === fewest).map((w) => windows.indexOf(w));
+    if (JSON.stringify(Object.keys(refused).map(Number)) !== JSON.stringify(expected)) fail('publication rule', windows, DURATIONS.join('/'));
+    if (fewest === 0) seen.published += 1;
+    if (fewest === 0 && missing[0].length > 0) seen.publishedWithout15 += 1;
   }
   assert.deepEqual(problems, []);
 });
 console.log(`      checked: ${seen.windows} windows with a duration, ${seen.withoutOwnSlot} of them without a slot of their own, ${seen.across} slots across windows, ${seen.none} windows no slot reaches`);
+console.log(`      publication rule: ${seen.published} of 3000 campaigns can be published, ${seen.publishedWithout15} of them only with 20 or 30 minutes`);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

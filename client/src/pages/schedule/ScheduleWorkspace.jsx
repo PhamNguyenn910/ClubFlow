@@ -15,12 +15,16 @@ import { formatDate, formatInstant } from '../../utils/dates.js';
 import { fieldErrorsFrom } from '../../utils/fieldErrors.js';
 import { saveBlob } from '../../utils/files.js';
 import {
-  FIELD_NAMES, ROW_STATUSES, SCHEDULE_STATES, assignmentOf, countRows, rowFieldOf, validateGeneration,
+  FIELD_NAMES, ROW_STATUSES, SCHEDULE_STATES, SLOT_MINUTES, assignmentOf, countRows, rowFieldOf, validateGeneration,
 } from '../../utils/schedule.js';
+import { durationsForEveryWindow } from '../../utils/slots.js';
 import { AssignmentEditor } from './AssignmentEditor.jsx';
 import { BlockerList } from './BlockerList.jsx';
 import { GenerateCard } from './GenerateCard.jsx';
 import { ScheduleRows } from './ScheduleRows.jsx';
+
+/** "15 or 20": the durations as the note writes them. */
+const listOf = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`);
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const formOf = (p) => ({ date: p.date || '', windowStart: p.windowStart || '', windowEnd: p.windowEnd || '', slotMinutes: String(p.slotMinutes || '') });
@@ -73,6 +77,9 @@ export function ScheduleWorkspace({ header, initial, onReload }) {
   const focusOn = useFocusRequest(rootRef);
   const { campaign, stats } = initial;
   const windows = windowsById(campaign);
+  // The slot durations with which every window holds a slot of its own: the publication rule
+  // makes sure that there is at least one (02-campaign.md).
+  const fitting = durationsForEveryWindow(campaign.availabilityWindows || [], SLOT_MINUTES);
 
   const [stored, setStored] = useState(initial.schedule);
   const [setup, setSetup] = useState(initial.setup);
@@ -388,7 +395,8 @@ export function ScheduleWorkspace({ header, initial, onReload }) {
           <p>
             Slots are counted from the start of the earliest availability window in steps of the slot duration, and none of{' '}
             {p.slotMinutes} minutes lies inside the windows of the campaign, so no interview can be placed with it. Choose a shorter slot
-            duration below and generate the draft again: every window holds a slot of 15 minutes.
+            duration below and generate the draft again
+            {fitting.length > 0 ? `: every window holds a slot of its own with ${listOf(fitting.map(String))} minutes.` : '.'}
           </p>
         </Alert>
       ) : null}

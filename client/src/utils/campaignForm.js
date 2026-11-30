@@ -225,7 +225,7 @@ export function validate(form, action, context = {}) {
       if (other) add(`${at}.startTime`, `This window overlaps the window ${other.startTime}–${other.endTime}.`);
       earlier.push(row);
     });
-    // every window holds at least one interview slot of 15 minutes (02-campaign.md)
+    // at least one slot duration of 15, 20 or 30 minutes gives every window a slot of its own (02-campaign.md)
     for (const [i, message] of Object.entries(windowsWithoutSlot(form.availabilityWindows))) {
       const at = `availabilityWindows[${i}]`;
       if (!(`${at}.startTime` in errors) && !(`${at}.endTime` in errors)) add(`${at}.endTime`, message);

@@ -1,0 +1,33 @@
+start 2026-11-30T20:54:18+07:00 build /home/claude/work/out/ClubFlow_PA3_Phase09_1_Work/client/dist/assets/index-CFOZkQ4U.js
+review-fixes exit 0 22 passed, 0 failed
+walkthrough-c1-c11 exit 0 55 passed, 0 failed
+walkthrough-clean-start exit 0 10 passed, 0 failed
+routes-audit exit 0 29 passed, 0 failed
+revisit-refresh exit 0 5 passed, 0 failed
+c10-c11-coordination exit 0 5 passed, 0 failed
+c10-c11-late-answers exit 0 8 passed, 0 failed
+c8-corrections exit 0 9 passed, 0 failed
+c10-interviews exit 0 27 passed, 0 failed
+c11-results exit 0 31 passed, 0 failed
+c10-c11-modes exit 0 10 passed, 0 failed
+c8-schedule exit 0 21 passed, 0 failed
+c9-confirm exit 0 17 passed, 0 failed
+c8-c9-modes exit 0 10 passed, 0 failed
+c5-c7-corrections exit 0 7 passed, 0 failed
+c5-identity exit 0 2 passed, 0 failed
+c5-c6-applicant exit 0 23 passed, 0 failed
+c5-api-errors exit 0 3 passed, 0 failed
+c6-later-stages exit 0 6 passed, 0 failed
+c7-review exit 0 28 passed, 0 failed
+c5-c7-modes exit 0 24 passed, 0 failed
+c4-adjacent-spans exit 0 4 passed, 0 failed
+c3-c4-default exit 0 28 passed, 0 failed
+c3-c4-clean exit 0 15 passed, 0 failed
+c3-c4-readonly exit 0 8 passed, 0 failed
+c3-c4-modes exit 0 14 passed, 0 failed
+reg-flow exit 0 33 passed, 0 failed
+reg-modes exit 0 13 passed, 0 failed
+reg-states exit 0 3 passed, 0 failed
+reg-semantic exit 0 37 passed, 0 failed
+dev exit 0 6 passed, 0 failed
+done 2026-11-30T21:10:18+07:00

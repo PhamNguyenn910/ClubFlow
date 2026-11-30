@@ -1,0 +1,84 @@
+The findings of the review of the final build. App: http://localhost:4174; the mock API is restarted by this script for each case. 2026-11-30T13:52:59.300Z
+
+Finding 2 — the date of the scheduling form (default fixture)
+PASS  2 the interview date is a field that can be chosen; another date is refused next to it before anything is sent, with the API's own words  [
+      review c8 date field @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 date field @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 date field @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Finding 5 — the promise of Notifications (default fixture, before publication)
+PASS  5 Notifications promise one notification per application with a published final decision, none for one rejected at CV screening
+
+Finding 4 — the closing date against the server's date
+PASS  4 default fixture: a closing date before the date of serverTime is refused before sending, as the API refuses it
+PASS  4 clean fixture, never published: the working copy gives the server's date, so the same rule is checked before sending
+
+Finding 1 — windows that hold no interview slot (clean fixture)
+FAIL  1 C3: three windows of 10 minutes are refused before sending, one message at the end of each window, the API's words
+      messages: expected ["No slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own. With 15 minutes, slots are counted every 15 minutes from 09:00, the start of the earliest window, and this window holds none: make it cover one, for example 09:00–09:15.","No slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own. With 15 minutes, slots are counted every 15 minutes from 09:00, the start of the earliest window, and this window holds none: make it cover one, for example 10:00–10:15.","No slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own. With 15 minutes, slots are counted every 15 minutes from 09:00, the start of the earliest window, and this window holds none: make it cover one, for example 11:00–11:15."], got ["This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 09:00–09:15.","This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 10:00–10:15.","This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from 09:00, the start of the earliest window. Make it cover one, for example 11:00–11:15."]
+PASS  1 C3: windows of 15 minutes on the grid of the earliest window are published
+  prepared through the API: Student A applied (201, A01) with the three windows, shortlisted (200); the setup keeps 20 minutes
+PASS  1 C4: a duration that fits no window is pointed out at once; 15 minutes fits every window  [
+      review c4 duration note @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 duration note @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 duration note @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+PASS  3 C8, normal mode: an empty `slots` is not a missing part; the screen says no 20-minute slot fits and generation stays open  [
+      review c8 no slot of the duration @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 no slot of the duration @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 no slot of the duration @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  1 C8: 20 minutes is refused before sending with the API's words; 15 minutes generates a draft with slots
+
+Finding 3 — empty answers (MOCK_MODE=empty, default fixture)
+PASS  3 /applicant/apply/pos-design: the empty answer is an empty message ("No positions to apply for"), not an error or a warning  [
+      review empty c5 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"
+      review empty c5 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"
+      review empty c5 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"]
+PASS  3 /executive/campaign: the empty answer is an empty message ("No positions or availability windows to edit"), not an error or a warning  [
+      review empty c3 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      review empty c3 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      review empty c3 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"]
+PASS  3 /executive/interview-setup: the empty answer is an empty message ("No rooms or interviewers to set up"), not an error or a warning  [
+      review empty c4 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      review empty c4 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      review empty c4 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"]
+PASS  3 /executive/schedule: the empty answer is an empty message ("Nothing to schedule in this answer"), not an error or a warning  [
+      review empty c8 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      review empty c8 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      review empty c8 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Finding 6 (second review) — the note of Interview setup with windows that touch (clean fixture)
+  prepared through the API: windows 09:00–09:15, 09:15–09:30 and 10:00–10:15 saved (200) and published (200); the setup keeps 20 minutes
+PASS  6 C4: a slot across two windows that touch is named with both windows; the window no slot reaches is named apart  [
+      review c4 windows that touch @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 windows that touch @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 windows that touch @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+PASS  6 C4: the two other forms of the note: no slot at all with windows that touch; a slot across windows with every window reached
+PASS  6 the mock places an applicant who chose both windows in the slot across them (30 minutes), as the note says
+
+Finding 7 (third review) — windows that hold a 20-minute slot of their own but no 15-minute one (clean fixture)
+  prepared through the API: a draft with the windows of the review, 09:00–09:20, 10:20–10:40 and 11:00–11:20 (200)
+FAIL  7 C3: the windows of the review are published from the form: nothing is refused before sending, and the API accepts them
+      locator.waitFor: Timeout 30000ms exceeded.
+      Call log:
+      [2m  - waiting for getByText('Campaign published').first() to be visible[22m
+      
+PASS  7 C3 through the API: three 20-minute windows that touch are published; three 10-minute windows are still refused
+  prepared through the API: Student A applied (201, A01) with the three windows, shortlisted (200); the setup keeps 20 minutes
+PASS  7 C4: no note with 20 minutes; with 15 minutes the note names 10:20–10:40 and says that 20 minutes gives every window a slot of its own  [
+      review c4 twenty-minute windows @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 twenty-minute windows @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 twenty-minute windows @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+FAIL  7 C8: with 30 minutes no slot fits and the screen points to 20 minutes; with 20 minutes Student A is placed at 10:20–10:40, the only time of the interviewer
+      "Choose a shorter slot duration below and generate the draft again: every window holds a slot of its own with 20 minutes." is not in the note: No interview slot of 30 minutes fits the availability windows
+      
+      Slots are counted from the start of the earliest availability window in steps of the slot duration, and none of 30 minutes lies inside the windows of the campaign, so no interview can be placed with it. Choose a shorter slot duration below and generate the draft again: every window holds a slot of 15 minutes.
+
+Finding 8 (third review) — leaving the application form while it is sent (MOCK_MODE=slow, default fixture)
+FAIL  8 C5: an application sent before leaving for Notifications is created, and the applicant stays on Notifications
+      the answer, where the applicant is: expected [201,"/applicant/notifications",0], got [201,"/applicant/applications/A09",1]
+FAIL  8 C5: the same when the answer is 409 DUPLICATE_APPLICATION: the applicant stays on Notifications
+      the answer, where the applicant is: expected [409,"/applicant/notifications",0], got [409,"/applicant/applications/A10",0]
+
+17 passed, 5 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

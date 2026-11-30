@@ -1,0 +1,49 @@
+Phase 05 regression of C1–C2 — responsive and semantic measurements. App: http://localhost:4173 (vite preview of client/dist). Mock: normal mode.
+Chrome driven by Playwright; every address except localhost blocked. 2026-11-30T14:09:19.944Z
+Console expressions of PA#2 TEST_GUIDE.md: document.documentElement.clientWidth, and
+document.documentElement.scrollWidth > document.documentElement.clientWidth (shown as "overflow").
+"standalone targets" are the visible links and buttons that are not part of a sentence.
+
+PASS  campaign /  [campaign @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  campaign /  [campaign @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  campaign /  [campaign @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  campaign-as-applicant /  [campaign-as-applicant @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  campaign-as-applicant /  [campaign-as-applicant @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  campaign-as-applicant /  [campaign-as-applicant @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 2 3 4 4 3 4 3 4] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=11 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  sign-in /login  [sign-in @360: clientWidth=360 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  sign-in /login  [sign-in @768: clientWidth=768 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  sign-in /login  [sign-in @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  sign-in-with-errors /login?returnTo=%2Fapplicant%2Fapply%2Fpos-content  [sign-in-with-errors @360: clientWidth=360 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  sign-in-with-errors /login?returnTo=%2Fapplicant%2Fapply%2Fpos-content  [sign-in-with-errors @768: clientWidth=768 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  sign-in-with-errors /login?returnTo=%2Fapplicant%2Fapply%2Fpos-content  [sign-in-with-errors @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2] header/nav/main=1/1/1 inputs=2 unlabelled=0 standalone targets=5 min height=44px title="Sign in | ClubFlow"]
+PASS  executive-home /executive  [executive-home @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 3 3 3 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"]
+PASS  executive-home /executive  [executive-home @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 3 3 3 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"]
+PASS  executive-home /executive  [executive-home @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 3 3 3 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=16 min height=44px title="Executive home | ClubFlow"]
+PASS  applicant-home /applicant  [applicant-home @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"]
+PASS  applicant-home /applicant  [applicant-home @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"]
+PASS  applicant-home /applicant  [applicant-home @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 3 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=10 min height=44px title="Applicant home | ClubFlow"]
+PASS  interviewer-home /interviewer  [interviewer-home @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"]
+PASS  interviewer-home /interviewer  [interviewer-home @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"]
+PASS  interviewer-home /interviewer  [interviewer-home @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 3 3] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=8 min height=44px title="Interviewer home | ClubFlow"]
+PASS  review-drawer-A01 /executive/applications/A01  [review-drawer-A01 @360: clientWidth=360 overflow=false h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] header/nav/main=1/2/1 inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  review-drawer-A01 /executive/applications/A01  [review-drawer-A01 @768: clientWidth=768 overflow=false h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] header/nav/main=1/2/1 inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  review-drawer-A01 /executive/applications/A01  [review-drawer-A01 @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 3 2 2 2 3 3 3 3 3 4] header/nav/main=1/2/1 inputs=7 unlabelled=0 standalone targets=25 min height=44px title="Application Review | ClubFlow"]
+PASS  apply-form /applicant/apply/pos-content  [apply-form @360: clientWidth=360 overflow=false h1=1 headings=[1 2 2 2 2 2 2] header/nav/main=1/1/1 inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Content Writer | ClubFlow"]
+PASS  apply-form /applicant/apply/pos-content  [apply-form @768: clientWidth=768 overflow=false h1=1 headings=[1 2 2 2 2 2 2] header/nav/main=1/1/1 inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Content Writer | ClubFlow"]
+PASS  apply-form /applicant/apply/pos-content  [apply-form @1280: clientWidth=1280 overflow=false h1=1 headings=[1 2 2 2 2 2 2] header/nav/main=1/1/1 inputs=12 unlabelled=0 standalone targets=8 min height=44px title="Apply: Content Writer | ClubFlow"]
+PASS  forbidden /executive  [forbidden @360: clientWidth=360 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Not available to your account | ClubFlow"]
+PASS  forbidden /executive  [forbidden @768: clientWidth=768 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Not available to your account | ClubFlow"]
+PASS  forbidden /executive  [forbidden @1280: clientWidth=1280 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Not available to your account | ClubFlow"]
+PASS  not-found /no/such/page  [not-found @360: clientWidth=360 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=6 min height=44px title="Page not found | ClubFlow"]
+PASS  not-found /no/such/page  [not-found @768: clientWidth=768 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=6 min height=44px title="Page not found | ClubFlow"]
+PASS  not-found /no/such/page  [not-found @1280: clientWidth=1280 overflow=false h1=1 headings=[1] header/nav/main=1/1/1 inputs=0 unlabelled=0 standalone targets=6 min height=44px title="Page not found | ClubFlow"]
+
+PASS  each screen has its own document title  [HCS Recruitment 2026 — Autumn Intake | ClubFlow · Sign in | ClubFlow · Executive home | ClubFlow · Applicant home | ClubFlow · Interviewer home | ClubFlow · Application Review | ClubFlow · Apply: Content Writer | ClubFlow · Not available to your account | ClubFlow · Page not found | ClubFlow]
+PASS  keyboard: Tab reaches the skip link first, focus is visible, and the skip link moves to the content
+PASS  after a change of screen the focus is in the new content and the page is at its top
+PASS  text and buttons reach a contrast of 4.5:1  [
+      text on canvas 13.37:1 · text on white 13.82:1 · muted text on canvas 7.09:1 · muted text on white 7.33:1 · muted text on the header 6.69:1 · link on canvas 7.76:1 · primary button 8.02:1 · secondary button 9.29:1 · plain button 13.70:1 · disabled button 6.70:1 · current nav link 7.11:1 · eyebrow on the page intro 9.36:1 · badge neutral 12.81:1 · badge primary 9.29:1 · badge success 7.30:1 · badge warning 6.39:1 · badge danger 6.38:1 · field error on white 7.03:1 · skip link 8.02:1]
+
+37 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

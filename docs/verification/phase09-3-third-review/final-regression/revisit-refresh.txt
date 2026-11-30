@@ -1,0 +1,11 @@
+Phase 08 regression: pressing the link of the screen that is shown reads its list again. App: http://localhost:4173; default fixture; mock started by this script.
+Every network address except localhost is blocked. 2026-11-30T13:57:21.518Z
+PASS  0 the public campaign: a new description published meanwhile; pressing Campaign again shows it, with one new GET
+PASS  1 My applications: A01 shortlisted meanwhile by the Executive; pressing My applications again shows it, with one new GET
+PASS  2 My interviews: the schedule confirmed meanwhile; pressing My interviews again lists the interviewer's interviews
+PASS  3 Notifications: the results published meanwhile; pressing Notifications again shows Student A's two notifications
+PASS  4 a screen opened through another link still loads once: My applications from Notifications sends one GET
+
+5 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

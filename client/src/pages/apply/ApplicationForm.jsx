@@ -48,6 +48,15 @@ export function ApplicationForm({ campaign, position, user }) {
   const [failure, setFailure] = useState(null); // { error, hadFields }
   const [pending, setPending] = useState(false);
   const sending = useRef(false); // stops a second submission before the screen has re-rendered
+  // False once the applicant has left this form (another page, another position, signing out).
+  // The application is still sent; its answer then no longer moves them to another page.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   // The account shown is always the API's. When GET /api/auth/me corrects the details of the same
   // account, contact fields the applicant has not touched follow the account; edited ones stay,
@@ -141,8 +150,10 @@ export function ApplicationForm({ campaign, position, user }) {
         windowIds: offeredIds.filter((id) => windowIds.includes(id)),
         file: cv.file,
       }));
+      if (!mounted.current) return; // the applicant went elsewhere while it was sent: they stay there
       navigate(`/applicant/applications/${encodeURIComponent(created.id)}`, { state: { notice: 'submitted' } });
     } catch (error) {
+      if (!mounted.current) return;
       const existingId = existingApplicationId(error);
       if (existingId) {
         navigate(`/applicant/applications/${encodeURIComponent(existingId)}`, { state: { notice: 'duplicate' } });

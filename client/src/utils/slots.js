@@ -6,8 +6,11 @@
 // 06-schedule.md), and say where a duration leaves windows without a slot of their own.
 // client/tests/slots.check.mjs compares them with the mock's own functions.
 
-/** The shortest slot duration of the contract: every published window holds a slot of it. */
-export const SHORTEST_SLOT = 15;
+/**
+ * The slot durations of the contract (06-schedule.md): every published window holds a slot of its
+ * own with at least one of them (02-campaign.md).
+ */
+export const SLOT_DURATIONS = [15, 20, 30];
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const toMin = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
@@ -49,22 +52,30 @@ function firstSlotOf(window, earliest, minutes) {
 }
 
 /**
- * The publication rule of 02-campaign.md: every window holds at least one slot of 15 minutes.
- * Returns { index of the row: message } for the rows whose times are valid and hold none; the
- * message is the API's.
+ * The publication rule of 02-campaign.md: at least one slot duration of 15, 20 or 30 minutes gives
+ * every window a slot of its own, the slots counted from the start of the earliest window. Returns
+ * {} when one does. Otherwise returns { index of the row: message } for the rows whose times are
+ * valid and hold no slot with the duration that leaves the fewest such windows (the shortest of
+ * the durations that tie); the message is the API's.
  */
 export function windowsWithoutSlot(windows) {
   const earliest = earliestStart(windows);
   const problems = {};
   if (earliest === null) return problems;
-  (windows || []).forEach((w, i) => {
-    if (!usable([w]).length) return;
-    const slot = firstSlotOf(w, earliest, SHORTEST_SLOT);
-    if (!slot.fits) {
-      problems[i] = `This window holds no interview slot of ${SHORTEST_SLOT} minutes: slots are counted every ${SHORTEST_SLOT} minutes `
-        + `from ${toTime(earliest)}, the start of the earliest window. Make it cover one, for example ${slot.startTime}–${slot.endTime}.`;
-    }
-  });
+  const rows = (windows || []).map((w, i) => [w, i]).filter(([w]) => usable([w]).length);
+  let best = null;
+  for (const minutes of SLOT_DURATIONS) {
+    const missing = rows.filter(([w]) => !firstSlotOf(w, earliest, minutes).fits);
+    if (missing.length === 0) return problems;
+    if (!best || missing.length < best.missing.length) best = { minutes, missing };
+  }
+  const durations = `${SLOT_DURATIONS.slice(0, -1).join(', ')} or ${SLOT_DURATIONS[SLOT_DURATIONS.length - 1]} minutes`;
+  for (const [w, i] of best.missing) {
+    const slot = firstSlotOf(w, earliest, best.minutes);
+    problems[i] = `No slot duration of ${durations} gives every window an interview slot of its own. With ${best.minutes} minutes, `
+      + `slots are counted every ${best.minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window `
+      + `holds none: make it cover one, for example ${slot.startTime}–${slot.endTime}.`;
+  }
   return problems;
 }
 

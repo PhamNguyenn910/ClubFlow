@@ -1,0 +1,14 @@
+Phase 09.3 documentation check, run on the repository after docs-update.mjs (30 Nov 2026).
+
+brief.md request 15: the first block is identical to the message as sent (123 characters): True
+brief.md request 16: the first block is identical to the message as sent (1938 characters): True
+brief.md request 17: the first block is identical to the message as sent (210 characters): True
+SELF_ASSESSMENT_REPORT.md: 16 different R93/ paths cited, missing: none; R92/ left: 0
+SELF_ASSESSMENT_REPORT.md: 9 criteria, maximum 100, claimed 95
+AI-LOG.md: entries of ## PA#3: 18
+brief.md: rows of the request table: 17
+AI-LOG.md: lines with "TEAM:" 36
+brief.md: lines with "TEAM:" 3
+FRONTEND.md: lines with "TEAM:" 15
+SELF_ASSESSMENT_REPORT.md: lines with "TEAM:" 5
+(brief.md: two of its lines are GPT's own words in request 16, in the block and in its translation, not places to fill in.)

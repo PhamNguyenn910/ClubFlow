@@ -1309,7 +1309,7 @@ group('results: decisions, publication, notifications', {}, async (m, t) => {
   });
 });
 
-group('publication: every window holds a 15-minute slot; serverTime in the working copy', { MOCK_FIXTURE: 'clean' }, async (m, t) => {
+group('publication: one slot duration gives every window a slot of its own; serverTime in the working copy', { MOCK_FIXTURE: 'clean' }, async (m, t) => {
   // A campaign created from nothing, as the clean-start group does, with windows chosen per test.
   const campaign = (windows) => ({
     name: 'HCS Recruitment 2026 — Window test', club: 'HCMUS Creative Society (HCS)',
@@ -1319,7 +1319,8 @@ group('publication: every window holds a 15-minute slot; serverTime in the worki
     positions: [{ id: null, department: 'Design & Media', title: 'Visual Designer', quota: 2, description: 'Design posts.', requirements: 'A small portfolio.' }],
     availabilityWindows: windows.map(([startTime, endTime]) => ({ id: null, startTime, endTime })),
   });
-  const message = (earliest, slot) => `This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from ${earliest}, the start of the earliest window. Make it cover one, for example ${slot}.`;
+  const message = (earliest, slot, minutes = 15) => `No slot duration of 15, 20 or 30 minutes gives every window an interview slot of its own. With ${minutes} minutes, `
+    + `slots are counted every ${minutes} minutes from ${earliest}, the start of the earliest window, and this window holds none: make it cover one, for example ${slot}.`;
   await t('the working copy carries serverTime, the demo clock, also before the first publication', async () => {
     const draft = (await m.get('/api/campaign/draft', EXEC)).body;
     assert.equal(draft.serverTime, '2026-11-12T09:00:00+07:00');
@@ -1334,11 +1335,24 @@ group('publication: every window holds a 15-minute slot; serverTime in the worki
     ]);
     assert.equal((await m.get('/api/campaign')).status, 404, 'still nothing published');
   });
-  await t('a window of 15 minutes off the 15-minute grid of the earliest window is refused; Save as Draft keeps it', async () => {
+  await t('a window of 15 minutes off the grid of every duration is refused; Save as Draft keeps it', async () => {
     const body = campaign([['09:00', '10:00'], ['10:05', '10:20'], ['11:00', '12:00']]);
     const r = await m.post('/api/campaign/publish', { ...EXEC, json: body });
     assert.deepEqual(r.body.error.fields, [{ field: 'availabilityWindows[1].endTime', message: message('09:00', '10:15–10:30') }]);
     assert.equal((await m.put('/api/campaign/draft', { ...EXEC, json: body })).status, 200, 'a draft may hold it');
+  });
+  await t('every window holds a slot with some duration, but no one duration fits them all: refused, on the window that 15 minutes misses', async () => {
+    // 15 minutes misses 11:20–11:40, 20 minutes misses 10:45–11:00, 30 minutes misses all three
+    const r = await m.post('/api/campaign/publish', { ...EXEC, json: campaign([['09:00', '09:20'], ['10:45', '11:00'], ['11:20', '11:40']]) });
+    assert.equal(r.status, 400);
+    assert.deepEqual(r.body.error.fields, [{ field: 'availabilityWindows[2].endTime', message: message('09:00', '11:30–11:45') }]);
+  });
+  await t('windows that hold a 20-minute slot of their own but not a 15-minute one are published', async () => {
+    for (const windows of [[['09:00', '09:20'], ['10:20', '10:40'], ['11:00', '11:20']], [['09:00', '09:20'], ['09:20', '09:40'], ['09:40', '10:00']]]) {
+      const r = await m.post('/api/campaign/publish', { ...EXEC, json: campaign(windows) });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      assert.deepEqual((await m.get('/api/campaign')).body.availabilityWindows.map((w) => [w.startTime, w.endTime]), windows);
+    }
   });
   await t('windows of exactly 15 minutes on the grid are published; 20 and 30 minutes then have no slot, 15 has', async () => {
     const r = await m.post('/api/campaign/publish', { ...EXEC, json: campaign([['09:00', '09:15'], ['10:00', '10:15'], ['11:00', '11:15']]) });

@@ -1,0 +1,1 @@
+600 random publications (windows never overlapping, 1538 pairs of windows that touch); 363 refused by the mock with 648 window messages; 237 published, 43 of them only because 20 or 30 minutes gives every window a slot of its own; the form's checks before sending give the same fields and the same messages in every case but 0

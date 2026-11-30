@@ -227,22 +227,33 @@ function readConfiguration(S, clock, body, publish) {
 }
 
 /**
- * Every published window holds at least one interview slot of the shortest duration, counted as
- * 06-schedule.md counts slots: every 15 minutes from the start of the earliest window. A window
- * that holds none could never hold an interview, and it is locked from the first application.
+ * At least one slot duration of SLOT_MINUTES gives every published window an interview slot of its
+ * own, counted as 06-schedule.md counts slots: every `slotMinutes` from the start of the earliest
+ * window. An applicant who chose only windows without a slot of the chosen duration could not be
+ * interviewed, and the windows are locked from the first application. When no duration does, the
+ * windows without a slot of the duration that leaves the fewest of them (the shortest of the
+ * durations that tie) are refused.
  */
 function windowsWithoutSlot(f, windows) {
-  const minutes = Math.min(...SLOT_MINUTES);
   const valid = windows.filter((w) => w.startTime && w.endTime && w.endTime > w.startTime);
   if (!valid.length) return;
   const earliest = Math.min(...valid.map((w) => toMin(w.startTime)));
+  const first = (w, minutes) => earliest + Math.ceil((toMin(w.startTime) - earliest) / minutes) * minutes;
+  let best = null;
+  for (const minutes of SLOT_MINUTES) {
+    const missing = valid.filter((w) => first(w, minutes) + minutes > toMin(w.endTime));
+    if (!missing.length) return;
+    if (!best || missing.length < best.missing.length) best = { minutes, missing };
+  }
+  const durations = `${SLOT_MINUTES.slice(0, -1).join(', ')} or ${SLOT_MINUTES[SLOT_MINUTES.length - 1]} minutes`;
+  const { minutes } = best;
   windows.forEach((w, i) => {
     const at = `availabilityWindows[${i}]`;
-    if (!valid.includes(w) || f.has(`${at}.startTime`) || f.has(`${at}.endTime`)) return;
-    const first = earliest + Math.ceil((toMin(w.startTime) - earliest) / minutes) * minutes;
-    if (first + minutes <= toMin(w.endTime)) return;
-    f.add(`${at}.endTime`, `This window holds no interview slot of ${minutes} minutes: slots are counted every ${minutes} minutes `
-      + `from ${toTime(earliest)}, the start of the earliest window. Make it cover one, for example ${span(toTime(first), toTime(first + minutes))}.`);
+    if (!best.missing.includes(w) || f.has(`${at}.startTime`) || f.has(`${at}.endTime`)) return;
+    const start = first(w, minutes);
+    f.add(`${at}.endTime`, `No slot duration of ${durations} gives every window an interview slot of its own. With ${minutes} minutes, `
+      + `slots are counted every ${minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window `
+      + `holds none: make it cover one, for example ${span(toTime(start), toTime(start + minutes))}.`);
   });
 }
 
