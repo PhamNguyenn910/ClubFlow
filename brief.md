@@ -26,15 +26,18 @@ sent.
     request 13 by an English summary; both are marked as made for this file.
   - Earlier requests refer to files by the names they had then (for example `PHASE01_REPORT.md`, a
     report the assistant returned with a phase). Those reports are not part of this repository.
-- **Reviews made with another assistant.** Requests 11 and 13 forward reviews made with GPT, not
-  with Claude; `AI-LOG.md` gives them their own entries (11 and 14). The prompts we gave GPT are
-  not in this file: `[TEAM: paste each prompt given to GPT under its request below, marked as
-  such, or write here that it was not kept]`.
+- **Reviews made with another assistant.** ChatGPT helped review packages and prepare requests
+  that the student submitted to Claude. Requests 11 and 13 forward GPT reviews, not Claude's
+  work; `AI-LOG.md` gives them their own entries (11 and 14). The exact original GPT review
+  prompts for those two reviews are not reproduced here; the forwarded findings are preserved
+  in those Claude requests. The Claude request blocks below remain unchanged.
 - **When this file was put together.** It was first assembled at the documentation stage (request
   10) from those texts. Requests 11 to 14 were added later, the last at the final documentation
   request. The PA#2 brief that this file replaces is kept in the Git history.
-- **The way of working the requests set.** We review each package and commit it before the next
-  request (request 1, section 3). The commits themselves are in our Git history, not in this file.
+- **The way of working the requests set.** Request 1 asked us to review and commit each package
+  before the next request. Our available Git history does not establish that sequence:
+  the completed PA#3 source was integrated in `6759c70` on 30 November 2026.
+  The earlier requests remain as originally submitted.
 
 ## Requests, in order
 
@@ -10025,3 +10028,16 @@ The final technical implementation must remain unchanged.
 
 Return the actual downloadable documentation ZIP and the Vietnamese Git and submission guide, not merely a description of the documents.
 ````
+
+
+## Supplementary ChatGPT review and final submission request
+
+These are separate from the Claude request sequence above. ChatGPT received the final source ZIP with this request:
+
+```text
+claude vừa trả về cho tôi file source code mới bạn coi đã hoàn thiện chưa
+```
+
+English meaning: review the new source archive from Claude and check whether it is complete.
+
+For the final documentation integration, the student provided the terminal history and the class Q&A link and asked for terminal-based completion and commit instructions. The resulting documentation corrections are recorded in `AI-LOG.md`, entry 16.

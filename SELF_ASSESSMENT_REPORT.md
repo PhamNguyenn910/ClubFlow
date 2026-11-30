@@ -13,10 +13,13 @@ the rubric's own wording:
 - evidence that points at a file, a route, a contract example or a commit;
 - what we did not manage.
 
-The checks in `docs/verification/` were written and run by Claude in its own Linux environment,
-not on our machines; each folder's `README.md` says so. We read their outputs. Before submitting,
-we ran the build, the official checker and the walk on our own machines:
-`[TEAM: date and machine of that run, or delete this sentence if we did not run it]`.
+The phase verification evidence in `docs/verification/` was written and run by Claude in its
+Linux environment; we also used ChatGPT for package reviews. On 30 November 2026, a MacBook Air
+M3 running macOS (Node v24.18.1, npm 11.16.0) passed the slot checks (10/10), setup checks
+(11/11), official checker (124/124, 31/31 endpoints) and a production rebuild matching `dist`.
+Vite preview started; a full manual browser walk was not recorded. We interrupted the local
+mock behaviour suite before it finished; its 93/93 result comes from Claude's saved evidence.
+See `docs/verification/team-final-check/README.md`.
 
 In the evidence column, `R92/` stands for `docs/verification/phase09-2-c4-touching-windows/`, the
 checks of the final build (`client/dist/assets/index-B4b76rtS.js`). The earlier phases' checks are
@@ -30,12 +33,14 @@ in the other folders of `docs/verification/`.
 | 2 | Routing, sign-in and shared state | 10 | 10 | `R92/final-regression/routes-audit/routes-audit.txt`, 29/29: the 17 paths of `FRONTEND.md` §4, each opened directly and after a reload at 360, 768 and 1280 px; signed out → sign-in → back; another role turned away; an unknown path; a `403` keeps the session. `R92/final-regression/phase03-flow.txt`, 33/33: Back and Forward, real `<a href>`, sign-out. The Bearer check in `walkthrough-c1-c11.txt`. One context read through a hook: `client/src/auth/AuthContext.jsx` (`useAuth`). Filters kept when the drawer closes: `R92/final-regression/c7-review.txt`. |
 | 3 | Data from the API | 10 | 10 | The four modes on freshly started mocks: `R92/final-regression/phase03-modes.txt`, `c3-c4-modes.txt`, `c5-c7-modes.txt`, `c8-c9-modes.txt`, `c10-c11-modes.txt` (slow, error with Retry, empty with counts at 0). Empty answers as empty messages on C3, C4, C5 and C8: `R92/review-fixes/review-fixes.txt`. One request per thing loaded: `R92/final-regression/walkthrough-c1-c11/walkthrough-mock-log.txt`. The debounced search: `c7-review.txt`. |
 | 4 | Forms | 10 | 10 | Messages next to their fields, inside the rows of positions too: `R92/final-regression/c3-c4-default.txt`. A non-PDF, a file over 5 MB and a statement over 300 words refused before sending: `c5-c6-applicant.txt`. The API's `400` placed on the fields: `c5-api-errors.txt` (TEST-ONLY) and `c8-corrections.txt` (a real `400`). The closing date against the server's date, and windows without a slot, refused before sending: `R92/review-fixes/review-fixes.txt`. Labels on every input: `R92/final-regression/routes-audit/routes-landmarks.json`. |
-| 5 | The contract and the mock | 15 | 15 | `docs/api/README.md` §1–3 and §8: base path, auth header, one error shape, 31 endpoints with their roles. `docs/api/01-auth.md` … `09-notifications.md`: fields, limits, error answers, 124 examples. `R92/contract-mock/contract-check.txt`: 124/124, 31/31, 0 FAIL, exit 0. `R92/contract-mock/api-test.txt`: 93/93. Every request of the walk is in the contract: `R92/final-regression/walkthrough-c1-c11/walkthrough-endpoints.txt`. The mock uses Node's built-in modules only and has the four modes (`mock/README.md`). Every change after the front-end code has its line in `## Changes` (`02-campaign.md`, `06-schedule.md`, `README.md`). Commit order: `[TEAM: hashes of the first docs/api, mock and client commits, from git log]`. |
+| 5 | The contract and the mock | 15 | 14 | `docs/api/README.md` §1–3 and §8: base path, auth header, one error shape, 31 endpoints with their roles. `docs/api/01-auth.md` … `09-notifications.md`: fields, limits, error answers, 124 examples. `R92/contract-mock/contract-check.txt`: 124/124, 31/31, 0 FAIL, exit 0. `R92/contract-mock/api-test.txt`: 93/93. Every request of the walk is in the contract: `R92/final-regression/walkthrough-c1-c11/walkthrough-endpoints.txt`. The mock uses Node's built-in modules only and has the four modes (`mock/README.md`). Every change after the front-end code has its line in `## Changes` (`02-campaign.md`, `06-schedule.md`, `README.md`). The first PA#3 contract, mock and frontend commit is `6759c70` (the same integration commit); the later documentation correction is `56a4f3c`. We cannot establish the required Git chronology. Alternative phase archive evidence: `docs/verification/phase-archive-evidence/README.md`, commit `019c1e4`. |
 | 6 | Responsive, semantic, valid | 5 | 5 | `R92/final-regression/routes-audit/routes-landmarks.json`: three widths, no horizontal scroll, landmarks, one `<h1>`, headings, labels, tap targets of at least 44 px at 360 px. `R92/final-regression/routes-audit/nu-result.json`: W3C Nu on 26 rendered screens, 0 errors and 1 warning (`lang="en"` on Vietnamese text). `R92/review-fixes/nu-result.json`: 0 messages on the two new C4 screens. |
 | 7 | The brief and the rules file | 10 | 10 | `brief.md`: requests 1–14 as we submitted them to Claude, in order, with an index of where each rule of criterion 7 is stated. `AGENTS.md`: §2 (contract first), §3 (stack), §5–7 (API, routing, forms), §10 (never list), §11 (how done is checked), §12 (Git). |
-| 8 | AI-LOG.md | 10 | 6 | `AI-LOG.md`, `## PA#3`, entries 1–16, each with its tool and request. Entries 4–9 and 12–15 record what the assistant got wrong, which check caught it and what we told it: the token missing on `GET /api/campaign`, the adjacent spans, the lost rejection message, stale data, the account change, invalid assignments sent, the stale confirmed screen, D1–D3, the five findings of entry 11 and the C4 note. Commit references: `[TEAM: filled in from git log]`. |
-| 9 | Commit history | 5 | 5 | `[TEAM: the first commit of docs/api/, of mock/ and of client/ (short hashes, in that order), and the commits per member from git shortlog -sne]`. |
+| 8 | AI-LOG.md | 10 | 9 | `AI-LOG.md`, `## PA#3`, entries 1–16, each with its tool and request. Entries 4–9 and 12–15 record what the assistant got wrong, which check caught it and what we told it: the token missing on `GET /api/campaign`, the adjacent spans, the lost rejection message, stale data, the account change, invalid assignments sent, the stale confirmed screen, D1–D3, the five findings of entry 11 and the C4 note. Commit references are in `AI-LOG.md`: `6759c70`, `56a4f3c`, `0cd11af`, `f1d3c5c`. The log was assembled late. |
+| 9 | Commit history | 5 | 3 | Eight PA#2 commits were retained, followed by `6759c70` (Nguyên, integration), `56a4f3c` and `0cd11af` (Nam, documentation), and `f1d3c5c` (Khôi, verification note). No separate PA#3 phase commits or before-request chronology were retained. |
 | | **Total** | **100** | **95** | |
+
+The total of 95 is our optimistic self-assessment. The claims for criteria 5 and 8 depend on the lecturer accepting the retained development and review evidence despite the missing early commit chronology and retrospective assembly of the log. These limitations are disclosed below.
 
 ## 2. Why these marks
 
@@ -76,16 +81,18 @@ in the other folders of `docs/verification/`.
   mostly shown TEST-ONLY. A real `400` is shown on the scheduling screen, where the screen's data
   is out of date.
 
-**5. The contract and the mock — 15.**
+**5. The contract and the mock — 14.**
 
-- Every item of the 14–15 description is in the files above, and the official checker passes on
-  the final source.
+- The API contract, built-in Node mock and examples are present, and the official checker passes on the final source. The technical evidence is strong, but the contract-first commit requirement is not established.
 - The contract was changed after the front-end code twice, each time with a dated line in
   `## Changes`:
   - Phase 09.1 added a publication rule and `serverTime`;
   - the final documentation reworded two explanatory sentences.
-- The 15 rests on our `git log` showing each endpoint committed to `docs/api/` before the first
-  front-end commit that calls it. We check this with the guide's commands before submitting.
+- Our available `git log` has `6759c70` as the first PA#3 contract, mock and frontend commit.
+  The retained phase archives provide additional evidence of contract-first development.
+  See `docs/verification/phase-archive-evidence/README.md`, commit `019c1e4`.
+  Our optimistic claim of 14 depends on the lecturer accepting this alternative evidence;
+  the required Git chronology itself remains unproven.
 
 **6. Responsive, semantic, valid — 5.**
 
@@ -100,24 +107,27 @@ in the other folders of `docs/verification/`.
   item of the 9–10 description (its index points to each).
 - `AGENTS.md` records the stack and a never list for React and the contract.
 
-**8. AI-LOG.md — 6.**
+**8. AI-LOG.md — 9.**
 
 - The log names the tool and the request for every task.
 - Several entries record a real mistake, the check that caught it and what we told Claude.
-- We claim 6, not more, because we assembled entries 1 to 10 at the documentation stage, which the
-  rubric's lower band describes ("clearly written after the fact"). The log says so itself.
+- Our optimistic claim of 9 reflects the specific recorded mistakes, review requests,
+  corrections and verification evidence. Entries 1 to 10 were assembled at the
+  documentation stage, so the lecturer may apply the lower retrospective-log band.
 
-**9. Commit history — 5.**
+**9. Commit history — 3.**
 
-- We claim 5 because our history shows the contract and the mock committed before the front-end
-  code that uses them, commits per step, and each member's work under their own name.
-- The evidence is our own `git log`, cited in the table once it is filled in. If the log does not
-  show this, we lower this row and the file name before submitting.
+- We retained the actual PA#2 history and integrated the completed PA#3 work on 30 November
+  2026. The later documentation and verification commits are genuine final-stage records.
+- We cannot show separate commits for the earlier PA#3 phases or commits before each assistant
+  request. We claim 3 for the retained history and genuine integration, documentation
+  and verification commits, rather than claiming a complete development history.
 
 ## 3. What we did not manage
 
-- The links to the product owners' posts in `FRONTEND.md` §5 had to be filled in by us at the
-  end (`[TEAM: remove this line once all 14 links are in]`).
+- The class Q&A post link is in `FRONTEND.md` §5; individual comment permalinks were not recovered.
+- We did not retain separate PA#3 commits for the earlier phases or the before-request chronology.
+- We did not finish the local mock behaviour suite or record a complete local browser walk.
 - We assembled the PA#3 part of `AI-LOG.md` at the end, not entry by entry as each task ended.
 - Back, Forward and *Sign out* are not intercepted while Interview Scheduling has unsaved changes.
 - The npm advisories of the approved versions remain: two moderate ones in the bundle, the others

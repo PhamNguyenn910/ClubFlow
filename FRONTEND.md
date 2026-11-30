@@ -341,36 +341,26 @@ developers; it is not in the build.
 
 ## 5. Product owner decisions
 
-> **To fill in before submission: the 14 links.** The rubric asks for a link to each post we rely
-> on. The brief says that the product owners answer under the post *ClubFlow — questions for the
-> product owners* in the course Facebook group (#WAD24KTPM1); we gave their answers to our
-> assistant as text, without the addresses.
->
-> 1. For each row below, open the post or comment that gave the decision.
-> 2. Copy its address (the link on its time stamp).
-> 3. Replace `[TEAM: link]` in the *Source* cell with it. Several decisions may share one post.
-> 4. If a decision cannot be found, write "source not found" instead of a link, and decide whether
->    it stays a product-owner requirement or becomes a team decision.
-> 5. Then delete this note.
+The source links below point to the class Facebook Q&A post supplied by the team. Individual comment permalinks were not recovered. The decisions are based on the replies the team supplied as text; PO-10 also includes our own provisional interpretation.
 
 **Confirmed product-owner requirements.** As the team received them; the contract follows them.
 
 | Decision | What it decided | Cited in `docs/api/` | Source |
 |---|---|---|---|
-| PO-01 | First-Fit scheduling of shortlisted applications only, in ascending submission time (the application id breaks ties): for each, the earliest eligible slot, then qualified interviewers and rooms in a fixed order, the first combination where applicant, interviewer and room are free and nothing overlaps; otherwise *Unassigned* with its reason. No global optimisation. | `README.md`, `06-schedule.md` | [TEAM: link] |
-| PO-02 | Vietnam time (UTC+7), one explicit time format across the API. Applications are accepted before the closing instant and refused from it on; a closing date covers that whole day and closes at 00:00 the next day. | `README.md`, `02-campaign.md` | [TEAM: link] |
-| PO-03 | A published campaign may be edited: while applications are open, positions may be added, quotas changed, the deadline extended, or applications closed early. A position with applications stays. The interview date and the offered windows lock at the first valid application; after the schedule is confirmed, the campaign, the applications and the schedule are read-only. | `README.md`, `02-campaign.md` | [TEAM: link] |
-| PO-04 | Five student fields, prefilled from the account: full name, student ID and faculty read-only; e-mail and phone editable for the application. | `01-auth.md`, `04-applications.md` | [TEAM: link] |
-| PO-05 | The CV is a PDF of at most 5 MB; the motivation statement has at most 300 words; the contract defines how both are counted. | `04-applications.md` | [TEAM: link] |
-| PO-06 | The Executive sets the interview date and the windows; each applicant chooses at least three distinct windows, which say when the applicant is free, not the interview slot. Locked after the first valid application. | `02-campaign.md`, `04-applications.md` | [TEAM: link] |
-| PO-07 | One assessment per completed interview, by its interviewer; a written assessment is enough; scores 1–5 for position fit, communication and motivation, and a Pass/Fail recommendation, are optional; the Executive decides. | `07-interviews.md` | [TEAM: link] |
-| PO-08 | A final Pass/Fail decision does not need an assessment; a missing assessment is told apart from an applicant's absence and from other unprocessed interviews. | `README.md`, `07-interviews.md`, `08-results.md` | [TEAM: link] |
-| PO-09 | Final results are published together, for the whole campaign, when every shortlisted application has a final decision and every interview case has been processed; applications rejected at CV screening or withdrawn need none; no partial or batch publication. | `05-screening.md`, `08-results.md` | [TEAM: link] |
-| PO-10 | Once CV screening results are published, the applicant sees "Rejected at CV screening" on that application, with an applicant-facing reason if one is given; internal notes never reach applicants or interviewers. The team designs the visibility rule; screening publication is not final-result publication. | `README.md`, `04-applications.md`, `05-screening.md`, `07-interviews.md` | [TEAM: link] |
-| PO-11 | A missing assessment alone does not block publication, but the Executive is told about it; for an interview whose outcome is unrecorded, the Executive must confirm that the case has been handled. | `README.md`, `07-interviews.md`, `08-results.md` | [TEAM: link] |
-| PO-12 | Editing or withdrawing an application, and editing an assessment, are optional, and the product owners prefer leaving them out of this milestone; they are left out. A confirmed schedule is never editable. | `README.md`, `07-interviews.md` | [TEAM: link] |
-| PO-13 | In-app notifications are mandatory when the final results are published; automated e-mail, Brevo and other external e-mail services are outside the scope. | `README.md`, `09-notifications.md` | [TEAM: link] |
-| PO-14 | Applicants open only their own CVs, interviewers only those of their assigned applications, the Executive those of the campaign; the check also applies to a direct file address. Local, mock-compatible storage; no external storage. | `README.md`, `04-applications.md` | [TEAM: link] |
+| PO-01 | First-Fit scheduling of shortlisted applications only, in ascending submission time (the application id breaks ties): for each, the earliest eligible slot, then qualified interviewers and rooms in a fixed order, the first combination where applicant, interviewer and room are free and nothing overlaps; otherwise *Unassigned* with its reason. No global optimisation. | `README.md`, `06-schedule.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-02 | Vietnam time (UTC+7), one explicit time format across the API. Applications are accepted before the closing instant and refused from it on; a closing date covers that whole day and closes at 00:00 the next day. | `README.md`, `02-campaign.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-03 | A published campaign may be edited: while applications are open, positions may be added, quotas changed, the deadline extended, or applications closed early. A position with applications stays. The interview date and the offered windows lock at the first valid application; after the schedule is confirmed, the campaign, the applications and the schedule are read-only. | `README.md`, `02-campaign.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-04 | Five student fields, prefilled from the account: full name, student ID and faculty read-only; e-mail and phone editable for the application. | `01-auth.md`, `04-applications.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-05 | The CV is a PDF of at most 5 MB; the motivation statement has at most 300 words; the contract defines how both are counted. | `04-applications.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/); project brief |
+| PO-06 | The Executive sets the interview date and the windows; each applicant chooses at least three distinct windows, which say when the applicant is free, not the interview slot. Locked after the first valid application. | `02-campaign.md`, `04-applications.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-07 | One assessment per completed interview, by its interviewer; a written assessment is enough; scores 1–5 for position fit, communication and motivation, and a Pass/Fail recommendation, are optional; the Executive decides. | `07-interviews.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-08 | A final Pass/Fail decision does not need an assessment; a missing assessment is told apart from an applicant's absence and from other unprocessed interviews. | `README.md`, `07-interviews.md`, `08-results.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-09 | Final results are published together, for the whole campaign, when every shortlisted application has a final decision and every interview case has been processed; applications rejected at CV screening or withdrawn need none; no partial or batch publication. | `05-screening.md`, `08-results.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-10 | Once CV screening results are published, the applicant sees "Rejected at CV screening" on that application, with an applicant-facing reason if one is given; internal notes never reach applicants or interviewers. The team designs the visibility rule; screening publication is not final-result publication. | `README.md`, `04-applications.md`, `05-screening.md`, `07-interviews.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-11 | A missing assessment alone does not block publication, but the Executive is told about it; for an interview whose outcome is unrecorded, the Executive must confirm that the case has been handled. | `README.md`, `07-interviews.md`, `08-results.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-12 | Editing or withdrawing an application, and editing an assessment, are optional, and the product owners prefer leaving them out of this milestone; they are left out. A confirmed schedule is never editable. | `README.md`, `07-interviews.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-13 | In-app notifications are mandatory when the final results are published; automated e-mail, Brevo and other external e-mail services are outside the scope. | `README.md`, `09-notifications.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
+| PO-14 | Applicants open only their own CVs, interviewers only those of their assigned applications, the Executive those of the campaign; the check also applies to a direct file address. Local, mock-compatible storage; no external storage. | `README.md`, `04-applications.md` | [Class Q&A](https://www.facebook.com/share/p/1JooJQbTs3/) |
 
 **The provisional interpretation (not confirmed by the product owners).** PO-10 does not say what
 publishes CV screening results. For this milestone the team decided that *Shortlist Candidate*
@@ -451,8 +441,12 @@ there is a single valid choice.
 
 **Not verified.**
 
-- A run on the team's own machines: every recorded check ran in the AI assistant's Linux
-  environment (`docs/verification/*/README.md` say so for each folder).
+- The full browser walkthrough was recorded in Claude's Linux environment. On 30 November 2026,
+  we ran the slot checks (10/10), setup checks (11/11), official contract checker (124/124,
+  31/31 endpoints), and a matching production build on a MacBook Air M3. We started Vite preview;
+  a complete local browser walkthrough was not recorded. The local mock behaviour suite was
+  interrupted before completion; the 93/93 result is from Claude's saved run
+  (`docs/verification/team-final-check/README.md`).
 - That a browser's PDF viewer displays the CVs: the PDF bytes and the protected opening and
   downloading were verified against the server's files, but the rendering in a PDF viewer has not
   been observed in any recorded check.

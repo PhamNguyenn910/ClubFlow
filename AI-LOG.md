@@ -86,10 +86,9 @@ The most useful AI assistance was in generating a structured starting point and 
 
 **Tools.** Claude was our implementation assistant for PA#3. Every request in `brief.md` was
 submitted directly to Claude by the student, in one claude.ai conversation, and every entry below
-that says **Tool: Claude** is one of those requests. Twice we used GPT, separately, to review a
-package Claude had returned (entries 11 and 14). Those entries say so, and we have kept GPT's
-findings apart from Claude's work. If another tool helped us review an earlier package or draft
-a request, the entry's *How checked* line names it where we wrote `[TEAM: review tool]`.
+that says **Tool: Claude** is one of those requests. We also used ChatGPT (OpenAI) for independent package reviews and help preparing requests,
+including the reviews in entries 11 and 14. The student submitted the implementation requests
+to Claude directly. We distinguish AI-assisted review and testing from checks on our own machine.
 
 **Who was responsible.** We split the work by phase: Phases 01 to 03 (entries 1–4) Phạm Hoàng
 Khôi Nguyên (24127295); Phases 04 to 06 (entries 5–7) Vũ Huỳnh Đăng Khôi (24127431); Phases 07
@@ -122,10 +121,12 @@ Chrome for Testing 153 driven by Playwright 1.63.0, `vnu.jar` 26.11.28), not on 
 `README.md` of each folder of `docs/verification/` says so. These are tests the assistant wrote
 and ran; we read their outputs.
 
-**Commit references.** `[TEAM: commit]` stands for the short hash of the commit that holds the
-work of that entry, taken from our own `git log` (`ClubFlow_PA3_Git_And_Final_Submission_Guide.md`,
-section 9). Where a task has no commit of its own, we write which commit holds it, or "no commit
-of its own", rather than a hash.
+**Commit references.** Our available repository had eight PA#2 commits. The completed PA#3
+source, contract, mock and earlier evidence were integrated on 30 November 2026 in `6759c70`;
+the final contract wording is in `56a4f3c` and the documentation package in `0cd11af`.
+Earlier PA#3 phases do not have separate commits in this repository. These integration commits
+do not establish contract-first chronology or a commit before each request. The final local
+verification note was added in `f1d3c5c` and corrected during final documentation review.
 
 ### 1. Phase 01 — requirement analysis, PA#2 audit and API contract
 
@@ -177,10 +178,10 @@ of its own", rather than a hash.
     only that the examples are well formed, as its report said.
   - Claude: the example payloads were recomputed from the starting data by a scratch script.
   - No mock existed yet, so no behaviour was verified.
-  - Us: the review behind request 2 (`[TEAM: review tool]`).
+  - ChatGPT-assisted review behind request 2 (`ChatGPT (OpenAI)`).
 - **Evidence:** `brief.md`, requests 1 and 2. The stub and the scratch script were not kept, and
   there is no evidence folder for this phase.
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 2. Phase 01.1 — contract corrections
 
@@ -206,9 +207,9 @@ of its own", rather than a hash.
   - Claude: static and replay-based only: 124/124 and 31/31 against a replay stub, a scratch lint of
     the ten files, the table rows, the error codes against the table. Its report says that none of
     this is the official verification.
-  - Us: the review behind request 3 (`[TEAM: review tool]`).
+  - ChatGPT-assisted review behind request 3 (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/api/*.md`, the `## Changes` sections; `docs/api/README.md` §12.
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 3. Phase 02 — mock server and official contract verification
 
@@ -236,12 +237,12 @@ of its own", rather than a hash.
     124/124 and 31/31, 0 FAIL, exit 0, with 5 notes on file answers.
   - Claude: `--strict-values` gave 119/124, the 5 file answers failing.
   - Claude: behaviour tests, 88 passed.
-  - Us (request 4): we reproduced the same four results against the delivered ZIP and checked that
-    the contract and the checker were unchanged (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 4): we reproduced the same four results against the delivered ZIP and checked that
+    the contract and the checker were unchanged (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase02-mock/` (`contract-check.txt`,
   `contract-check-strict-values.txt`, `api-test.txt`, `node18-contract-check.txt`,
   `node18-api-test.txt`, `modes.txt`, `mock-request-log.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 4. Phase 03 — React foundation, routing, sign-in and the public campaign (C1–C2)
 
@@ -277,10 +278,10 @@ of its own", rather than a hash.
   - Claude: the four modes, with the mock stopped and the browser offline (13 checks).
   - Claude: 11 screens at 360, 768 and 1280 px (37 checks); Nu 0 errors on 15 rendered screens.
   - Claude: API module 16/16; checker 124/124.
-  - Us (request 5): checker 124/124 and 31/31; API module 16/16; contract, mock and checker
-    unchanged; build checksums matching (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 5): checker 124/124 and 31/31; API module 16/16; contract, mock and checker
+    unchanged; build checksums matching (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase03-frontend/`.
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 5. Phase 04 — Manage campaign and Interview setup (C3–C4)
 
@@ -313,11 +314,11 @@ of its own", rather than a hash.
   - Claude: C3 and C4 in the default and clean fixtures, read-only and in the four modes; three of
     these checks are TEST-ONLY.
   - Claude: Nu 0 errors on 31 screens; checker 124/124.
-  - Us (request 6): checker 124/124 and API module 18/18 on a freshly started mock; the correction
-    "implemented correctly" (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 6): checker 124/124 and API module 18/18 on a freshly started mock; the correction
+    "implemented correctly" (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase04-campaign-setup/` (`api-client-check.txt`, lines 5–6;
   `browser-c3-c4-*.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 6. Phase 05 — application form, My applications and Application Review (C5–C7)
 
@@ -353,12 +354,12 @@ of its own", rather than a hash.
     prepared through the API); the CV bytes equal the mock's files; the four modes.
   - Claude: Nu 0 errors on 60 screens, 1 warning.
   - The form's API `400` was reached only TEST-ONLY, because the form refuses the same values first.
-  - Us (request 7): checker 124/124, API module 18/18, setup risks 11/11; the correction
-    "implemented correctly" (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 7): checker 124/124, API module 18/18, setup risks 11/11; the correction
+    "implemented correctly" (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase05-applications-review/` (`browser-c4-adjacent-spans.txt`,
   `browser-c4-adjacent-spans-on-phase04-build.txt`, `setup-risks-check.txt`,
   `browser-c5-c6-applicant.txt`, `browser-c7-review.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 7. Phase 06 — Interview Scheduling and confirmation (C8–C9)
 
@@ -399,12 +400,12 @@ of its own", rather than a hash.
   - The stale data of `MyApplicationPage` did not show on the old build (React rendered both states
     in one task), so that part of 3.2 rests on inspection.
   - The C8 and C9 checks and the four modes; Nu 0 errors on 74 screens, 1 warning.
-  - Us (request 8): checker, API module and setup risks, and "All three targeted Phase 05
-    corrections are present in the actual source code" (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 8): checker, API module and setup risks, and "All three targeted Phase 05
+    corrections are present in the actual source code" (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase06-interview-scheduling/` (`browser-c5-c7-corrections.txt`,
   `browser-c5-c7-corrections-on-phase05-build.txt`, `browser-c5-identity.txt`,
   `browser-c5-identity-on-phase05-build.txt`, `browser-c8-schedule.txt`, `browser-c9-confirm.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 8. Phase 07 — interviews, assessments, final results and notifications (C10–C11)
 
@@ -445,13 +446,13 @@ of its own", rather than a hash.
     (both invalid assignments were sent, and the screen still offered changes after the `409`).
   - Claude: C10 27, C11 31, the four modes 10; Nu 0 errors on 104 screens, 1 warning.
   - Claude: `npm audit` recorded, nothing upgraded, as we had asked.
-  - Us (request 9): checker, API module, setup risks; the frozen files byte-identical; the
-    JavaScript checksum; both corrections in the source (`[TEAM: review tool]`).
+  - ChatGPT-assisted review (request 9): checker, API module, setup risks; the frozen files byte-identical; the
+    JavaScript checksum; both corrections in the source (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase07-assessments-results-notifications/`
   (`browser-c8-corrections.txt`, `browser-c8-corrections-on-phase06-build.txt`,
   `browser-c10-interviews.txt`, `browser-c11-results.txt`, `browser-c10-c11-modes.txt`,
   `w3c-nu-rendered-html.txt`, `npm-audit.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 9. Phase 08 — final integration audit, corrections and final build
 
@@ -501,13 +502,13 @@ of its own", rather than a hash.
   - Claude: a stand-in of the grading server on one CPU.
   - Claude: the final regression, 30 runs and 491 checks, 0 failed; checker 124/124 and 31/31; the
     40 frozen files byte-identical to Phase 07.
-  - Us (request 10): the ZIP and JavaScript checksums; the 40 frozen files; the checker
+  - ChatGPT-assisted review (request 10): the ZIP and JavaScript checksums; the 40 frozen files; the checker
     byte-identical; contract check 124/124 and 31/31; API module 18/18; setup risks 11/11; D1–D3
-    present (`[TEAM: review tool]`).
+    present (`ChatGPT (OpenAI)`).
 - **Evidence:** `docs/verification/phase08-final-audit/` (`phase08-regressions/`,
   `walkthrough-c1-c11/`, `walkthrough-clean-start/`, `routes-audit/`, `grading-stand-in/`,
   `final-regression/summary.txt`, `contract-mock/`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 10. Phase 09 — documentation and submission readiness
 
@@ -547,7 +548,7 @@ of its own", rather than a hash.
     instead.
 - **Evidence:** `docs/verification/phase09-documentation/` (`contract-check.txt`,
   `routes-table.txt`, `demo-accounts.txt`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; Phase 09 evidence is in `6759c70` and the final documentation package in `0cd11af`.
 
 ### 11. GPT review of the Phase 08 package
 
@@ -555,8 +556,7 @@ of its own", rather than a hash.
   before submission.
 - **Tool:** GPT
 - **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
-- **Request:** `[TEAM: paste the prompt we gave GPT for this review, or write "the prompt was not
-  kept"]`
+- **Request:** The exact review prompt is not reproduced in this repository. The review forwarded to Claude is preserved in `brief.md`, request 11.
 - **AI output:** five findings, each with how GPT reproduced it. Our request 11 forwards the text
   word for word (`brief.md`, request 11):
   - C3 published availability windows that hold no interview slot;
@@ -638,10 +638,9 @@ of its own", rather than a hash.
   - Claude: the full browser regression on the new build: 31 runs, 504 checks passed, 0 failed.
     This was after three scripts that had failed on their old expectations were changed and run
     again, as `summary.txt` records.
-  - Us: `[TEAM: what we checked ourselves in the package, or "we relied on the second GPT review,
-    entry 14"]`.
+  - Us: We relied on the second ChatGPT review (entry 14) and Claude’s recorded regression results..
 - **Evidence:** `docs/verification/phase09-1-review-fixes/`.
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 13. The complete source as one ZIP
 
@@ -670,8 +669,7 @@ of its own", rather than a hash.
   source, the contract and the rubric's C1–C11.
 - **Tool:** GPT
 - **Member:** 24127295 Phạm Hoàng Khôi Nguyên, 24127431 Vũ Huỳnh Đăng Khôi
-- **Request:** `[TEAM: paste the prompt we gave GPT for this review, or write "the prompt was not
-  kept"]`
+- **Request:** The exact review prompt is not reproduced in this repository. The review forwarded to Claude is preserved in `brief.md`, request 13.
 - **AI output:** the review is attached, word for word, to our request 13 (`brief.md`). In short:
   - the five corrections were confirmed in the source;
   - GPT ran contract-check 124/124 and 31/31, mock tests 93/93, the API module 18/18 and setup
@@ -742,7 +740,7 @@ of its own", rather than a hash.
     browser checks on it.
 - **Evidence:** `docs/verification/phase09-2-c4-touching-windows/` (`review-fixes/`, `unit/`,
   `final-regression/summary.txt`, `contract-mock/`, `build/`).
-- **Commit reference:** `[TEAM: commit]`
+- **Commit reference:** No separate phase commit; the completed work was integrated in `6759c70` on 30 November 2026.
 
 ### 16. Final documentation, Git verification and submission preparation
 
@@ -752,7 +750,7 @@ of its own", rather than a hash.
 - **Member:** 24127455 Lại Phan Nhật Nam
 - **Request:** `brief.md`, request 14 (30 Nov 2026, 19:52). The request itself summarises a
   further check of the Phase 09.2 package ("The latest independent review confirmed …"); that
-  review's text is not in our materials (`[TEAM: the tool used for it, e.g. GPT, or "none"]`).
+  review's text is not in our materials (ChatGPT (OpenAI)).
 - **AI output:**
   - `FRONTEND.md`, `brief.md` (requests 1–14), `AGENTS.md`, this part of the log, and
     `SELF_ASSESSMENT_REPORT.md`;
@@ -761,9 +759,9 @@ of its own", rather than a hash.
   - `client/tests/browser/README.md`;
   - `docs/verification/final-documentation/`;
   - a Git and submission guide in Vietnamese, for us only (not in the repository).
-- **Kept:** `[TEAM: what we kept after reading the package]`
-- **Changed:** `[TEAM: what we changed, or "None"]`
-- **Rejected:** `[TEAM: what we rejected, or "None"]`
+- **Kept:** We kept the final Markdown package, the Phase 09.2 source and its existing verification evidence.
+- **Changed:** We added the supplied Facebook Q&A link, filled the actual commit references and local verification results, and revised the self-assessment to reflect the missing phase-by-phase Git history.
+- **Rejected:** We did not keep the proposed 95-point claim because the actual Git history does not support full marks for contract chronology and commit history.
 - **How checked:** by Claude, recorded in `docs/verification/final-documentation/`:
   - the Routes table still parses to the 17 paths of `routes-audit.mjs`;
   - Demo accounts byte-identical;
@@ -773,7 +771,7 @@ of its own", rather than a hash.
   - every file cited in the documents exists;
   - the self-assessment adds up to 95.
 
-  By us: `[TEAM: our own read-through, and the guide's macOS checks]`.
-- **Evidence:** `docs/verification/final-documentation/`.
+  By us: On 30 November 2026 we ran the slot checks (10/10), setup checks (11/11), official checker (124/124, 31/31), installed dependencies, rebuilt the frontend and compared it with `dist` (no differences). Vite preview started. The local mock behaviour suite was stopped before completion; 93/93 is Claude’s recorded result. A full manual browser walkthrough was not recorded..
+- **Evidence:** `docs/verification/final-documentation/`, `docs/verification/team-final-check/README.md`, `6759c70`, `56a4f3c`, `0cd11af`, `f1d3c5c`.
 - **Commit reference:** this entry is committed together with the final documents (see `git log --
   AI-LOG.md`); it cannot name its own commit.
