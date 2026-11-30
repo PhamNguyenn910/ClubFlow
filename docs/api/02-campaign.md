@@ -104,9 +104,11 @@ they accept: a draft may be unfinished, a published campaign may not.
   them (`06-schedule.md`).
 - **Every published window holds at least one interview slot of 15 minutes**, the shortest slot
   duration, counted as `06-schedule.md` (*Slots*) counts slots: every 15 minutes from the start of
-  the earliest window. A window that holds none could never hold an interview, and the windows are
-  locked from the first application; with this rule an application can always be scheduled once
-  15 minutes is chosen. The message names the earliest window and a slot the window could cover:
+  the earliest window. An applicant who chose only windows that hold none could never be
+  interviewed, and the windows are locked from the first application; with this rule every window
+  holds an interview slot of its own once 15 minutes is chosen. Whether an interview is placed
+  still depends on the interviewers and the rooms (`06-schedule.md`). The message names the
+  earliest window and a slot the window could cover:
   `"This window holds no interview slot of 15 minutes: slots are counted every 15 minutes from
   09:00, the start of the earliest window. Make it cover one, for example 10:00–10:15."` on
   `availabilityWindows[i].endTime`.
@@ -996,3 +998,4 @@ applications of this run have been received.
 | 2026-11-30 | `POST /api/campaign/close-applications` | The effect on the working copy is defined. | Review: unpublished changes must survive a close, and a later publication must not reopen the campaign. |
 | 2026-11-30 | `POST /api/campaign/publish` | New publication rule: every availability window holds at least one interview slot of 15 minutes, counted as in `06-schedule.md`; refused with `400` on `availabilityWindows[i].endTime`. Made after the front-end code, at the team's request. | Review of the final build: a campaign could be published with windows too short for any interview; after the first application they were locked and no schedule could be generated. |
 | 2026-11-30 | `GET /api/campaign/draft` and every answer with the working copy | New field `serverTime`, as in `GET /api/campaign`. Made after the front-end code, at the team's request. | Review of the final build: the form could not check "not before the server's current date" before sending, also for a campaign that was never published. |
+| 2026-11-30 | `POST /api/campaign/publish` (text only) | Two sentences that explain the 15-minute rule reworded: a window without a slot of its own can still share a slot with a window it touches, and a slot does not by itself place an interview. Documentation only: no rule, request, answer or example changed. | Final documentation review: the old wording said more than the rule does. |

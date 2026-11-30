@@ -465,7 +465,7 @@ product owners (`FRONTEND.md` keeps the list).
 | *Close applications* rewrites `closesOn` to the day of the close; applications are never reopened. | `02-campaign.md` | team decision |
 | Saved but unpublished campaign changes block the confirmation of the schedule. | `06-schedule.md` | team decision |
 | An assignment that breaks availability or qualification is refused; one that only overlaps another is saved as `conflict`. | `06-schedule.md` | team decision |
-| Every published availability window holds at least one interview slot of 15 minutes, so that a campaign can always be scheduled. | `02-campaign.md` | team decision |
+| Every published availability window holds at least one interview slot of 15 minutes of its own, so that no window is published that could never hold an interview. | `02-campaign.md` | team decision |
 | Generating a draft replaces assignments made by hand. Changing the slot duration clears the draft. | `03-interview-setup.md`, `06-schedule.md` | team decision |
 | An interview has an outcome (`pending`, `completed`, `no_show`) next to its optional assessment. | `07-interviews.md` | team decision (shape of PO-08 and PO-11) |
 | The demo clock, its step at confirmation, and the two fixtures. | sections 5.3, 9, 11 | test environment, not a product rule |
@@ -502,3 +502,4 @@ Since the first commit of front-end code:
 |---|---|---|
 | 2026-11-30 | Section 3, row `error.fields`: the link to section 6 pointed at `#6-validation`, which is not an anchor of this file; it now points at `#6-requests-required-optional-nullable`. Documentation only: no endpoint, request, answer, rule or example changed. | The link led nowhere. |
 | 2026-11-30 | Section 5.4: `serverTime` is also in the working copy (`02-campaign.md`). Section 12: new team decision, every published window holds a 15-minute slot (`02-campaign.md`). Made after the front-end code, at the team's request. | Review of the final build: the closing date could not be checked before sending, and windows too short for any interview could be published and then locked. |
+| 2026-11-30 | Section 12, the team decision on 15-minute slots: "so that a campaign can always be scheduled" replaced by what the rule ensures, a slot of its own in every window. Documentation only: no rule, request, answer or example changed. | Final documentation review: a slot in every window does not by itself mean that every application is placed. |
