@@ -60,6 +60,13 @@ export async function saveRecruitment(db, before, after, config, createdFiles) {
       const {interviewerId,roomId,assessment,...details} = current.interview;
       await db.query('INSERT INTO interviews VALUES ($1,$2,$3,$4)',[current.id,interviewerId,roomId,details]);
     }
+    if (prior.interview && !equal(prior.interview,current.interview)) {
+      const {interviewerId,roomId,assessment,...details} = current.interview;
+      await db.query('UPDATE interviews SET details=$2 WHERE application_id=$1',[current.id,details]);
+      if (!prior.interview.assessment && assessment) {
+        await db.query('INSERT INTO assessments VALUES ($1,$2)',[current.id,assessment]);
+      }
+    }
     if (!equal(prior.screening,current.screening)) {
       const s = current.screening;
       await db.query('UPDATE screening SET status=$2,decided_at=$3,internal_note=$4,message=$5 WHERE application_id=$1',
