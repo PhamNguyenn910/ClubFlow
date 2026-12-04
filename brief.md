@@ -389,3 +389,240 @@ The independent mock reproduction on Node.js 22 does not establish PA4 dependenc
 
 Stop after the P02 commit and merge.
 ```
+
+### PA4-10 — P03.1 runtime environment verification
+
+**Actual request**
+
+```text
+I approve the completed P02 commit and merge. Proceed with P03.1 — Runtime Environment Verification.
+
+Confirmed baseline
+
+* pa4/develop: ee7b6cfa3000cf60dec9f2016c915bcf37be09ec
+* feature/pa4-contract: a07ccff6e88a54381bd8e732a5ab0caebbcabf91
+* main: 90ef7ed7fb34652dd0eee8d94b6d8a111adf9bd2
+* 21 existing Git commits.
+* Clean working tree.
+* 31 API endpoints and 173 contract examples.
+
+The selected environment is Option A: Docker, Node.js 22 and PostgreSQL 17.
+
+Read AGENTS.md, the PA4 handoff plan, approved contract, PA4 rubric and previous verification records.
+
+Tasks
+
+1. Verify the repository baseline, Git ancestry, current author and working tree.
+2. Detect the host operating system, architecture, memory and Docker Engine availability.
+3. If Docker is unavailable, provide installation instructions appropriate for the detected host and stop. Do not silently substitute another environment.
+4. Pull the official node:22-slim and postgres:17 images if necessary.
+5. Verify the actual runtime versions and image identifiers.
+6. Create an isolated, disposable internal Docker network.
+7. Start PostgreSQL 17 with temporary credentials and verify database readiness.
+8. Verify SQL connectivity through a separate container and network connectivity from Node.js 22.
+9. Verify the marking resource limits: one CPU, 1 GB memory and 256 processes.
+10. Verify that the runtime network prevents external Internet access.
+11. Investigate exact compatible versions of Express, pg, bcryptjs, jsonwebtoken, Zod, Multer and Supertest. Review security advisories, engine requirements and installation scripts.
+12. Propose the exact P03.2 dependency list, minimal Express skeleton and test infrastructure.
+
+Constraints
+
+* Preserve all existing commits and protected files.
+* Do not modify the repository or implement backend features yet.
+* Do not create commits or branches.
+* Do not modify the API contract, existing tests, mock, frontend or original checker.
+* Do not expose temporary credentials or real secrets in logs.
+* Do not use production databases.
+* Clean up only Docker resources created by this task.
+* Never run a global Docker prune.
+* Dependencies must work with npm ci –ignore-scripts.
+
+Deliverables
+
+Return a P03.1 report with actual commands, exit codes, runtime versions, resource limits, database connectivity results, network isolation results, recommended exact dependency versions, remaining blockers and proposed P03.2 scope.
+
+Include this actual English request and a truthful AI-LOG entry for subsequent recording.
+
+Distinguish verified results from proposed configurations. The previous 173/173 mock results do not establish PA4 backend correctness.
+
+Stop after P03.1. Do not proceed to implementation without approval.
+```
+
+### PA4-11 — P03.1 Docker recovery attempt
+
+**Actual request**
+
+```text
+Resume P03.1 — Runtime Environment Verification on a Docker-enabled local machine.
+
+The previous Debian 13 audit environment was blocked because Docker CLI, Docker daemon and the checked Docker sockets were unavailable.
+
+Retain Option A: Docker, Node.js 22 and PostgreSQL 17.
+
+Repository recovery
+
+If necessary, restore the approved PA4 branches from ClubFlow_P02.bundle using the original PA3 repository.
+
+Verify the bundle before importing it. Inspect its advertised refs and preserve all existing Git history.
+
+Expected baseline:
+
+* pa4/develop: ee7b6cfa3000cf60dec9f2016c915bcf37be09ec
+* feature/pa4-contract: a07ccff6e88a54381bd8e732a5ab0caebbcabf91
+* main: 90ef7ed7fb34652dd0eee8d94b6d8a111adf9bd2
+* 21 existing commits.
+* Clean working tree.
+* 31 endpoints and 173 contract examples.
+
+Do not overwrite unrelated branches or use destructive Git commands.
+
+Runtime verification
+
+1. Confirm Docker Client and Server availability.
+2. Verify that the current Codex session has authorized access to Docker Engine.
+3. Pull node:22-slim and postgres:17 if necessary.
+4. Record actual image identifiers, platform and runtime versions.
+5. Create a disposable private internal Docker network.
+6. Start PostgreSQL 17 with temporary credentials.
+7. Verify database readiness, SQL connectivity and Node-to-PostgreSQL connectivity.
+8. Verify one CPU, 1 GB memory and 256-process limits.
+9. Verify offline runtime network isolation. Distinguish DNS failure from actual external connectivity failure.
+10. Clean up only resources created for this task.
+
+Dependency verification
+
+Use a temporary workspace outside the repository to investigate and test the proposed dependency set:
+
+* Express
+* pg
+* bcryptjs
+* jsonwebtoken
+* Zod
+* Multer
+* Supertest
+
+Select exact compatible versions based on security advisories and Node.js 22 compatibility.
+
+Generate a temporary lockfile and perform a real clean installation using npm ci –ignore-scripts inside Node.js 22.
+
+Verify that the installed packages can be loaded and that basic Express, PostgreSQL and Supertest smoke checks work.
+
+Internet access is permitted during dependency preparation. Runtime verification must take place on the isolated network.
+
+Do not copy temporary implementation files or lockfiles into the project repository yet.
+
+Reporting
+
+Preserve the previous blocked P03.1 report. Record this recovery attempt as a separate actual AI task.
+
+Return:
+
+* Actual commands and exit codes.
+* Git verification and recovery results.
+* Docker and PostgreSQL verification evidence.
+* Offline connectivity and resource-limit results.
+* Exact recommended dependency versions.
+* Clean installation and smoke-test results.
+* Remaining blockers.
+* Proposed P03.2 scope.
+* The actual English request and truthful AI-LOG entry.
+
+Do not implement backend features, modify the approved contract, create implementation commits, push or rewrite history.
+
+Stop after the P03.1 recovery report for review.
+```
+
+### PA4-12 — Direct runtime verification and P03.2 foundation
+
+**Actual request**
+
+```text
+I cannot prepare Docker immediately.
+
+Authorize a revised execution order for PA4. Defer Docker-specific verification without abandoning Option A or changing the approved technology stack.
+
+Continue from pa4/develop at ee7b6cfa3000cf60dec9f2016c915bcf37be09ec, preserving all 21 existing commits.
+
+Track A — Environment investigation without Docker
+
+1. Check whether Node.js 22 can run directly in the current environment.
+2. Investigate exact compatible versions of Express, pg, bcryptjs, jsonwebtoken, Zod, Multer and Supertest.
+3. In a temporary workspace, verify dependency installation using npm ci –ignore-scripts under Node.js 22, if available.
+4. Check whether a real PostgreSQL 17 instance can run directly in the current environment without Docker.
+5. Report available PostgreSQL binaries, installation permissions and potential runtime restrictions. Do not install system services or change the approved database without authorization.
+
+Track B — P03.2 Server Foundation
+
+If Node.js 22 and dependency installation are verified:
+
+* Create feature/pa4-foundation from the approved pa4/develop baseline.
+* Prepare the minimal Express application structure.
+* Create package.json and package-lock.json using verified dependency versions.
+* Separate Express app construction from process startup.
+* Prepare the minimal node:test and Supertest infrastructure.
+* Run all applicable smoke checks that do not require PostgreSQL.
+* Do not implement graded business rules yet.
+
+Track C — Prepare subsequent tasks
+
+Prepare implementation-ready designs for:
+
+* P03.3: environment configuration and S2 RED/GREEN tests.
+* P03.4: relational PostgreSQL schema, constraints and transaction boundaries.
+* P03.5: deterministic seed, demo accounts, business clock and valid PDF fixtures.
+* P03.6: HTTP integration test infrastructure.
+* P04–P11: endpoint-level implementation and test cases.
+* P12: frontend integration and C1–C11 browser verification.
+
+Reuse the approved contract and existing audit reports. Avoid unnecessary redesign.
+
+For database-independent business logic, identify tests that can genuinely execute without Docker or PostgreSQL. Keep these separate from required real HTTP integration tests.
+
+Mandatory constraints
+
+* Preserve the approved API contract, frontend, mock, checker and existing tests.
+* Do not substitute SQLite, an in-memory database or mocked PostgreSQL for real integration verification.
+* Preserve the RED test commit before implementing each graded rule.
+* Do not fabricate test failures, successful results or Git history.
+* Do not commit unverified implementation as completed work.
+* Record this actual request and observed results in the AI-LOG.
+* Keep Docker verification explicitly pending.
+
+Return the P03.2 working-tree diff, actual dependency and smoke-test results, PostgreSQL availability findings, proposed subsequent task designs and remaining blockers.
+
+Stop before committing or implementing graded business rules.
+
+If the current runtime cannot execute a task, continue with other authorized tasks instead of stopping the entire investigation.
+```
+
+### PA4-13 — P03.2 foundation approval and verification
+
+**Actual request**
+
+```text
+I approve the P03.2 foundation following ChatGPT’s review of ClubFlow_P03_2.patch and ClubFlow_P03_2_Review.md.
+
+Approve the seven pinned dependency versions and the temporary native Node.js 22.23.5 and PostgreSQL 17.12 development environment.
+
+Docker remains the mandatory final verification environment.
+
+Before committing:
+
+* Verify the Git author, approved baseline and all 21 existing commits.
+* Confirm that only the seven approved files have changed.
+* Verify package.json and package-lock.json consistency.
+* Run npm ci –ignore-scripts and npm test under the verified Node.js 22 runtime.
+* Review all staged and untracked files for secrets, downloaded binaries, node_modules and temporary database artifacts.
+* Preserve all previous brief and AI-LOG entries.
+* Record this actual approval request and its verification results.
+
+If all checks pass, commit with:
+
+chore(pa4): initialize Express foundation and verified dependencies
+
+Remain on feature/pa4-foundation. Do not merge into pa4/develop yet.
+
+Return the actual commit hash, verification results and clean working-tree status.
+
+Do not implement business rules during this task.
+```
