@@ -1,3 +1,4 @@
+import * as interviews from './domain/interviews.mjs';
 import * as schedule from './domain/schedule.mjs';
 import * as screening from './domain/screening.mjs';
 import { readFile,rm } from 'node:fs/promises';
@@ -69,5 +70,9 @@ export function resources(pool,config) {
   route('put','/schedule/draft',exec,schedule.saveDraft);
   route('post','/schedule/confirm',exec,schedule.confirm);
   route('get','/exports/schedule',exec,schedule.exportSchedule);
+  route('get','/interviews',['interviewer'],interviews.listInterviews);
+  route('get','/interviews/:applicationId',['interviewer'],interviews.getInterview);
+  route('post','/interviews/:applicationId/assessment',['interviewer'],interviews.submitAssessment);
+  route('put','/interviews/:applicationId/outcome',['executive','interviewer'],interviews.putOutcome);
   return router;
 }
