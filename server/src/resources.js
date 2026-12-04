@@ -1,3 +1,4 @@
+import * as setup from './domain/setup.mjs';
 import { Router } from 'express';
 import { authorize } from './auth.js';
 import { transaction } from './db/connection.js';
@@ -40,5 +41,7 @@ export function resources(pool,config) {
   route('put','/campaign/draft',exec,campaign.putDraft);
   route('post','/campaign/publish',exec,campaign.publish);
   route('post','/campaign/close-applications',exec,campaign.closeApplications);
+  route('get','/interview-setup',exec,setup.getSetup);
+  route('put','/interview-setup',exec,setup.putSetup);
   return router;
 }
