@@ -1,0 +1,80 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3314
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+PASS  05-screening.md:70  GET /api/applications → 200 (157 ms)
+        note : $.pagination.totalItems: example 10, answer 8
+        note : $.stats[0].count: example 10, answer 8
+        note : $.stats[1].count: example 8, answer 7
+        note : $.stats[2].count: example 4, answer 2
+PASS  05-screening.md:120  GET /api/applications?q=bao%20anh&status=submitted&sort=-submittedAt → 200 (153 ms)
+        note : $.stats[0].count: example 10, answer 8
+        note : $.stats[1].count: example 8, answer 7
+        note : $.stats[2].count: example 4, answer 2
+PASS  05-screening.md:155  GET /api/applications?positionId=pos-content&sort=applicantName&page=2&pageSize=2 → 200 (155 ms)
+        note : $.items: 2 item(s) in the example, 1 in the answer
+        note : $.items[0].id: example "A04", answer "A01"
+        note : $.items[0].applicantName: example "Lê Hoàng Gia Bảo", answer "Nguyễn Trần Bảo Anh"
+        note : $.items[0].studentId: example "S241211", answer "S241001"
+        note : $.items[0].submittedAt: example "2026-11-07T16:40:00+07:00", answer "2026-11-05T09:15:00+07:00"
+        note : $.items[0].screeningStatus: example "shortlisted", answer "submitted"
+        note : $.pagination.totalItems: example 4, answer 3
+        note : $.stats[0].count: example 10, answer 8
+        note : $.stats[1].count: example 8, answer 7
+        note : $.stats[2].count: example 4, answer 2
+PASS  05-screening.md:188  GET /api/applications?status=archived&page=0&pageSize=500 → 400 (156 ms)
+PASS  05-screening.md:212  GET /api/applications → 403 (153 ms)
+PASS  05-screening.md:249  GET /api/applications/A01 → 200 (153 ms)
+PASS  05-screening.md:280  GET /api/applications/A01/cv → 200 (155 ms)
+        note : the example shows no body, the answer has %PDF-1.3 %���� ReportLab Generated PDF document (opensource)
+PASS  05-screening.md:321  PATCH /api/applications/A01 → 200 (154 ms)
+PASS  05-screening.md:358  PATCH /api/applications/A01 → 200 (153 ms)
+PASS  05-screening.md:396  GET /api/my/applications → 200 (153 ms)
+PASS  05-screening.md:435  PATCH /api/applications/A02 → 200 (153 ms)
+FAIL  05-screening.md:472  PATCH /api/applications/A09 → 404 (153 ms)
+        status: the example shows 200, the answer is 404
+        $.id: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.department: in the example, missing from the answer
+        $.submittedAt: in the example, missing from the answer
+        $.fullName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.email: in the example, missing from the answer
+        $.phone: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.motivationWordCount: in the example, missing from the answer
+        $.availabilityWindowIds: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.screening: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  05-screening.md:514  GET /api/my/applications/A09 → 404 (152 ms)
+        status: the example shows 200, the answer is 404
+        $.id: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.department: in the example, missing from the answer
+        $.submittedAt: in the example, missing from the answer
+        $.fullName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.email: in the example, missing from the answer
+        $.phone: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.availabilityWindowIds: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.screening: in the example, missing from the answer
+        $.interview: in the example, missing from the answer
+        $.finalResult: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  05-screening.md:547  PATCH /api/applications/A02 → 400 (152 ms)
+PASS  05-screening.md:571  PATCH /api/applications/A99 → 404 (153 ms)
+PASS  05-screening.md:588  PATCH /api/applications/A03 → 403 (152 ms)
+PASS  05-screening.md:628  GET /api/exports/applications?status=shortlisted → 200 (152 ms)
+        note : the example shows no body, the answer has "Application ID","Student ID","Applicant","Position","Depart
+PASS  05-screening.md:638  GET /api/exports/applications → 403 (152 ms)
+
+
+16/18 examples answered as written; 2 FAIL line(s)

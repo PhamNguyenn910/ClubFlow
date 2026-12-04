@@ -1,78 +1,106 @@
-# ClubFlow — project rules (PA#3: front end in React)
+# ClubFlow — project rules (PA#4: Express back end and React integration)
 
 These rules are for every member of the team and for every assistant that works in this
 repository. Read them before a task. If a request conflicts with them, stop and say so.
 
 ClubFlow is the CSC13008 final project: one club, HCMUS Creative Society (HCS), runs one
-recruitment campaign. PA#3 builds the whole main flow, steps C1 to C11 of the PA#3 rubric, as a
-React app for three roles (Executive, Applicant, Interviewer). Every piece of data comes from the
-API described in `docs/api/`. In PA#3 a mock answers that API; in PA#4 an Express server replaces
-the mock without the front end changing.
+recruitment campaign. PA#4 implements the PA#3 API contract in Express and PostgreSQL, with
+JWT authentication and private CV storage. The existing React app must complete C1-C11 on the
+real API. A direct HTTP request must obey the same rules as a click in the app.
 
 ## 1. What to follow, in this order
 
-1. The PA#3 rubric: technical requirements, deliverables, grading.
-2. The ClubFlow final project brief: the product, the main flow, the *Fix these* list.
-3. The product owners' decisions, PO-01 to PO-14, listed in `FRONTEND.md`.
-4. `docs/api/`: the contract. It is the specification of the API for the front end, the mock and
-   the PA#4 server.
-5. The PA#2 prototype: project identity and visual design only.
+1. The PA#4 rubric: technical requirements, R1-R8, S1-S5, deliverables and grading.
+2. The ClubFlow final project brief: product scope, main flow and the *Fix these* list.
+3. Applicable product-owner decisions recorded in `FRONTEND.md` and later `BACKEND.md`.
+   Distinguish a cited decision from a team interpretation (notably PO-10). Do not invent or
+   independently expand the scope; apply the milestone cut-off in the brief.
+4. `docs/api/`: the agreed API specification, updated and committed first if a justified
+   PA#4 requirement needs a change. Preserve the PA#3 API unless a change is approved.
+5. The PA#3 rubric's C1-C11 walkthrough and the existing client; PA#2 is a design reference.
 
-Do not invent a lecturer requirement or a product owner decision. When something is not decided,
-ask the team.
+When sources conflict or leave a material decision open, stop, explain the options, and obtain
+team approval. The PA#4 brief and this rules file do not authorize arbitrary changes to the
+contract or a new product-owner decision.
 
-## 2. Contract first
+## 2. Contract first, tests first
 
-The order of work is fixed:
+For each resource or rule, use this order:
 
-**contract → team review → commit → mock → `contract-check` → commit → front end, one step or
-group of steps per commit.**
+**Review the contract -> approve and commit any justified changes -> write the HTTP test -> run
+and observe RED for the intended reason -> commit the test -> implement -> review the diff ->
+run GREEN and regression checks -> record the actual evidence -> commit the implementation.**
 
-- `docs/api/` is written and committed before the mock; the mock is committed before any
-  front-end code that calls it.
-- The front end calls **only** endpoints listed in `docs/api/README.md`, exactly as their file
-  describes them. If a screen needs an endpoint, a field or an error that the contract does not
-  have, **stop and report what is missing**. Do not invent it, and do not work around it with
-  data in the front end.
-- Do not edit `docs/api/` or `mock/` unless the team asked for that change in the current
-  request. A front-end task never changes them.
-- When the front end and the mock disagree, the contract decides. Fix the code that is wrong.
-  Change the contract only when the contract itself is wrong, and then add a line to the
-  `## Changes` section of the file: the date, what changed, why.
-- After every assistant request, the team reads `git diff -- docs/api mock`. A change there that
-  was not asked for is rejected.
-- `tools/contract-check.mjs` is the lecturer's tool, kept unchanged. Never edit it, and never
-  change an example only to make it pass.
+- Before each assistant request, start from a clean, committed state. If another member has
+  changes, coordinate rather than overwrite them. Each request has its own diff.
+- Every change to `docs/api/` gets a dated `## Changes` entry describing what and why. Commit
+  the approved contract change before its implementation. Each contract file and each
+  `BACKEND.md` rule check must establish its own prerequisites through API requests and work
+  on a fresh seed; record the setup under `## Changes`. Update new application IDs for the
+  extra seed application. Do not delete cases or use broad wildcards to conceal a mismatch.
+- The front end calls only endpoints listed in `docs/api/README.md`. A missing endpoint,
+  field or error is a decision to report, not permission to invent it or use fake client data.
+- Name tests in English, beginning with the ID for R1-R8 or S1-S5, and send real HTTP requests
+  to the app with a real test database. Include a successful authorized request in negative
+  access, CORS and missing-route-prone tests so an unimplemented route cannot pass vacuously.
+  Use deterministic setup and teardown, not assumptions about previously seeded rows. The
+  committed test must be runnable at its RED commit, not fail merely from a missing import or
+  missing infrastructure. S2 also requires startup and all-history checks.
+- Never change an existing test, contract or seed merely to make a failing check pass. Stop
+  and explain the disagreement. A genuine change to a rule must be approved, documented in
+  `## Changes` and `AI-LOG.md`, and committed in the correct order. No `.skip`, `.only` or todo
+  tests in the final suite. Keep the first committed tests compatible with the final code.
+- After every assistant request, inspect `git status --short`, `git diff --stat`,
+  `git diff -- server/test`, `git diff -- docs/api mock`, `git diff --cached` and the content of
+  any new files. Review changes to the schema and seed too. Reject changes not requested.
+- `tools/contract-check.mjs` is the lecturer's checker. Keep it unchanged. Run it in full and
+  with `--only` per resource on separately reset databases; read NOTES as well as FAIL lines.
 
-## 3. Stack
+## 3. Stack and decisions
 
-| Part | Choice |
+| Part | Approved choice or existing implementation |
 |---|---|
-| Front end | React with Vite, JavaScript (no TypeScript), in `client/` |
-| Routing | React Router with `BrowserRouter` |
-| Styling | Plain CSS with the shared design tokens from PA#2; no CSS framework, no UI library |
-| Forms | Native controlled React forms; no form library |
-| Shared state | React Context and hooks; the signed-in user and the token live in one context |
-| HTTP | The native Fetch API through one API module |
-| Mock | `mock/server.mjs` with Node's built-in modules only, data in `mock/data/` |
+| Runtime / server | Node.js 22, Express, `server/`, relative API base `/api` |
+| Database | PostgreSQL 17; relational tables, foreign keys, unique constraints and transactions |
+| Data access | `pg`; parameterized SQL; allowlisted sort/filter fields |
+| Authentication | JWT with `JWT_SECRET`; `bcryptjs` password hashing |
+| Uploads | Private local storage in `UPLOAD_DIR`, outside `server/src/` |
+| Validation | Zod; body, path and query validation; one contract error handler |
+| Testing | `node:test` and Supertest; real HTTP and PostgreSQL |
+| Development DB | Docker; the marking environment provides its own database |
+| Front end | Existing React with Vite, JavaScript, BrowserRouter, plain CSS, controlled forms and React Context |
+| HTTP and session | Native Fetch; preserve PA#3 token storage if suitable after review |
+| Mock | Retain `mock/` for PA#3 history and optional front-end checks; never use it as PA#4 runtime storage |
+| Business clock | Configurable demo and real clock; retain the contract's Vietnam-time interface and persist demo progression in the DB |
+| Seed | Preserve the PA#3 story, add Student B's A09 for Visual Designer (Submitted), next new ID A10; add a private internal note on A01 |
+| Git | `pa4/develop` and feature branches, preserving genuine commits |
 
-No Next.js, Remix, Redux, Tailwind, component library or other framework. **No new dependency
-without the team's explicit approval**: ask first, and record the reason in `FRONTEND.md`.
+Specific new package choices and versions not yet approved must be presented to the team
+before installation. No package with an install script or reliance on native compilation,
+downloaded engines, or external runtime services. In particular no native bcrypt, SQLite or
+ORM that requires an engine download. The server must work after `npm ci --ignore-scripts`.
+Do not add any dependency or external service without team approval; document why.
 
 ## 4. Repository layout
 
 | Path | Content |
 |---|---|
-| `client/` | The React app. `client/dist/` is the build that is marked: rebuild it after the last change and keep it in the repository. |
-| `mock/server.mjs`, `mock/lib/`, `mock/data/`, `mock/test/` | The mock, its modules, its starting data and its behaviour tests; `mock/README.md` says how to run them. |
-| `docs/api/` | The contract. |
-| `tools/contract-check.mjs` | The lecturer's checker, unchanged. |
-| `client/tests/` | Optional checks, not part of the app: `api-client.check.mjs`, `setup-risks.check.mjs` and `slots.check.mjs` run with Node alone; `browser/` needs Playwright and a Chromium-based browser from outside the project (`client/tests/browser/README.md`). |
-| `docs/verification/` | The outputs of the checks, one folder per phase, each with a `README.md` that says where and how they were produced. |
-| `FRONTEND.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `AGENTS.md` | The reports and these rules, in English. |
-| `index.html`, `review.html`, `schedule.html`, `css/`, `js/`, `data/`, `assets/`, `checks/`, `screenshots/`, `PROTOTYPE.md`, `TEST_GUIDE.md`, and the other files of `tools/` | The PA#2 static prototype, its documents and its check scripts. Reference for the design only; not part of the React app. Do not render these pages inside React and do not import from them. |
+| `server/package.json`, `server/package-lock.json` | Server dependencies and scripts |
+| `server/.env.example` | All variables read by the server, with placeholders for secrets and runnable non-secret defaults |
+| `server/src/` | Express app, central config, routes, middleware, repositories, services, validation and one error handler |
+| `server/src/db/` | Schema or migrations and deterministic seed (planned location) |
+| `server/test/` | Real HTTP integration tests with English names |
+| `server/uploads/` | Proposed default local upload location, ignored by Git; actual location comes from UPLOAD_DIR |
+| `client/`, `client/dist/` | Existing React app and the rebuilt production bundle |
+| `docs/api/` | Contract with independent examples and change history |
+| `tools/contract-check.mjs` | Lecturer's checker, unchanged |
+| `docs/verification/pa4/` | Actual verification evidence; identify command, scope, environment and result |
+| `BACKEND.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `AGENTS.md` | PA#4 documents, in English |
+| `FRONTEND.md`, `mock/`, `client/tests/`, PA#2 prototype and earlier evidence | Preserve previous milestone files; update only if needed and approved |
 
-`node_modules/` is never committed.
+Planned server paths are not a claim that the modules already exist. Keep `node_modules/`, real
+`.env` files, `marking.env`, and uploaded files out of Git. Keep the example env file and
+`client/dist/` in the repository.
 
 ## 5. Data and API rules for the front end
 
@@ -83,8 +111,9 @@ without the team's explicit approval**: ask first, and record the reason in `FRO
   data into the front end.
 - Counts are counted from what the API returned (the `stats` list, the schedule rows), never
   typed in and never kept from an earlier answer.
-- `localStorage` may hold the token and the signed-in user so that a reload keeps the session.
-  It never holds business data.
+- `localStorage` is the existing PA#3 session storage. Retain it only if the integration review
+  confirms it is suitable; document the choice, XSS exposure and sign-out behavior in
+  `BACKEND.md`. It never holds business data.
 - Every request after sign-in carries `Authorization: Bearer <token>`. CVs and CSV exports are
   fetched with the header too, never opened as a bare link.
 - Every screen that loads data has four states: loading, error with a **Retry** button that loads
@@ -99,9 +128,8 @@ without the team's explicit approval**: ask first, and record the reason in `FRO
   ended is `finished`, and the closing time shown is `closesAt`: all three come from the API.
 - Errors have one shape. A `400` shows each `error.fields` message next to its field; other
   errors show `error.message`.
-- The mock that is marked is `node mock/server.mjs` with nothing set. `MOCK_FIXTURE=clean` exists
-  only to show a campaign created from nothing; no screen, route or check may depend on it, and
-  the front end has no control that switches fixture, clock or mode.
+- The marked API is the Express server, not the mock. No screen or route may depend on a mock
+  fixture, mock mode or an exposed clock switch.
 
 ## 6. Routing and sign-in
 
@@ -119,20 +147,21 @@ without the team's explicit approval**: ask first, and record the reason in `FRO
 
 ### The session when a request fails
 
-The mock is restarted in other modes while a user is signed in, and **Retry** must work without
-signing in again. Tokens are fixed and stay valid across restarts, so:
+A server restart with the same JWT secret does not by itself invalidate a valid, unexpired
+token. A restart with a different JWT secret must reject the old token with 401. **Retry**
+works after transient failures without signing in again:
 
 | What comes back | What the front end does |
 |---|---|
 | `401 UNAUTHENTICATED` | The session is not valid: clear it, go to sign-in, return to the requested route after sign-in. |
 | `403` | Keep the session. Show that this screen or record is not available to this account. |
 | `500` | Keep the session. Show the error state with **Retry**. |
-| No answer (network failure, mock restarting) | Keep the session. Show the error state with **Retry**. |
+| No answer (network failure, server restarting) | Keep the session. Show the error state with **Retry**. |
 
 - A failure of `GET /api/auth/me` that is not a `401` is never read as an invalid token.
 - After a reload the session is restored from what was stored at sign-in, before any request
-  answers, so a protected route opened directly works in `slow`, `error` and `empty` modes: it
-  shows its own loading, error or empty state, not the sign-in screen.
+  answers, so a protected route opened directly can show its own loading, error or empty state,
+  not the sign-in screen unless the session is invalid.
 - No redirect loop and no request loop: a failure is shown once, Retry sends one request when
   the user presses it, and nothing retries by itself.
 
@@ -182,7 +211,7 @@ signing in again. Tokens are fixed and stay valid across restarts, so:
   front end.
 - Never use `localStorage` in place of the API.
 - Never add a dependency, a framework or an external service without approval. No e-mail service,
-  no cloud storage, no database in PA#3.
+  no cloud database or cloud upload storage for this PA#4 design.
 - Never create a person who is both applicant and interviewer, never claim verification, never
   add a template footer.
 - Never create applicants or approve applications as a side effect of moving between screens.
@@ -194,84 +223,107 @@ signing in again. Tokens are fixed and stay valid across restarts, so:
   prompt, a test result, a W3C report, a screenshot, a test log, a commit or an entry of
   `AI-LOG.md`.
 - Never rewrite, squash, back-date or rebuild Git history, and never commit under someone else's
-  name. The PA#2 history stays as it is.
+  name. The PA#2 and PA#3 history stays as it is.
 
-## 11. How "done" is checked
+## 11. Server requirements and never list
 
-A step is done when every check below that applies to it was **run** and its real output was
-read. The record of a check is what it actually printed or showed. Never write a result that was
-not observed, and never produce a W3C report, a screenshot, a test log, a commit or a "passed"
-line to stand in for a check that was not made. A check that could not be run is reported as not
-run, with the reason.
+**Configuration and persistence**
 
-**Contract and mock**
+- Read environment variables through one configuration module. Find PostgreSQL only via
+  `DATABASE_URL`. No cloud DB, database file, hardcoded connection string or in-memory source
+  of truth. Listen on `PORT` on every interface. Require `JWT_SECRET` with no fallback and
+  fail clearly before listening if configuration is invalid. Do not log secret values.
+- List every variable in `server/.env.example`. `PORT`, `DATABASE_URL`, `JWT_SECRET`,
+  `UPLOAD_DIR`, `DEMO_NOW` and `DEMO_CLOCK` are the planned configuration names; any additional
+  name requires review, documentation and a safe default/placeholder as appropriate. No CORS
+  variable is needed if same-origin proxying is used and no CORS headers are enabled. The
+  demo-time default must keep the seed story usable on grading day. Keep business time distinct
+  from the real time used for JWT expiry.
+- `npm run seed` creates the schema and resets the complete deterministic state both on an
+  empty and an already-seeded test database, including the demo clock and stable IDs. Make
+  synthetic seed CVs available without committing uploaded files. Never delete data on normal
+  startup. Tests create their own prerequisites; do not require a manual seed before `npm test`.
 
-1. `node mock/server.mjs` freshly started with nothing set, then
-   `node tools/contract-check.mjs` from the repository root: no FAIL line, and every note read.
-   After a change in `mock/`, also `node mock/test/api-test.mjs`: `0 failed`. After a change to
-   the slot rules of the front end (`client/src/utils/slots.js`), also
-   `node client/tests/slots.check.mjs`, which compares them with the mock's own functions.
-2. `git diff -- docs/api mock` read: no change that was not asked for.
+**Contract, authentication and security**
 
-**Build**
+- Validate every body, query and path value before use. Use one error shape and centralized
+  middleware; broken JSON and invalid input get 400 with field messages where applicable;
+  missing IDs get 404; never return stack traces. Ignore or reject unknown fields, never store
+  them. Enforce the contract's precise status codes and response fields.
+- R1-R8 are server-side invariants. Enforce them for direct API calls. Use transactions and
+  constraints where operations are related. The rule checklist must cover publication, valid
+  applications, duplicate prevention, isolated screening, scheduling, symmetric conflict
+  detection, confirmation locks, assessments, results and notifications. Confirmed campaign,
+  application and schedule data cannot be edited; the authorized post-confirmation assessment
+  and outcome workflow remains available as specified by R8 and the contract.
+- S1: Never construct a SQL query by concatenating or interpolating request values. Bind values
+  using placeholders. Sort and filter identifiers must come from a fixed server allowlist.
+- S2: Never commit real `.env`, `marking.env`, database passwords, JWT secrets or credentials,
+  including temporary branches or deleted files. No fallback secret. Inspect all branches and
+  commits, not just HEAD. Document only fictional demo credentials; persist their hashes.
+- S3: Never use `cors()` with no options, `*` or reflection of arbitrary Origin. Prefer no
+  CORS middleware with the same-origin Vite/static proxy. If an allowed origin becomes
+  necessary, obtain approval, read `CORS_ORIGIN` and document the exact restriction.
+- S4: Verify JWT signature, allowed algorithm and expiry; expiry is at most 24 hours. A wrong
+  password and an unknown email return the same answer. Missing, expired, forged, unsigned
+  and payload-edited tokens return 401 on protected endpoints. The verified token supplies the
+  role, never the request body. Apply per-resource ownership and assigned-interview checks to
+  every detail, list, CV, export, mutation and assessment. Never expose internal screening
+  notes to applicants or interviewers, even after confirmation or assessment. Role checks
+  are not a substitute for resource ownership.
+- S5: Enforce a 5 MiB (5 * 1024 * 1024 bytes) maximum and the `%PDF-` magic bytes. Do not trust
+  filename or declared MIME type. Generate a safe storage name; store only under UPLOAD_DIR,
+  never expose an upload directory as static files. A refused upload leaves neither a file nor
+  a partial application; remove any temporary file on failure. Serve permitted downloads as
+  application/pdf through authenticated, ownership-checked routes.
 
-3. `npm run build` in `client/` succeeds, and `client/dist/` is the build of the last change.
-4. The build is run with `npx vite preview` in `client/` and tested there, not only in the dev
-   server.
-5. The browser test is made with external network access switched off (only `localhost`
-   reachable): the app loads no font, script, style or image from outside.
+## 12. How "done" is checked
 
-**The flow**
+Report only checks actually run, with their output and scope. If a check cannot be run, report
+why and give the team a reproducible command. Never invent a log, test result, review or score.
 
-6. C1 to C11 walked end to end in the preview, on a freshly started mock, through the app's own
-   links and buttons, with the demo accounts.
-7. Every route of `FRONTEND.md` opened directly and reloaded, signed in and signed out; an
-   unknown path shows the not-found screen.
-8. Sign-in and authorisation for every role: each role reaches its own home and screens, is
-   turned away from the others', and a signed-out visit to a protected route returns there after
-   sign-in.
+1. In a clean copy, install server dependencies with `npm ci --ignore-scripts` and use Node
+   22-slim, PostgreSQL 17, one CPU and 1 GB RAM as closely as possible. No runtime access to the
+   external network. Copy `server/.env.example` to `.env` and supply the marking-style values
+   for `PORT=3001`, `DATABASE_URL` and a long random `JWT_SECRET`.
+2. `npm test` on an empty database, finishing within 5 minutes. Confirm that the original
+   versions of each committed rule test fail before implementation and pass on final code.
+3. On a new empty database, `npm run seed` twice, compare the logical state, then `npm start`.
+   The server must answer within 30 seconds. Do not reset the database while testing persistence.
+4. Run the full `node tools/contract-check.mjs --base http://localhost:3001` and read all notes;
+   also stop, reseed, restart and run `--only <file.md>` for each contract file. Verify all
+   endpoint coverage in the full run. Replay every independent check in `BACKEND.md` the same way.
+5. Directly exercise R1-R8 and S1-S5, JWT negatives, authorization and upload boundaries. Scan
+   all Git refs and commit contents for secrets; separately prove that startup without a
+   JWT_SECRET (including no value in the env file) fails clearly.
+6. Rebuild the client with `npm run build` in `client/`. Preview `client/dist/` through Vite,
+   on the real API, with external network access blocked. Walk C1-C11 with demo accounts; verify
+   the specific Unassigned, Conflict and confirmation refusal reasons; test authorized CV
+   upload/read, direct routes, role guards and the 401 redirect after JWT secret rotation.
+7. Restart the server without seeding and verify that created data and demo clock progression
+   remain. Verify the PA#3 responsive/semantic requirements and the brief's *Fix these* list.
+   Run applicable prior frontend checks after changes, but do not substitute mock evidence for
+   PA#4 server verification.
+8. Verify `BACKEND.md` has the nine rubric sections and a row for each R1-R8/S1-S5 including file,
+   test name and reproducible request(s). Include the exact seed note, demo accounts, env vars,
+   owner decisions with citations, and known limitations. Complete the ten self-assessment rows
+   with real evidence; the file name total must match. Do not claim 100 without evidence.
+9. Inspect the final ZIP: repository folder with hidden `.git/`, current `client/dist/`, server
+   lockfile and `.env.example`, all documents; no `node_modules/`, real `.env`, uploaded files
+   or secrets. Use the actual repository, not `git archive` or GitHub Download ZIP.
 
-**The four mock modes**
+## 13. Git and AI log
 
-9. The mock restarted in `normal`, `slow`, `error` and `empty`, and every data screen opened in
-   each: loading shown, error with Retry shown, empty message shown with counts at 0.
-10. With a screen showing its error, the mock is restarted in `normal` and **Retry** pressed: the
-    data loads, without a page reload and without signing in again.
-11. The mock's request log read: only endpoints of the contract, one request per thing a screen
-    loads, nothing repeated while waiting or after an error.
-12. Typing in the search box: the log shows debounced or cancelled requests, not one request per
-    key.
-
-**Responsive, semantic, valid**
-
-13. Every route at 360, 768 and 1280 CSS pixels: no page-wide horizontal overflow, nothing cut
-    off, a wide table scrolling inside its own wrapper.
-14. At 360 px every link and button that stands on its own is at least 44 px tall.
-15. Landmarks, exactly one `<h1>` per screen, no skipped heading level, a visible label for every
-    input, field errors tied to their fields (`aria-describedby`).
-16. W3C Nu HTML Checker on the **rendered** HTML of the main screens: the `<html>` copied from
-    DevTools for each screen, not `client/dist/index.html`, which shows 0 errors even when a
-    screen is broken. The checker's real answer is kept for each screen.
-17. The two Console lines of the PA#2 rubric, which the PA#3 rubric says still apply (criterion
-    6). The PA#2 rubric itself was not among the materials these rules were written from. PA#2's
-    `TEST_GUIDE.md` records the two lines as below; **confirm their wording against the PA#2
-    rubric before relying on them.**
-
-    ```js
-    document.documentElement.clientWidth
-    document.documentElement.scrollWidth > document.documentElement.clientWidth
-    ```
-
-    The first is the width being tested (360, 768 or 1280); the second must be `false`.
-
-## 12. Git
-
-- One commit before each request to an assistant, so that the assistant's changes are their own
-  diff. One commit per step or group of steps, with a message that says what changed.
-- Each member commits under their own `user.name` and `user.email`.
-- The team's local repository is the one that counts. A package from an assistant is a set of
-  files to copy in, path by path; its `.git` folder never replaces the local one.
-- PA#2 files and evidence are not restored, regenerated or cleaned up as part of a PA#3 task.
-  PA#2 clean-up, if any, is its own commit.
-- `AI-LOG.md` gets one entry per task given to an assistant, under `## PA#3`, written when the
-  task is done: the tool, the request, what was changed or rejected and which check caught it.
+- Use `pa4/develop` and feature branches. Preserve actual RED and GREEN commits during merges;
+  no squash, history reconstruction, backdating, or commits under another person's identity.
+  Each member checks `git config user.name` and `git config user.email` on their own machine.
+- One commit per resource or rule and one committed state before each assistant request. Keep
+  approved contract changes and failing tests in separate commits before implementation. Never
+  stage unrelated teammate changes or sensitive files. Do not force-push or rewrite history.
+- A package supplied by an assistant is a patch or a set of files; its `.git` never replaces
+  the team's real repository. Record the actual commit when the team applies the change.
+- `brief.md` contains actual prompts in chronological order, translated into English where
+  necessary, not a retrospective summary. Under `## PA#4` in `AI-LOG.md`, log one entry per
+  assistant task, including tool, request, changed/rejected items, verification and actual
+  commit reference. Keep all PA#2/PA#3 entries. Record mistakes discovered by real tests or
+  review and the specific follow-up prompt; do not manufacture mistakes to satisfy the rubric.

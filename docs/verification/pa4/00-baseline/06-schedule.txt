@@ -1,0 +1,415 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3315
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+PASS  06-schedule.md:175  GET /api/schedule → 200 (160 ms)
+        note : $.rows: 6 item(s) in the example, 4 in the answer
+        note : $.rows[0].applicationId: example "A01", answer "A03"
+        note : $.rows[0].applicantName: example "Nguyễn Trần Bảo Anh", answer "Võ Trần Minh Khánh Ngọc"
+        note : $.rows[0].studentId: example "S241001", answer "S241129"
+        note : $.rows[0].positionId: example "pos-content", answer "pos-design"
+        note : $.rows[0].positionTitle: example "Content Writer", answer "Visual Designer"
+        note : $.rows[0].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[0].status: example "unassigned", answer "conflict"
+        note : $.rows[0].startTime: example null, answer "09:00"
+        note : $.rows[0].endTime: example null, answer "09:20"
+        note : $.rows[0].interviewerId: example null, answer "u-int-design"
+        note : $.rows[0].interviewerName: example null, answer "Vũ Thanh Trúc"
+        note : $.rows[0].roomId: example null, answer "room-a101"
+        note : $.rows[0].roomName: example null, answer "A101"
+        note : $.rows[0].reasonCode: example "NOT_GENERATED", answer null
+        note : $.rows[0].reason: example "Not scheduled yet. Generate the draft or assign a slot.", answer null
+        note : $.rows[0].conflicts: the example shows [], the answer has 1 item(s)
+        note : $.rows[1].applicationId: example "A02", answer "A04"
+        note : $.rows[1].applicantName: example "Nguyễn Trần Bảo Anh", answer "Lê Hoàng Gia Bảo"
+        note : $.rows[1].studentId: example "S241001", answer "S241211"
+        note : $.rows[1].positionId: example "pos-comms", answer "pos-content"
+        note : $.rows[1].positionTitle: example "Communications Officer", answer "Content Writer"
+        note : $.rows[1].availabilityWindowIds[0]: example "win-1", answer "win-2"
+        note : $.rows[1].availabilityWindowIds[1]: example "win-2", answer "win-3"
+        note : $.rows[1].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[1].status: example "unassigned", answer "proposed"
+        note : $.rows[1].startTime: example null, answer "10:00"
+        note : $.rows[1].endTime: example null, answer "10:20"
+        note : $.rows[1].interviewerId: example null, answer "u-int-content"
+        note : $.rows[1].interviewerName: example null, answer "Phạm Quang Huy"
+        note : $.rows[1].roomId: example null, answer "room-a101"
+        note : $.rows[1].roomName: example null, answer "A101"
+        note : $.rows[1].reasonCode: example "NOT_GENERATED", answer null
+        note : $.rows[1].reason: example "Not scheduled yet. Generate the draft or assign a slot.", answer null
+        note : $.rows[2].applicationId: example "A03", answer "A05"
+        note : $.rows[2].applicantName: example "Võ Trần Minh Khánh Ngọc", answer "Phạm Thùy Minh Trang"
+        note : $.rows[2].studentId: example "S241129", answer "S241258"
+        note : $.rows[2].availabilityWindowIds[2]: example "win-4", answer "win-3"
+        note : $.rows[2].roomId: example "room-a101", answer "room-b203"
+        note : $.rows[2].roomName: example "A101", answer "B203"
+        note : $.rows[2].conflicts[0].withApplicationId: example "A05", answer "A03"
+        note : $.rows[2].conflicts[0].message: example "Vũ Thanh Trúc is also interviewing A05 at 09:00–09:20.", answer "Vũ Thanh Trúc is also interviewing A03 at 09:00–09:20."
+        note : $.rows[3].applicationId: example "A04", answer "A06"
+        note : $.rows[3].applicantName: example "Lê Hoàng Gia Bảo", answer "Trần Đình Khánh"
+        note : $.rows[3].studentId: example "S241211", answer "S241323"
+        note : $.rows[3].positionId: example "pos-content", answer "pos-events"
+        note : $.rows[3].positionTitle: example "Content Writer", answer "Event Coordinator"
+        note : $.rows[3].availabilityWindowIds[0]: example "win-2", answer "win-3"
+        note : $.rows[3].availabilityWindowIds[1]: example "win-3", answer "win-4"
+        note : $.rows[3].availabilityWindowIds[2]: example "win-4", answer "win-5"
+        note : $.rows[3].status: example "proposed", answer "unassigned"
+        note : $.rows[3].startTime: example "10:00", answer null
+        note : $.rows[3].endTime: example "10:20", answer null
+        note : $.rows[3].interviewerId: example "u-int-content", answer null
+        note : $.rows[3].interviewerName: example "Phạm Quang Huy", answer null
+        note : $.rows[3].roomId: example "room-a101", answer null
+        note : $.rows[3].roomName: example "A101", answer null
+        note : $.rows[3].reasonCode: example null, answer "NO_COMMON_TIME"
+        note : $.rows[3].reason: example null, answer "No slot between 09:00 and 12:00 suits both the applicant an
+        note : $.blockers[1].message: example "1 application has not been reviewed.", answer "2 applications have not been reviewed."
+        note : $.blockers[1].ids: 1 item(s) in the example, 2 in the answer
+        note : $.blockers[1].ids[0]: example "A10", answer "A01"
+        note : $.blockers[2].message: example "3 shortlisted applications have no interview slot.", answer "1 shortlisted application has no interview slot."
+        note : $.blockers[2].ids: 3 item(s) in the example, 1 in the answer
+        note : $.blockers[2].ids[0]: example "A01", answer "A06"
+PASS  06-schedule.md:269  PUT /api/interview-setup → 200 (156 ms)
+PASS  06-schedule.md:331  GET /api/schedule → 200 (155 ms)
+        note : $.rows: 6 item(s) in the example, 4 in the answer
+        note : $.rows[0].applicationId: example "A01", answer "A03"
+        note : $.rows[0].applicantName: example "Nguyễn Trần Bảo Anh", answer "Võ Trần Minh Khánh Ngọc"
+        note : $.rows[0].studentId: example "S241001", answer "S241129"
+        note : $.rows[0].positionId: example "pos-content", answer "pos-design"
+        note : $.rows[0].positionTitle: example "Content Writer", answer "Visual Designer"
+        note : $.rows[0].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[1].applicationId: example "A02", answer "A04"
+        note : $.rows[1].applicantName: example "Nguyễn Trần Bảo Anh", answer "Lê Hoàng Gia Bảo"
+        note : $.rows[1].studentId: example "S241001", answer "S241211"
+        note : $.rows[1].positionId: example "pos-comms", answer "pos-content"
+        note : $.rows[1].positionTitle: example "Communications Officer", answer "Content Writer"
+        note : $.rows[1].availabilityWindowIds[0]: example "win-1", answer "win-2"
+        note : $.rows[1].availabilityWindowIds[1]: example "win-2", answer "win-3"
+        note : $.rows[1].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[2].applicationId: example "A03", answer "A05"
+        note : $.rows[2].applicantName: example "Võ Trần Minh Khánh Ngọc", answer "Phạm Thùy Minh Trang"
+        note : $.rows[2].studentId: example "S241129", answer "S241258"
+        note : $.rows[2].availabilityWindowIds[2]: example "win-4", answer "win-3"
+        note : $.rows[3].applicationId: example "A04", answer "A06"
+        note : $.rows[3].applicantName: example "Lê Hoàng Gia Bảo", answer "Trần Đình Khánh"
+        note : $.rows[3].studentId: example "S241211", answer "S241323"
+        note : $.rows[3].positionId: example "pos-content", answer "pos-events"
+        note : $.rows[3].positionTitle: example "Content Writer", answer "Event Coordinator"
+        note : $.rows[3].availabilityWindowIds[0]: example "win-2", answer "win-3"
+        note : $.rows[3].availabilityWindowIds[1]: example "win-3", answer "win-4"
+        note : $.rows[3].availabilityWindowIds[2]: example "win-4", answer "win-5"
+        note : $.rows[3].reasonCode: example "NOT_GENERATED", answer "NO_COMMON_TIME"
+        note : $.rows[3].reason: example "Not scheduled yet. Generate the draft or assign a slot.", answer "No slot between 09:00 and 12:00 suits both the applicant an
+        note : $.blockers[1].message: example "1 application has not been reviewed.", answer "2 applications have not been reviewed."
+        note : $.blockers[1].ids: 1 item(s) in the example, 2 in the answer
+        note : $.blockers[1].ids[0]: example "A10", answer "A01"
+        note : $.blockers[2].message: example "6 shortlisted applications have no interview slot.", answer "4 shortlisted applications have no interview slot."
+        note : $.blockers[2].ids: 6 item(s) in the example, 4 in the answer
+        note : $.blockers[2].ids[0]: example "A01", answer "A03"
+        note : $.blockers[2].ids[1]: example "A02", answer "A04"
+        note : $.blockers[2].ids[2]: example "A03", answer "A05"
+        note : $.blockers[2].ids[3]: example "A04", answer "A06"
+PASS  06-schedule.md:434  POST /api/schedule/generate → 400 (156 ms)
+PASS  06-schedule.md:463  POST /api/schedule/generate → 200 (158 ms)
+        note : $.rows: 6 item(s) in the example, 4 in the answer
+        note : $.rows[0].applicationId: example "A01", answer "A03"
+        note : $.rows[0].applicantName: example "Nguyễn Trần Bảo Anh", answer "Võ Trần Minh Khánh Ngọc"
+        note : $.rows[0].studentId: example "S241001", answer "S241129"
+        note : $.rows[0].positionId: example "pos-content", answer "pos-design"
+        note : $.rows[0].positionTitle: example "Content Writer", answer "Visual Designer"
+        note : $.rows[0].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[0].interviewerId: example "u-int-content", answer "u-int-design"
+        note : $.rows[0].interviewerName: example "Phạm Quang Huy", answer "Vũ Thanh Trúc"
+        note : $.rows[1].applicationId: example "A02", answer "A04"
+        note : $.rows[1].applicantName: example "Nguyễn Trần Bảo Anh", answer "Lê Hoàng Gia Bảo"
+        note : $.rows[1].studentId: example "S241001", answer "S241211"
+        note : $.rows[1].positionId: example "pos-comms", answer "pos-content"
+        note : $.rows[1].positionTitle: example "Communications Officer", answer "Content Writer"
+        note : $.rows[1].availabilityWindowIds[0]: example "win-1", answer "win-2"
+        note : $.rows[1].availabilityWindowIds[1]: example "win-2", answer "win-3"
+        note : $.rows[1].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[1].startTime: example "09:20", answer "10:00"
+        note : $.rows[1].endTime: example "09:40", answer "10:20"
+        note : $.rows[1].interviewerId: example "u-int-comms", answer "u-int-content"
+        note : $.rows[1].interviewerName: example "Trương Mỹ Duyên", answer "Phạm Quang Huy"
+        note : $.rows[2].applicationId: example "A03", answer "A05"
+        note : $.rows[2].applicantName: example "Võ Trần Minh Khánh Ngọc", answer "Phạm Thùy Minh Trang"
+        note : $.rows[2].studentId: example "S241129", answer "S241258"
+        note : $.rows[2].availabilityWindowIds[2]: example "win-4", answer "win-3"
+        note : $.rows[2].startTime: example "09:00", answer "09:20"
+        note : $.rows[2].endTime: example "09:20", answer "09:40"
+        note : $.rows[2].roomId: example "room-a103", answer "room-a101"
+        note : $.rows[2].roomName: example "A103", answer "A101"
+        note : $.rows[3].applicationId: example "A04", answer "A06"
+        note : $.rows[3].applicantName: example "Lê Hoàng Gia Bảo", answer "Trần Đình Khánh"
+        note : $.rows[3].studentId: example "S241211", answer "S241323"
+        note : $.rows[3].positionId: example "pos-content", answer "pos-events"
+        note : $.rows[3].positionTitle: example "Content Writer", answer "Event Coordinator"
+        note : $.rows[3].availabilityWindowIds[0]: example "win-2", answer "win-3"
+        note : $.rows[3].availabilityWindowIds[1]: example "win-3", answer "win-4"
+        note : $.rows[3].availabilityWindowIds[2]: example "win-4", answer "win-5"
+        note : $.rows[3].status: example "proposed", answer "unassigned"
+        note : $.rows[3].startTime: example "10:00", answer null
+        note : $.rows[3].endTime: example "10:20", answer null
+        note : $.rows[3].interviewerId: example "u-int-content", answer null
+        note : $.rows[3].interviewerName: example "Phạm Quang Huy", answer null
+        note : $.rows[3].roomId: example "room-a101", answer null
+        note : $.rows[3].roomName: example "A101", answer null
+        note : $.rows[3].reasonCode: example null, answer "NO_COMMON_TIME"
+        note : $.rows[3].reason: example null, answer "No slot between 09:00 and 12:00 suits both the applicant an
+        note : $.blockers[1].message: example "1 application has not been reviewed.", answer "2 applications have not been reviewed."
+        note : $.blockers[1].ids: 1 item(s) in the example, 2 in the answer
+        note : $.blockers[1].ids[0]: example "A10", answer "A01"
+PASS  06-schedule.md:542  GET /api/interview-setup → 200 (152 ms)
+FAIL  06-schedule.md:612  POST /api/schedule/draft/check → 400 (152 ms)
+        status: the example shows 200, the answer is 400
+        $.state: in the example, missing from the answer
+        $.parameters: in the example, missing from the answer
+        $.generatedAt: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.confirmedAt: in the example, missing from the answer
+        $.rows: in the example, missing from the answer
+        $.blockers: in the example, missing from the answer
+        $.slots: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  06-schedule.md:717  PUT /api/schedule/draft → 400 (154 ms)
+        status: the example shows 200, the answer is 400
+        $.state: in the example, missing from the answer
+        $.parameters: in the example, missing from the answer
+        $.generatedAt: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.confirmedAt: in the example, missing from the answer
+        $.rows: in the example, missing from the answer
+        $.blockers: in the example, missing from the answer
+        $.slots: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  06-schedule.md:809  PUT /api/schedule/draft → 400 (154 ms)
+PASS  06-schedule.md:854  POST /api/schedule/confirm → 409 (153 ms)
+        note : $.error.details: 4 item(s) in the example, 3 in the answer
+        note : $.error.details[1].message: example "1 application has not been reviewed.", answer "2 applications have not been reviewed."
+        note : $.error.details[1].ids: 1 item(s) in the example, 2 in the answer
+        note : $.error.details[1].ids[0]: example "A10", answer "A01"
+PASS  06-schedule.md:889  GET /api/interviews → 200 (152 ms)
+PASS  06-schedule.md:903  GET /api/results → 200 (152 ms)
+PASS  06-schedule.md:928  PUT /api/results/A03 → 409 (153 ms)
+FAIL  06-schedule.md:951  PATCH /api/applications/A10 → 404 (152 ms)
+        status: the example shows 200, the answer is 404
+        $.id: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.department: in the example, missing from the answer
+        $.submittedAt: in the example, missing from the answer
+        $.fullName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.email: in the example, missing from the answer
+        $.phone: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.motivationWordCount: in the example, missing from the answer
+        $.availabilityWindowIds: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.screening: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  06-schedule.md:987  PUT /api/schedule/draft → 400 (152 ms)
+        status: the example shows 200, the answer is 400
+        $.state: in the example, missing from the answer
+        $.parameters: in the example, missing from the answer
+        $.generatedAt: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.confirmedAt: in the example, missing from the answer
+        $.rows: in the example, missing from the answer
+        $.blockers: in the example, missing from the answer
+        $.slots: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  06-schedule.md:1068  PUT /api/campaign/draft → 400 (153 ms)
+        status: the example shows 200, the answer is 400
+        $.id: in the example, missing from the answer
+        $.status: in the example, missing from the answer
+        $.hasUnpublishedChanges: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.publishedAt: in the example, missing from the answer
+        $.applicationState: in the example, missing from the answer
+        $.closesAt: in the example, missing from the answer
+        $.closedEarly: in the example, missing from the answer
+        $.scheduleConfirmedAt: in the example, missing from the answer
+        $.serverTime: in the example, missing from the answer
+        $.locks: in the example, missing from the answer
+        $.name: in the example, missing from the answer
+        $.club: in the example, missing from the answer
+        $.description: in the example, missing from the answer
+        $.instructions: in the example, missing from the answer
+        $.opensOn: in the example, missing from the answer
+        $.closesOn: in the example, missing from the answer
+        $.interviewDate: in the example, missing from the answer
+        $.positions: in the example, missing from the answer
+        $.availabilityWindows: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  06-schedule.md:1185  POST /api/schedule/confirm → 409 (154 ms)
+        note : $.error.details: 2 item(s) in the example, 3 in the answer
+        note : $.error.details[1].code: example "UNPUBLISHED_CAMPAIGN_CHANGES", answer "UNREVIEWED_APPLICATIONS"
+        note : $.error.details[1].message: example "The campaign has saved changes that are not published. Publ, answer "2 applications have not been reviewed."
+        note : $.error.details[1].ids: the example shows [], the answer has 2 item(s)
+PASS  06-schedule.md:1218  POST /api/campaign/close-applications → 200 (153 ms)
+        note : $.hasUnpublishedChanges: example true, answer false
+        note : $.savedAt: example "2026-11-12T09:00:00+07:00", answer "2026-11-01T18:00:00+07:00"
+        note : $.publishedAt: example "2026-11-12T09:00:00+07:00", answer "2026-11-01T18:00:00+07:00"
+        note : $.positions: 5 item(s) in the example, 4 in the answer
+        note : $.positions[0].applicationCount: example 4, answer 3
+        note : $.positions[1].applicationCount: example 2, answer 1
+        note : $.positions[2].quota: example 3, answer 2
+PASS  06-schedule.md:1289  POST /api/campaign/close-applications → 409 (152 ms)
+PASS  06-schedule.md:1309  POST /api/my/applications → 409 (156 ms)
+FAIL  06-schedule.md:1336  POST /api/campaign/publish → 400 (153 ms)
+        status: the example shows 200, the answer is 400
+        $.id: in the example, missing from the answer
+        $.status: in the example, missing from the answer
+        $.hasUnpublishedChanges: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.publishedAt: in the example, missing from the answer
+        $.applicationState: in the example, missing from the answer
+        $.closesAt: in the example, missing from the answer
+        $.closedEarly: in the example, missing from the answer
+        $.scheduleConfirmedAt: in the example, missing from the answer
+        $.serverTime: in the example, missing from the answer
+        $.locks: in the example, missing from the answer
+        $.name: in the example, missing from the answer
+        $.club: in the example, missing from the answer
+        $.description: in the example, missing from the answer
+        $.instructions: in the example, missing from the answer
+        $.opensOn: in the example, missing from the answer
+        $.closesOn: in the example, missing from the answer
+        $.interviewDate: in the example, missing from the answer
+        $.positions: in the example, missing from the answer
+        $.availabilityWindows: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  06-schedule.md:1452  GET /api/schedule → 200 (152 ms)
+        note : $.rows: 6 item(s) in the example, 4 in the answer
+        note : $.rows[0].applicationId: example "A01", answer "A03"
+        note : $.rows[0].applicantName: example "Nguyễn Trần Bảo Anh", answer "Võ Trần Minh Khánh Ngọc"
+        note : $.rows[0].studentId: example "S241001", answer "S241129"
+        note : $.rows[0].positionId: example "pos-content", answer "pos-design"
+        note : $.rows[0].positionTitle: example "Content Writer", answer "Visual Designer"
+        note : $.rows[0].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[0].interviewerId: example "u-int-content", answer "u-int-design"
+        note : $.rows[0].interviewerName: example "Phạm Quang Huy", answer "Vũ Thanh Trúc"
+        note : $.rows[1].applicationId: example "A02", answer "A04"
+        note : $.rows[1].applicantName: example "Nguyễn Trần Bảo Anh", answer "Lê Hoàng Gia Bảo"
+        note : $.rows[1].studentId: example "S241001", answer "S241211"
+        note : $.rows[1].positionId: example "pos-comms", answer "pos-content"
+        note : $.rows[1].positionTitle: example "Communications Officer", answer "Content Writer"
+        note : $.rows[1].availabilityWindowIds[0]: example "win-1", answer "win-2"
+        note : $.rows[1].availabilityWindowIds[1]: example "win-2", answer "win-3"
+        note : $.rows[1].availabilityWindowIds[2]: example "win-3", answer "win-4"
+        note : $.rows[1].startTime: example "09:20", answer "10:00"
+        note : $.rows[1].endTime: example "09:40", answer "10:20"
+        note : $.rows[1].interviewerId: example "u-int-comms", answer "u-int-content"
+        note : $.rows[1].interviewerName: example "Trương Mỹ Duyên", answer "Phạm Quang Huy"
+        note : $.rows[2].applicationId: example "A03", answer "A05"
+        note : $.rows[2].applicantName: example "Võ Trần Minh Khánh Ngọc", answer "Phạm Thùy Minh Trang"
+        note : $.rows[2].studentId: example "S241129", answer "S241258"
+        note : $.rows[2].availabilityWindowIds[2]: example "win-4", answer "win-3"
+        note : $.rows[2].startTime: example "09:00", answer "09:20"
+        note : $.rows[2].endTime: example "09:20", answer "09:40"
+        note : $.rows[2].roomId: example "room-a103", answer "room-a101"
+        note : $.rows[2].roomName: example "A103", answer "A101"
+        note : $.rows[3].applicationId: example "A04", answer "A06"
+        note : $.rows[3].applicantName: example "Lê Hoàng Gia Bảo", answer "Trần Đình Khánh"
+        note : $.rows[3].studentId: example "S241211", answer "S241323"
+        note : $.rows[3].positionId: example "pos-content", answer "pos-events"
+        note : $.rows[3].positionTitle: example "Content Writer", answer "Event Coordinator"
+        note : $.rows[3].availabilityWindowIds[0]: example "win-2", answer "win-3"
+        note : $.rows[3].availabilityWindowIds[1]: example "win-3", answer "win-4"
+        note : $.rows[3].availabilityWindowIds[2]: example "win-4", answer "win-5"
+        note : $.rows[3].status: example "proposed", answer "unassigned"
+        note : $.rows[3].startTime: example "10:00", answer null
+        note : $.rows[3].endTime: example "10:20", answer null
+        note : $.rows[3].interviewerId: example "u-int-content", answer null
+        note : $.rows[3].interviewerName: example "Phạm Quang Huy", answer null
+        note : $.rows[3].roomId: example "room-a101", answer null
+        note : $.rows[3].roomName: example "A101", answer null
+        note : $.rows[3].reasonCode: example null, answer "NO_COMMON_TIME"
+        note : $.rows[3].reason: example null, answer "No slot between 09:00 and 12:00 suits both the applicant an
+        note : $.blockers: the example shows [], the answer has 2 item(s)
+FAIL  06-schedule.md:1516  POST /api/schedule/confirm → 409 (153 ms)
+        status: the example shows 200, the answer is 409
+        $.state: in the example, missing from the answer
+        $.parameters: in the example, missing from the answer
+        $.generatedAt: in the example, missing from the answer
+        $.savedAt: in the example, missing from the answer
+        $.confirmedAt: in the example, missing from the answer
+        $.rows: in the example, missing from the answer
+        $.blockers: in the example, missing from the answer
+        $.slots: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  06-schedule.md:1584  POST /api/schedule/generate → 200 (153 ms)
+        status: the example shows 409, the answer is 200
+        $.error: in the example, missing from the answer
+        $.state: in the answer, not in the example
+        $.parameters: in the answer, not in the example
+        $.generatedAt: in the answer, not in the example
+        $.savedAt: in the answer, not in the example
+        $.confirmedAt: in the answer, not in the example
+        $.rows: in the answer, not in the example
+        $.blockers: in the answer, not in the example
+        $.slots: in the answer, not in the example
+FAIL  06-schedule.md:1608  PUT /api/interview-setup → 200 (152 ms)
+        status: the example shows 409, the answer is 200
+        $.error: in the example, missing from the answer
+        $.interviewDate: in the answer, not in the example
+        $.slotMinutes: in the answer, not in the example
+        $.locked: in the answer, not in the example
+        $.rooms: in the answer, not in the example
+        $.interviewers: in the answer, not in the example
+FAIL  06-schedule.md:1648  PUT /api/schedule/draft → 400 (152 ms)
+        status: the example shows 409, the answer is 400
+        note : $.error.code: example "SCHEDULE_CONFIRMED", answer "VALIDATION_FAILED"
+        note : $.error.message: example "The interview schedule is confirmed. The campaign, the appl, answer "Some fields are not valid."
+        note : $.error.fields: the example shows [], the answer has 1 item(s)
+FAIL  06-schedule.md:1671  PATCH /api/applications/A07 → 200 (153 ms)
+        status: the example shows 409, the answer is 200
+        $.error: in the example, missing from the answer
+        $.id: in the answer, not in the example
+        $.positionId: in the answer, not in the example
+        $.positionTitle: in the answer, not in the example
+        $.department: in the answer, not in the example
+        $.submittedAt: in the answer, not in the example
+        $.fullName: in the answer, not in the example
+        $.studentId: in the answer, not in the example
+        $.faculty: in the answer, not in the example
+        $.email: in the answer, not in the example
+        $.phone: in the answer, not in the example
+        $.motivation: in the answer, not in the example
+        $.motivationWordCount: in the answer, not in the example
+        $.availabilityWindowIds: in the answer, not in the example
+        $.cvFileName: in the answer, not in the example
+        $.cvSizeBytes: in the answer, not in the example
+        $.screening: in the answer, not in the example
+FAIL  06-schedule.md:1694  PUT /api/campaign/draft → 400 (152 ms)
+        status: the example shows 409, the answer is 400
+        note : $.error.code: example "SCHEDULE_CONFIRMED", answer "VALIDATION_FAILED"
+        note : $.error.message: example "The interview schedule is confirmed. The campaign, the appl, answer "Some fields are not valid."
+        note : $.error.fields: the example shows [], the answer has 1 item(s)
+PASS  06-schedule.md:1759  GET /api/my/applications → 200 (160 ms)
+        note : $.items[0].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[0].interview.date: example "2026-11-24", answer null
+        note : $.items[0].interview.startTime: example "09:00", answer null
+        note : $.items[0].interview.endTime: example "09:20", answer null
+        note : $.items[0].interview.roomName: example "A101", answer null
+        note : $.items[0].interview.interviewerName: example "Phạm Quang Huy", answer null
+        note : $.items[1].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[1].interview.date: example "2026-11-24", answer null
+        note : $.items[1].interview.startTime: example "09:20", answer null
+        note : $.items[1].interview.endTime: example "09:40", answer null
+        note : $.items[1].interview.roomName: example "A101", answer null
+        note : $.items[1].interview.interviewerName: example "Trương Mỹ Duyên", answer null
+PASS  06-schedule.md:1806  GET /api/campaign → 200 (152 ms)
+        note : $.publishedAt: example "2026-11-12T09:00:00+07:00", answer "2026-11-01T18:00:00+07:00"
+        note : $.scheduleConfirmedAt: example "2026-11-12T09:00:00+07:00", answer null
+        note : $.serverTime: example "2026-11-25T09:00:00+07:00", answer "2026-11-12T09:00:00+07:00"
+        note : $.positions: 5 item(s) in the example, 4 in the answer
+        note : $.positions[2].quota: example 3, answer 2
+PASS  06-schedule.md:1885  GET /api/exports/schedule → 200 (154 ms)
+        note : the example shows no body, the answer has "Application ID","Applicant","Student ID","Position","Date",
+PASS  06-schedule.md:1897  GET /api/schedule → 403 (152 ms)
+
+
+20/32 examples answered as written; 12 FAIL line(s)

@@ -1,0 +1,12 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3310
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+PASS  01-auth.md:75  POST /api/auth/login → 200 (204 ms)
+PASS  01-auth.md:97  POST /api/auth/login → 401 (159 ms)
+PASS  01-auth.md:118  POST /api/auth/login → 400 (155 ms)
+PASS  01-auth.md:150  GET /api/auth/me → 200 (153 ms)
+PASS  01-auth.md:172  GET /api/auth/me → 401 (153 ms)
+PASS  01-auth.md:191  GET /api/auth/me → 401 (153 ms)
+
+
+6/6 examples answered as written; 0 FAIL line(s)
