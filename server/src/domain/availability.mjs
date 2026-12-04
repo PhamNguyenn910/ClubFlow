@@ -37,13 +37,13 @@ export function daySlots(S, minutes = S.setup.slotMinutes) {
 }
 
 /** The slots First-Fit may use: the day slots inside the time window. */
-const slotsInWindow = (S, p) => daySlots(S, p.slotMinutes).filter((s) => toMin(s.startTime) >= toMin(p.windowStart) && toMin(s.endTime) <= toMin(p.windowEnd));
+export const slotsInWindow = (S, p) => daySlots(S, p.slotMinutes).filter((s) => toMin(s.startTime) >= toMin(p.windowStart) && toMin(s.endTime) <= toMin(p.windowEnd));
 
 const chosenWindows = (S, app) => app.availabilityWindowIds.map((id) => S.campaign.published.availabilityWindows.find((w) => w.id === id)).filter(Boolean);
-const applicantAvailable = (S, app, start, end) => inside(mergeSpans(windowSpans(chosenWindows(S, app))), start, end);
-const interviewerAvailable = (interviewer, start, end) => inside(windowSpans(interviewer.availability), start, end);
+export const applicantAvailable = (S, app, start, end) => inside(mergeSpans(windowSpans(chosenWindows(S, app))), start, end);
+export const interviewerAvailable = (interviewer, start, end) => inside(windowSpans(interviewer.availability), start, end);
 /** The interviewers assigned to the position, in order of id. */
-const qualified = (S, app) => S.setup.interviewers.filter((i) => i.positionIds.includes(app.positionId)).sort((a, b) => (a.id < b.id ? -1 : 1));
+export const qualified = (S, app) => S.setup.interviewers.filter((i) => i.positionIds.includes(app.positionId)).sort((a, b) => (a.id < b.id ? -1 : 1));
 export const shortlisted = (S) => S.applications.filter((a) => a.screening.status === 'shortlisted').sort(bySubmission);
 
 // ---------------------------------------------------------------- First-Fit (PO-01)

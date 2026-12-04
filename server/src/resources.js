@@ -1,3 +1,4 @@
+import * as schedule from './domain/schedule.mjs';
 import * as screening from './domain/screening.mjs';
 import { readFile,rm } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -62,5 +63,11 @@ export function resources(pool,config) {
   route('get','/applications/:id',exec,screening.getOne);
   route('patch','/applications/:id',exec,screening.patch);
   route('get','/exports/applications',exec,screening.exportApplications);
+  route('get','/schedule',exec,schedule.getSchedule);
+  route('post','/schedule/generate',exec,schedule.generate);
+  route('post','/schedule/draft/check',exec,schedule.checkDraft);
+  route('put','/schedule/draft',exec,schedule.saveDraft);
+  route('post','/schedule/confirm',exec,schedule.confirm);
+  route('get','/exports/schedule',exec,schedule.exportSchedule);
   return router;
 }
