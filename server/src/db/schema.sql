@@ -46,3 +46,4 @@ CREATE TABLE IF NOT EXISTS notifications (
   id text PRIMARY KEY, application_id text NOT NULL REFERENCES applications ON DELETE CASCADE,
   user_id text NOT NULL REFERENCES accounts, details jsonb NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS applications_once ON applications(campaign_id,user_id,position_id);
