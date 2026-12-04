@@ -3,14 +3,11 @@
 Step C2. Accounts for the three roles exist in advance; nobody registers. The demo accounts and
 their passwords are in `FRONTEND.md`, section *Demo accounts*.
 
-A token is `token-<user id>` (for example `token-u-studenta`). It is the same on every sign-in, it
-does not expire and it keeps working after the server restarts, in any mock mode and fixture. The
-front end keeps the token and the user in one context; signing out means forgetting both. There
-is no sign-out endpoint (see `README.md`, *Not in this contract*).
+PA4 returns a signed JWT with a real-time expiry of at most 24 hours. The server verifies its signature, algorithm and expiry. The response must contain a nonempty signed JWT string. The checker uses the dynamic-value placeholder `…` for that field alone. Verify signature, permitted algorithm and real-time expiry separately. A changed signing secret invalidates prior tokens. The PA3 mock uses fixed demo tokens. The client clears its session on sign-out. There is no sign-out endpoint (see `README.md`, *Not in this contract*).
 
 ## The session when a request fails
 
-The marked run restarts the mock in `slow`, `error` and `empty` modes while a user is signed in,
+The PA3 regression run restarts the mock in `slow`, `error` and `empty` modes while a user is signed in,
 and expects **Retry** to work without signing in again. A failed request therefore ends the
 session only when the server says the token is not valid:
 
@@ -84,7 +81,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "token": "token-u-studenta",
+  "token": "…",
   "user": {
     "id": "u-studenta", "role": "applicant", "fullName": "Nguyễn Trần Bảo Anh", "email": "studenta@clubflow.test",
     "studentId": "S241001", "faculty": "Information Technology", "phone": "0901234501"
@@ -210,4 +207,5 @@ Content-Type: application/json
 
 | Date | Endpoint | What changed | Why |
 |---|---|---|---|
+| 2026-12-05 | PA4 default seed and acceptance | Specify signed, expiring JWTs. | Approved P01 findings. |
 | 2026-11-30 | (conventions) | New section *The session when a request fails*; the request table says which fields are nullable. Made during contract review, before the mock and any front-end code. | Review: a `500` or a lost connection must not sign the user out. |

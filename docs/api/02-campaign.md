@@ -337,7 +337,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 2,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -502,7 +502,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 2,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -915,7 +915,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -999,6 +999,7 @@ applications of this run have been received.
 
 | Date | Endpoint | What changed | Why |
 |---|---|---|---|
+| 2026-12-05 | PA4 default seed and acceptance | Recalculate position counts for A09. | Approved P01 findings. |
 | 2026-11-30 | all of this file | New sections *Life cycle*, *What can change, and when* and *The closing instant and the working copy*; the configuration table states for each field whether it is nullable; `savedAt` may be `null`. Made during contract review, before the mock and any front-end code. | Review: creation from nothing, the lock rules and the two versions had to be stated field by field. |
 | 2026-11-30 | `GET /api/campaign`, `GET /api/campaign/draft` | New field `closedEarly`. | Review: natural and early closing must be told apart. |
 | 2026-11-30 | `POST /api/campaign/close-applications` | The effect on the working copy is defined. | Review: unpublished changes must survive a close, and a later publication must not reopen the campaign. |

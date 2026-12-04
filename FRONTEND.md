@@ -73,7 +73,7 @@ section 11). With nothing set it runs the configuration that is marked:
 | `DEMO_CLOCK` | `step` (default), `fixed` | The deterministic demo clock starts at `DEMO_NOW`, 12 Nov 2026 09:00 (UTC+7). With `step`, confirming the schedule moves it to 09:00 on the day after the interview date, so the interviews have ended; with `fixed` it never moves |
 | `PORT` | `3001` (default) | The port |
 
-The four modes and the clean fixture are started like this, one at a time in terminal 1. Stop the
+The PA3 mock modes and clean fixture are started like this, one at a time in terminal 1. Stop the
 running mock with Ctrl+C first.
 
 ```sh
@@ -85,11 +85,7 @@ MOCK_FIXTURE=clean node mock/server.mjs
 
 `node mock/server.mjs` with nothing set is the `normal` mode and the default fixture.
 
-The mock keeps every change in memory and starts again from its fixture when it is restarted.
-**Restart it before every check that expects the fixture's starting data.** The official
-contract check changes the data it runs against, for example, and so does a walk through the
-flow. Run the official check on a freshly started mock in the default configuration: start
-`node mock/server.mjs` in terminal 1, then run this in terminal 2, from the repository root.
+The PA3 continuous results describe the PA3 contract at commit 90ef7ed. PA4 grades each revised resource independently from its fresh seed (docs/api/README.md §10). Run C1–C11 separately against one continuously running campaign. The command below is the continuous diagnostic.
 
 ```sh
 node tools/contract-check.mjs
@@ -112,23 +108,24 @@ the other checks, are kept in `docs/verification/`.
 
 ## 3. Demo accounts
 
-Fictional accounts for the demo. They exist only in the mock's data; none is a real person's
-account or password.
+Fictional demo credentials. PA4 seeds these accounts with hashed passwords. The PA3 mock omits studentEmpty.
 
 | Name in examples | Role | E-mail | Password |
 |---|---|---|---|
 | `exec` | Executive | `exec@clubflow.test` | `exec-demo` |
 | `studentA` | Applicant | `studenta@clubflow.test` | `studenta-demo` |
 | `studentB` | Applicant | `studentb@clubflow.test` | `studentb-demo` |
+| `studentEmpty` | Applicant | `studentempty@clubflow.test` | `studentempty-demo` |
 | `int-content` | Interviewer (Content Writer) | `int-content@clubflow.test` | `int-content-demo` |
 | `int-comms` | Interviewer (Communications Officer, Event Coordinator) | `int-comms@clubflow.test` | `int-comms-demo` |
 | `int-design` | Interviewer (Visual Designer) | `int-design@clubflow.test` | `int-design-demo` |
 
-What each account starts with on a freshly started mock, in the default fixture:
+PA4 default seed:
 
 - `exec` manages the one campaign, *HCS Recruitment 2026 — Autumn Intake*.
 - `studentA` has two applications, A01 (Content Writer) and A02 (Communications Officer).
-- `studentB` has no application yet.
+- `studentB` owns Submitted A09 (Visual Designer).
+- `studentEmpty` has an empty list and receives no notifications.
 - The three interviewers have no interview until the Executive confirms the schedule.
 
 The name in the first column is what the contract examples write as `{{token:<name>}}`. The data a
@@ -153,7 +150,7 @@ any other path shows the not-found screen.
 | `/executive/campaign` | Executive | C3 | None in the default fixture (the campaign is published and open). Read-only after C9. | `GET /api/campaign/draft` and `GET /api/campaign` to load; `PUT /api/campaign/draft` (Save as Draft, and Discard unpublished changes after a fresh `GET /api/campaign`); `POST /api/campaign/publish` (Publish Campaign); `POST /api/campaign/close-applications` (Close Applications). Preview Campaign calls nothing. |
 | `/executive/interview-setup` | Executive | C4 | A published campaign; without one the screen says so and links to *Manage campaign*. Read-only after C9. | `GET /api/interview-setup` and `GET /api/campaign` to load; `PUT /api/interview-setup` (Save Changes) |
 | `/applicant/apply/pos-design` | Applicant | C5 | Applications open. Student A has not applied for Visual Designer, so the form opens; for a position already applied for, such as `/applicant/apply/pos-content` for Student A, the existing application (A01) opens instead. While applications are closed the form is not offered and the screen says why. | `GET /api/campaign` and `GET /api/my/applications` to load; `POST /api/my/applications` (Submit application, multipart) |
-| `/applicant/applications` | Applicant | C6 | None; Student B's list is empty until C5. | `GET /api/my/applications` |
+| `/applicant/applications` | Applicant | C6 | None; Student B sees A09 immediately. Use studentEmpty for the empty-list state. | `GET /api/my/applications` |
 | `/applicant/applications/A01` | Applicant who owns it (Student A) | C6 | Student B is told that it is not theirs (the API answers 403). The interview shows after C9, the result after C11. | `GET /api/my/applications/:id` and `GET /api/campaign` (the times of the chosen windows); `GET /api/applications/:id/cv` (the applicant's own CV) |
 | `/executive/applications` | Executive | C7 | None. Screening is read-only after C9. | `GET /api/applications` (list, pages and statistics) and `GET /api/campaign` (positions, confirmation); `GET /api/exports/applications` (Export CSV) |
 | `/executive/applications/A01` | Executive | C7 | None (A01 is in the fixture). Screening is read-only after C9. | The list above, with the drawer beside it: `GET /api/applications/:id`; `GET /api/applications/:id/cv`; `PATCH /api/applications/:id` (Save note, Save message, Shortlist Candidate, Reject) |
@@ -260,7 +257,7 @@ What the C10 and C11 screens need, as the API decides it:
    that lie across windows that touch, which an applicant gets only by choosing every one of those
    windows, and the windows that no slot reaches. It also names the durations with which every
    window holds a slot of its own.
-5. C5: *Apply* on a position of the public campaign. A visitor signs in first (as Student A or B
+5. For the PA4 six-interview walk, sign in as Student B and submit Content Writer (A10); optionally also submit Communications Officer (A11). Review A09 and every new submission in C7. C5: *Apply* on a position of the public campaign. A visitor signs in first (as Student A or B
    of section 3) and returns to the form of that position. *Submit application* sends it; the
    application's own page opens with the id the server gave it. Applying again for the same
    position opens the existing application instead.
@@ -292,18 +289,17 @@ What the C10 and C11 screens need, as the API decides it:
     *Passed* or *Not selected* once the results are published (an unpublished decision is never
     shown).
 
-**The seeded draft of the default fixture, and how to walk it.** A freshly started mock (default
-fixture) already holds a saved draft with every kind of row (`docs/api/README.md`, section 9.1):
+**PA4 six-interview walkthrough.** A freshly seeded PA4 campaign already holds a saved draft with every kind of row (`docs/api/README.md`, section 9.1):
 A03 and A05 are *Conflict* (Vũ Thanh Trúc interviews both at 09:00–09:20), A04 is *Proposed*, A06
 is *Unassigned* (between 09:00 and 12:00 no slot suits both the applicant and the interviewer for
-Event Coordinator), and A01 and A02 are not rows yet because they are not reviewed. Signed in as
-`exec`, *Schedule* shows them with the blockers: applications open, A01 and A02 not reviewed, A06
+Event Coordinator), and A01, A02 and A09 have no rows while their screening status is Submitted. Signed in as
+`exec`, *Schedule* shows them with the blockers: applications open, A01, A02 and A09 not reviewed, A06
 unassigned, A03 and A05 overlapping. One way through:
 
 1. *Resolve A05*: start time 09:20, *Apply and check*. *+ Assign Slot to A06*: 15:00, Trương Mỹ
    Duyên, A101 (outside the generation window, which a slot assigned by hand may be). *Save
    Changes*.
-2. *Review A01* in the blocker list: *Shortlist Candidate* for A01 and A02 in the drawer, then
+2. *Review A01* in the blocker list: *Shortlist Candidate* for A01 and A02 in the drawer. Reject A09. If B applied during C5, reject the new A10 (Content) and A11 (Communications, if created) separately, then open
    *Schedule* again: A01 and A02 are two unassigned rows. *+ Assign Slot* for each (for example
    A01 at 09:00 with Phạm Quang Huy in B203, A02 at 09:20 with Trương Mỹ Duyên in A101), then
    *Save Changes*. *Generate Draft* would place them too, but it replaces the whole draft,
@@ -459,3 +455,7 @@ there is a single valid choice. The brief's own scope has "one interview date pe
   512 MB limit.
 - The wording of the two Console lines of the PA#2 rubric, which was not among the materials: the
   checks used the two lines recorded in PA#2's `TEST_GUIDE.md` (`AGENTS.md`, section 11, item 17).
+
+## Changes
+
+2026-12-05 · Updated PA4 demo accounts, applicant list, independent checks and six-interview C1–C11 walkthrough.

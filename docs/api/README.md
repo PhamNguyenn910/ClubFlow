@@ -2,9 +2,7 @@
 
 **CSC13008 · PA#3 and PA#4 · team 24127295 – 24127431 – 24127455**
 
-This folder specifies the ClubFlow HTTP API. In PA#3 `mock/server.mjs` answers exactly as written
-here. In PA#4 an Express server on the same port takes the mock's place and has to pass the same
-examples, without the front end changing. The front end in `client/` calls only the endpoints in
+This folder specifies the ClubFlow HTTP API. The original PA3 mock implements the PA3 specification at 90ef7ed. The revised examples below target the PA4 default seed and Express server on the same port. The front end in `client/` calls only the endpoints in
 the table below, with relative paths (`/api/...`).
 
 Decisions of the ClubFlow product owners are cited as `PO-01` … `PO-14`; `FRONTEND.md`,
@@ -26,6 +24,8 @@ Contents of this file: [base path](#1-base-path-and-format) · [who is calling](
   and the two exports are answered as `text/csv`.
 - Field names are camelCase. Ids are strings and are case-sensitive.
 - A request body may contain fields this contract does not list; the server ignores them.
+
+**PA4 server requirements.** Bind request values in SQL and allowlist ordering choices. Require a configured JWT secret at startup and keep actual secrets out of Git. Restrict cross-origin access. Derive role and ownership from verified identity. Accept CVs only up to 5 MiB with PDF magic bytes, store them under generated private filenames, clean up failed writes, and authorize every download. The step clock never controls JWT expiry.
 
 ## 2. Who is calling
 
@@ -176,7 +176,9 @@ action depends on which clock is in use.
 |---|---|
 | **PA#3 mock** | A deterministic **demo clock**, so that the November 2026 story works on any day. It starts at `DEMO_NOW`, by default `2026-11-12T09:00:00+07:00`, and does not tick. |
 | **PA#4 server in production** | The real clock, read as Vietnam time. |
-| **PA#4 server under test** | The same demo clock as the mock, chosen by configuration, so that the examples of this contract run unchanged. |
+| **PA#4 server under test** | Use the configured step clock and the revised PA4 default seed for each independent resource run. |
+
+In PA4, DEMO_NOW selects demo mode, with DEMO_CLOCK=step (default) or fixed. Persist the demo instant in PostgreSQL; a normal restart resumes it. Without DEMO_NOW use real time. JWT issuance and expiry always use real time.
 
 **One test-environment behaviour.** With the demo clock, confirming the schedule sets the clock
 forward to 09:00 on the day after the interview date (`2026-11-25T09:00:00+07:00` in the sample
@@ -298,21 +300,14 @@ alone in a cell, and do not write a method and a path together in any other tabl
 
 ## 9. Fixtures
 
-A fixture is the data a freshly started server holds. There are two. The accounts, the
-interviewers and the room list are the same in both.
+For PA4 marking, seed PostgreSQL and start the Express server. Section 9.1 defines the default PA4 data. Each resource file starts from a fresh seed. The continuous C1–C11 browser walkthrough uses one campaign from start to finish. Restarting Express resumes the stored campaign and demo time.
 
-| Fixture | Started with | Used for |
-|---|---|---|
-| **Default** | `node mock/server.mjs` | Everything that is marked: the examples of this contract, the routes of `FRONTEND.md`, the walk through C1–C11. |
-| **Clean start** | `MOCK_FIXTURE=clean node mock/server.mjs` | Creating a campaign from nothing (C3) when the team wants to show it. Never needed for `contract-check` or for the documented routes. |
-
-A fixture is chosen when the server starts and cannot be changed while it runs: there is no
-endpoint and no control in the app for it. Either way there is one club and at most one campaign.
+For historical PA3 frontend checks, `node mock/server.mjs` loads the eight-application in-memory fixture. `MOCK_FIXTURE=clean node mock/server.mjs` loads the empty campaign described in section 9.2. Both fixtures are selected at mock startup.
 
 ### 9.1 The default fixture
 
-The server starts in the middle of the story, the same every time. The examples of this contract
-depend on it, so `mock/data/` and the PA#4 test seed must contain exactly this.
+A fresh seed begins in the middle of the recruitment campaign. The examples of this contract
+use this PA4 default seed. The archived PA3 mock retains its original eight applications.
 
 **Club and campaign.** One club, HCMUS Creative Society (HCS), and one campaign,
 `camp-2026-autumn`, *HCS Recruitment 2026 — Autumn Intake*: published on 1 November 2026,
@@ -330,11 +325,11 @@ Availability windows offered to applicants on the interview date: `win-1` 09:00�
 10:00–11:00, `win-3` 11:00–12:00, `win-4` 14:00–15:00, `win-5` 15:00–16:00.
 
 **Accounts.** The accounts that can sign in are in `FRONTEND.md`, *Demo accounts*. The user ids
-are `u-exec`, `u-studenta`, `u-studentb`, `u-int-comms`, `u-int-content`, `u-int-design`. No
+are `u-exec`, `u-studenta`, `u-studentb`, `u-int-comms`, `u-int-content`, `u-int-design`, and PA4-only `u-studentempty`. No
 person is both an applicant and an interviewer.
 
-**Applications.** Eight applications from seven students. Student A (`u-studenta`, Nguyễn Trần
-Bảo Anh) has two, A01 and A02, which are separate records in every step. `u-studentb` has none.
+**Applications.** Nine applications from eight students. Student A (`u-studenta`, Nguyễn Trần
+Bảo Anh) has two, A01 and A02, which are separate records in every step. Student B owns A09 for Visual Designer.
 
 | Id | Applicant | Position | Submitted | CV screening | Windows chosen |
 |---|---|---|---|---|---|
@@ -346,9 +341,12 @@ Bảo Anh) has two, A01 and A02, which are separate records in every step. `u-st
 | A06 | Trần Đình Khánh | Event Coordinator | 2026-11-08 19:45 | shortlisted | win-3, win-4, win-5 |
 | A07 | Đặng Nhật Huy | Content Writer | 2026-11-09 11:10 | rejected | win-1, win-2, win-3 |
 | A08 | Nguyễn Hoàng Thảo My Phương Anh | Event Coordinator | 2026-11-10 21:30 | rejected | win-2, win-3, win-4, win-5 |
+| A09 | Huỳnh Lê Minh Quân | Visual Designer | 2026-11-11 10:00 | submitted | win-1, win-2, win-3 |
 
-New applications get the next id: A09, A10, and so on. Each of the eight applications has a
+New applications receive A10, A11, and so on. Each of the nine applications has a
 one-page sample CV in PDF whose content agrees with its id, applicant and position.
+
+A09 uses student ID S241507, Mathematics and Computer Science, studentb@clubflow.test, phone 0901234502. Motivation: “I want to design posters for the club recruitment campaign.” The PA4 seed must provide a valid, readable one-page synthetic PDF named A09-CV.pdf, exactly 1390 bytes long. Verify that its displayed application, applicant and position match A09, Student B and Visual Designer, and that the stored and downloaded bytes match the filename and size metadata. A01 starts with this exact executive-only note: `Executive review only — A01 indigo folder 47.` Only the authorized executive screening detail and update responses include it. All other projections, exports and errors exclude it. The empty-account fixture (u-studentempty, S249999, Demo Empty Applicant, Mathematics and Computer Science, phone 0900000099) owns no applications.
 
 **Interview setup.** Slots of 20 minutes. Rooms in the list: `room-a101` (A101), `room-a103`
 (A103), `room-b203` (B203), `room-c305` (C305); A101 and B203 are selected.
@@ -372,7 +370,7 @@ one-page sample CV in PDF whose content agrees with its id, applicant and positi
 The schedule is not confirmed, no assessment or final decision exists, the results are not
 published and there is no notification.
 
-### 9.2 The clean-start fixture
+### 9.2 Historical PA3 clean-start fixture
 
 No campaign has been published, there is no application and no schedule. The Executive creates
 the campaign with the same endpoints, in the same order as in the default fixture: *Save as
@@ -396,37 +394,16 @@ applications at once, its `opensOn` is on or before the server's date in `server
 
 ## 10. Order of the examples
 
-`contract-check` sends this file first (it has no example), then the other files in alphabetical
-order, each from top to bottom, to one freshly started server. The files are numbered so that
-this order is the order of the main flow, and every example is written for the state the earlier
-ones left behind. Restart the server, in the default fixture, before each run.
+Run each resource on its own default fresh seed with the deterministic step clock. Stop, seed and restart between files. From the repository root run the original checker with `--only <filename.md>`. Execute the listed HTTP prerequisites and scenarios in order; the checker sends both. The README endpoint table is the inventory. The continuous checker run is diagnostic: duplicate applications, frozen campaign writes, repeated confirmation and repeated publication can legitimately be refused when setup is repeated on shared state. The separate C1–C11 browser acceptance walk uses one continuous campaign.
 
-| File | Steps | What its examples change |
-|---|---|---|
-| `01-auth.md` | C2 | Nothing. |
-| `02-campaign.md` | C1, C3 | Saves a draft, then publishes it: Visual Designer gets quota 3 and a fifth position, `pos-5` Photographer, is added. |
-| `03-interview-setup.md` | C4 | Selects room A103 as well and extends Phạm Quang Huy's availability to 12:00. |
-| `04-applications.md` | C5, C6 | `studentB` submits A09 (Content Writer) and A10 (Communications Officer). |
-| `05-screening.md` | C7 | Shortlists A01 and A02, rejects A09. A10 stays unreviewed. |
-| `06-schedule.md` | C8, C9 | Changes the slot duration to 30 minutes and back to 20 by generating a draft, saves a conflict, is refused confirmation, rejects A10, resolves the conflict and assigns A06 by hand, saves a campaign change (Photographer quota 2), closes applications, publishes that change, confirms. |
-| `07-interviews.md` | C10 | Assessments for A01, A02 and A04; A05 recorded as a no-show. |
-| `08-results.md` | C11 | Final decisions for A01–A06, outcomes for A03 and A06, publication. |
-| `09-notifications.md` | C11 | Nothing. |
-
-Because one server runs the whole sequence, a few examples sit in the file of the step where
-their state exists rather than in the file that describes their endpoint. Each of them says so:
-the change of slot duration in the setup, the interviews and results read before confirmation,
-closing applications, the campaign change published after closing, the application refused after
-closing and the edits refused after confirmation are in `06-schedule.md`; the Executive recording
-an interview outcome is in `08-results.md`.
+PA4 requires a consistent campaign-level transaction boundary for confirmation and competing writes. Draft conflicts can be stored. Confirmation recomputes blockers under lock. Publication atomically records the timestamp and notifications once. The team retains the PO-10 interpretation that a screening decision is immediately visible per application; saving a private note alone has no publication effect. PO-09 requires campaign-wide publication after all required decisions and outcomes. Until then applicant final-result fields stay null.
 
 In an example, `{{token:<name>}}` is the token of the demo account `<name>`, and
 `{{file:<name>:<size>}}` is a file that `contract-check` generates.
 
 ## 11. The mock: start-up options and modes
 
-`node mock/server.mjs` with nothing set is the configuration that is marked. The options are
-environment variables read once, when the mock starts:
+These options describe the historical PA3 mock only. PA4 marking exercises Express with PostgreSQL and the fresh-file procedure in section 10. The separate PA3 mock reads these variables at startup:
 
 | Variable | Default | Values |
 |---|---|---|
@@ -438,7 +415,7 @@ environment variables read once, when the mock starts:
 
 | Mode | Behaviour |
 |---|---|
-| `normal` | Answers as this contract says, after about 150 ms. |
+| `normal` | Answers using the PA3 contract and fixture after about 150 ms. |
 | `slow` | The same answers after about 2 seconds. |
 | `error` | Every request except sign-in is answered `500` with `INTERNAL_ERROR` in the error shape of section 3. Nothing is changed. |
 | `empty` | Every list in a successful JSON answer is `[]`, including a list inside an object. Single objects still answer: the campaign, an application, the signed-in user. |
@@ -460,7 +437,7 @@ product owners (`FRONTEND.md` keeps the list).
 
 | Decision | Where | Status |
 |---|---|---|
-| *Shortlist Candidate* and *Reject* record the screening decision and show it to the applicant at once; there is no separate step that publishes screening results. | `04-applications.md`, `05-screening.md` | open (reading of PO-10) |
+| *Shortlist Candidate* and *Reject* record the screening decision and show it to the applicant at once; there is no separate step that publishes screening results. | `04-applications.md`, `05-screening.md` | approved team interpretation of PO-10 |
 | The campaign has a published version and an Executive working copy. | `02-campaign.md` | team decision |
 | *Close applications* rewrites `closesOn` to the day of the close; applications are never reopened. | `02-campaign.md` | team decision |
 | Saved but unpublished campaign changes block the confirmation of the schedule. | `06-schedule.md` | team decision |
@@ -469,12 +446,11 @@ product owners (`FRONTEND.md` keeps the list).
 | Generating a draft replaces assignments made by hand. Changing the slot duration clears the draft. | `03-interview-setup.md`, `06-schedule.md` | team decision |
 | An interview has an outcome (`pending`, `completed`, `no_show`) next to its optional assessment. | `07-interviews.md` | team decision (shape of PO-08 and PO-11) |
 | The demo clock, its step at confirmation, and the two fixtures. | sections 5.3, 9, 11 | test environment, not a product rule |
-| No sign-out endpoint; fixed demo tokens. | `01-auth.md` | team decision |
+| Client-side sign-out; fixed tokens only in the historical PA3 mock. | `01-auth.md` | team decision |
 
 ## 13. Not in this contract
 
-- **Sign-out** is not an endpoint. Tokens are fixed demo tokens that the server cannot revoke, so
-  signing out means the front end forgets the token and the user.
+- **Sign-out** is not an endpoint. The front end discards the session on sign-out. PA4 rejects expired, unsigned, altered or incorrectly signed tokens.
 - **A separate publication of CV screening results.** See section 12.
 - **Editing or withdrawing a submitted application**, and **editing a submitted assessment**,
   are optional (PO-12) and are left out of this milestone.
@@ -491,6 +467,7 @@ contract, before the mock and before any front-end code existed.
 
 | Date | What changed | Why |
 |---|---|---|
+| 2026-12-05 | Added A09, private A01 note, empty account, real-time JWT expiry and independent-file procedure. | Approved PA4 P01 decisions. |
 | 2026-11-30 | Section 5 rewritten: business time, natural and early closing, the demo clock as a test-environment clock. New field `closedEarly`; new error `INTERVIEW_NOT_FINISHED`. | Review: the clock step is not a product rule, and an interview must have ended before it is assessed. |
 | 2026-11-30 | Section 6 rewritten: *required* now means the key is present; *nullable* is a separate property; left out, `null` and `""` are told apart. Every request table has both columns. | Review: several required keys take `null`. |
 | 2026-11-30 | Section 9 now describes two fixtures; section 11 lists the start-up options `MOCK_FIXTURE`, `DEMO_NOW`, `DEMO_CLOCK`. | Review: creating a campaign from nothing must be possible without changing the marked configuration. |

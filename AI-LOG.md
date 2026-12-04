@@ -937,3 +937,262 @@ verification note was added in `f1d3c5c` and corrected during final documentatio
 - **Rejected:** None.
 - **Commit reference:** See the STEP01 commit and its merge on `pa4/develop` once the team member's Git identity is confirmed.
 - **Author confirmation:** The user relayed the teammate's agreement for both STEP01 commits. The effective Git author and committer matched the name and student email shown to the user.
+
+### PA4-07 — P01 contract audit
+
+- **Tool:** Codex.
+- **Request:** `brief.md`, request 9. Exact English text below.
+- **Changed:** Produced a separate read-only audit report at 755468c. The report mapped 31 endpoints, captured all 37 independent PA3 failures and proposed fixture, clock, schema and setup decisions.
+- **Rejected:** Excluded reset endpoints and treating PA3 mock evidence as PA4 runtime verification.
+- **How checked:** Original checker on unchanged PA3: sequential 124/124, fresh-file 87/124. Git ancestry, checker hash and clean status were checked.
+- **Commit reference:** Work based on 755468c.
+
+<details><summary>Actual request 9</summary>
+
+```text
+STEP01 is complete. I approve proceeding to P01 — API Contract Audit only.
+
+The expected repository state is:
+
+* pa4/develop: 755468cf3d0c369e912a4952a387fb54a3103313
+* feature/pa4-baseline: d77b145cb73caa47682d7106a7f6b2df3a35afc7
+* main: 90ef7ed7fb34652dd0eee8d94b6d8a111adf9bd2
+* All 17 original PA#3 commits preserved.
+* Clean working tree.
+
+Read AGENTS.md, brief.md, AI-LOG.md, PA4_PLAN.md, CODEX_PROMPTS.md, the PA#4 rubric, the ClubFlow final project brief, all files in docs/api/, FRONTEND.md, the existing mock implementation and seed data, and the existing frontend tests.
+
+Perform the following read-only audit:
+
+1. Git verification
+
+Verify the expected branch, commit ancestry, author, clean working tree, and original contract checker. Confirm that STEP01 is complete and that the previous requests and verification results have been recorded accurately.
+
+2. API endpoint inventory
+
+Audit all 31 endpoints. For each endpoint, identify its method, path, permitted roles, ownership requirements, request parameters, validation rules, response fields, error codes, state prerequisites, frontend consumers, and relevant R1–R8, S1–S5 and C1–C11 requirements.
+
+3. Independent contract execution
+
+Analyze the 37 contract examples that failed when their files were executed independently from a fresh mock state.
+
+Identify the exact file, request, expected response, observed response, missing prerequisite, and proposed correction.
+
+If the existing evidence is insufficient, rerun the unchanged original contract checker against the PA#3 mock in an isolated process. Distinguish PA#3 baseline behavior from unimplemented PA#4 behavior.
+
+Propose API-based prerequisites for each contract file so that it can run independently after a fresh seed.
+
+Preserve the original checker and all required scenarios. Do not introduce reset endpoints or grading-specific shortcuts.
+
+4. Seed data and application IDs
+
+Use the approved decision that Student B starts with application A09 for Visual Designer, with Submitted status.
+
+Identify every affected application ID, application count, statistic, example, walkthrough, and schedule confirmation prerequisite. Review the semantic meaning of existing A09 and A10 references rather than replacing them blindly.
+
+Propose a distinctive internal screening note for A01 and identify every response from which that note must be excluded.
+
+5. Database design
+
+Propose a relational PostgreSQL 17 schema using pg and parameterized SQL.
+
+Identify tables, primary keys, foreign keys, unique constraints, transaction boundaries, indexes, deterministic seed requirements, and persistence requirements.
+
+Pay particular attention to duplicate applications, schedule conflicts, confirmation locking, assessment uniqueness, results and notifications.
+
+Do not implement the schema yet.
+
+6. Business clock and state transitions
+
+Review the existing DEMO_NOW and DEMO_CLOCK behavior.
+
+Propose how configurable demo and real clocks should operate while preserving the required application, closing, scheduling, confirmation, assessment and publication flow.
+
+JWT expiration must use real time.
+
+Identify every conflicting or ambiguous state transition, especially the distinction between locked applications after confirmation and permitted assessment and result operations.
+
+7. Security and validation
+
+Produce a role and ownership matrix covering all endpoints.
+
+Identify potential injection, secret handling, CORS, access control, upload validation and internal note disclosure risks.
+
+Identify the RED tests required before implementing each relevant rule.
+
+8. Frontend compatibility
+
+Review existing API consumers, token storage, 401 handling, CV uploads and viewing, and browser tests that depend on the mock.
+
+Identify the minimum frontend changes required for PA#4.
+
+9. Audit deliverables
+
+Return:
+
+* A complete 31-endpoint audit matrix.
+* A detailed analysis of the 37 independent contract failures.
+* A proposed relational database schema.
+* A business-state transition and authorization matrix.
+* A file-by-file list of proposed contract revisions.
+* A prioritized list of blockers and risks.
+* Any unresolved decisions, with alternatives and your recommendation.
+* Proposed P02 acceptance criteria.
+* Actual commands executed and verification results.
+* The actual English request and proposed AI-LOG entry, ready for recording in the next approved documentation commit.
+
+Clearly distinguish confirmed requirements, existing implementation, proposed decisions and unverified assumptions.
+
+The environment currently lacks Docker and uses Node.js 24 rather than the required Node.js 22 marking environment. Do not claim PostgreSQL or PA#4 runtime verification.
+
+Do not modify any repository file, test, contract, mock, seed, checker or frontend during this audit.
+
+Do not create commits, branches, merge, push, implement backend code or proceed to P02.
+
+Stop after returning the complete P01 audit report for my review.
+```
+
+</details>
+
+### PA4-08 — P02 contract revision
+
+- **Tool:** Codex.
+- **Request:** `brief.md`, request 10. Exact English text below.
+- **Changed:** Revised docs/api, FRONTEND.md, brief.md and AI-LOG.md on feature/pa4-contract. Added fresh-file setup, A09 and the A01 note, shifted new IDs, updated the walkthrough and proposed studentEmpty for the empty list.
+- **Rejected:** The first candidate reused Visual Designer for four invalid multipart cases. A09 made them return duplicate 409. Changed only the test position to Events so each original 400 and field assertion still applies. Excluded reset endpoints and all runtime implementation.
+- **How checked:** Compared all 31 method/path pairs and mapped each original request and expected status. On a disposable reference copy of the unchanged PA3 logic with proposed PA4 fixture data, the nine fresh-file checker runs passed 173/173. Continuous diagnostic: 130/173, 43 failures. JWT value and binary/CSV body notes were reviewed. Protected paths, original checker hash, all 19 commits and whitespace checked. PA4 server, PostgreSQL 17, Docker, real JWT and Node 22 remain unverified.
+- **Commit reference:** Work based on 755468c.
+
+<details><summary>Actual request 10</summary>
+
+```text
+I approve the P01 audit and authorize P02 — API Contract Revision, subject to the following decisions and constraints.
+
+Approved decisions
+
+1. Retain the previously approved technology stack. Resolve exact dependency versions and installation compatibility during P03.
+2. Preserve the configurable demo clock and real clock. Use DEMO_NOW and DEMO_CLOCK with documented step and fixed modes. Persist demo clock advancement in PostgreSQL. JWT expiration must always use real time.
+3. Adopt the proposed Student B fixture:
+    * A09, Visual Designer, Submitted.
+    * Preserve A01–A08 and their intended states.
+    * Newly submitted applications become A10 and A11.
+    * Reject A09 during the six-interview walkthrough to preserve the original six shortlisted interviews.
+    * Seed A01’s internal note with the exact text: “Executive review only — A01 indigo folder 47.”
+4. Approve the proposed relational database design in principle. Allow conflicts in draft schedules. Prefer transaction-based validation and campaign-level locking for confirmation and competing mutations. Do not require unverified PostgreSQL extensions.
+5. Make each contract file independently executable from the default fresh seed using documented normal HTTP requests. Fresh-file execution is the primary PA4 acceptance procedure. Preserve the original contract checker. Continuous checker execution remains a diagnostic and must not be misreported as passing when it fails. Preserve a separate continuous C1–C11 acceptance walkthrough.
+6. Preserve the existing PA3 interpretation of PO-09 and PO-10:
+    * Screening decisions are visible per application immediately.
+    * Saving an internal screening note does not publish a decision.
+    * Final decisions remain private until campaign-wide publication.
+    * Publication is allowed only after all required decisions and interview outcomes are recorded.
+    * Publication succeeds once and creates applicant-specific notifications atomically.
+    * Clearly distinguish the team’s interpretation from confirmed product-owner requirements.
+7. Add a documented synthetic applicant account with no applications if needed to preserve the original empty-list scenario. This account must not alter application IDs, application counts or scheduling fixtures. Report its proposed demo credentials and fixture details for review.
+
+P02 execution
+
+Verify that pa4/develop is clean at 755468c, that main remains at 90ef7ed, and that all 19 existing commits are preserved.
+
+Create feature/pa4-contract from pa4/develop.
+
+Read AGENTS.md, the original rubric, the P01 audit report, the approved handoff plan and all existing contract files.
+
+Revise the contract according to the approved P01 findings:
+
+* Preserve all 31 endpoint method/path pairs.
+* Account for all 124 original scenarios, including negative cases.
+* Correct application IDs, ownership, counts, pagination, blocker IDs and seed-dependent values.
+* Add the minimum necessary successful API prerequisites inside each resource file.
+* Preserve meaningful request and response examples. Do not weaken assertions or replace meaningful expected values with broad wildcards.
+* Maintain the existing error envelope, validation requirements, role restrictions and ownership rules.
+* Preserve single-success confirmation and publication semantics.
+* Preserve all R1–R8, S1–S5 and C1–C11 requirements.
+* Ensure internal screening notes cannot appear in unauthorized responses.
+* Add dated Changes entries to every affected contract file.
+* Update FRONTEND.md documentation where necessary for demo accounts and the revised walkthrough.
+* Record the exact P01 and P02 requests in English in brief.md and AI-LOG.md. Preserve all historical entries and distinguish actual findings from proposals.
+
+Do not add reset endpoints, grading shortcuts, direct database prerequisites or fake successful responses.
+
+Do not modify the existing mock, frontend source, tests or original contract checker. Do not implement server code, database schema or seed scripts during P02.
+
+Verification and deliverables
+
+Return:
+
+1. A complete Git diff for review.
+2. A mapping of all 124 original scenarios to their revised counterparts.
+3. A summary of new prerequisite requests in each contract file.
+4. Verification of all 31 endpoint pairs and executable example syntax.
+5. A revised seed specification and demo account table.
+6. A list of all changed expected IDs, counts and blocker values.
+7. An explanation of any remaining continuous-run conflicts.
+8. Actual verification commands and results.
+9. The updated AI-LOG entries, including Changed, Rejected and How checked.
+10. The proposed P02 commit message and remaining P03 decisions.
+
+Run whitespace checks and confirm that protected files remain unchanged.
+
+Do not claim PA4 runtime success based on the old PA3 mock. Docker, PostgreSQL 17 and Node.js 22 compatibility remain unverified.
+
+Stop before committing, merging or proceeding to P03. Return the report and diff for review.
+```
+
+</details>
+
+### PA4-09 — Independent P02 review and final corrections
+
+The independent review used Node.js 22.16.0, unchanged PA3 mock logic and checker, and temporary PA4 fixture data. Its nine fresh-file logs report 173/173, identical roles and paths on 31 rows, and preserved statuses for all 124 original cases. It used a 1390-byte header placeholder for A09 and did not rerun the continuous diagnostic. Actual PA4 dependencies, PostgreSQL persistence, Docker, JWTs, PDF storage and browser integration await runtime verification.
+
+- **Tool:** Codex.
+- **Request:** Request 11 in brief.md, reproduced below.
+- **Changed:** Corrected the marking environment, revised-clock wording, dynamic login value and PDF seed requirement.
+- **Rejected:** Retaining a fixed login-token example, counting a header placeholder as a valid PDF, or relaxing one-time business transitions to pass the shared-state diagnostic.
+- **How checked:** Reviewed the independent archive and per-file evidence. Compared endpoint rows and scenarios to the reviewed patch, reran the unchanged checker, inspected protected paths and staged documentation.
+
+```text
+I approve P02 following ChatGPT’s independent review of ClubFlow_P02_Review.html and ClubFlow_P02_Review.patch.
+
+The independent review reproduced 173/173 passing examples on Node.js 22.16.0 using the original PA3 mock logic, the original checker, and temporary PA4 fixtures. All 31 endpoint-table rows are unchanged, and all 124 original scenarios retain their expected HTTP status.
+
+The independent review evidence is provided in ClubFlow_P02_Independent_Review.zip.
+
+Approved decisions
+
+* Approve the synthetic studentEmpty account with the proposed demo credentials and zero applications.
+* Approve A09 for Student B, and the revised A10/A11 identifiers.
+* Approve the four invalid multipart requests using the Events position to reach their intended validation.
+* Approve the independent fresh-seed contract execution procedure.
+* Retain the 43 continuous diagnostic failures as documented state conflicts. Do not weaken business rules to eliminate them.
+* Preserve the separate continuous C1–C11 browser acceptance walkthrough.
+
+Final documentation corrections
+
+1. Update sections 9 and 11 of docs/api/README.md to clearly distinguish the historical PA3 mock from the PA4 Express marking environment.
+2. Update the stale wording in section 5.3 concerning unchanged contract examples.
+3. Use the original checker’s supported dynamic-value placeholder for the login token instead of the literal “”. Preserve the explicit JWT security requirements.
+4. Record the requirement for a valid synthetic A09 PDF with matching metadata and the documented 1390-byte size in the future seed.
+5. Record this actual English request and the independent review findings in brief.md and AI-LOG.md. Accurately describe the actual corrections and rejected alternatives.
+6. Preserve the 124 original scenarios and all 49 added scenarios. Do not weaken any expected business behavior.
+
+Verification and commit
+
+* Confirm the current Git author.
+* Confirm that the original 19 commits remain preserved and main remains at 90ef7ed.
+* Verify that only the approved documentation paths are changed.
+* Preserve the mock, frontend source, tests and original contract checker.
+* Verify all 31 endpoint pairs and the 173 executable examples.
+* Run git diff –check and review the staged diff.
+* If verification passes, commit with:
+
+docs(pa4): make API contract examples independent on the revised seed
+
+* Merge feature/pa4-contract into pa4/develop using –no-ff.
+* Verify a clean working tree and report the actual commit hashes, Git history, changed files and verification results.
+
+Do not push, rewrite history or start backend implementation yet.
+
+The independent mock reproduction on Node.js 22 does not establish PA4 dependency compatibility, PostgreSQL persistence, Docker execution, real JWT security, or successful browser integration.
+
+Stop after the P02 commit and merge.
+```
