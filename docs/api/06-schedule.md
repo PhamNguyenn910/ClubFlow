@@ -1,5 +1,374 @@
 # Interview schedule
 
+## Setup on the fresh PA4 seed
+
+Run these successful HTTP requests once in the order shown, using the step clock.
+
+```http
+POST /api/campaign/publish
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "name": "HCS Recruitment 2026 — Autumn Intake",
+  "club": "HCMUS Creative Society (HCS)",
+  "description": "Join HCS to build engaging campus communications, creative media and reliable student events. We welcome applicants who want to learn and contribute throughout the semester.",
+  "instructions": "Choose one or more positions. Submit a separate application for each position with a PDF CV (maximum 5 MB), a motivation statement (maximum 300 words) and at least three interview availability windows.",
+  "opensOn": "2026-11-02",
+  "closesOn": "2026-11-20",
+  "interviewDate": "2026-11-24",
+  "positions": [
+    {
+      "id": "pos-content", "department": "Content & Communications", "title": "Content Writer", "quota": 3,
+      "description": "Write clear announcements, member stories and recruitment updates for HCS.",
+      "requirements": "Strong Vietnamese writing, editing and teamwork; a writing sample is encouraged."
+    },
+    {
+      "id": "pos-comms", "department": "Content & Communications", "title": "Communications Officer", "quota": 2,
+      "description": "Plan and publish HCS announcements across social channels and answer member questions.",
+      "requirements": "Clear, friendly writing and reliable follow-up; experience scheduling social posts is a plus."
+    },
+    {
+      "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3,
+      "description": "Design social posts, event banners and accessible visual assets for students.",
+      "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy."
+    },
+    {
+      "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
+      "description": "Coordinate event logistics, volunteers, schedules and on-campus materials.",
+      "requirements": "Planning skills, reliable communication and experience supporting student activities."
+    },
+    {
+      "id": null, "department": "Design & Media", "title": "Photographer", "quota": 1,
+      "description": "Photograph HCS events and prepare edited photo sets for the content team.",
+      "requirements": "Access to a camera and a short portfolio of event or portrait photos."
+    }
+  ],
+  "availabilityWindows": [
+    {"id": "win-1", "startTime": "09:00", "endTime": "10:00"},
+    {"id": "win-2", "startTime": "10:00", "endTime": "11:00"},
+    {"id": "win-3", "startTime": "11:00", "endTime": "12:00"},
+    {"id": "win-4", "startTime": "14:00", "endTime": "15:00"},
+    {"id": "win-5", "startTime": "15:00", "endTime": "16:00"}
+  ]
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "camp-2026-autumn",
+  "status": "published",
+  "hasUnpublishedChanges": false,
+  "savedAt": "2026-11-12T09:00:00+07:00",
+  "publishedAt": "2026-11-12T09:00:00+07:00",
+  "applicationState": "open",
+  "closesAt": "2026-11-21T00:00:00+07:00",
+  "closedEarly": false,
+  "scheduleConfirmedAt": null,
+  "serverTime": "2026-11-12T09:00:00+07:00",
+  "locks": {"opensOn": true, "closesOn": false, "interviewDate": true, "availabilityWindows": true, "all": false},
+  "name": "HCS Recruitment 2026 — Autumn Intake",
+  "club": "HCMUS Creative Society (HCS)",
+  "description": "Join HCS to build engaging campus communications, creative media and reliable student events. We welcome applicants who want to learn and contribute throughout the semester.",
+  "instructions": "Choose one or more positions. Submit a separate application for each position with a PDF CV (maximum 5 MB), a motivation statement (maximum 300 words) and at least three interview availability windows.",
+  "opensOn": "2026-11-02",
+  "closesOn": "2026-11-20",
+  "interviewDate": "2026-11-24",
+  "positions": [
+    {"id": "pos-content", "department": "Content & Communications", "title": "Content Writer", "quota": 3, "description": "Write clear announcements, member stories and recruitment updates for HCS.", "requirements": "Strong Vietnamese writing, editing and teamwork; a writing sample is encouraged.", "applicationCount": 3},
+    {"id": "pos-comms", "department": "Content & Communications", "title": "Communications Officer", "quota": 2, "description": "Plan and publish HCS announcements across social channels and answer member questions.", "requirements": "Clear, friendly writing and reliable follow-up; experience scheduling social posts is a plus.", "applicationCount": 1},
+    {"id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3, "description": "Design social posts, event banners and accessible visual assets for students.", "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.", "applicationCount": 3},
+    {"id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3, "description": "Coordinate event logistics, volunteers, schedules and on-campus materials.", "requirements": "Planning skills, reliable communication and experience supporting student activities.", "applicationCount": 2},
+    {"id": "pos-5", "department": "Design & Media", "title": "Photographer", "quota": 1, "description": "Photograph HCS events and prepare edited photo sets for the content team.", "requirements": "Access to a camera and a short portfolio of event or portrait photos.", "applicationCount": 0}
+  ],
+  "availabilityWindows": [
+    {"id": "win-1", "startTime": "09:00", "endTime": "10:00"},
+    {"id": "win-2", "startTime": "10:00", "endTime": "11:00"},
+    {"id": "win-3", "startTime": "11:00", "endTime": "12:00"},
+    {"id": "win-4", "startTime": "14:00", "endTime": "15:00"},
+    {"id": "win-5", "startTime": "15:00", "endTime": "16:00"}
+  ]
+}
+```
+
+```http
+PUT /api/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "slotMinutes": 20,
+  "roomIds": ["room-a101", "room-a103", "room-b203"],
+  "interviewers": [
+    {
+      "id": "u-int-comms", "positionIds": ["pos-comms", "pos-events"],
+      "availability": [{"startTime": "09:00", "endTime": "11:00"}, {"startTime": "15:00", "endTime": "16:00"}]
+    },
+    {
+      "id": "u-int-content", "positionIds": ["pos-content"],
+      "availability": [{"startTime": "09:00", "endTime": "12:00"}]
+    },
+    {
+      "id": "u-int-design", "positionIds": ["pos-design"],
+      "availability": [{"startTime": "09:00", "endTime": "10:00"}, {"startTime": "14:00", "endTime": "15:00"}]
+    }
+  ]
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "interviewDate": "2026-11-24",
+  "slotMinutes": 20,
+  "locked": false,
+  "rooms": [
+    {"id": "room-a101", "name": "A101", "selected": true},
+    {"id": "room-a103", "name": "A103", "selected": true},
+    {"id": "room-b203", "name": "B203", "selected": true},
+    {"id": "room-c305", "name": "C305", "selected": false}
+  ],
+  "interviewers": [
+    {
+      "id": "u-int-comms",
+      "fullName": "Trương Mỹ Duyên",
+      "email": "int-comms@clubflow.test",
+      "positionIds": [
+        "pos-comms",
+        "pos-events"
+      ],
+      "availability": [
+        {"startTime": "09:00", "endTime": "11:00"},
+        {"startTime": "15:00", "endTime": "16:00"}
+      ]
+    },
+    {
+      "id": "u-int-content",
+      "fullName": "Phạm Quang Huy",
+      "email": "int-content@clubflow.test",
+      "positionIds": [
+        "pos-content"
+      ],
+      "availability": [
+        {"startTime": "09:00", "endTime": "12:00"}
+      ]
+    },
+    {
+      "id": "u-int-design",
+      "fullName": "Vũ Thanh Trúc",
+      "email": "int-design@clubflow.test",
+      "positionIds": [
+        "pos-design"
+      ],
+      "availability": [
+        {"startTime": "09:00", "endTime": "10:00"},
+        {"startTime": "14:00", "endTime": "15:00"}
+      ]
+    }
+  ]
+}
+```
+
+```sh
+curl -i http://localhost:3001/api/my/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F positionId=pos-content \
+  -F email=studentb@clubflow.test \
+  -F phone=0912345678 \
+  -F "motivation=I edit the newsletter of my faculty and want to write member stories for HCS." \
+  -F availabilityWindowIds=win-2 -F availabilityWindowIds=win-3 -F availabilityWindowIds=win-4 \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "A10",
+  "positionId": "pos-content",
+  "positionTitle": "Content Writer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-12T09:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0912345678",
+  "motivation": "I edit the newsletter of my faculty and want to write member stories for HCS.",
+  "availabilityWindowIds": [
+    "win-2",
+    "win-3",
+    "win-4"
+  ],
+  "cvFileName": "cv.pdf",
+  "cvSizeBytes": 204800,
+  "screening": {"status": "submitted", "message": null},
+  "interview": {"date": null, "startTime": null, "endTime": null, "roomName": null, "interviewerName": null},
+  "finalResult": {"decision": null, "publishedAt": null}
+}
+```
+
+```sh
+curl -i http://localhost:3001/api/my/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F positionId=pos-comms \
+  -F email=studentb@clubflow.test \
+  -F phone=0912345678 \
+  -F "motivation=I enjoy answering questions in student groups and would like to manage announcements for HCS." \
+  -F availabilityWindowIds=win-1 -F availabilityWindowIds=win-2 -F availabilityWindowIds=win-3 -F availabilityWindowIds=win-5 \
+  -F "cv=@{{file:cv.pdf:150KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "A11",
+  "positionId": "pos-comms",
+  "positionTitle": "Communications Officer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-12T09:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0912345678",
+  "motivation": "I enjoy answering questions in student groups and would like to manage announcements for HCS.",
+  "availabilityWindowIds": [
+    "win-1",
+    "win-2",
+    "win-3",
+    "win-5"
+  ],
+  "cvFileName": "cv.pdf",
+  "cvSizeBytes": 153600,
+  "screening": {"status": "submitted", "message": null},
+  "interview": {"date": null, "startTime": null, "endTime": null, "roomName": null, "interviewerName": null},
+  "finalResult": {"decision": null, "publishedAt": null}
+}
+```
+
+```http
+PATCH /api/applications/A01
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"screeningStatus": "shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "A01",
+  "positionId": "pos-content",
+  "positionTitle": "Content Writer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-05T09:15:00+07:00",
+  "fullName": "Nguyễn Trần Bảo Anh",
+  "studentId": "S241001",
+  "faculty": "Information Technology",
+  "email": "studenta@clubflow.test",
+  "phone": "0901234501",
+  "motivation": "I have written content for campus events and enjoy explaining complex topics in a clear, accessible way. I want to help HCS publish thoughtful campaigns that new students can trust.",
+  "motivationWordCount": 30,
+  "availabilityWindowIds": [
+    "win-1",
+    "win-2",
+    "win-3"
+  ],
+  "cvFileName": "A01-CV.pdf",
+  "cvSizeBytes": 44542,
+  "screening": {"status": "shortlisted", "decidedAt": "2026-11-12T09:00:00+07:00", "internalNote": "Executive review only — A01 indigo folder 47.", "message": null}
+}
+```
+
+```http
+PATCH /api/applications/A02
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"screeningStatus": "shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "A02",
+  "positionId": "pos-comms",
+  "positionTitle": "Communications Officer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-06T14:30:00+07:00",
+  "fullName": "Nguyễn Trần Bảo Anh",
+  "studentId": "S241001",
+  "faculty": "Information Technology",
+  "email": "studenta@clubflow.test",
+  "phone": "0901234501",
+  "motivation": "I ran the social channels of my class union for a year and enjoy turning event details into short, friendly announcements. I would like to help HCS keep its members informed and answer their questions quickly.",
+  "motivationWordCount": 36,
+  "availabilityWindowIds": [
+    "win-1",
+    "win-2",
+    "win-3"
+  ],
+  "cvFileName": "A02-CV.pdf",
+  "cvSizeBytes": 44538,
+  "screening": {"status": "shortlisted", "decidedAt": "2026-11-12T09:00:00+07:00", "internalNote": "", "message": null}
+}
+```
+
+```http
+PATCH /api/applications/A10
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "screeningStatus": "rejected",
+  "internalNote": "Newsletter samples are too short to judge. Encourage a new application next intake.",
+  "screeningMessage": "Thank you for applying. We could not shortlist this application in the Autumn intake; you are welcome to apply again next semester."
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "A10",
+  "positionId": "pos-content",
+  "positionTitle": "Content Writer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-12T09:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0912345678",
+  "motivation": "I edit the newsletter of my faculty and want to write member stories for HCS.",
+  "motivationWordCount": 15,
+  "availabilityWindowIds": [
+    "win-2",
+    "win-3",
+    "win-4"
+  ],
+  "cvFileName": "cv.pdf",
+  "cvSizeBytes": 204800,
+  "screening": {"status": "rejected", "decidedAt": "2026-11-12T09:00:00+07:00", "internalNote": "Newsletter samples are too short to judge. Encourage a new application next intake.", "message": "Thank you for applying. We could not shortlist this application in the Autumn intake; you are welcome to apply again next semester."}
+}
+```
+
+## Resource scenarios
+
 Steps C8 and C9: *Interview Scheduling*. The Executive generates a draft for the shortlisted
 applications, adjusts it by hand, saves it, and confirms it once nothing blocks confirmation.
 After confirmation the schedule is official and read-only.
@@ -252,7 +621,7 @@ Content-Type: application/json
       "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
       "ids": []
     },
-    {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+    {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
     {
       "code": "UNASSIGNED_INTERVIEWS", "message": "3 shortlisted applications have no interview slot.",
       "ids": ["A01", "A02", "A06"]
@@ -399,7 +768,7 @@ Content-Type: application/json
       "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
       "ids": []
     },
-    {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+    {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
     {
       "code": "UNASSIGNED_INTERVIEWS", "message": "6 shortlisted applications have no interview slot.",
       "ids": ["A01", "A02", "A03", "A04", "A05", "A06"]
@@ -529,7 +898,7 @@ Content-Type: application/json
       "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
       "ids": []
     },
-    {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+    {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
     {"code": "UNASSIGNED_INTERVIEWS", "message": "1 shortlisted application has no interview slot.", "ids": ["A06"]}
   ],
   "slots": [{"startTime": "09:00", "endTime": "09:20"}, {"startTime": "09:20", "endTime": "09:40"}, …]
@@ -690,7 +1059,7 @@ Content-Type: application/json
       "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
       "ids": []
     },
-    {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+    {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
     {"code": "UNASSIGNED_INTERVIEWS", "message": "1 shortlisted application has no interview slot.", "ids": ["A06"]},
     {"code": "SCHEDULE_CONFLICTS", "message": "2 interviews overlap with another interview.", "ids": ["A01", "A02"]}
   ],
@@ -795,7 +1164,7 @@ Content-Type: application/json
       "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
       "ids": []
     },
-    {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+    {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
     {"code": "UNASSIGNED_INTERVIEWS", "message": "1 shortlisted application has no interview slot.", "ids": ["A06"]},
     {"code": "SCHEDULE_CONFLICTS", "message": "2 interviews overlap with another interview.", "ids": ["A01", "A02"]}
   ],
@@ -848,7 +1217,7 @@ confirming is the schedule object itself: its rows and its `blockers`.
 | 401, 403 | `UNAUTHENTICATED`, `FORBIDDEN`. |
 | 409 | `CONFIRMATION_BLOCKED`, with the blockers in `error.details`, naming the applications; `SCHEDULE_CONFIRMED` when it is confirmed already. |
 
-Refused: applications are still open, A10 has not been reviewed, A06 has no interview, and A01
+Refused: applications are still open, A09 and A11 have not been reviewed, A06 has no interview, and A01
 and A02 overlap.
 
 ```http
@@ -869,7 +1238,7 @@ Content-Type: application/json
         "message": "Applications are still open until 2026-11-21T00:00:00+07:00. Close applications before confirming the schedule.",
         "ids": []
       },
-      {"code": "UNREVIEWED_APPLICATIONS", "message": "1 application has not been reviewed.", "ids": ["A10"]},
+      {"code": "UNREVIEWED_APPLICATIONS", "message": "2 applications have not been reviewed.", "ids": ["A09", "A11"]},
       {
         "code": "UNASSIGNED_INTERVIEWS", "message": "1 shortlisted application has no interview slot.",
         "ids": ["A06"]
@@ -945,11 +1314,10 @@ Content-Type: application/json
 }
 ```
 
-The Executive clears the blockers one by one. First the application that was not reviewed
-(endpoint in `05-screening.md`):
+Reject the seeded Visual Designer application to keep six interviews.
 
 ```http
-PATCH /api/applications/A10
+PATCH /api/applications/A09
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
@@ -961,7 +1329,46 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "id": "A10",
+  "id": "A09",
+  "positionId": "pos-design",
+  "positionTitle": "Visual Designer",
+  "department": "Design & Media",
+  "submittedAt": "2026-11-11T10:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0901234502",
+  "motivation": "I want to design posters for the club recruitment campaign.",
+  "motivationWordCount": 10,
+  "availabilityWindowIds": [
+    "win-1",
+    "win-2",
+    "win-3"
+  ],
+  "cvFileName": "A09-CV.pdf",
+  "cvSizeBytes": 1390,
+  "screening": {"status": "rejected", "decidedAt": "2026-11-12T09:00:00+07:00", "internalNote": "", "message": null}
+}
+```
+
+The Executive clears the remaining blockers one by one. First the application that was not reviewed
+(endpoint in `05-screening.md`):
+
+```http
+PATCH /api/applications/A11
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"screeningStatus": "rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "A11",
   "positionId": "pos-comms",
   "positionTitle": "Communications Officer",
   "department": "Content & Communications",
@@ -1155,7 +1562,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -1260,7 +1667,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -1423,7 +1830,7 @@ Content-Type: application/json
       "id": "pos-design", "department": "Design & Media", "title": "Visual Designer", "quota": 3,
       "description": "Design social posts, event banners and accessible visual assets for students.",
       "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy.",
-      "applicationCount": 2
+      "applicationCount": 3
     },
     {
       "id": "pos-events", "department": "Event Operations", "title": "Event Coordinator", "quota": 3,
@@ -1912,6 +2319,7 @@ Content-Type: application/json
 
 | Date | Endpoint | What changed | Why |
 |---|---|---|---|
+| 2026-12-05 | PA4 default seed and acceptance | Establish campaign, setup and screening state locally; review A09 and A11 before confirmation. | Approved P01 findings. |
 | 2026-11-30 | `POST /api/schedule/confirm`, the schedule object | New blocker `UNPUBLISHED_CAMPAIGN_CHANGES`; `APPLICATIONS_OPEN` is defined on the effective `applicationState`; blockers are never stored. Made during contract review, before the mock and any front-end code. | Review: confirmation must not freeze a campaign whose working copy and published version differ. |
 | 2026-11-30 | `POST /api/schedule/generate`, the schedule object | The slot duration is one value shared with the interview setup; windows and slots are told apart; examples added for a change of duration from each endpoint and its refusal after confirmation. | Review: the duration could be changed from two places with no rule for the draft. |
 | 2026-11-30 | `POST /api/schedule/draft/check`, `PUT /api/schedule/draft`, generation | The request tables say which fields are nullable: the three assignment keys are required and nullable. `parameters.date` and the window may be `null` while no campaign is published. | Review: required and nullable are separate properties. |

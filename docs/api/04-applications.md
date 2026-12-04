@@ -110,6 +110,22 @@ Content-Type: application/json
 }
 ```
 
+The synthetic applicant studentEmpty starts with no applications.
+
+```http
+GET /api/my/applications
+Authorization: Bearer {{token:studentEmpty}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "items": []
+}
+```
+
 The Executive has another endpoint for applications:
 
 ```http
@@ -246,7 +262,7 @@ keeps everything the student entered when the answer is `400` or `409`.
 | 401, 403 | `UNAUTHENTICATED`, `FORBIDDEN`. |
 | 409 | `DUPLICATE_APPLICATION`; `CAMPAIGN_NOT_OPEN`; `CAMPAIGN_CLOSED`. |
 
-`studentB` has no application yet and applies for Content Writer with a PDF of 200 KB:
+`studentB` already owns A09 for Visual Designer and applies for Content Writer with a PDF of 200 KB:
 
 ```sh
 curl -i http://localhost:3001/api/my/applications \
@@ -264,7 +280,7 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "id": "A09",
+  "id": "A10",
   "positionId": "pos-content",
   "positionTitle": "Content Writer",
   "department": "Content & Communications",
@@ -284,12 +300,14 @@ Content-Type: application/json
 }
 ```
 
+These four validation cases target Events, which Student B has not applied for. The duplicate-position check precedes multipart field validation.
+
 A file that is not a PDF:
 
 ```sh
 curl -i http://localhost:3001/api/my/applications \
   -H "Authorization: Bearer {{token:studentB}}" \
-  -F positionId=pos-design \
+  -F positionId=pos-events \
   -F email=studentb@clubflow.test \
   -F phone=0912345678 \
   -F "motivation=I take photos for my class and want to learn layout with the design team." \
@@ -314,7 +332,7 @@ A PDF of 6 MB:
 ```sh
 curl -i http://localhost:3001/api/my/applications \
   -H "Authorization: Bearer {{token:studentB}}" \
-  -F positionId=pos-design \
+  -F positionId=pos-events \
   -F email=studentb@clubflow.test \
   -F phone=0912345678 \
   -F "motivation=I take photos for my class and want to learn layout with the design team." \
@@ -340,7 +358,7 @@ A motivation statement of 301 words:
 ```sh
 curl -i http://localhost:3001/api/my/applications \
   -H "Authorization: Bearer {{token:studentB}}" \
-  -F positionId=pos-design \
+  -F positionId=pos-events \
   -F email=studentb@clubflow.test \
   -F phone=0912345678 \
   -F "motivation=I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students I want to help HCS reach students" \
@@ -366,7 +384,7 @@ A phone number that is too short and only two different windows; both are report
 ```sh
 curl -i http://localhost:3001/api/my/applications \
   -H "Authorization: Bearer {{token:studentB}}" \
-  -F positionId=pos-design \
+  -F positionId=pos-events \
   -F email=studentb@clubflow.test \
   -F phone=12345 \
   -F "motivation=I take photos for my class and want to learn layout with the design team." \
@@ -393,7 +411,7 @@ Content-Type: application/json
 }
 ```
 
-Applying for Content Writer a second time leads to the existing application, A09:
+Applying for Content Writer a second time leads to the existing application, A10:
 
 ```sh
 curl -i http://localhost:3001/api/my/applications \
@@ -416,15 +434,15 @@ Content-Type: application/json
     "fields": [],
     "details": [
       {
-        "code": "EXISTING_APPLICATION", "message": "Application A09 is your application for Content Writer.",
-        "ids": ["A09"]
+        "code": "EXISTING_APPLICATION", "message": "Application A10 is your application for Content Writer.",
+        "ids": ["A10"]
       }
     ]
   }
 }
 ```
 
-Applying for a second position works and creates a separate application, A10:
+Applying for a second position works and creates a separate application, A11:
 
 ```sh
 curl -i http://localhost:3001/api/my/applications \
@@ -442,7 +460,7 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "id": "A10",
+  "id": "A11",
   "positionId": "pos-comms",
   "positionTitle": "Communications Officer",
   "department": "Content & Communications",
@@ -462,7 +480,7 @@ Content-Type: application/json
 }
 ```
 
-`studentB` now has two applications and still sees nothing of Student A's:
+`studentB` now has three applications and still sees nothing of Student A's:
 
 ```http
 GET /api/my/applications
@@ -475,8 +493,9 @@ Content-Type: application/json
 
 {
   "items": [
+    {"id": "A09", "positionId": "pos-design", "positionTitle": "Visual Designer", "department": "Design & Media", "submittedAt": "2026-11-11T10:00:00+07:00", "fullName": "Huỳnh Lê Minh Quân", "studentId": "S241507", "faculty": "Mathematics and Computer Science", "email": "studentb@clubflow.test", "phone": "0901234502", "motivation": "I want to design posters for the club recruitment campaign.", "availabilityWindowIds": ["win-1", "win-2", "win-3"], "cvFileName": "A09-CV.pdf", "cvSizeBytes": 1390, "screening": {"status": "submitted", "message": null}, "interview": {"date": null, "startTime": null, "endTime": null, "roomName": null, "interviewerName": null}, "finalResult": {"decision": null, "publishedAt": null}},
     {
-      "id": "A09", "positionId": "pos-content", "positionTitle": "Content Writer",
+      "id": "A10", "positionId": "pos-content", "positionTitle": "Content Writer",
       "department": "Content & Communications", "submittedAt": "2026-11-12T09:00:00+07:00",
       "fullName": "Huỳnh Lê Minh Quân", "studentId": "S241507", "faculty": "Mathematics and Computer Science",
       "email": "studentb@clubflow.test", "phone": "0912345678",
@@ -487,7 +506,7 @@ Content-Type: application/json
       "finalResult": {"decision": null, "publishedAt": null}
     },
     {
-      "id": "A10", "positionId": "pos-comms", "positionTitle": "Communications Officer",
+      "id": "A11", "positionId": "pos-comms", "positionTitle": "Communications Officer",
       "department": "Content & Communications", "submittedAt": "2026-11-12T09:00:00+07:00",
       "fullName": "Huỳnh Lê Minh Quân", "studentId": "S241507", "faculty": "Mathematics and Computer Science",
       "email": "studentb@clubflow.test", "phone": "0912345678",
@@ -602,5 +621,6 @@ The Executive's access is shown in `05-screening.md`, the assigned interviewer's
 
 | Date | Endpoint | What changed | Why |
 |---|---|---|---|
+| 2026-12-05 | PA4 default seed and acceptance | Show all three Student B applications and the empty account. Use Events for the four invalid multipart requests so each reaches its intended validation. | Approved P01 findings. |
 | 2026-11-30 | `POST /api/my/applications` | The order of checks names the case "no campaign published" and states that the period is checked against the effective `closesAt`; parts cannot be `null`. Made during contract review, before the mock and any front-end code. | Review: natural and early closing, and the clean-start fixture. |
 | 2026-11-30 | the application object | The immediate visibility of a screening decision is written out as a provisional team decision. No field changed. | Review: PO-10 does not say what publishes screening results. |

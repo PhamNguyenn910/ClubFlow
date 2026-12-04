@@ -1,5 +1,92 @@
 # Applications — CV screening by the Executive
 
+## Setup on the fresh PA4 seed
+
+Run these successful HTTP requests once in the order shown, using the step clock.
+
+```sh
+curl -i http://localhost:3001/api/my/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F positionId=pos-content \
+  -F email=studentb@clubflow.test \
+  -F phone=0912345678 \
+  -F "motivation=I edit the newsletter of my faculty and want to write member stories for HCS." \
+  -F availabilityWindowIds=win-2 -F availabilityWindowIds=win-3 -F availabilityWindowIds=win-4 \
+  -F "cv=@{{file:cv.pdf:200KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "A10",
+  "positionId": "pos-content",
+  "positionTitle": "Content Writer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-12T09:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0912345678",
+  "motivation": "I edit the newsletter of my faculty and want to write member stories for HCS.",
+  "availabilityWindowIds": [
+    "win-2",
+    "win-3",
+    "win-4"
+  ],
+  "cvFileName": "cv.pdf",
+  "cvSizeBytes": 204800,
+  "screening": {"status": "submitted", "message": null},
+  "interview": {"date": null, "startTime": null, "endTime": null, "roomName": null, "interviewerName": null},
+  "finalResult": {"decision": null, "publishedAt": null}
+}
+```
+
+```sh
+curl -i http://localhost:3001/api/my/applications \
+  -H "Authorization: Bearer {{token:studentB}}" \
+  -F positionId=pos-comms \
+  -F email=studentb@clubflow.test \
+  -F phone=0912345678 \
+  -F "motivation=I enjoy answering questions in student groups and would like to manage announcements for HCS." \
+  -F availabilityWindowIds=win-1 -F availabilityWindowIds=win-2 -F availabilityWindowIds=win-3 -F availabilityWindowIds=win-5 \
+  -F "cv=@{{file:cv.pdf:150KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "A11",
+  "positionId": "pos-comms",
+  "positionTitle": "Communications Officer",
+  "department": "Content & Communications",
+  "submittedAt": "2026-11-12T09:00:00+07:00",
+  "fullName": "Huỳnh Lê Minh Quân",
+  "studentId": "S241507",
+  "faculty": "Mathematics and Computer Science",
+  "email": "studentb@clubflow.test",
+  "phone": "0912345678",
+  "motivation": "I enjoy answering questions in student groups and would like to manage announcements for HCS.",
+  "availabilityWindowIds": [
+    "win-1",
+    "win-2",
+    "win-3",
+    "win-5"
+  ],
+  "cvFileName": "cv.pdf",
+  "cvSizeBytes": 153600,
+  "screening": {"status": "submitted", "message": null},
+  "interview": {"date": null, "startTime": null, "endTime": null, "roomName": null, "interviewerName": null},
+  "finalResult": {"decision": null, "publishedAt": null}
+}
+```
+
+## Resource scenarios
+
 Step C7: *Application Review*. The Executive lists the applications of the campaign, opens one in
 the drawer beside the list, reads the CV and the statement, keeps an internal note and shortlists
 or rejects **that application**. A decision never touches another application of the same student.
@@ -104,11 +191,11 @@ Content-Type: application/json
       "screeningStatus": "shortlisted"
     }
   ],
-  "pagination": {"page": 1, "pageSize": 5, "totalItems": 10, "totalPages": 2},
+  "pagination": {"page": 1, "pageSize": 5, "totalItems": 11, "totalPages": 3},
   "stats": [
-    {"key": "applications", "count": 10},
+    {"key": "applications", "count": 11},
     {"key": "applicants", "count": 8},
-    {"key": "submitted", "count": 4},
+    {"key": "submitted", "count": 5},
     {"key": "shortlisted", "count": 4},
     {"key": "rejected", "count": 2}
   ]
@@ -141,9 +228,9 @@ Content-Type: application/json
   ],
   "pagination": {"page": 1, "pageSize": 5, "totalItems": 2, "totalPages": 1},
   "stats": [
-    {"key": "applications", "count": 10},
+    {"key": "applications", "count": 11},
     {"key": "applicants", "count": 8},
-    {"key": "submitted", "count": 4},
+    {"key": "submitted", "count": 5},
     {"key": "shortlisted", "count": 4},
     {"key": "rejected", "count": 2}
   ]
@@ -176,9 +263,9 @@ Content-Type: application/json
   ],
   "pagination": {"page": 2, "pageSize": 2, "totalItems": 4, "totalPages": 2},
   "stats": [
-    {"key": "applications", "count": 10},
+    {"key": "applications", "count": 11},
     {"key": "applicants", "count": 8},
-    {"key": "submitted", "count": 4},
+    {"key": "submitted", "count": 5},
     {"key": "shortlisted", "count": 4},
     {"key": "rejected", "count": 2}
   ]
@@ -271,7 +358,7 @@ Content-Type: application/json
   "availabilityWindowIds": ["win-1", "win-2", "win-3"],
   "cvFileName": "A01-CV.pdf",
   "cvSizeBytes": 44542,
-  "screening": {"status": "submitted", "decidedAt": null, "internalNote": "", "message": null}
+  "screening": {"status": "submitted", "decidedAt": null, "internalNote": "Executive review only — A01 indigo folder 47.", "message": null}
 }
 ```
 
@@ -467,10 +554,10 @@ Content-Type: application/json
 }
 ```
 
-*Reject* on A09, with a private note and a message for the applicant:
+*Reject* on A10, with a private note and a message for the applicant:
 
 ```http
-PATCH /api/applications/A09
+PATCH /api/applications/A10
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
@@ -486,7 +573,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "id": "A09",
+  "id": "A10",
   "positionId": "pos-content",
   "positionTitle": "Content Writer",
   "department": "Content & Communications",
@@ -512,7 +599,7 @@ Content-Type: application/json
 The applicant sees the rejection and the message, not the note (PO-10):
 
 ```http
-GET /api/my/applications/A09
+GET /api/my/applications/A10
 Authorization: Bearer {{token:studentB}}
 ```
 
@@ -521,7 +608,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "id": "A09",
+  "id": "A10",
   "positionId": "pos-content",
   "positionTitle": "Content Writer",
   "department": "Content & Communications",
@@ -602,7 +689,7 @@ Content-Type: application/json
 }
 ```
 
-A10 is left unreviewed on purpose: `06-schedule.md` shows how it blocks confirmation.
+A11 is left unreviewed on purpose: `06-schedule.md` shows how it blocks confirmation.
 
 ## `GET /api/exports/applications`
 
@@ -653,4 +740,5 @@ Content-Type: application/json
 
 | Date | Endpoint | What changed | Why |
 |---|---|---|---|
+| 2026-12-05 | PA4 default seed and acceptance | Create two applications locally and update statistics and private-note expectations. | Approved P01 findings. |
 | 2026-11-30 | `PATCH /api/applications/:id` | The request table says which fields are nullable and what leaving a field out means; "recording a decision publishes it" is written out as a provisional team decision. No field changed. Made during contract review, before the mock and any front-end code. | Review: PO-10 does not say what publishes screening results; nullable and optional were mixed up. |
