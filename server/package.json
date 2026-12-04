@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node src/start.js",
-    "test": "node --test"
+    "test": "node --test",
+    "seed": "node src/db/seed.js"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",

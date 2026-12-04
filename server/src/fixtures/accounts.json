@@ -1,0 +1,132 @@
+[
+  {
+    "id": "u-exec",
+    "role": "executive",
+    "fullName": "Đỗ Ngọc Minh Thư",
+    "email": "exec@clubflow.test",
+    "studentId": null,
+    "faculty": null,
+    "phone": null,
+    "passwordHash": "$2b$10$sqXJqxOVU67YuB3.c3LJB.pOWd5aMc0I1jyMgYKwozuJA3Z5cMW/q"
+  },
+  {
+    "id": "u-studenta",
+    "role": "applicant",
+    "fullName": "Nguyễn Trần Bảo Anh",
+    "email": "studenta@clubflow.test",
+    "studentId": "S241001",
+    "faculty": "Information Technology",
+    "phone": "0901234501",
+    "passwordHash": "$2b$10$53ipvCZMwKjrauoDFEv6xuuGRFU0q2ArMOA20ZJJPwXXK9Ke93zia"
+  },
+  {
+    "id": "u-studentb",
+    "role": "applicant",
+    "fullName": "Huỳnh Lê Minh Quân",
+    "email": "studentb@clubflow.test",
+    "studentId": "S241507",
+    "faculty": "Mathematics and Computer Science",
+    "phone": "0901234502",
+    "passwordHash": "$2b$10$QCeSJRvO.dEZ71TSG5P5gecXbHmrXthOt6uiUlAr3/rL/lEEjmFT."
+  },
+  {
+    "id": "u-s241129",
+    "role": "applicant",
+    "fullName": "Võ Trần Minh Khánh Ngọc",
+    "email": "khanhngoc.vo@clubflow.test",
+    "studentId": "S241129",
+    "faculty": "Physics and Engineering Physics",
+    "phone": "0901234503",
+    "passwordHash": null
+  },
+  {
+    "id": "u-s241211",
+    "role": "applicant",
+    "fullName": "Lê Hoàng Gia Bảo",
+    "email": "giabao.le@clubflow.test",
+    "studentId": "S241211",
+    "faculty": "Information Technology",
+    "phone": "0901234504",
+    "passwordHash": null
+  },
+  {
+    "id": "u-s241258",
+    "role": "applicant",
+    "fullName": "Phạm Thùy Minh Trang",
+    "email": "minhtrang.pham@clubflow.test",
+    "studentId": "S241258",
+    "faculty": "Chemistry",
+    "phone": "0901234505",
+    "passwordHash": null
+  },
+  {
+    "id": "u-s241323",
+    "role": "applicant",
+    "fullName": "Trần Đình Khánh",
+    "email": "dinhkhanh.tran@clubflow.test",
+    "studentId": "S241323",
+    "faculty": "Electronics and Telecommunications",
+    "phone": "0901234506",
+    "passwordHash": null
+  },
+  {
+    "id": "u-s241390",
+    "role": "applicant",
+    "fullName": "Đặng Nhật Huy",
+    "email": "nhathuy.dang@clubflow.test",
+    "studentId": "S241390",
+    "faculty": "Biology and Biotechnology",
+    "phone": "0901234507",
+    "passwordHash": null
+  },
+  {
+    "id": "u-s241452",
+    "role": "applicant",
+    "fullName": "Nguyễn Hoàng Thảo My Phương Anh",
+    "email": "phuonganh.nguyen@clubflow.test",
+    "studentId": "S241452",
+    "faculty": "Environmental Science",
+    "phone": "0901234508",
+    "passwordHash": null
+  },
+  {
+    "id": "u-int-comms",
+    "role": "interviewer",
+    "fullName": "Trương Mỹ Duyên",
+    "email": "int-comms@clubflow.test",
+    "studentId": null,
+    "faculty": null,
+    "phone": null,
+    "passwordHash": "$2b$10$Tp0u.rCX2gjRtYKWWL7ZCuVJn4/RdmlRHHQOSISWo6.n6bLWajALW"
+  },
+  {
+    "id": "u-int-content",
+    "role": "interviewer",
+    "fullName": "Phạm Quang Huy",
+    "email": "int-content@clubflow.test",
+    "studentId": null,
+    "faculty": null,
+    "phone": null,
+    "passwordHash": "$2b$10$zoIbyOTGh61lC0m1sUij6eyji0chPFKfIjnW.77KZccsSPw43kz/K"
+  },
+  {
+    "id": "u-int-design",
+    "role": "interviewer",
+    "fullName": "Vũ Thanh Trúc",
+    "email": "int-design@clubflow.test",
+    "studentId": null,
+    "faculty": null,
+    "phone": null,
+    "passwordHash": "$2b$10$/iXcI7JLphtqClJH9Fq2guRx6V0YRm5e3eIXz17UI1UJ26SHNBI7O"
+  },
+  {
+    "id": "u-studentempty",
+    "role": "applicant",
+    "fullName": "Demo Empty Applicant",
+    "email": "studentempty@clubflow.test",
+    "studentId": "S249999",
+    "faculty": "Mathematics and Computer Science",
+    "phone": "0900000099",
+    "passwordHash": "$2b$10$PQfRv8NU7XPqOUaT93F4Quxf0//01CTFjM56N2GuWdPdoxpJbga6K"
+  }
+]

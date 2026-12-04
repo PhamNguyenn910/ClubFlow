@@ -1,0 +1,333 @@
+{
+  "campaign": {
+    "id": "camp-2026-autumn",
+    "savedAt": "2026-11-01T18:00:00+07:00",
+    "publishedAt": "2026-11-01T18:00:00+07:00",
+    "nextPositionNumber": 5,
+    "nextWindowNumber": 6,
+    "published": {
+      "name": "HCS Recruitment 2026 — Autumn Intake",
+      "club": "HCMUS Creative Society (HCS)",
+      "description": "Join HCS to build engaging campus communications, creative media and reliable student events. We welcome applicants who want to learn and contribute throughout the semester.",
+      "instructions": "Choose one or more positions. Submit a separate application for each position with a PDF CV (maximum 5 MB), a motivation statement (maximum 300 words) and at least three interview availability windows.",
+      "opensOn": "2026-11-02",
+      "closesOn": "2026-11-20",
+      "interviewDate": "2026-11-24",
+      "positions": [
+        {
+          "id": "pos-content",
+          "department": "Content & Communications",
+          "title": "Content Writer",
+          "quota": 3,
+          "description": "Write clear announcements, member stories and recruitment updates for HCS.",
+          "requirements": "Strong Vietnamese writing, editing and teamwork; a writing sample is encouraged."
+        },
+        {
+          "id": "pos-comms",
+          "department": "Content & Communications",
+          "title": "Communications Officer",
+          "quota": 2,
+          "description": "Plan and publish HCS announcements across social channels and answer member questions.",
+          "requirements": "Clear, friendly writing and reliable follow-up; experience scheduling social posts is a plus."
+        },
+        {
+          "id": "pos-design",
+          "department": "Design & Media",
+          "title": "Visual Designer",
+          "quota": 2,
+          "description": "Design social posts, event banners and accessible visual assets for students.",
+          "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy."
+        },
+        {
+          "id": "pos-events",
+          "department": "Event Operations",
+          "title": "Event Coordinator",
+          "quota": 3,
+          "description": "Coordinate event logistics, volunteers, schedules and on-campus materials.",
+          "requirements": "Planning skills, reliable communication and experience supporting student activities."
+        }
+      ],
+      "availabilityWindows": [
+        {
+          "id": "win-1",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "id": "win-2",
+          "startTime": "10:00",
+          "endTime": "11:00"
+        },
+        {
+          "id": "win-3",
+          "startTime": "11:00",
+          "endTime": "12:00"
+        },
+        {
+          "id": "win-4",
+          "startTime": "14:00",
+          "endTime": "15:00"
+        },
+        {
+          "id": "win-5",
+          "startTime": "15:00",
+          "endTime": "16:00"
+        }
+      ]
+    },
+    "workingCopy": null
+  },
+  "interviewSetup": {
+    "slotMinutes": 20,
+    "selectedRoomIds": [
+      "room-a101",
+      "room-b203"
+    ],
+    "interviewers": [
+      {
+        "id": "u-int-comms",
+        "positionIds": [
+          "pos-comms",
+          "pos-events"
+        ],
+        "availability": [
+          {
+            "startTime": "09:00",
+            "endTime": "11:00"
+          },
+          {
+            "startTime": "15:00",
+            "endTime": "16:00"
+          }
+        ]
+      },
+      {
+        "id": "u-int-content",
+        "positionIds": [
+          "pos-content"
+        ],
+        "availability": [
+          {
+            "startTime": "09:00",
+            "endTime": "11:00"
+          }
+        ]
+      },
+      {
+        "id": "u-int-design",
+        "positionIds": [
+          "pos-design"
+        ],
+        "availability": [
+          {
+            "startTime": "09:00",
+            "endTime": "10:00"
+          },
+          {
+            "startTime": "14:00",
+            "endTime": "15:00"
+          }
+        ]
+      }
+    ]
+  },
+  "applications": [
+    {
+      "id": "A01",
+      "userId": "u-studenta",
+      "positionId": "pos-content",
+      "submittedAt": "2026-11-05T09:15:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-3"
+      ],
+      "motivation": "I have written content for campus events and enjoy explaining complex topics in a clear, accessible way. I want to help HCS publish thoughtful campaigns that new students can trust.",
+      "cvFile": "cv/A01-CV.pdf",
+      "screening": {
+        "status": "submitted",
+        "decidedAt": null,
+        "internalNote": "Executive review only — A01 indigo folder 47.",
+        "message": null
+      }
+    },
+    {
+      "id": "A02",
+      "userId": "u-studenta",
+      "positionId": "pos-comms",
+      "submittedAt": "2026-11-06T14:30:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-3"
+      ],
+      "motivation": "I ran the social channels of my class union for a year and enjoy turning event details into short, friendly announcements. I would like to help HCS keep its members informed and answer their questions quickly.",
+      "cvFile": "cv/A02-CV.pdf",
+      "screening": {
+        "status": "submitted",
+        "decidedAt": null,
+        "internalNote": "",
+        "message": null
+      }
+    },
+    {
+      "id": "A03",
+      "userId": "u-s241129",
+      "positionId": "pos-design",
+      "submittedAt": "2026-11-07T10:05:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-4"
+      ],
+      "motivation": "I use typography, layout and photography to communicate simple stories. I would like to support the club with visual posts and on-campus media.",
+      "cvFile": "cv/A03-CV.pdf",
+      "screening": {
+        "status": "shortlisted",
+        "decidedAt": "2026-11-11T10:00:00+07:00",
+        "internalNote": "Portfolio shows balanced composition and accessible typography.",
+        "message": null
+      }
+    },
+    {
+      "id": "A04",
+      "userId": "u-s241211",
+      "positionId": "pos-content",
+      "submittedAt": "2026-11-07T16:40:00+07:00",
+      "availabilityWindowIds": [
+        "win-2",
+        "win-3",
+        "win-4"
+      ],
+      "motivation": "I enjoy interviews, research and editing short articles. My goal is to help students discover club activities and opportunities.",
+      "cvFile": "cv/A04-CV.pdf",
+      "screening": {
+        "status": "shortlisted",
+        "decidedAt": "2026-11-11T10:05:00+07:00",
+        "internalNote": "Good interview sample and clear communication skills.",
+        "message": null
+      }
+    },
+    {
+      "id": "A05",
+      "userId": "u-s241258",
+      "positionId": "pos-design",
+      "submittedAt": "2026-11-08T08:20:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-3"
+      ],
+      "motivation": "I would like to practise digital design with the club and learn how creative projects are coordinated.",
+      "cvFile": "cv/A05-CV.pdf",
+      "screening": {
+        "status": "shortlisted",
+        "decidedAt": "2026-11-11T10:10:00+07:00",
+        "internalNote": "Entry-level portfolio with strong illustration work. Worth an interview.",
+        "message": null
+      }
+    },
+    {
+      "id": "A06",
+      "userId": "u-s241323",
+      "positionId": "pos-events",
+      "submittedAt": "2026-11-08T19:45:00+07:00",
+      "availabilityWindowIds": [
+        "win-3",
+        "win-4",
+        "win-5"
+      ],
+      "motivation": "I am interested in event logistics and want to contribute to campus activities.",
+      "cvFile": "cv/A06-CV.pdf",
+      "screening": {
+        "status": "shortlisted",
+        "decidedAt": "2026-11-11T10:15:00+07:00",
+        "internalNote": "Volunteer experience is relevant to event logistics.",
+        "message": null
+      }
+    },
+    {
+      "id": "A07",
+      "userId": "u-s241390",
+      "positionId": "pos-content",
+      "submittedAt": "2026-11-09T11:10:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-3"
+      ],
+      "motivation": "I like writing about university life and hope to meet new people through club activities.",
+      "cvFile": "cv/A07-CV.pdf",
+      "screening": {
+        "status": "rejected",
+        "decidedAt": "2026-11-11T10:20:00+07:00",
+        "internalNote": "Writing sample does not yet meet the role requirements.",
+        "message": "Thank you for applying. We could not shortlist this application in the Autumn intake."
+      }
+    },
+    {
+      "id": "A08",
+      "userId": "u-s241452",
+      "positionId": "pos-events",
+      "submittedAt": "2026-11-10T21:30:00+07:00",
+      "availabilityWindowIds": [
+        "win-2",
+        "win-3",
+        "win-4",
+        "win-5"
+      ],
+      "motivation": "I want to help with event planning, operations and communications for student activities.",
+      "cvFile": "cv/A08-CV.pdf",
+      "screening": {
+        "status": "rejected",
+        "decidedAt": "2026-11-11T10:25:00+07:00",
+        "internalNote": "Motivation is clear, but the required experience is not demonstrated.",
+        "message": null
+      }
+    },
+    {
+      "id": "A09",
+      "userId": "u-studentb",
+      "positionId": "pos-design",
+      "submittedAt": "2026-11-11T10:00:00+07:00",
+      "availabilityWindowIds": [
+        "win-1",
+        "win-2",
+        "win-3"
+      ],
+      "motivation": "I want to design posters for the club recruitment campaign.",
+      "cvFile": "cv/A09-CV.pdf",
+      "screening": {
+        "status": "submitted",
+        "decidedAt": null,
+        "internalNote": "",
+        "message": null
+      }
+    }
+  ],
+  "nextApplicationNumber": 10,
+  "schedule": {
+    "state": "draft",
+    "windowStart": "09:00",
+    "windowEnd": "12:00",
+    "generatedAt": "2026-11-11T15:00:00+07:00",
+    "savedAt": "2026-11-11T15:20:00+07:00",
+    "assignments": {
+      "A03": {
+        "startTime": "09:00",
+        "interviewerId": "u-int-design",
+        "roomId": "room-a101"
+      },
+      "A04": {
+        "startTime": "10:00",
+        "interviewerId": "u-int-content",
+        "roomId": "room-a101"
+      },
+      "A05": {
+        "startTime": "09:00",
+        "interviewerId": "u-int-design",
+        "roomId": "room-b203"
+      }
+    }
+  }
+}
