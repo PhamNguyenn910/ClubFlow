@@ -1,3 +1,6 @@
+import { randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { toInstant } from '../domain/clock.mjs';
 import { canonicalConfig } from '../domain/store.mjs';
@@ -33,7 +36,7 @@ export async function loadRecruitment(db, write) {
   };
 }
 
-export async function saveRecruitment(db, before, after) {
+export async function saveRecruitment(db, before, after, config, createdFiles) {
   const {id,draft,published,...settings} = after.campaign;
   const {assignments,...schedule} = after.schedule;
   await db.query(`UPDATE campaigns SET draft=$2,published=$3,settings=$4,setup=$5,schedule=$6,
@@ -50,5 +53,15 @@ export async function saveRecruitment(db, before, after) {
     for (const [appId,a] of Object.entries(assignments)) {
       await db.query('INSERT INTO draft_assignments VALUES ($1,$2,$3,$4)',[appId,a.startTime,a.interviewerId,a.roomId]);
     }
+  }
+  for (const app of after.applications.slice(before.applications.length)) {
+    const form = Object.fromEntries(['fullName','studentId','faculty','email','phone','motivation','availabilityWindowIds'].map(k=>[k,app[k]]));
+    await db.query('INSERT INTO applications VALUES ($1,$2,$3,$4,$5,$6)',[app.id,id,app.userId,app.positionId,app.submittedAt,form]);
+    const key = randomUUID()+'.pdf';
+    const path = join(config.UPLOAD_DIR,key);
+    await writeFile(path,app.cv,{flag:'wx',mode:0o600});
+    createdFiles.push(path);
+    await db.query('INSERT INTO cv_files VALUES ($1,$2,$3,$4)',[app.id,key,app.cvFileName,app.cvSizeBytes]);
+    await db.query('INSERT INTO screening VALUES ($1,$2,NULL,$3,NULL)',[app.id,'submitted','']);
   }
 }
