@@ -1,0 +1,54 @@
+import { isDeepStrictEqual as equal } from 'node:util';
+import { toInstant } from '../domain/clock.mjs';
+import { canonicalConfig } from '../domain/store.mjs';
+
+export async function loadRecruitment(db, write) {
+  const {rows:[row]} = await db.query(write ? 'SELECT * FROM campaigns FOR UPDATE' : 'SELECT * FROM campaigns FOR SHARE');
+  if (!row) throw new Error('Campaign seed missing');
+  const {rows:apps} = await db.query(`SELECT a.*,f.storage_key,f.display_name,f.size_bytes,
+      s.status,s.internal_note,s.decided_at AS screening_at,s.message,
+      i.details AS interview,i.interviewer_id,i.room_id,x.details AS assessment,d.decision,d.decided_at
+    FROM applications a JOIN cv_files f ON f.application_id=a.id JOIN screening s ON s.application_id=a.id
+    LEFT JOIN interviews i ON i.application_id=a.id LEFT JOIN assessments x ON x.application_id=a.id
+    LEFT JOIN decisions d ON d.application_id=a.id ORDER BY a.submitted_at,a.id`);
+  const applications = apps.map(a => ({
+    id:a.id,userId:a.user_id,positionId:a.position_id,submittedAt:toInstant(a.submitted_at.getTime()),...a.form,
+    cvFileName:a.display_name,cvSizeBytes:a.size_bytes,storageKey:a.storage_key,
+    screening:{status:a.status,internalNote:a.internal_note,decidedAt:a.screening_at,message:a.message},
+    interview:a.interview ? {...a.interview,interviewerId:a.interviewer_id,roomId:a.room_id,assessment:a.assessment} : null,
+    decision:a.decision,decidedAt:a.decided_at
+  }));
+  const {rows:assignments} = await db.query('SELECT * FROM draft_assignments ORDER BY application_id');
+  const {rows:users} = await db.query('SELECT id,role,email,profile FROM accounts ORDER BY id');
+  const {rows:rooms} = await db.query('SELECT * FROM rooms ORDER BY id');
+  const {rows:notifications} = await db.query('SELECT id,application_id,user_id,details FROM notifications ORDER BY id');
+  return {
+    campaign:{id:row.id,...row.settings,published:row.published && canonicalConfig(row.published),draft:canonicalConfig(row.draft)},
+    setup:row.setup, schedule:{...row.schedule,assignments:Object.fromEntries(assignments.map(a =>
+      [a.application_id,{startTime:a.start_time,interviewerId:a.interviewer_id,roomId:a.room_id}]))},
+    applications,users:users.map(({profile,...u})=>({...u,...profile})),rooms,
+    notifications:notifications.map(n=>({id:n.id,userId:n.user_id,applicationId:n.application_id,...n.details})),
+    results:{publishedAt:row.published_results_at},demoNow:row.demo_now && toInstant(row.demo_now.getTime()),
+    nextApplicationNumber:row.next_application,nextNotificationNumber:row.next_notification
+  };
+}
+
+export async function saveRecruitment(db, before, after) {
+  const {id,draft,published,...settings} = after.campaign;
+  const {assignments,...schedule} = after.schedule;
+  await db.query(`UPDATE campaigns SET draft=$2,published=$3,settings=$4,setup=$5,schedule=$6,
+    published_results_at=$7,demo_now=$8,next_application=$9,next_notification=$10 WHERE id=$1`,
+    [id,draft,published,settings,after.setup,schedule,after.results.publishedAt,after.demoNow,
+      after.nextApplicationNumber,after.nextNotificationNumber]);
+  if (!equal(before.campaign.published, published)) {
+    const ids=(published?.positions ?? []).map(p=>p.id);
+    await db.query('DELETE FROM positions WHERE campaign_id=$1 AND NOT (id=ANY($2::text[]))',[id,ids]);
+    await db.query('INSERT INTO positions SELECT $1,unnest($2::text[]) ON CONFLICT DO NOTHING',[id,ids]);
+  }
+  if (!equal(before.schedule.assignments,assignments)) {
+    await db.query('DELETE FROM draft_assignments');
+    for (const [appId,a] of Object.entries(assignments)) {
+      await db.query('INSERT INTO draft_assignments VALUES ($1,$2,$3,$4)',[appId,a.startTime,a.interviewerId,a.roomId]);
+    }
+  }
+}
