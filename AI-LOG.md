@@ -854,3 +854,86 @@ verification note was added in `f1d3c5c` and corrected during final documentatio
 - **Local verification:** The terminal log records 13/13 slot checks, 12/12 publication tests, and a matching Vite production rebuild on the team Mac (Node v24.18.1). The full 95-test mock suite and browser regression results above are Claude's saved evidence.
 - **Evidence:** `docs/verification/phase09-3-third-review/`.
 - **Commit reference:** `1bfe4b1`
+
+## PA#4
+
+### PA4-01 - Assignment and risk analysis
+
+- **Tool:** ChatGPT
+- **Request:** `brief.md`, request 1 (4 December 2026): review the rubric, propose a step-by-step plan toward 100 points, surface decisions and testing/Git risks, and translate the user's prompts into English.
+- **Output:** Ten-criterion scoring plan, test-first workflow, proposed technology options, and a final verification checklist.
+- **Changed:** No repository edits; repository had not yet been provided.
+- **Rejected:** No implementation was requested or accepted. The assistant initially misstated a chart subtotal and corrected it against the rubric: criteria 1-7 total 80 points, criteria 8-9 total 15, and criterion 10 totals 5.
+- **How checked:** Compared the plan with the PA#4 rubric, the project brief, and the checker documentation/code. No backend test results were claimed.
+- **Commit reference:** No separate commit; this was analysis before repository handover.
+
+### PA4-02 - Architecture selections
+
+- **Tool:** ChatGPT
+- **Request:** `brief.md`, request 2: continue the audit with PostgreSQL 17, pg, local uploads, bcryptjs, node:test/Supertest, Zod, suitable existing token storage, Docker and feature branches.
+- **Output:** Recorded the selected stack; gave read-only Git and environment inspection commands.
+- **Changed:** No repository edits.
+- **Rejected:** No alternative stack was implemented; decisions that depend on the PA#3 code were deferred.
+- **How checked:** Checked the proposed stack against the offline grading and installation constraints. Local machine checks remained pending.
+- **Commit reference:** No separate commit; analysis only.
+
+### PA4-03 - Repository audit
+
+- **Tool:** ChatGPT with file and terminal tools
+- **Request:** `brief.md`, request 3; the user supplied the PA#3 submission ZIP for audit.
+- **Output:** Identified 31 endpoints, 17 commits and a clean working tree at `90ef7ed`; the full mock checker passed 124/124 examples, with 31/31 endpoints covered. Independent mock runs passed 87/124 and failed 37/124 because later examples need state created by earlier resources. Identified the extra seed application and private note required by PA#4, and the `.env.example` ignore issue.
+- **Changed:** No repository source files changed; checker output was captured outside the repository during the audit.
+- **Rejected:** Deferred backend implementation and changes to the contract until decisions and baseline rules were established.
+- **How checked:** Inspected source and Git history; ran the supplied checker against the PA#3 mock and retained outputs. These do not prove PA#4 correctness. Secret scan was preliminary, and no browser walkthrough or remote Git check was completed.
+- **Evidence:** Baseline `90ef7ed`; `docs/verification/pa4/00-baseline/` (raw checker outputs copied into the Step 01 patch).
+- **Commit reference:** No separate audit commit; the supplied baseline was unchanged.
+
+### PA4-04 - Confirm decisions and prepare the Git baseline
+
+- **Tool:** ChatGPT with file and terminal tools
+- **Request:** `brief.md`, request 4: add Student B's seed application for Visual Designer, use a configurable demo/real clock, use relational tables, and develop on pa4/develop plus feature branches. Continue Step 01 with test-first and preserved history.
+- **Changed:** Prepared a patch for `brief.md` (actual requests in English), `AGENTS.md` (PA#4 rules with applicable PA#3 frontend constraints retained), `.gitignore` (track `.env.example`; ignore `marking.env` and the proposed upload directory), this PA#4 log, and the baseline evidence. Previous PA#2/PA#3 log entries were preserved. No server, test, seed, contract, mock, checker or frontend code changed.
+- **Rejected:** Did not replace the team's Git repository, manufacture test-first commits, or commit using the author identity found in the supplied ZIP. No dependency was installed. Detailed contract/schema decisions remain for review before implementation.
+- **How checked:** Assistant checked the patch against the supplied baseline, reviewed the changed paths and protected-file diffs, and checked ignore rules. The team's own patch application, diff review, author verification and commit are still pending. No PA#4 tests exist yet; no RED/GREEN result is claimed.
+- **Evidence:** `docs/verification/pa4/00-baseline/`, `AGENTS.md`, `brief.md`, `.gitignore`; actual baseline commit `90ef7ed`.
+- **Commit reference:** Pending team application and commit of the Step 01 patch; use `git log -- AI-LOG.md` after applying it. This entry does not claim a commit that has not happened.
+
+### PA4-04a - Prepare the Codex handoff
+
+- **Tool:** ChatGPT.
+- **Request:** `brief.md`, request 5 records the English translation from `CHATGPT_HANDOVER_RECORD.md`.
+- **Changed:** Created the standalone handoff package with the execution plan, example prompts, scoring and evidence guidance, and four helper scripts. Reviewed the PA#3 endpoint table, fixture and clock semantics, and browser helpers. The existing browser helper uses the mock and mock tokens.
+- **Rejected:** The handoff called for reviewed, test-first steps and separate real-JWT acceptance coverage for PA#4. These were planning decisions.
+- **How checked:** The handoff record reports a clean extracted PA#3 repository at `90ef7ed` with 17 commits and a matching checker SHA-256. `git apply --check` passed. The guard accepted the clean and protected cases and detected an untracked test file on a disposable copy. All shell scripts passed `bash -n` and the ZIP auditor compiled. It accepted a complete synthetic archive, flagged the missing PA#4 deliverables in the PA#3 ZIP, and rejected synthetic excluded files.
+- **Limitations:** Docker was unavailable. The Docker rehearsal and PA#4 server, PostgreSQL, JWT and browser tests were pending.
+- **Commit reference:** Standalone package preparation.
+
+### PA4-04b - P00 read-only baseline audit
+
+- **Tool:** Codex with terminal tools.
+- **Request:** `brief.md`, request 6 records the original Vietnamese message and its English translation. Codex scoped its initial work to P00 using the handoff.
+- **Changed:** Inspected extracted copies of both PA#3 archives without editing repository files or refs.
+- **Rejected:** The Phase08 snapshot was unsuitable as the baseline. It had a dirty working tree, HEAD `8ef8ea0`, and patch conflicts in `AGENTS.md`, `AI-LOG.md` and `brief.md`.
+- **How checked:** The actual submission `24127295-24127431-24127455_95.zip` had a clean `main` at `90ef7ed`, 17 reachable commits, no configured remote, and the expected original checker SHA-256. STEP01 had yet to be committed. `git apply --check` succeeded for all 15 paths. Node.js was v24.22.3 and npm was 11.19.1. Docker was unavailable.
+- **Commit reference:** Read-only audit at `90ef7ed`.
+
+### PA4-05 - Apply and review STEP01
+
+- **Tool:** Codex with terminal tools.
+- **Request:** See request 7 in `brief.md` for the exact English request.
+- **Changed:** Created `pa4/develop` and `feature/pa4-baseline` at the verified PA#3 baseline. Applied the approved STEP01 patch to the feature branch and recorded this request. The 15 paths cover the ignore rules, PA#4 instructions, prompt history, AI log, and PA#3 mock evidence.
+- **Rejected:** None. All 15 changed paths were within the approved scope.
+- **How checked:** Ran `git apply --check` before applying the patch. Compared original refs and all reachable commit IDs before and after. Reviewed the 15 changed paths, verified the prefix of the AI log against HEAD, checked the checker hash and protected paths, tested the ignore rules, and ran Git whitespace checks including the new evidence files.
+- **Evidence:** The archived PA#3 mock output reports 124/124 examples in the sequential run and 87/124 across independent files. This request reviewed the captured logs. The mock checker and runtime test suites were not rerun.
+- **Pending:** Docker is unavailable here. Installed Node.js v24.22.3 differs from the Node.js 22 marking runtime. PA#4 runtime verification remains pending.
+- **Commit reference:** Working tree review on `feature/pa4-baseline` at `90ef7ed`. Commit pending review.
+
+### PA4-06 - Record independent review and prepare the STEP01 commit
+
+- **Tool:** Codex with terminal tools.
+- **Request:** `brief.md`, request 8 records the exact English request and its commit and merge conditions.
+- **Independent review:** The user reported approval after an independent ChatGPT review against the original PA#3 submission at `90ef7ed`. The reported follow-up items were to add the handoff and P00 records in chronological order, supply the missing PA4-05 Rejected field, and record the review while preserving the PA#2 and PA#3 history. Docker availability and Node.js 22 compatibility remained open checks.
+- **Changed:** Updated `brief.md` and this log within the approved STEP01 scope.
+- **Rejected:** None.
+- **Commit reference:** See the STEP01 commit and its merge on `pa4/develop` once the team member's Git identity is confirmed.
+- **Author confirmation:** The user relayed the teammate's agreement for both STEP01 commits. The effective Git author and committer matched the name and student email shown to the user.

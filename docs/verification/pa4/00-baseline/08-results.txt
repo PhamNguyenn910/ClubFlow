@@ -1,0 +1,224 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3317
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+FAIL  08-results.md:81  GET /api/results → 200 (155 ms)
+        $.items: the example shows 6 item(s), the answer is an empty list
+        note : $.scheduleConfirmedAt: example "2026-11-12T09:00:00+07:00", answer null
+        note : $.blockers: 2 item(s) in the example, 1 in the answer
+        note : $.blockers[0].code: example "MISSING_DECISIONS", answer "SCHEDULE_NOT_CONFIRMED"
+        note : $.blockers[0].message: example "6 shortlisted applications have no final decision.", answer "Final decisions open after the interview schedule is confir
+        note : $.blockers[0].ids: the example shows 6 item(s), the answer is an empty list
+FAIL  08-results.md:200  PUT /api/results/A01 → 409 (154 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:237  PUT /api/results/A02 → 409 (154 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:275  PUT /api/results/A03 → 409 (153 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:309  PUT /api/results/A04 → 409 (153 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:346  PUT /api/results/A05 → 409 (153 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  08-results.md:382  PUT /api/results/A07 → 409 (153 ms)
+        note : $.error.code: example "NOT_SHORTLISTED", answer "SCHEDULE_NOT_CONFIRMED"
+        note : $.error.message: example "A07 was rejected at CV screening and takes no final decisio, answer "Final decisions open after the interview schedule is confir
+FAIL  08-results.md:402  PUT /api/results/A01 → 409 (192 ms)
+        status: the example shows 400, the answer is 409
+        $.error.fields: the example shows 1 item(s), the answer is an empty list
+        note : $.error.code: example "VALIDATION_FAILED", answer "SCHEDULE_NOT_CONFIRMED"
+        note : $.error.message: example "Some fields are not valid.", answer "Final decisions open after the interview schedule is confir
+PASS  08-results.md:438  POST /api/results/publish → 409 (154 ms)
+        note : $.error.details: 2 item(s) in the example, 1 in the answer
+        note : $.error.details[0].code: example "MISSING_DECISIONS", answer "SCHEDULE_NOT_CONFIRMED"
+        note : $.error.details[0].message: example "1 shortlisted application has no final decision.", answer "Final decisions open after the interview schedule is confir
+        note : $.error.details[0].ids: the example shows 1 item(s), the answer is an empty list
+FAIL  08-results.md:465  PUT /api/interviews/A03/outcome → 404 (153 ms)
+        status: the example shows 200, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:505  PUT /api/interviews/A06/outcome → 404 (153 ms)
+        status: the example shows 200, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  08-results.md:543  PUT /api/results/A06 → 409 (152 ms)
+        status: the example shows 200, the answer is 409
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.decision: in the example, missing from the answer
+        $.decidedAt: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  08-results.md:579  GET /api/my/applications → 200 (152 ms)
+        note : $.items[0].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[0].interview.date: example "2026-11-24", answer null
+        note : $.items[0].interview.startTime: example "09:00", answer null
+        note : $.items[0].interview.endTime: example "09:20", answer null
+        note : $.items[0].interview.roomName: example "A101", answer null
+        note : $.items[0].interview.interviewerName: example "Phạm Quang Huy", answer null
+        note : $.items[1].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[1].interview.date: example "2026-11-24", answer null
+        note : $.items[1].interview.startTime: example "09:20", answer null
+        note : $.items[1].interview.endTime: example "09:40", answer null
+        note : $.items[1].interview.roomName: example "A101", answer null
+        note : $.items[1].interview.interviewerName: example "Trương Mỹ Duyên", answer null
+FAIL  08-results.md:624  POST /api/results/publish → 409 (152 ms)
+        status: the example shows 200, the answer is 409
+        $.scheduleConfirmedAt: in the example, missing from the answer
+        $.publishedAt: in the example, missing from the answer
+        $.items: in the example, missing from the answer
+        $.blockers: in the example, missing from the answer
+        $.warnings: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  08-results.md:719  POST /api/results/publish → 409 (152 ms)
+        note : $.error.code: example "RESULTS_PUBLISHED", answer "PUBLICATION_BLOCKED"
+        note : $.error.message: example "The final results are published and can no longer be change, answer "The final results cannot be published yet."
+        note : $.error.details: the example shows [], the answer has 1 item(s)
+PASS  08-results.md:738  PUT /api/results/A01 → 409 (152 ms)
+        note : $.error.code: example "RESULTS_PUBLISHED", answer "SCHEDULE_NOT_CONFIRMED"
+        note : $.error.message: example "The final results are published and can no longer be change, answer "Final decisions open after the interview schedule is confir
+PASS  08-results.md:760  GET /api/my/applications → 200 (153 ms)
+        note : $.items[0].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[0].interview.date: example "2026-11-24", answer null
+        note : $.items[0].interview.startTime: example "09:00", answer null
+        note : $.items[0].interview.endTime: example "09:20", answer null
+        note : $.items[0].interview.roomName: example "A101", answer null
+        note : $.items[0].interview.interviewerName: example "Phạm Quang Huy", answer null
+        note : $.items[0].finalResult.decision: example "pass", answer null
+        note : $.items[0].finalResult.publishedAt: example "2026-11-25T09:00:00+07:00", answer null
+        note : $.items[1].screening.status: example "shortlisted", answer "submitted"
+        note : $.items[1].interview.date: example "2026-11-24", answer null
+        note : $.items[1].interview.startTime: example "09:20", answer null
+        note : $.items[1].interview.endTime: example "09:40", answer null
+        note : $.items[1].interview.roomName: example "A101", answer null
+        note : $.items[1].interview.interviewerName: example "Trương Mỹ Duyên", answer null
+        note : $.items[1].finalResult.decision: example "fail", answer null
+        note : $.items[1].finalResult.publishedAt: example "2026-11-25T09:00:00+07:00", answer null
+PASS  08-results.md:805  GET /api/results → 403 (151 ms)
+
+
+7/18 examples answered as written; 11 FAIL line(s)

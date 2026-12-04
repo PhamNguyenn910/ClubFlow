@@ -12,3 +12,8 @@ Thumbs.db
 *.tmp
 .env
 .env.*
+
+# PA#4: commit the configuration template, never real environment files or uploads.
+!.env.example
+marking.env
+/server/uploads/

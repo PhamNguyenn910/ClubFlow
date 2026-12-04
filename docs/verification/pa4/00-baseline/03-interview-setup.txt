@@ -1,0 +1,10 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3312
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+PASS  03-interview-setup.md:55  GET /api/interview-setup → 200 (155 ms)
+PASS  03-interview-setup.md:95  GET /api/interview-setup → 403 (152 ms)
+PASS  03-interview-setup.md:145  PUT /api/interview-setup → 400 (154 ms)
+PASS  03-interview-setup.md:193  PUT /api/interview-setup → 200 (154 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)

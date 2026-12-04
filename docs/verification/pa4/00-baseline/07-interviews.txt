@@ -1,0 +1,142 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3316
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+FAIL  07-interviews.md:83  GET /api/interviews → 200 (154 ms)
+        $.items: the example shows 2 item(s), the answer is an empty list
+        note : $.scheduleConfirmedAt: example "2026-11-12T09:00:00+07:00", answer null
+PASS  07-interviews.md:125  GET /api/interviews → 403 (153 ms)
+FAIL  07-interviews.md:153  GET /api/interviews/A01 → 404 (157 ms)
+        status: the example shows 200, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  07-interviews.md:190  GET /api/interviews/A02 → 404 (154 ms)
+        status: the example shows 403, the answer is 404
+        note : $.error.code: example "FORBIDDEN", answer "NOT_FOUND"
+        note : $.error.message: example "This interview is assigned to another interviewer.", answer "There is no confirmed interview for application A02."
+PASS  07-interviews.md:207  GET /api/interviews/A99 → 404 (154 ms)
+FAIL  07-interviews.md:227  GET /api/applications/A01/cv → 403 (153 ms)
+        status: the example shows 200, the answer is 403
+        note : the example shows no body, the answer has {"error":{"code":"FORBIDDEN","message":"You can open a CV on
+PASS  07-interviews.md:239  GET /api/applications/A02/cv → 403 (155 ms)
+FAIL  07-interviews.md:294  POST /api/interviews/A01/assessment → 404 (154 ms)
+        status: the example shows 201, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  07-interviews.md:341  POST /api/interviews/A01/assessment → 404 (152 ms)
+        status: the example shows 409, the answer is 404
+        note : $.error.code: example "ASSESSMENT_EXISTS", answer "NOT_FOUND"
+        note : $.error.message: example "An assessment has already been submitted for this interview, answer "There is no confirmed interview for application A01."
+FAIL  07-interviews.md:361  POST /api/interviews/A04/assessment → 404 (153 ms)
+        status: the example shows 400, the answer is 404
+        $.error.fields: the example shows 3 item(s), the answer is an empty list
+        note : $.error.code: example "VALIDATION_FAILED", answer "NOT_FOUND"
+        note : $.error.message: example "Some fields are not valid.", answer "There is no confirmed interview for application A04."
+FAIL  07-interviews.md:388  POST /api/interviews/A04/assessment → 404 (153 ms)
+        status: the example shows 201, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  07-interviews.md:429  POST /api/interviews/A02/assessment → 404 (152 ms)
+        status: the example shows 201, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  07-interviews.md:507  PUT /api/interviews/A05/outcome → 404 (153 ms)
+        status: the example shows 200, the answer is 404
+        $.applicationId: in the example, missing from the answer
+        $.applicantName: in the example, missing from the answer
+        $.studentId: in the example, missing from the answer
+        $.faculty: in the example, missing from the answer
+        $.positionId: in the example, missing from the answer
+        $.positionTitle: in the example, missing from the answer
+        $.date: in the example, missing from the answer
+        $.startTime: in the example, missing from the answer
+        $.endTime: in the example, missing from the answer
+        $.roomName: in the example, missing from the answer
+        $.interviewerId: in the example, missing from the answer
+        $.interviewerName: in the example, missing from the answer
+        $.motivation: in the example, missing from the answer
+        $.cvFileName: in the example, missing from the answer
+        $.cvSizeBytes: in the example, missing from the answer
+        $.finished: in the example, missing from the answer
+        $.outcome: in the example, missing from the answer
+        $.outcomeNote: in the example, missing from the answer
+        $.assessment: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  07-interviews.md:547  POST /api/interviews/A05/assessment → 404 (153 ms)
+        status: the example shows 409, the answer is 404
+        note : $.error.code: example "APPLICANT_ABSENT", answer "NOT_FOUND"
+        note : $.error.message: example "The applicant is recorded as absent, so this interview take, answer "There is no confirmed interview for application A05."
+
+
+3/14 examples answered as written; 11 FAIL line(s)

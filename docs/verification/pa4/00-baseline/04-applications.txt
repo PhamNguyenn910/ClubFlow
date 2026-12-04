@@ -1,0 +1,24 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3313
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+PASS  04-applications.md:76  GET /api/my/applications → 200 (154 ms)
+PASS  04-applications.md:115  GET /api/my/applications → 403 (152 ms)
+PASS  04-applications.md:144  GET /api/my/applications/A01 → 200 (153 ms)
+PASS  04-applications.md:176  GET /api/my/applications/A03 → 403 (156 ms)
+PASS  04-applications.md:190  GET /api/my/applications/A99 → 404 (152 ms)
+PASS  04-applications.md:251  POST /api/my/applications → 201 (160 ms)
+PASS  04-applications.md:289  POST /api/my/applications → 400 (157 ms)
+PASS  04-applications.md:314  POST /api/my/applications → 400 (179 ms)
+PASS  04-applications.md:340  POST /api/my/applications → 400 (156 ms)
+PASS  04-applications.md:366  POST /api/my/applications → 400 (155 ms)
+PASS  04-applications.md:398  POST /api/my/applications → 409 (155 ms)
+PASS  04-applications.md:429  POST /api/my/applications → 201 (153 ms)
+PASS  04-applications.md:467  GET /api/my/applications → 200 (154 ms)
+PASS  04-applications.md:530  GET /api/applications/A01/cv → 200 (153 ms)
+        note : the example shows no body, the answer has %PDF-1.3 %���� ReportLab Generated PDF document (opensource)
+PASS  04-applications.md:542  GET /api/applications/A03/cv → 403 (152 ms)
+PASS  04-applications.md:561  GET /api/applications/A01/cv → 403 (151 ms)
+PASS  04-applications.md:581  GET /api/applications/A01/cv → 401 (152 ms)
+
+
+17/17 examples answered as written; 0 FAIL line(s)

@@ -1,0 +1,10 @@
+contract-check — 124 example(s) in 10 file(s) of docs/api, sent to http://127.0.0.1:3318
+sign-in example: POST /api/auth/login (01-auth.md:75)
+
+FAIL  09-notifications.md:34  GET /api/notifications → 200 (156 ms)
+        $.items: the example shows 2 item(s), the answer is an empty list
+PASS  09-notifications.md:62  GET /api/notifications → 200 (154 ms)
+PASS  09-notifications.md:74  GET /api/notifications → 401 (153 ms)
+
+
+2/3 examples answered as written; 1 FAIL line(s)
