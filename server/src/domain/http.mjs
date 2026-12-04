@@ -71,11 +71,3 @@ export const mergeSpans = (spans) => {
   return out;
 };
 export const SLOT_MINUTES = [15, 20, 30];
-
-// ---------------------------------------------------------------- request bodies
-
-/**
- * Reads the request body into memory, up to `limit` bytes. A larger body is read to its end
- * without being kept, so the client still receives a normal answer.
- * @returns {Promise<{buffer: Buffer} | {tooLarge: true}>}
- */
