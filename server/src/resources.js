@@ -1,3 +1,4 @@
+import * as screening from './domain/screening.mjs';
 import { readFile,rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { multipart } from './uploads.js';
@@ -57,5 +58,9 @@ export function resources(pool,config) {
   route('post','/my/applications',['applicant'],apps.submit,multipart);
   route('get','/my/applications/:id',['applicant'],apps.getMine);
   route('get','/applications/:id/cv',['executive','applicant','interviewer'],apps.getCv);
+  route('get','/applications',exec,screening.list);
+  route('get','/applications/:id',exec,screening.getOne);
+  route('patch','/applications/:id',exec,screening.patch);
+  route('get','/exports/applications',exec,screening.exportApplications);
   return router;
 }
