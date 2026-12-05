@@ -47,3 +47,4 @@ CREATE TABLE IF NOT EXISTS notifications (
   user_id text NOT NULL REFERENCES accounts, details jsonb NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS applications_once ON applications(campaign_id,user_id,position_id);
+CREATE UNIQUE INDEX IF NOT EXISTS notifications_once ON notifications(application_id,user_id,(details->>'type'));
