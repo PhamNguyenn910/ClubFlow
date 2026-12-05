@@ -95,13 +95,43 @@ python3 tools/audit-pa4-history.py
 
 The exact private screening note is **Executive review only — A01 indigo folder 47.** Only the executive screening detail and successful update include it. Applicants see a screening decision as soon as it is recorded; a note alone does not publish a decision. Final decisions stay private until campaign-wide publication.
 
+### Executable rule checks
+
+Run each selected file from its own new seed as described above. The unchanged checker resolves the token and file placeholders with ordinary login and multipart requests. Each row below identifies the exact request, expected status and preceding setup sequence in that file. Run the full file to compare the full response and its subsequent state.
+
+| Rule | Request and response | Exact input and prerequisites |
+|---|---|---|
+| R1 | `POST /api/campaign/publish` → 400 | [Full request and response](docs/api/02-campaign.md#L622), example 7. Run examples 1–6 first. |
+| R2 | `POST /api/my/applications` → 400 | [Full request and response](docs/api/04-applications.md#L307), example 8. Run examples 1–7 first. |
+| R3 | `POST /api/my/applications` → 409 | [Full request and response](docs/api/04-applications.md#L416), example 12. Run examples 1–11 first. |
+| R4 | `PATCH /api/applications/A01` → 200 | [Full request and response](docs/api/05-screening.md#L445), example 11. Run examples 1–10 first. |
+| R5 | `POST /api/schedule/generate` → 200 | [Full request and response](docs/api/06-schedule.md#L832), example 12. Run examples 1–11 first. |
+| R6 | `POST /api/schedule/draft/check` → 200 | [Full request and response](docs/api/06-schedule.md#L981), example 14. Run examples 1–13 first. |
+| R7 | `POST /api/schedule/confirm` → 409 | [Full request and response](docs/api/06-schedule.md#L1223), example 17. Run examples 1–16 first. |
+| R8 | `POST /api/interviews/A01/assessment` → 409 | [Full request and response](docs/api/07-interviews.md#L928), example 16. Run examples 1–15 first. |
+| S1 | `GET /api/applications?status=archived&page=0&pageSize=500` → 400 | [Full request and response](docs/api/05-screening.md#L275), example 6. Run examples 1–5 first. |
+| S4 | `GET /api/applications/A03/cv` → 403 | [Full request and response](docs/api/04-applications.md#L561), example 16. Run examples 1–15 first. |
+| S5 | `POST /api/my/applications` → 400 | [Full request and response](docs/api/04-applications.md#L384), example 11. Run examples 1–10 first. |
+| S2 | Start with and without JWT_SECRET. Valid environment serves HTTP; missing setting exits before listen. | Startup and history commands above. |
+| S3 | POST /api/auth/login with the untrusted Origin → 200 for the signed-in executive, without an Access-Control-Allow-Origin header. | Exact curl request above. |
+
+For one independently seeded HTTP test per rule, from server/ run the following. Each invocation creates its own schema and private upload directory in the disposable PostgreSQL database specified in .env.
+
+~~~sh
+for rule in R1 R2 R3 R4 R5 R6 R7 R8 S1 S2 S3 S4 S5; do
+  node --env-file-if-exists=.env --test --test-name-pattern="^$rule " || exit 1
+done
+~~~
+
+The original exact test names and their commit hashes are in [the rule audit](docs/verification/final-audit/RED_GREEN_RULE_AUDIT.md). Additional probes cover a literal question mark in an application search, malformed path encoding, the exact closing instant, all protected method/path pairs, the note before/after assessment and database rollback during publication.
+
 ## 6. Uploads
 
 Multipart field cv accepts one PDF, 1–5,242,880 bytes with a %PDF- signature. Multer applies separate transport limits. The server uses a generated UUID storage key, restrictive file permissions and PostgreSQL metadata. GET /api/applications/:id/cv requires a valid executive, owning applicant or assigned interviewer after confirmation. Client downloads use a bearer-protected fetch. Rejected requests roll back; write failures clean up newly created files. A hard process/host crash between file creation and database commit is a remaining reconciliation risk.
 
 ## 7. Sign-in
 
-Real-time HS256 JWTs expire in 24 hours. Verification checks signature, algorithm, expiry and database identity. The frontend retains the PA3 localStorage session for reloads. It stores no business data or password; scripts running on the origin can access a token, so avoiding XSS matters. Sign-out clears the session. A protected request receiving 401 UNAUTHENTICATED clears it and preserves the intended route. 403 or a network error does not sign out the user.
+Real-time HS256 JWTs expire in 24 hours. Verification checks signature, algorithm, expiry and the signed role against the current database account. A role change or an older token without a role requires a fresh sign-in. The frontend retains the PA3 localStorage session for reloads. It stores no business data or password; scripts running on the origin can access a token, so avoiding XSS matters. Sign-out clears the session. A protected request receiving 401 UNAUTHENTICATED clears it and preserves the intended route. 403 or a network error does not sign out the user.
 
 ## 8. Product-owner decisions
 

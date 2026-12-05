@@ -14,7 +14,10 @@ export function createApp({config,pool} = {}) {
   });
   app.use((error,req,res,next) => {
     if (res.headersSent) return next(error);
-    const api = error instanceof ApiError ? error : error.type === 'entity.parse.failed'
+    const api = error instanceof ApiError ? error
+      : error instanceof URIError && error.status === 400
+        ? new ApiError(400,'VALIDATION_FAILED','Some fields are not valid.',[{field:'path',message:'The path contains invalid percent encoding.'}])
+      : error.type === 'entity.parse.failed'
       ? invalidBody('The body is not valid JSON.')
       : error.type === 'entity.too.large' ? invalidBody('The request body is too large.')
       : new ApiError(500,'INTERNAL_ERROR','The server could not complete this request.');

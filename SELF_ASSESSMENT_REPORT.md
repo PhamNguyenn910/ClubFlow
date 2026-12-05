@@ -1,19 +1,21 @@
-# PA4 provisional self-assessment
+# PA4 self-assessment after final audit
 
 Team: Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431), Lại Phan Nhật Nam (24127455).
 
-**Candidate estimate: 91/100.** This is the team's review estimate for the candidate filename. Docker marking acceptance and the grader's judgement remain outstanding. Original PA3 assessment remains in Git history.
-
-| Criterion | Claim / available | Evidence and reason |
+| Criterion | Estimate | Evidence and remaining deduction |
 |---|---:|---|
-| Contract served | 14/15 | 31 pairs, 173/173 on fresh-file runs; continuous diagnostic 130/173. Original checker and contract preserved. |
-| R1–R8 | 14/15 | Real HTTP and PostgreSQL, assignment/conflict, rollback, concurrency and publishing tests; rubric replay pending in Docker. |
-| Whole flow | 9/10 | Built frontend completed C1–C11 and restart/401 in headless Chromium with localhost traffic; marking network still pending. |
-| Structure, DB, seed | 4/5 | Twelve relational tables, unique constraints and transaction locking, deterministic A01–A09/PDF fixtures; scale and hard-crash reconciliation limits documented. |
-| Sign-in/JWT/roles | 10/10 | Verified signature/expiry and multiple invalid-token variants, DB-backed role and ownership, denied wrong interviewer, successful controls, frontend key rotation. |
-| S1–S5 | 14/15 | Parameter binding, history-pattern scan, fail-fast secret, origin controls, exclusive notes, PDF boundaries and ordinary file rollback. Pattern scan and finite role probes have limits. |
-| Tests | 8/10 | 26 clean-copy native tests, original RED test commits, isolated DB schemas, concurrent requests, no skips. Grouped route REDs and pending Docker timing limit the claim. |
-| Brief and rules | 5/5 | Actual English requests in brief.md, persistent AGENTS.md, approved stack, authority, never-list and done criteria. |
-| AI log | 9/10 | PA2/PA3 preserved, actual master task, genuine failures, corrections, verification and hash references. Grouped subtask records explained. |
-| Git history | 4/5 | Genuine RED/implementation pairs with no-ff merges; some pairs cover multiple rules. Baseline preserved without rewriting. |
-| **Total** | **91/100** | Native evidence in docs/verification/pa4/TEST_RESULTS.md and RED_GREEN_HISTORY.md; open checks in DOCKER_PENDING.md. |
+| 1. Contract | 14/15 | 173/173 independently and typed request tests. Malformed path and two query defects fixed. No exhaustive validation of every possible input. The 43 continuous failures are outside primary acceptance. |
+| 2. R1–R8 | 14/15 | All eight exercised over HTTP with real PostgreSQL. Boundary, duplicate, locking, conflict and publication tests pass; final marking rerun outstanding. |
+| 3. Full flow | 9/10 | C1–C11 on Chromium and client/dist; restart and secret rotation passed. Official isolated static proxy remains untested. |
+| 4. Structure / DB / seed | 5/5 | Separate config, routes, DB and domain modules, checked-in schema, DATABASE_URL, equal logical seeds, nine matching PDFs. The volume/crash observations are outside these five stated points. |
+| 5. Auth / JWT / roles | 10/10 | HS256 expiry <=24h; signature, signed role, DB role recheck, bcrypt, identical credential denials, session clearance, 145 protected-route denials. Original 10 included an overlooked missing role claim, now corrected. |
+| 6. S1–S5 | 14/15 | Parameterized SQL and checked application sort, history scan, startup fail-fast, restrictive origin behavior, ownership and upload checks. Finite input/history-pattern checks. |
+| 7. Tests | 8/10 | 35 passing native; original tests intact; initial 404s and grouped controls do not prove independent historical rule defects. Container timing pending. |
+| 8. Brief and rules | 5/5 | English prompts in brief.md, test-first policy and never-list in AGENTS.md, approved stack and environment/check commands. |
+| 9. AI log | 9/10 | Prior entries retained, traceable failures and corrections including syntax error, missing result helper and genuine signed-role RED. Earlier autonomous subtasks were grouped; some historical user correction evidence is limited. |
+| 10. Git history | 4/5 | Original contract precedes implementation, named RED/GREEN pairs and protected baseline. Several graded rules share resource commits. |
+| **Total** | **92/100** | Provisional native assessment. |
+
+The previous 91 was 14 + 14 + 9 + 4 + 10 + 14 + 8 + 5 + 9 + 4. The one-point revision reflects direct confirmation of the five published structure/database/seed requirements. The signed-role correction restores support for the previous sign-in claim. No points were added for a diagnostic shared seed. See BACKEND.md, server/test and docs/verification/final-audit for reproducible evidence.
+
+**What we did not manage.** The official offline Docker cold run, deadlines and enforced resource ceilings remain open. Historical route-level REDs cannot be upgraded retrospectively; file/SQL reconciliation following an abrupt host failure was not tested.
