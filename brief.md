@@ -1208,3 +1208,87 @@ Return a single consolidated review package instead of stopping after each routi
 
 The target is maximum legitimate rubric compliance, supported by reproducible evidence, not a fabricated 100/100 result.
 ```
+
+### PA4-17 — Targeted independent audit corrections
+
+```text
+CLUBFLOW PA4 — TARGETED INDEPENDENT AUDIT CORRECTIONS
+
+Continue from the revised PA4 candidate at pa4/develop commit debb44e08a2908ac31c08bc7022707e4b00f557a.
+
+ChatGPT independently extracted ClubFlow_PA4_Final_Audit.zip and verified:
+
+* All three artifact SHA-256 checksums.
+* 68 reachable commits and 17 bundle refs.
+* Clean candidate working tree and successful Git integrity checks.
+* All 18 test files unchanged from their first committed versions.
+* Approved P02 contract and original PA3 checker preserved.
+* Zero matches from the existing history-pattern scanner across 941 reachable blobs.
+* No prohibited runtime files in the submission ZIP.
+
+Do not repeat the entire implementation.
+
+F05 — Confirmed input-validation defect
+
+Independent execution of the domain handlers under Node.js 22 reproduced TypeError: Cannot convert object to primitive value when invalid object values containing non-callable toString and valueOf properties were passed as identifiers.
+
+Affected locations include:
+
+* server/src/domain/setup.mjs:36,53,60
+* server/src/domain/schedule.mjs:200
+* server/src/domain/availability.mjs:68,79
+
+The valid controls succeeded. Ordinary invalid string IDs produced the correct 400 validation response, but the malformed object IDs threw a TypeError. The application error middleware maps unexpected errors to 500.
+
+Write real HTTP regression tests with valid authorized controls before fixing this defect.
+
+Cover roomIds, interviewer IDs, position IDs, applicationId, interviewerId and roomId using invalid JSON types.
+
+Observe the actual HTTP RED, commit the tests, then implement type-safe field validation and error-message construction.
+
+Require field-specific 400 responses and no state changes. Preserve existing expected responses.
+
+F06 — PostgreSQL text validation
+
+Independent domain execution confirmed that PATCH application screening accepts internalNote containing an escaped NUL character.
+
+Verify the behavior through real HTTP requests and PostgreSQL. Inspect other persisted user-controlled strings and JSONB values, including campaign configuration, application contact details and motivation, assessment comments and outcome notes.
+
+Test NUL characters and other text values PostgreSQL cannot represent.
+
+Use the appropriate contract validation or authentication denial response. No malformed input should cause an unintended 500 or persist invalid data.
+
+Create genuine RED/GREEN commits for confirmed defects. Distinguish domain-only observations from HTTP and database evidence.
+
+D02 — BACKEND.md completeness
+
+Strengthen section 5 to satisfy the official requirement for independently reproducible checks.
+
+For every R1–R8 and S1–S5 rule, include the exact test name, enforcement location, normal HTTP setup requests, target requests and expected responses.
+
+Provide explicit injection checks for login, search, filter and sort parameters, rather than only pagination validation.
+
+Include the exact S4 ownership scenarios from the rubric, S5 upload boundary and filename checks, and reproducible S2 startup and history commands.
+
+Preserve the approved contract and original checker.
+
+Verification and delivery
+
+Run the complete native regression suite, all 173 independent contract examples and the applicable browser checks.
+
+Record the actual audit findings, this request, the observed RED failures, rejected changes, GREEN results and test diffs in brief.md and AI-LOG.md.
+
+Preserve all 68 existing commits and all existing test files.
+
+Do not manufacture historical evidence or change existing tests to make them pass.
+
+Reassess the score only on verified evidence.
+
+If Docker remains unavailable, keep Docker acceptance explicitly pending.
+
+Return a concise consolidated correction report, commit hashes, verified bundle and revised candidate ZIP.
+
+Do not push or submit.
+```
+
+Verification record for PA4-17: F05 six HTTP type-diagnostic assertions failed at 2de2b3e and passed with e0c403f. The independent reviewer supplied the domain TypeError observation; the local REDs used ordinary invalid JSON types. F06 five HTTP/PostgreSQL tests returned 500 at 48ff5f3; the same tests passed with 2dc1331. Commit 40421b3 added three passing security marking checks. All original test files remained byte-identical. The native suite passed 49/49, independently seeded checker 173/173, shared-state diagnostic 130/173, and production browser C1–C11 and restart/key rotation passed. No prior RED was recreated or reclassified. See PA4-17 in AI-LOG.md for commands and decisions.
