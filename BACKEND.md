@@ -59,71 +59,87 @@ The application serves one campaign. Each request reads a PostgreSQL snapshot un
 
 ## 5. Rules and independent checks
 
-Use the default seed with the demo step clock. Stop the server, run npm run seed, start the server again for **each contract resource file**. Run the original checker at repository root with the filename in the table. Each file contains the normal HTTP setup requests, full request bodies and expected responses in execution order. Running without --only deliberately shares state across files; its results are reported separately.
+Start each rule on its own default demonstration seed. In a disposable database, stop the API, run `npm run seed` from server/ and run `npm start` again. Use the step clock from .env.example. The test command below also works with the server stopped: each named test creates its own schema, seeds it, and sends HTTP to Express. From server/:
 
 ~~~sh
-node tools/contract-check.mjs --base http://127.0.0.1:3001 --only 06-schedule.md
+rule=R7   # choose R1–R8 or S1–S5
+node --env-file-if-exists=.env --test --test-name-pattern="^$rule "
 ~~~
 
-| Rule | Server implementation under server/src | Test name prefix and file in server/test | HTTP check from fresh seed |
-|---|---|---|---|
-| R1 | domain/campaign.mjs | R1 campaign draft validation (campaign.test.js) | 02-campaign.md: public GET, PUT draft, POST publish and close. Check field-level denials and published projection. |
-| R2 | domain/applications.mjs, uploads.js | R2 validates submission fields (applications.test.js) | 04-applications.md: authenticated multipart POST; validate position, motivation, windows, dates and valid creation. |
-| R3 | db/schema.sql, db/recruitment.js, domain/applications.mjs | R3 concurrent submissions (applications.test.js) | 04-applications.md: submit same position twice, 409 with the existing ID. Concurrent requests give one new row. |
-| R4 | domain/screening.mjs | R4 independently screens applications (screening.test.js) | 05-screening.md: PATCH note, shortlist/reject, GET executive and applicant views; check isolated changes. |
-| R5 | domain/schedule.mjs, domain/availability.mjs | R5 first-fit (schedule.test.js) | 06-schedule.md: execute its prerequisites then POST /api/schedule/generate; examine A06 unassigned and its reason. |
-| R6 | domain/schedule.mjs | R6 preview reports symmetric conflicts (schedule.test.js) | 06-schedule.md: POST draft/check, GET unchanged draft, PUT draft; inspect A01 and A02 counterpart IDs. |
-| R7 | resources.js, domain/schedule.mjs, db/recruitment.js | R7 open campaign (schedule.test.js); R7 a concurrent schedule edit (verification.test.js) | 06-schedule.md: blocked POST confirm, resolve blockers, close, confirm, attempt to edit locked resources. |
-| R8 | domain/interviews.mjs, domain/results.mjs, db/recruitment.js | R8 tests in interviews.test.js and results.test.js | 07-interviews.md, 08-results.md and 09-notifications.md independently: confirmed assignment, one assessment, outcomes, private decisions and single publication. |
-| S1 | auth.js, db/recruitment.js, domain/screening.mjs | S1 login treats credentials as data (auth.test.js); S1 and S4 executive-only screening (screening.test.js) | Successful login/list controls, literal apostrophe search and typed invalid login; exact cases below and in tests. |
-| S2 | config.js, start.js | S2 valid environment / S2 missing JWT_SECRET (startup.test.js) | Run the child-process test and separate all-history scanner below. |
-| S3 | app.js (same origin) | S3 successful login and rejected login (auth.test.js) | POST login with Origin: https://untrusted.example on successful and rejected login; no arbitrary CORS allowance. |
-| S4 | auth.js and resource-level ownership checks | S4 verified bearer (auth.test.js); S4 protected mutation (errors.test.js); owner/assignment checks in applications, interviews and results tests | 01-auth.md, 04-applications.md, 07-interviews.md: valid account, missing/invalid token, other owner's detail/CV, wrong interviewer. Each file starts fresh. |
-| S5 | uploads.js, domain/applications.mjs, db/recruitment.js | S5 verifies exact file boundaries (applications.test.js); S5 failed CV metadata write (verification.test.js) | 04-applications.md: POST valid multipart PDF and disguised/oversized bytes, GET CV as owner and other user; verify zero partial row/file. |
+For complete byte-for-byte request examples, run the unchanged checker from the repository root with a single file after each fresh seed. For example, `node tools/contract-check.mjs --base http://127.0.0.1:3001 --only 06-schedule.md`. A file's earlier requests create the prerequisites for its later requests. A continuous run across files shares mutations and is diagnostic.
 
-Direct checks use fictional credentials. From the repository root:
+### Request conventions and shared setup
+
+Paths below start at `http://127.0.0.1:3001/api`. An actor signs in by sending `POST /auth/login` with JSON `{"email":"exec@clubflow.test","password":"exec-demo"}` (replace both values from section 3 for other actors). Expect 200 and a nonempty signed token. Send `Authorization: Bearer <returned token>` on subsequent requests. Send JSON with Content-Type application/json. The following setup steps use only the API:
+
+| Step | Executive request | Expected result |
+|---|---|---|
+| Review | PATCH /applications/A01 and /applications/A02, each with {"screeningStatus":"shortlisted"}; PATCH /applications/A09 with {"screeningStatus":"rejected"}. | Three 200 responses; six shortlisted. |
+| Generate | After Review, POST /schedule/generate with {"date":"2026-11-24","windowStart":"09:00","windowEnd":"12:00","slotMinutes":20}. | 200; six rows, A06 unassigned. |
+| Ready | After Generate, PUT /schedule/draft with {"rows":[{"applicationId":"A06","startTime":"15:00","interviewerId":"u-int-comms","roomId":"room-a101"}]}; POST /campaign/close-applications with no body. | Both 200. A06 assigned; application period closed. |
+| Confirm | After Ready, POST /schedule/confirm with no body. | 200, six confirmed interviews. Step clock advances past the interview day. |
+
+For multipart checks use the following command from the repository root after signing in as Student B and assigning the returned token to TOKEN. Use a newly seeded campaign for each rule. Replace the position, motivation, filename or input bytes as described in the rule.
 
 ~~~sh
-curl -si -H 'Content-Type: application/json' -H 'Origin: https://untrusted.example' \
-  -d '{"email":"exec@clubflow.test","password":"exec-demo"}' http://127.0.0.1:3001/api/auth/login
-# Expect 200, a token and an executive profile, with no Access-Control-Allow-Origin header.
-curl -si http://127.0.0.1:3001/api/auth/me
-# Expect 401 UNAUTHENTICATED.
+curl -si http://127.0.0.1:3001/api/my/applications -H "Authorization: Bearer $TOKEN" \
+  -F positionId=pos-events -F email=studentb@clubflow.test -F phone=0901234502 \
+  -F 'motivation=Help organize events.' -F availabilityWindowIds=win-1 \
+  -F availabilityWindowIds=win-2 -F availabilityWindowIds=win-3 \
+  -F 'cv=@server/src/fixtures/cv/A09-CV.pdf;type=application/pdf'
+~~~
+
+### Business rules
+
+**R1 — Campaign publication.** Enforced by server/src/domain/campaign.mjs. Test: `R1 campaign draft validation, publication and closing follow the approved HTTP examples`. As executive GET /campaign/draft (200). Use the returned configuration as the JSON body of POST /campaign/publish: omit name, use a closing date earlier than opensOn, or omit positions[0].quota. Each invalid case returns 400 VALIDATION_FAILED with the respective field. GET /campaign still returns the previous published configuration. Publish the original valid configuration and expect 200. The default seed already has a published campaign.
+
+**R2 — Submission requirements.** Enforced by domain/applications.mjs and uploads.js in server/src. Test: `R2 validates submission fields, open period and applicant projections`. As Student B run the multipart request above first with 301 whitespace-separated words, then with an unknown window. Each returns 400 with field motivation or availabilityWindowIds; GET /my/applications still contains only A09. A valid request returns 201, A10. In a separate fresh run, close applications as executive before sending the valid request; expect 409 CAMPAIGN_CLOSED. The boundary test also checks exactly 300 words and the close instant.
+
+**R3 — Duplicate application.** Enforced by domain/applications.mjs, db/schema.sql and the campaign transaction in db/recruitment.js. Test: `R3 concurrent submissions produce one application and one duplicate linked to it`. As Student A send the multipart request with pos-content: 409 DUPLICATE_APPLICATION, error.details contains A01. Change to pos-events: 201 A10. For a race send the two Events requests concurrently from that fresh seed; expect one 201 and one 409 naming A10.
+
+**R4 — Independent screening.** Enforced by domain/screening.mjs. Test: `R4 independently screens applications and protects their internal notes`. As executive GET /applications/A02 (200), PATCH /applications/A01 with {"internalNote":"review control"} (200; status unchanged), then {"screeningStatus":"shortlisted"} (200). GET /applications/A02 again: same screening state and note. As Student A GET /my/applications/A01 (200); screening is shortlisted and the private note is absent.
+
+**R5 — First-fit generation.** Enforced by domain/schedule.mjs and domain/availability.mjs. Test: `R5 first-fit schedules shortlisted applicants deterministically and explains A06`. Perform Review and Generate above, then repeat Generate. Both 200 responses have identical rows; A06 has NO_COMMON_TIME. Assigned rows use eligible interviewers, available rooms and the configured slot length. See 06-schedule.md for the expected concrete rows.
+
+**R6 — Conflict detection.** Enforced by domain/schedule.mjs and domain/availability.mjs. Test: `R6 preview reports symmetric conflicts without changing draft rows`. Perform Review and Generate. POST /schedule/draft/check with {"rows":[{"applicationId":"A01","startTime":"09:00","interviewerId":"u-int-content","roomId":"room-a101"},{"applicationId":"A02","startTime":"09:00","interviewerId":"u-int-comms","roomId":"room-a101"}]}. Expect 200; both rows name each other in applicant and room conflicts. GET /schedule still shows the prior rows. PUT /schedule/draft with the same body returns 200 and stores the preview. Independently, GET /schedule directly after seed: A03 and A05 name each other in an interviewer conflict.
+
+**R7 — Confirmation and locking.** Enforced by domain/schedule.mjs, campaign.mjs, screening.mjs, setup.mjs and db/recruitment.js. Test: `R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once`. After Generate, POST /schedule/confirm returns 409 CONFIRMATION_BLOCKED with open-period and unassigned blockers. Complete Ready and Confirm. Repeat confirmation, PATCH /applications/A01 with {"screeningStatus":"rejected"}, PUT /campaign/draft using its prior configuration, and PUT /schedule/draft using the Ready body: each returns 409 SCHEDULE_CONFIRMED. GET /schedule retains the confirmed rows.
+
+**R8 — Assessment and publication.** Enforced by domain/interviews.mjs, domain/results.mjs and db/recruitment.js. Tests: `R8 S4 assigned interviewer records one completed assessment while private notes remain hidden`; `R8 and S4 publication is atomic, single-success and scoped to each applicant`. Perform Confirm. As int-content POST /interviews/A01/assessment with {"comments":"Well prepared."}: 201, then 409 on repeat. Executive POST /results/publish before completing outcomes and decisions: 409. For each of the six application IDs returned by Confirm, PUT /interviews/{id}/outcome with {"outcome":"completed"} and PUT /results/{id} with {"decision":"pass"} (200). Student A GET /my/applications/A01 still has null final decision. Executive POST /results/publish succeeds once (200, repeat 409). Student A GET /notifications sees A01 and A02; GET /my/applications/A01 shows pass.
+
+### Security checks
+
+**S1 — Request data and query construction.** Enforced by auth.js (bound sign-in query), domain/screening.mjs (literal matching and sort/status allowlists), db/recruitment.js (parameterized writes). Test: `S1 credentials, searches, filters and sorts treat SQL-like text as data`. First verify executive login and GET /applications/A01 both return 200. Use the literal `O'Brien; SELECT 'clubflow-canary'` in each login field separately while keeping the other valid: both POST /auth/login responses must be 401 INVALID_CREDENTIALS. As executive send that same literal separately as q, positionId, status and sort to **both** /applications and /exports/applications. q and positionId give 200, zero matching items or header-only CSV. status and sort give 400 naming the parameter. Confirm A01 remains readable and nine records remain. Sample executable filter check:
+
+~~~sh
+curl -siG http://127.0.0.1:3001/api/applications -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode "sort=O'Brien; SELECT 'clubflow-canary'"
+~~~
+
+**S2 — Secret handling.** Enforced by src/config.js and src/start.js. Test: `S2 missing JWT_SECRET exits before listening and identifies the missing setting`; control: `S2 valid environment starts the HTTP listener`. From the root run the two commands below. The startup test starts the real executable in a temporary directory, first with a random signing secret and then without it. Expect an HTTP listener for the former and a nonzero exit naming JWT_SECRET for the latter. The test command itself exits 0. The scanner visits every reachable branch/commit and reports matching types and object IDs. Expect exit 0 and zero matches.
+
+~~~sh
 python3 tools/audit-pa4-history.py
 (cd server && node --env-file-if-exists=.env --test test/startup.test.js)
 ~~~
 
-The exact private screening note is **Executive review only — A01 indigo folder 47.** Only the executive screening detail and successful update include it. Applicants see a screening decision as soon as it is recorded; a note alone does not publish a decision. Final decisions stay private until campaign-wide publication.
+**S3 — CORS.** Enforced by src/app.js (same-origin setup). Test: `S3 successful login and rejected login do not allow arbitrary origins`. Send POST /auth/login as above with Origin: http://attacker.example. Expect 200 for valid executive credentials, 401 with a wrong password. Both responses omit Access-Control-Allow-Origin.
 
-### Executable rule checks
+**S4 — Roles, ownership and sensitive projections.** Enforced by auth.js, resources.js, domain/applications.mjs, interviews.mjs, screening.mjs and results.mjs. Tests: `S4 ownership denies wrong-role mutations and other participants’ records`; `S4 every contracted GET hides A01 internal notes across three workflow stages`. Perform Confirm for the ownership checks. Authenticate separately as the actors below.
 
-Run each selected file from its own new seed as described above. The unchanged checker resolves the token and file placeholders with ordinary login and multipart requests. Each row below identifies the exact request, expected status and preceding setup sequence in that file. Run the full file to compare the full response and its subsequent state.
-
-| Rule | Request and response | Exact input and prerequisites |
+| Actor | HTTP requests | Expected |
 |---|---|---|
-| R1 | `POST /api/campaign/publish` → 400 | [Full request and response](docs/api/02-campaign.md#L622), example 7. Run examples 1–6 first. |
-| R2 | `POST /api/my/applications` → 400 | [Full request and response](docs/api/04-applications.md#L307), example 8. Run examples 1–7 first. |
-| R3 | `POST /api/my/applications` → 409 | [Full request and response](docs/api/04-applications.md#L416), example 12. Run examples 1–11 first. |
-| R4 | `PATCH /api/applications/A01` → 200 | [Full request and response](docs/api/05-screening.md#L445), example 11. Run examples 1–10 first. |
-| R5 | `POST /api/schedule/generate` → 200 | [Full request and response](docs/api/06-schedule.md#L832), example 12. Run examples 1–11 first. |
-| R6 | `POST /api/schedule/draft/check` → 200 | [Full request and response](docs/api/06-schedule.md#L981), example 14. Run examples 1–13 first. |
-| R7 | `POST /api/schedule/confirm` → 409 | [Full request and response](docs/api/06-schedule.md#L1223), example 17. Run examples 1–16 first. |
-| R8 | `POST /api/interviews/A01/assessment` → 409 | [Full request and response](docs/api/07-interviews.md#L928), example 16. Run examples 1–15 first. |
-| S1 | `GET /api/applications?status=archived&page=0&pageSize=500` → 400 | [Full request and response](docs/api/05-screening.md#L275), example 6. Run examples 1–5 first. |
-| S4 | `GET /api/applications/A03/cv` → 403 | [Full request and response](docs/api/04-applications.md#L561), example 16. Run examples 1–15 first. |
-| S5 | `POST /api/my/applications` → 400 | [Full request and response](docs/api/04-applications.md#L384), example 11. Run examples 1–10 first. |
-| S2 | Start with and without JWT_SECRET. Valid environment serves HTTP; missing setting exits before listen. | Startup and history commands above. |
-| S3 | POST /api/auth/login with the untrusted Origin → 200 for the signed-in executive, without an Access-Control-Allow-Origin header. | Exact curl request above. |
+| Student B | GET /my/applications/A01, /applications/A01/cv, /applications | All 403. GET /my/applications returns 200 with only own records. |
+| int-comms | GET /interviews/A01, /applications/A01/cv; POST /interviews/A01/assessment with {"comments":"Prepared."} | All 403; no assessment inserted. GET /interviews lists only this interviewer's assignments. |
+| Student A | PATCH /applications/A01 with {"screeningStatus":"shortlisted"} and then {"screeningStatus":"rejected"}; PUT /schedule/draft with the Ready rows; POST /schedule/confirm; PUT /results/A01 with {"decision":"pass"} | All 403, no decision or schedule mutation. GET /my/applications/A01 and /applications/A01/cv both return 200. |
+| Anonymous | GET /applications/A01/cv | 401 UNAUTHENTICATED. |
+| Student A, int-content, int-comms | In a fresh run, perform Ready. Make every contracted GET for each actor, including each seeded record ID. Repeat after Confirm, then after int-content POST /interviews/A01/assessment with {"comments":"Prepared."} (201). | No response contains the exact private note “Executive review only — A01 indigo folder 47.” Executive GET /applications/A01 returns that note as the control. |
 
-For one independently seeded HTTP test per rule, from server/ run the following. Each invocation creates its own schema and private upload directory in the disposable PostgreSQL database specified in .env.
+**S5 — Private PDF storage.** Enforced by uploads.js, domain/applications.mjs and db/recruitment.js. Tests: `S5 a valid PDF with an untrusted filename uses private generated storage`; `S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access`. Use the multipart template above as Student B. Send 5,242,881 bytes beginning with %PDF-, then HTML bytes named cv.pdf declared application/pdf. Both requests return 400 with field cv; no new file or application. Send the actual seed PDF using the file part below: 201 A10. The tool-supplied name is display metadata; the database key is generated, contains no path separators and the file resides in UPLOAD_DIR. GET /applications/A10/cv as its owner returns application/pdf and byte-identical content. The separate boundary test accepts exactly 5,242,880 bytes.
 
 ~~~sh
-for rule in R1 R2 R3 R4 R5 R6 R7 R8 S1 S2 S3 S4 S5; do
-  node --env-file-if-exists=.env --test --test-name-pattern="^$rule " || exit 1
-done
+-F 'cv=@server/src/fixtures/cv/A09-CV.pdf;filename=../../index.js;type=application/pdf'
 ~~~
-
-The original exact test names and their commit hashes are in [the rule audit](docs/verification/final-audit/RED_GREEN_RULE_AUDIT.md). Additional probes cover a literal question mark in an application search, malformed path encoding, the exact closing instant, all protected method/path pairs, the note before/after assessment and database rollback during publication.
 
 ## 6. Uploads
 

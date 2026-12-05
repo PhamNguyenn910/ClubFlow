@@ -197,7 +197,7 @@ function readRows(S, body) {
     if (!isObject(row)) { f.add(at, 'A row must be an object.'); return; }
     const app = eligible.get(row.applicationId);
     if (row.applicationId === undefined) f.add(`${at}.applicationId`, REQUIRED);
-    else if (!app) f.add(`${at}.applicationId`, `${String(row.applicationId)} is not a shortlisted application.`);
+    else if (!app) f.add(`${at}.applicationId`, typeof row.applicationId === 'string' ? `${row.applicationId} is not a shortlisted application.` : 'Send the identifier as a string.');
     else if (seen.has(app.id)) f.add(`${at}.applicationId`, `${app.id} is listed more than once.`);
     else seen.add(app.id);
 

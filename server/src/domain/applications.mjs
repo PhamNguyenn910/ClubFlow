@@ -2,7 +2,7 @@
 // Executive's review, the application list and its CSV export).
 import { startOfDay } from './clock.mjs';
 import { applicationState } from './campaign.mjs';
-import { Fields, conflict, forbidden, invalidBody, issue, notFound, scheduleConfirmed, validation } from './http.mjs';
+import { isStorageText, INVALID_TEXT, Fields, conflict, forbidden, invalidBody, issue, notFound, scheduleConfirmed, validation } from './http.mjs';
 import { applicationOf, bySubmission, confirmed, positionOf, roomOf, userOf } from './store.mjs';
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024;
@@ -73,7 +73,7 @@ const part = (form, name) => (form.texts.get(name)?.[0] ?? '').trim();
 /** Keeps the file's own name: no folders, no control characters, at most 120 characters. */
 function safeFileName(name) {
   const base = String(name || '').split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  return base.slice(-120) || 'cv.pdf';
+  return Array.from(base).slice(-120).join('') || 'cv.pdf';
 }
 
 export function submit({ S, clock, user, form }) {
@@ -104,6 +104,7 @@ export function submit({ S, clock, user, form }) {
   const f = new Fields();
   const email = part(form, 'email');
   if (!email) f.add('email', 'Enter your e-mail address.');
+  else if (!isStorageText(email)) f.add('email', INVALID_TEXT);
   else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) f.add('email', 'Enter an e-mail address of the form name@domain.tld, without spaces.');
 
   const phone = part(form, 'phone');
@@ -112,6 +113,7 @@ export function submit({ S, clock, user, form }) {
   const motivation = part(form, 'motivation');
   const words = wordCount(motivation);
   if (!words) f.add('motivation', 'Write your motivation statement.');
+  else if (!isStorageText(motivation)) f.add('motivation', INVALID_TEXT);
   else if (words > 300) f.add('motivation', `The motivation statement has ${words} words; the limit is 300.`);
 
   const windows = S.campaign.published.availabilityWindows;

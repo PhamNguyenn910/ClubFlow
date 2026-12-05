@@ -65,7 +65,7 @@ export function assignmentProblems(S, app, x) {
   }
 
   const interviewer = S.setup.interviewers.find((i) => i.id === x.interviewerId);
-  if (!interviewer) problems.interviewerId = `${String(x.interviewerId)} is not an interviewer.`;
+  if (!interviewer) problems.interviewerId = typeof x.interviewerId === 'string' ? `${x.interviewerId} is not an interviewer.` : 'Send the identifier as a string.';
   else {
     const name = userOf(S, interviewer.id).fullName;
     if (!interviewer.positionIds.includes(app.positionId)) problems.interviewerId = `${name} is not assigned to ${positionOf(S, app.positionId).title}.`;
@@ -76,7 +76,7 @@ export function assignmentProblems(S, app, x) {
   }
 
   const room = roomOf(S, x.roomId);
-  if (!room) problems.roomId = `${String(x.roomId)} is not in the room list.`;
+  if (!room) problems.roomId = typeof x.roomId === 'string' ? `${x.roomId} is not in the room list.` : 'Send the identifier as a string.';
   else if (!S.setup.roomIds.includes(room.id)) problems.roomId = `Room ${room.name} is not selected for this campaign.`;
   return problems;
 }

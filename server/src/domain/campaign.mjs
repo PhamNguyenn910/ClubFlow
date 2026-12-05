@@ -1,7 +1,7 @@
 // docs/api/02-campaign.md: the published campaign, the Executive's working copy, publication
 // and early closing.
 import { dayAfter, startOfDay } from './clock.mjs';
-import { Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, notFound, overlaps, plural, scheduleConfirmed, span, toMin, toTime } from './http.mjs';
+import { isStorageText, INVALID_TEXT, Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, notFound, overlaps, plural, scheduleConfirmed, span, toMin, toTime } from './http.mjs';
 import { canonicalConfig, confirmed } from './store.mjs';
 
 const sameConfig = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -113,6 +113,7 @@ function readConfiguration(S, clock, body, publish) {
   const text = (field, value, min, max, emptyMessage, what) => {
     if (value === undefined) { f.add(field, REQUIRED); return ''; }
     if (typeof value !== 'string') { f.add(field, `${what} must be text.`); return ''; }
+    if (!isStorageText(value)) { f.add(field, INVALID_TEXT); return ''; }
     const t = value.trim();
     if (publish && !t) f.add(field, emptyMessage);
     else if (t.length > max || (publish && t.length < min)) {

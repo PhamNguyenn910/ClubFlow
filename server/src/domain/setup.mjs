@@ -33,7 +33,7 @@ export function putSetup({ S, clock, json }) {
   else if (!body.roomIds.length) f.add('roomIds', 'Select at least one room.');
   else {
     body.roomIds.forEach((id, i) => {
-      if (!roomOf(S, id)) f.add(`roomIds[${i}]`, `${String(id)} is not in the room list.`);
+      if (!roomOf(S, id)) f.add(`roomIds[${i}]`, typeof id === 'string' ? `${id} is not in the room list.` : 'Send the identifier as a string.');
       else if (body.roomIds.indexOf(id) < i) f.add(`roomIds[${i}]`, `${id} is listed more than once.`);
     });
   }
@@ -50,14 +50,14 @@ export function putSetup({ S, clock, json }) {
       const at = `interviewers[${i}]`;
       if (!isObject(row)) { f.add(at, 'An interviewer must be an object.'); return; }
       if (row.id === undefined) f.add(`${at}.id`, REQUIRED);
-      else if (!expected.includes(row.id)) f.add(`${at}.id`, `${String(row.id)} is not an interviewer account.`);
+      else if (!expected.includes(row.id)) f.add(`${at}.id`, typeof row.id === 'string' ? `${row.id} is not an interviewer account.` : 'Send the identifier as a string.');
       else if (sent.indexOf(row.id) < i) f.add(`${at}.id`, `${row.id} is listed more than once.`);
 
       if (row.positionIds === undefined) f.add(`${at}.positionIds`, REQUIRED);
       else if (!Array.isArray(row.positionIds)) f.add(`${at}.positionIds`, 'Send the positions as a list of ids.');
       else {
         row.positionIds.forEach((id, j) => {
-          if (!positionOf(S, id)) f.add(`${at}.positionIds[${j}]`, `${String(id)} is not a position of the campaign.`);
+          if (!positionOf(S, id)) f.add(`${at}.positionIds[${j}]`, typeof id === 'string' ? `${id} is not a position of the campaign.` : 'Send the identifier as a string.');
           else if (row.positionIds.indexOf(id) < j) f.add(`${at}.positionIds[${j}]`, `${id} is listed more than once.`);
         });
       }
