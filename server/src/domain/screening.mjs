@@ -1,6 +1,6 @@
 import { core, wordCount, noApplication } from './applications.mjs';
 import { applicationOf, bySubmission, confirmed, positionOf } from './store.mjs';
-import { Fields, invalidBody, scheduleConfirmed } from './http.mjs';
+import { isStorageText, Fields, invalidBody, scheduleConfirmed } from './http.mjs';
 import { csv } from './csv.mjs';
 function executiveView(S, a) {
   return {
@@ -121,13 +121,13 @@ export function patch({ S, clock, params, json }) {
     throw invalidBody('Send at least one of internalNote, screeningStatus and screeningMessage.');
   }
   const f = new Fields();
-  if (internalNote !== undefined && (typeof internalNote !== 'string' || internalNote.trim().length > 1000)) {
+  if (internalNote !== undefined && (!isStorageText(internalNote) || internalNote.trim().length > 1000)) {
     f.add('internalNote', 'The internal note must be text of at most 1000 characters.');
   }
   if (screeningStatus !== undefined && !['shortlisted', 'rejected'].includes(screeningStatus)) f.add('screeningStatus', 'Use shortlisted or rejected.');
   if (screeningMessage !== undefined) {
     const status = ['shortlisted', 'rejected'].includes(screeningStatus) ? screeningStatus : a.screening.status;
-    if (screeningMessage !== null && (typeof screeningMessage !== 'string' || screeningMessage.trim().length > 300)) {
+    if (screeningMessage !== null && (!isStorageText(screeningMessage) || screeningMessage.trim().length > 300)) {
       f.add('screeningMessage', 'The message for the applicant must be text of at most 300 characters.');
     } else if (screeningMessage !== null && screeningMessage.trim() && status !== 'rejected') {
       f.add('screeningMessage', 'A message for the applicant is saved only with a rejection.');

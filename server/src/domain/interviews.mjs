@@ -1,7 +1,7 @@
 // docs/api/07-interviews.md, 08-results.md and 09-notifications.md: interviews of the confirmed
 // schedule, assessments and outcomes, final decisions, publication and in-app notifications.
 import { instantOf } from './clock.mjs';
-import { Fields, REQUIRED, conflict, forbidden, issue, notFound, plural, resultsPublished } from './http.mjs';
+import { isStorageText, INVALID_TEXT, Fields, REQUIRED, conflict, forbidden, issue, notFound, plural, resultsPublished } from './http.mjs';
 import { applicationOf, byId, confirmed, positionOf, roomOf, userOf } from './store.mjs';
 
 export const interviewDate = (S) => S.campaign.published.interviewDate;
@@ -81,6 +81,7 @@ export function submitAssessment({ S, clock, user, params, json }) {
   const f = new Fields();
   const comments = typeof body.comments === 'string' ? body.comments.trim() : '';
   if (!comments) f.add('comments', 'Write the assessment.');
+  else if (!isStorageText(comments)) f.add('comments', INVALID_TEXT);
   else if (comments.length > 2000) f.add('comments', 'The assessment must be at most 2000 characters.');
   const scores = {};
   for (const key of ['positionFitScore', 'communicationScore', 'motivationScore']) {
@@ -109,7 +110,7 @@ export function putOutcome({ S, clock, user, params, json }) {
   if (body.outcome === undefined) f.add('outcome', REQUIRED);
   else if (!['completed', 'no_show'].includes(body.outcome)) f.add('outcome', 'Use completed or no_show.');
   const note = body.note ?? null;
-  if (note !== null && (typeof note !== 'string' || note.trim().length > 300)) f.add('note', 'The note must be text of at most 300 characters.');
+  if (note !== null && (!isStorageText(note) || note.trim().length > 300)) f.add('note', 'The note must be text of at most 300 characters.');
   f.check();
 
   a.interview.outcome = body.outcome;

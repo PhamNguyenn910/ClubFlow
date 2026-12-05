@@ -45,6 +45,11 @@ export class Fields {
 
 // ---------------------------------------------------------------- values
 
+// PostgreSQL UTF-8 text and JSONB accept Unicode scalar values except U+0000.
+export const isStorageText = value =>
+  typeof value === 'string' && value.isWellFormed() && !value.includes('\u0000');
+export const INVALID_TEXT = 'Use valid Unicode text without a null character.';
+
 export const REQUIRED = 'This field is required.';
 export const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const plural = (n, one, many) => (n === 1 ? one : many);
