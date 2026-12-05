@@ -19,3 +19,4 @@ print('Reachable commits:',len(refs),'unique blobs:',len(blobs),'unique paths:',
 print('Pattern families:',', '.join(rules),'; tracked env paths')
 for oid,label in findings:print(label,oid)
 print('Matches requiring review:',len(findings))
+if findings: raise SystemExit(1)

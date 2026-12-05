@@ -1467,3 +1467,32 @@ Return the actual commit hash, verification results and clean working-tree statu
 
 Do not implement business rules during this task.
 ```
+
+### PA4-14 — Autonomous implementation master request
+
+**Tool and request.** Codex. See the verbatim master request in brief.md, PA4-14. It authorized one continuous implementation task. The verified starting commit was a80ea70; the foundation had already been committed. The following rows record subtasks under that one request.
+
+| Subtask | Changed | Rejected or corrected | How checked and outcome | Commit references |
+|---|---|---|---|---|
+| P03 configuration | Central configuration, secret validation, example environment | Missing-secret server originally accepted HTTP | Valid-start control passed; absent signing key failed before fix and exited before listen afterward | ec0afa2 → a9d9347 |
+| P03 database and seed | Transaction helper, relational schema, synthetic fixture inputs, private file copies, seeded A09 and isolated schema harness | First seed command could not reach a cluster started in an earlier shell. Kept database and tests in the same shell lifetime. First comparison wrapper omitted an exported temp path; corrected it. Marked PDF inputs binary after whitespace check flagged PDF padding. | Two native seeds compared via database dumps; nine applications, A09 and matching one-page, 1390-byte PDF. Repository seed test checks private note, IDs and reseed consistency | 1b355ea, ae5741b |
+| P04 auth | Bcrypt verification, signed expiring JWTs, role authorization and parameterized account lookup | No permissive CORS middleware added. The cross-origin header was already absent. | Auth tests failed on absent endpoints and passed with successful login, denied credentials, signed-user control and malformed token cases | 3799ccb → 13078ae |
+| P05 campaign | Working copy, publication, deadline and early close with PostgreSQL transaction | A trailing blank line blocked git diff --cached --check. Returned to the feature branch and corrected it before merge. | Independent 02-campaign contract passed; inherited PA3 rules used as domain logic over persistent records | 53480e4 → 4e48f81 |
+| P06 setup | Configured rooms, interviewers, slot duration and draft invalidation | None | New resource returned 404 at RED; independent setup resource passed at GREEN | c25b30e → 0d29b30 |
+| P07 applications and private files | Multipart limits, validator, generated storage keys, ownership, unique application and campaign locking | No replacement PDF returned for a valid accepted upload; download uses the stored bytes | Size boundary, concurrent submit, 409 existing ID, role checks and independent file passed | 7e1c039 → bbb6295 |
+| P08 screening | Scope per application; statistics, list, filters and CSV | None | Real account controls, apostrophe search and private note checks; all screening examples passed | ef87fd1 → 61f385c |
+| P09 scheduling | First-fit, draft checks, symmetric conflict reporting, confirmation and persisted clock step | None | Preview did not write; parallel confirmations yielded exactly one success and six immutable interviews | bf845f3 → b453dd4 |
+| P10 interviews | Assigned interviewer authorization and atomic assessment/outcome storage | Incomplete extraction left a closing brace out of interviewView. Full suite exposed a syntax error. Restored the brace; no test modification. | Wrong interviewer refused, assigned interviewer succeeded, concurrent duplicate refused; complete regression passed | 6410784 → 663cc16 |
+| P11 initial attempt | Results/notifications tests, publication transaction and implementation in progress | Initial GREEN attempt returned 500 in two tests; result projection lacked imported lookup helpers | Expected 200/409; observed 500. Work retained at interruption | RED 5d462ce |
+
+### PA4-15 — Continue
+
+**Tool and request.** Codex. Actual prompt: “Tiếp tục” (English: “Continue”). Resumed the same PA4 master task at 5d462ce with pending P11 implementation. No new product-owner decisions.
+
+| Subtask | Changed | Rejected or corrected | How checked and outcome | Commit references |
+|---|---|---|---|---|
+| P11 completion | Imported required result lookups; retained atomic decision/notification writes | Removed unused clock import that had been substituted for the missing data lookups | Original tests unchanged. Full suite 20/20 at P11. Concurrent publication yielded one success and six distinct notices | 5d462ce → 4ade7a8 |
+| P12 frontend | Added real-API Chromium walkthrough and restart/rotation test. Existing relative API client already worked; production rebuild reproduced the existing dist. | System Chromium launcher pointed to a missing binary. Extracted Debian Chromium headless shell and matching common runtime data outside the repository. Headless Chromium lacks an embedded PDF viewer. Verified the actual fetched blob's signature and 1390 bytes through the supported link. | Observed C1–C11 with six confirmed interviews. Reload kept state; rotating signing key invalidated the real browser session. Added loading, actual network failure and successful retry observation. | 2939ba4, 962b458 |
+| P13 upload and config regression | Reseed retires DB-referenced upload keys after commit. Tests start with .env loaded in the runner. | UUID file remained after reseed. A marking-style .env without exported process variables broke the successful startup control. Both were corrected. | Unrelated file preserved, failed metadata write rolled back row and bytes, clean-copy test passed | 004deef → 103d8b5 |
+| P13 access regression | Auth middleware runs before JSON parsing on protected resources; unknown API route receives a JSON envelope | Unauthenticated malformed request returned 400 instead of 401; unknown route returned HTML | Original tests passed unchanged. Added independent real/fixed clock and 300-word boundary coverage | 4b26080 → 1bb2185, 962b458 |
+| P13/P14 review and packaging | Native verification, history audit, nine-section BACKEND.md, rubric mapping and handover | No Docker acceptance or final score asserted. Continuous checker remains diagnostic. | See docs/verification/pa4, BACKEND.md and SELF_ASSESSMENT_REPORT.md for scope, commands and limitations | Documentation commit introducing this row; resolve with git log -- AI-LOG.md |
