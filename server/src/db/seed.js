@@ -1,4 +1,4 @@
-import { readFile, mkdir, copyFile, chmod } from 'node:fs/promises';
+import { readFile, mkdir, copyFile, chmod, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadConfig } from '../config.js';
@@ -13,8 +13,10 @@ export async function seed(pool, config) {
   const rooms = await readJson('rooms.json');
   const ddl = await readFile(new URL('./schema.sql', import.meta.url), 'utf8');
   await mkdir(config.UPLOAD_DIR, { recursive: true, mode: 0o700 });
-  await transaction(pool, async db => {
+  const retired = await transaction(pool, async db => {
     await db.query(ddl);
+    await db.query('SELECT id FROM campaigns FOR UPDATE');
+    const { rows: previous } = await db.query('SELECT storage_key FROM cv_files');
     await db.query('TRUNCATE accounts, rooms, campaigns CASCADE');
     for (const {id,role,email,passwordHash,...profile} of accounts) {
       await db.query('INSERT INTO accounts VALUES ($1,$2,$3,$4,$5)', [id,role,email,passwordHash,profile]);
@@ -47,7 +49,9 @@ export async function seed(pool, config) {
     for (const [appId,row] of Object.entries(assignments)) {
       await db.query('INSERT INTO draft_assignments VALUES ($1,$2,$3,$4)',[appId,row.startTime,row.interviewerId,row.roomId]);
     }
+    return previous.filter(row => /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\.pdf$/.test(row.storage_key));
   });
+  for (const row of retired) await rm(join(config.UPLOAD_DIR,row.storage_key),{force:true});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
