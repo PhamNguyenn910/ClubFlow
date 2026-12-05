@@ -984,3 +984,227 @@ The goal is maximum rubric compliance supported by genuine implementation, testi
 ### PA4-15 — Resume the active task
 
 Original request: “Tiếp tục”. English translation: “Continue.”
+
+### PA4-16 — Final audit and bulk fix
+
+```text
+CLUBFLOW PA4 — FINAL AUDIT AND BULK FIX
+
+Objective
+
+Independently audit the implemented PA4 candidate at pa4/develop commit 66ac958 against the official 100-point grading rubric.
+
+Identify actual defects, missing requirements, insufficient evidence and submission risks. Fix all verifiable implementation defects autonomously while preserving the genuine Git history.
+
+The reported 91/100 self-assessment is provisional, not an accepted score.
+
+1. Baseline verification
+
+Verify the candidate ZIP, Git bundle, current repository, all existing commits, protected PA3 baseline, approved API contract and original checker.
+
+Confirm that the submission candidate corresponds to the reported implementation commit.
+
+Do not assume that the previous implementation report is correct.
+
+2. Critical RED/GREEN history audit
+
+Audit all R1–R8 and S1–S5 individually.
+
+For each rule, identify:
+
+* The first committed test and exact test name.
+* The original RED commit.
+* The actual RED assertion and failure reason.
+* Whether a successful authorized control case existed.
+* The implementation commit.
+* The final unchanged test result.
+* Whether the evidence satisfies the official rubric.
+
+Pay particular attention to RED failures caused by missing endpoints returning 404 rather than incorrect business or security behavior.
+
+Do not count missing-route failures as automatically sufficient test-first evidence.
+
+Do not rewrite history, fabricate earlier tests, deliberately introduce defects, backdate commits or manufacture RED failures.
+
+If genuine remaining defects are discovered, write meaningful failing regression tests, commit them, implement the corrections and verify GREEN.
+
+Report historical deficiencies that cannot legitimately be repaired.
+
+3. API contract audit
+
+Verify all 31 endpoints and 173 approved scenarios using the original checker.
+
+Additionally inspect:
+
+* Missing required fields.
+* Invalid types and malformed JSON.
+* Invalid path and query parameters.
+* Nonexistent resource identifiers.
+* Unknown request fields.
+* Error envelope consistency.
+* Response-field correctness.
+* Validation precedence.
+* Dynamic-value differences that the checker might not enforce.
+
+Keep the continuous-run diagnostic separate from independent fresh-seed acceptance.
+
+Do not weaken business rules or contract expectations to eliminate the 43 documented continuous-state failures.
+
+4. Business-rule audit
+
+Independently verify every R1–R8 requirement.
+
+Include boundary conditions, invalid states, successful controls and persisted database assertions.
+
+Give special attention to:
+
+* Application closing-time boundaries.
+* PDF size limits and motivation word counts.
+* Concurrent duplicate submissions.
+* Independent screening decisions.
+* Deterministic scheduling order.
+* Applicant, interviewer and room overlap.
+* Unassigned interview reasons.
+* Confirmation blockers.
+* Post-confirmation immutability.
+* Assessment uniqueness.
+* Result-publication atomicity.
+* Applicant-specific notifications.
+
+Verify concurrency-sensitive operations using independent database connections.
+
+5. Security audit
+
+Verify every S1–S5 requirement using real HTTP requests and PostgreSQL.
+
+Inspect SQL query construction, filter and sort allowlists, JWT verification, token expiry, password hashing, CORS, secret handling, role checks, ownership checks and uploaded-file handling.
+
+Test:
+
+* Missing, expired, tampered and unsigned JWTs.
+* Tokens signed with another secret.
+* Role escalation attempts.
+* Cross-applicant application and CV access.
+* Unauthorized interviewer access.
+* Internal-note disclosure in every unauthorized response.
+* Path traversal through uploaded filenames.
+* Oversized or invalid PDF uploads.
+* File and database cleanup after failed requests.
+
+Scan all Git refs and historical commits for real secrets without exposing their values.
+
+6. Database and runtime audit
+
+Use Node.js 22 and real PostgreSQL 17.
+
+Verify:
+
+* Clean installation using npm ci –ignore-scripts.
+* Schema initialization from an empty database.
+* Deterministic seed and seed idempotency.
+* Correct demo accounts and application fixtures.
+* Valid synthetic CV files and exact metadata.
+* Persistence across server restarts.
+* Transaction rollback behavior.
+* Test database isolation and resource cleanup.
+* Startup validation.
+* Business-clock persistence.
+
+Measure native startup and test durations, but do not represent them as Docker acceptance evidence.
+
+7. Frontend audit
+
+Run C1–C11 against the actual backend and production client/dist.
+
+Verify real login, role-specific navigation, application submission, authenticated CV retrieval, screening, scheduling, assessment, final decisions and notification visibility.
+
+Test loading, empty, error and retry states.
+
+Verify session reload, JWT rotation handling and restart persistence.
+
+Confirm that the frontend does not depend on mock APIs, hardcoded mock tokens or external runtime services.
+
+8. Documentation and scoring audit
+
+Review BACKEND.md, FRONTEND.md, AGENTS.md, brief.md, AI-LOG.md and SELF_ASSESSMENT_REPORT.md against every required rubric section.
+
+Check that:
+
+* Actual prompts are recorded accurately.
+* Previous AI-log entries remain preserved.
+* Every AI task has truthful verification evidence.
+* Actual AI mistakes and corrections are distinguished from proposals.
+* Every R1–R8 and S1–S5 check can be reproduced independently.
+* Setup instructions work from a clean submission.
+* Environment variables and demo credentials are documented.
+* Every self-assessment score has supporting evidence.
+
+Explain exactly why the current self-assessment is 91/100.
+
+Do not award unsupported points or artificially inflate the score.
+
+9. Submission ZIP audit
+
+Verify the candidate archive itself, not only the development repository.
+
+Extract it into a fresh directory and verify:
+
+* Required submission filename and folder structure.
+* Complete usable .git history.
+* Built client/dist.
+* Required backend source, schema, seed and tests.
+* package-lock.json consistency.
+* Tracked .env.example.
+* No node_modules.
+* No real .env files or marking secrets.
+* No uploaded user CVs.
+* No downloaded temporary runtimes or database artifacts.
+* No accidental sensitive files.
+
+Run clean-copy native verification from the extracted candidate.
+
+10. Autonomous correction policy
+
+Fix every confirmed defect that can be resolved within the approved contract and architecture.
+
+Use genuine test-first regression commits for newly discovered behavioral defects.
+
+Preserve all existing commits and tests.
+
+Do not change the approved API contract, grading checker or product decisions without approval.
+
+Do not push or submit.
+
+If a material decision is required, isolate the affected task, document it and continue other independent work.
+
+11. Docker acceptance
+
+If Docker becomes available, execute the official marking-environment verification using node:22-slim and postgres:17, with the required resource limits, network isolation and timing constraints.
+
+Otherwise, retain Docker acceptance as explicitly pending.
+
+Native test success must not be represented as complete Docker verification.
+
+12. Consolidated deliverables
+
+Return:
+
+1. FINAL_AUDIT_REPORT.md.
+2. ISSUE_REGISTER.md with severity, reproduction, expected behavior, actual behavior, affected files and rubric impact.
+3. RED_GREEN_RULE_AUDIT.md covering all 13 graded rules.
+4. Updated TEST_RESULTS.md.
+5. Updated RUBRIC_MATRIX.md with evidence and remaining deductions.
+6. Updated SELF_ASSESSMENT_REPORT.md.
+7. DOCKER_PENDING.md.
+8. Git diff and commit list since 66ac958.
+9. Verified Git bundle.
+10. Revised submission candidate, if appropriate.
+
+For each issue, distinguish Confirmed and fixed, Confirmed and unresolved, Historical limitation, and Pending environment verification.
+
+Provide actual commands, exit codes and sanitized logs.
+
+Return a single consolidated review package instead of stopping after each routine correction.
+
+The target is maximum legitimate rubric compliance, supported by reproducible evidence, not a fabricated 100/100 result.
+```
