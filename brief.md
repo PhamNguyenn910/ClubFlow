@@ -626,3 +626,361 @@ Return the actual commit hash, verification results and clean working-tree statu
 
 Do not implement business rules during this task.
 ```
+
+### PA4-14 — Autonomous implementation and verification
+
+Actual English request (received after the foundation commit at a80ea70).
+
+```text
+CLUBFLOW PA4 — AUTONOMOUS IMPLEMENTATION MASTER PROMPT
+
+1. Objective
+
+Complete the remaining ClubFlow PA4 implementation from P03.2 through P14, targeting full compliance with the official 100-point grading rubric.
+
+I authorize autonomous execution of all previously approved implementation tasks without requiring separate approval after every phase.
+
+Read and follow:
+
+* Official PA4 grading rubric.
+* ClubFlow final project brief.
+* AGENTS.md.
+* brief.md and AI-LOG.md.
+* PA4_PLAN.md.
+* CODEX_PROMPTS.md.
+* EVIDENCE_AND_SCORING.md.
+* Approved P01, P02 and P03.2 reports.
+* All approved docs/api/ contracts.
+* FRONTEND.md and existing frontend source.
+
+The official rubric, approved API contract and explicitly approved product decisions take precedence over implementation convenience.
+
+2. Starting state
+
+The approved P02 baseline is:
+
+* pa4/develop: ee7b6cfa3000cf60dec9f2016c915bcf37be09ec
+* main: 90ef7ed7fb34652dd0eee8d94b6d8a111adf9bd2
+* feature/pa4-foundation: P03.2 working-tree changes pending commit.
+* 21 existing commits before the foundation commit.
+* 31 approved API endpoints.
+* 173 independent contract examples.
+
+P03.2 has been reviewed and is approved for commit after its verification checks pass.
+
+Verify the actual repository state before making changes. If some authorized tasks are already complete, resume from the verified checkpoint rather than repeating them.
+
+Preserve all existing commits.
+
+3. Approved technology and runtime
+
+Use the approved stack:
+
+* Node.js 22
+* Express 5.3.0
+* PostgreSQL 17
+* pg 8.23.1
+* bcryptjs 3.0.3
+* jsonwebtoken 9.0.3
+* Zod 4.6.7
+* Multer 2.5.0
+* Supertest 7.3.2
+* node:test
+* Local private CV storage
+* Relational database and parameterized SQL
+* Configurable demo clock and real business clock
+
+The verified native development environment is Node.js 22.23.5 and PostgreSQL 17.12.
+
+Recreate the temporary native runtime if necessary. Use a disposable PostgreSQL cluster with TCP loopback and SCRAM authentication.
+
+Do not install system services, use production databases or change the approved stack without approval.
+
+Docker remains the mandatory final acceptance environment. Its current unavailability must not block tasks that can be genuinely implemented and verified using the native PostgreSQL environment.
+
+4. Autonomous execution policy
+
+You are authorized to:
+
+* Create feature branches.
+* Write and execute tests.
+* Implement backend and frontend changes.
+* Install verified dependencies.
+* Create disposable test databases and upload directories.
+* Diagnose and fix implementation failures.
+* Perform regression testing.
+* Stage and commit verified changes under the confirmed team member’s Git identity.
+* Merge completed feature branches into pa4/develop using –no-ff.
+* Update project documentation and AI logs.
+* Prepare verification evidence and submission candidates.
+
+Do not stop merely to request routine approval for each task.
+
+Stop the affected task when encountering:
+
+* A contradiction in the approved requirements.
+* A necessary API contract change.
+* A materially new product-owner decision.
+* An unavailable essential dependency.
+* A security-sensitive architecture change.
+* A test failure that cannot be resolved without weakening approved requirements.
+
+Continue other independent tasks when possible.
+
+Never push, force-push, rewrite Git history, squash existing commits or submit the assignment without explicit authorization.
+
+5. Mandatory test-first workflow
+
+For every graded business or security rule:
+
+1. Establish working prerequisites.
+2. Write meaningful executable tests before implementing the rule.
+3. Run the tests and observe RED.
+4. Verify that the failure is caused by the missing or incorrect intended behavior, not missing infrastructure.
+5. Commit the failing tests.
+6. Implement the rule.
+7. Run the original tests unchanged.
+8. Run regression tests.
+9. Review Git diff and actual results.
+10. Commit the GREEN implementation.
+11. Continue automatically to the next authorized task.
+
+Required graded coverage:
+
+* R1, R2, R3, R4, R5, R6, R7, R8.
+* S1, S2, S3, S4, S5.
+
+Use real HTTP integration tests with actual PostgreSQL wherever database or authorization behavior is involved.
+
+Unit tests are supplementary, not substitutes for required integration tests.
+
+Include successful authorized control cases alongside negative security cases.
+
+Do not fabricate RED failures, deliberately introduce defects to manufacture history, weaken assertions, skip tests or modify committed tests merely to achieve GREEN.
+
+If a rule already passes before implementation, investigate and report its actual history rather than fabricating a failure.
+
+Preserve the evidence and hashes of genuine RED and GREEN commits.
+
+6. Execution roadmap
+
+P03 — Server Foundation
+
+Complete and commit the reviewed P03.2 foundation.
+
+Then implement:
+
+* Centralized environment configuration.
+* S2 missing-secret startup tests and implementation.
+* PostgreSQL connection and transaction helpers.
+* Relational schema and integrity constraints.
+* Deterministic database seed.
+* Demo accounts and password hashes.
+* A01–A09 fixtures and subsequent A10/A11 allocation.
+* studentEmpty account.
+* Valid synthetic PDF fixtures.
+* A09-CV.pdf with exact 1390-byte size and matching metadata.
+* A01 internal note exactly as approved.
+* Persistent demo clock.
+* Real PostgreSQL HTTP test infrastructure.
+
+Verify seed idempotency, database persistence, startup behavior, cleanup and test isolation.
+
+Sequence constraints and infrastructure carefully so that graded rules are not silently implemented before their required RED tests.
+
+P04 — Authentication and Security
+
+Implement actual signed JWT authentication, password verification, role authorization and protected-route middleware.
+
+Validate missing, invalid, expired, tampered, unsigned and wrong-secret tokens.
+
+Use real time for JWT expiration, independent of demo time.
+
+Implement the relevant S1–S4 requirements and retain the remaining rule-specific security tests for their corresponding resources.
+
+P05 — Campaign Management
+
+Implement all campaign endpoints according to the approved contract.
+
+Verify R1, request validation, publication prerequisites, application deadlines and locked-state restrictions.
+
+P06 — Interview Setup
+
+Implement interviewer eligibility, availability, interview duration and room configuration.
+
+Verify invalid references, configuration changes and post-confirmation restrictions.
+
+P07 — Applications and CV Uploads
+
+Implement R2, R3 and S5.
+
+Cover application validation, duplicate submissions, concurrent duplicate prevention, PDF signature and size checks, safe generated filenames, private storage, rollback cleanup and authorized CV retrieval.
+
+P08 — Screening
+
+Implement R4 and the relevant S1/S4 requirements.
+
+Verify filtering, sorting, pagination, SQL injection resistance, independent application decisions, internal-note confidentiality and role restrictions.
+
+P09 — Scheduling
+
+Implement R5, R6 and R7.
+
+Verify deterministic first-fit assignment, applicant availability, interviewer eligibility, room availability, unassigned reasons, overlapping interviews, conflict identification and schedule confirmation prerequisites.
+
+Allow conflicts in draft schedules but never confirm an invalid schedule.
+
+Use transaction-based validation and campaign-level locking.
+
+Test concurrent confirmations and competing schedule mutations using independent database connections.
+
+P10 — Interview Assessment
+
+Implement assigned-interviewer access, assessment uniqueness, interview completion prerequisites, outcome transitions and internal-note confidentiality.
+
+P11 — Results and Notifications
+
+Complete R8 and remaining S4 coverage.
+
+Preserve private final decisions before publication.
+
+Implement campaign-wide single-success publication and atomic applicant-specific notifications.
+
+Verify concurrent publication, result ownership and notification isolation.
+
+P12 — Frontend Integration
+
+Connect the existing React frontend to the real backend.
+
+Preserve the approved UI and workflows.
+
+Verify:
+
+* Real login and JWT authentication.
+* Relative API paths.
+* Loading, empty and error states.
+* File upload and authenticated CV access.
+* Executive, applicant and interviewer workflows.
+* The official C1–C11 walkthrough.
+* Session reload behavior.
+* 401 handling after token expiry or JWT secret rotation.
+* Persistence across backend restarts.
+
+Preserve the historical PA3 mock tests.
+
+Create separate PA4 browser verification where necessary.
+
+Build client/dist and record actual build results.
+
+P13 — Comprehensive Verification
+
+Execute every available verification task using the native Node.js 22 and PostgreSQL 17 environment.
+
+Run:
+
+* Clean dependency installation using npm ci –ignore-scripts.
+* Full npm test.
+* All R1–R8 and S1–S5 checks.
+* All nine contract files from independent fresh seeds.
+* All 173 contract examples using the original checker.
+* Endpoint coverage verification.
+* Database restart persistence.
+* Seed idempotency.
+* Security and concurrency checks.
+* Upload cleanup and file integrity checks.
+* Frontend production build.
+* C1–C11 browser acceptance if Chromium is available.
+* Git history and secret audit.
+
+Keep the continuous contract-checker diagnostic separate. Do not weaken business rules to eliminate expected state conflicts.
+
+If Docker becomes available, run the approved Docker verification workflow using node:22-slim and postgres:17.
+
+Otherwise, mark the following checks explicitly pending:
+
+* Actual Docker image versions and identifiers.
+* Offline runtime network isolation.
+* One CPU, 1 GB memory and 256-process limits.
+* Full grading-environment startup and test time limits.
+* Cold-copy Docker acceptance.
+
+Do not treat native verification as equivalent to Docker acceptance.
+
+P14 — Documentation and Submission Preparation
+
+Prepare or update:
+
+* BACKEND.md.
+* FRONTEND.md where required.
+* brief.md.
+* AGENTS.md where authorized and necessary.
+* AI-LOG.md.
+* SELF_ASSESSMENT_REPORT.md.
+* Verification documentation.
+* Test and rule mapping.
+* Demo account instructions.
+* Database and environment setup instructions.
+* Required independent HTTP checks.
+
+Record this actual master prompt in English.
+
+Maintain truthful AI-LOG entries for each executed subtask, including Changed, Rejected, How checked, actual outcomes and commit references.
+
+Do not invent separate user requests, AI mistakes, correction instructions or verification evidence.
+
+Perform an honest criterion-by-criterion self-assessment supported by actual evidence.
+
+Prepare a submission candidate with the required Git history and client/dist.
+
+Exclude node_modules, real environment files, uploaded user CVs, temporary runtimes, database artifacts and secrets.
+
+Do not submit the assignment or claim the candidate is final while mandatory verification remains pending.
+
+7. Self-correction and failure handling
+
+When a task fails:
+
+1. Record the exact failing command, assertion and observed output.
+2. Identify the likely root cause.
+3. Review the implementation and approved requirements.
+4. Fix the implementation without weakening tests.
+5. Rerun the relevant tests.
+6. Rerun regression tests.
+7. Record the actual correction and outcome.
+
+Do not conceal unsuccessful attempts.
+
+For unresolved failures, provide a minimal reproducible case, affected files, relevant commit hashes and proposed solutions.
+
+Do not spend the entire execution session on a single noncritical blocker when other independent work remains available.
+
+8. Required final handover
+
+Return one consolidated review package:
+
+1. IMPLEMENTATION_STATUS.md — P03–P14 completion status.
+2. REVIEW_REPORT.md — architecture review and identified issues.
+3. TEST_RESULTS.md — actual test results and coverage.
+4. RUBRIC_MATRIX.md — evidence for every grading criterion.
+5. RED_GREEN_HISTORY.md — rule-to-test-to-commit mapping.
+6. KNOWN_ISSUES.md — unresolved defects and limitations.
+7. DOCKER_PENDING.md — remaining marking-environment checks.
+8. Git diff or patch against ee7b6cf.
+9. Git bundle containing all completed development branches and commits.
+10. Relevant sanitized execution logs.
+11. Submission candidate ZIP if its preparation requirements are satisfied.
+
+For every unresolved issue, include severity, reproducible steps, expected behavior, actual behavior, affected files, related rubric criteria and recommended correction.
+
+Verify the Git bundle and submission archive before returning them.
+
+If the execution session ends before completion, produce the same status and handover information for the actual checkpoint. Do not fabricate completion.
+
+Proceed autonomously through all authorized tasks. Stop only for material decisions or blockers, or after completing the maximum verifiable scope.
+
+The goal is maximum rubric compliance supported by genuine implementation, testing and Git evidence, not an unsupported claim of 100/100.
+```
+
+### PA4-15 — Resume the active task
+
+Original request: “Tiếp tục”. English translation: “Continue.”

@@ -18,7 +18,16 @@ async function confirm(page,label) {
 }
 try {
   const visitor=await (await newContext()).newPage();
+  // Hold the first browser request long enough to observe loading. Abort it once;
+  // Retry must contact the real API, without a page reload or a fabricated response.
+  let release;
+  const pending = new Promise(resolve => { release=resolve; });
+  await visitor.route('**/api/campaign',async route => { await pending; await route.abort(); },{times:1});
   await go(visitor,'/');
+  await visitor.getByText('Loading the campaign…').waitFor();
+  release();
+  await visitor.getByText('The campaign could not be loaded').waitFor();
+  await button(visitor,'Retry').click();
   await visitor.locator('li.position').nth(3).waitFor();
   console.log('C1 public campaign and four positions');
   const exec=await account('exec'), applicant=await account('studentB');

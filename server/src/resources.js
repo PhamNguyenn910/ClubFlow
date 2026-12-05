@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { multipart } from './uploads.js';
 import * as apps from './domain/applications.mjs';
 import * as setup from './domain/setup.mjs';
-import { Router } from 'express';
+import { Router, json } from 'express';
 import { authorize } from './auth.js';
 import { transaction } from './db/connection.js';
 import { loadRecruitment, saveRecruitment } from './db/recruitment.js';
@@ -20,6 +20,7 @@ export function resources(pool,config) {
   function route(method,path,roles,handler,parse) {
     const middleware = roles ? [authorize(pool,config,roles)] : [];
     if (parse) middleware.push(parse);
+    else if (method !== 'get') middleware.push(json({limit:'256kb'}));
     router[method](path,...middleware,async (req,res) => {
       const write = method !== 'get';
       const createdFiles = [];

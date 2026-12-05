@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { open } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { toInstant } from '../domain/clock.mjs';
@@ -86,8 +86,9 @@ export async function saveRecruitment(db, before, after, config, createdFiles) {
     await db.query('INSERT INTO applications VALUES ($1,$2,$3,$4,$5,$6)',[app.id,id,app.userId,app.positionId,app.submittedAt,form]);
     const key = randomUUID()+'.pdf';
     const path = join(config.UPLOAD_DIR,key);
-    await writeFile(path,app.cv,{flag:'wx',mode:0o600});
+    const file = await open(path,'wx',0o600);
     createdFiles.push(path);
+    try { await file.writeFile(app.cv); } finally { await file.close(); }
     await db.query('INSERT INTO cv_files VALUES ($1,$2,$3,$4)',[app.id,key,app.cvFileName,app.cvSizeBytes]);
     await db.query('INSERT INTO screening VALUES ($1,$2,NULL,$3,NULL)',[app.id,'submitted','']);
   }
