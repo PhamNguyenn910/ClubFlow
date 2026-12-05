@@ -32,7 +32,7 @@ function readListQuery(query, paged) {
   let pageSize = 5;
   if (paged) {
     const whole = (name) => (/^\d+$/.test(get(name)) ? Number(get(name)) : NaN);
-    if (get('page')) { page = whole('page'); if (!(page >= 1)) f.add('page', 'The page must be a whole number from 1.'); }
+    if (get('page')) { page = whole('page'); if (!Number.isSafeInteger(page) || page < 1) f.add('page', 'The page must be a whole number from 1.'); }
     if (get('pageSize')) { pageSize = whole('pageSize'); if (!(pageSize >= 1 && pageSize <= 50)) f.add('pageSize', 'The page size must be a whole number from 1 to 50.'); }
   }
   f.check();

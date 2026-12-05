@@ -31,7 +31,7 @@ export function resources(pool,config) {
         const clock = createClock(instant,config.DEMO_NOW ? config.DEMO_CLOCK : 'fixed');
         const value = await handler({S:state,clock,user:req.user,params:req.params,form:req.applicationForm,
           readCv:key=>readFile(join(config.UPLOAD_DIR,key)),
-          query:new URLSearchParams(req.originalUrl.split('?')[1]), json() {
+          query:new URLSearchParams(req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?') + 1) : ''), json() {
             if (!isObject(req.body)) throw invalidBody('Send one JSON object.');
             return req.body;
           }});
