@@ -459,3 +459,7 @@ there is a single valid choice. The brief's own scope has "one interview date pe
 ## Changes
 
 2026-12-05 · Updated PA4 demo accounts, applicant list, independent checks and six-interview C1–C11 walkthrough.
+
+### PA4 Express integration (2026-12-05)
+
+The production build uses the relative API client above. Start Express on port 3001 before Vite preview. Chromium verification uses the separate scripts in `client/tests/pa4/`. For a disposable freshly seeded development database, run the walkthrough with `node tests/pa4/walkthrough.mjs` in client/ while the API and preview are running. Set APP_URL to the preview URL, PLAYWRIGHT_MODULE to an installed Playwright ES module, and CHROME_PATH to Chromium. The test creates applications, confirms six interviews and publishes results. After the walkthrough, stop the API only and run `node tests/pa4/restart.mjs` with the same development database and preview. It runs its own API processes and verifies persistence and the expired-session prompt after signing-key rotation.
