@@ -67,11 +67,19 @@ export async function saveRecruitment(db, before, after, config, createdFiles) {
         await db.query('INSERT INTO assessments VALUES ($1,$2)',[current.id,assessment]);
       }
     }
+    if (current.decision && (prior.decision !== current.decision || prior.decidedAt !== current.decidedAt)) {
+      await db.query(`INSERT INTO decisions VALUES ($1,$2,$3) ON CONFLICT (application_id)
+        DO UPDATE SET decision=excluded.decision,decided_at=excluded.decided_at`,[current.id,current.decision,current.decidedAt]);
+    }
     if (!equal(prior.screening,current.screening)) {
       const s = current.screening;
       await db.query('UPDATE screening SET status=$2,decided_at=$3,internal_note=$4,message=$5 WHERE application_id=$1',
         [current.id,s.status,s.decidedAt,s.internalNote,s.message]);
     }
+  }
+  for (const notice of after.notifications.slice(before.notifications.length)) {
+    const {id,applicationId,userId,...details}=notice;
+    await db.query('INSERT INTO notifications VALUES ($1,$2,$3,$4)',[id,applicationId,userId,details]);
   }
   for (const app of after.applications.slice(before.applications.length)) {
     const form = Object.fromEntries(['fullName','studentId','faculty','email','phone','motivation','availabilityWindowIds'].map(k=>[k,app[k]]));

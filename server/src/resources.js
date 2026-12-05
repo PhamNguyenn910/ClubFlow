@@ -1,3 +1,4 @@
+import * as results from './domain/results.mjs';
 import * as interviews from './domain/interviews.mjs';
 import * as schedule from './domain/schedule.mjs';
 import * as screening from './domain/screening.mjs';
@@ -74,5 +75,9 @@ export function resources(pool,config) {
   route('get','/interviews/:applicationId',['interviewer'],interviews.getInterview);
   route('post','/interviews/:applicationId/assessment',['interviewer'],interviews.submitAssessment);
   route('put','/interviews/:applicationId/outcome',['executive','interviewer'],interviews.putOutcome);
+  route('get','/results',exec,results.getResults);
+  route('put','/results/:applicationId',exec,results.putResult);
+  route('post','/results/publish',exec,results.publishResults);
+  route('get','/notifications',['executive','applicant','interviewer'],results.listNotifications);
   return router;
 }
