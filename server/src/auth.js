@@ -14,9 +14,9 @@ export function authorize(pool, config, roles) {
       if (!Number.isInteger(claims.exp) || typeof claims.sub !== 'string') throw unauthenticated();
     } catch { throw unauthenticated(); }
     const { rows } = await pool.query('SELECT id,email,role,profile FROM accounts WHERE id=$1 AND password_hash IS NOT NULL',[claims.sub]);
-    if (!rows.length) throw unauthenticated();
+    if (!rows.length || rows[0].role !== claims.role) throw unauthenticated();
     req.user = publicUser(rows[0]);
-    if (!roles.includes(req.user.role)) throw forbiddenRole(req.user.role);
+    if (!roles.includes(claims.role)) throw forbiddenRole(req.user.role);
     next();
   };
 }
@@ -34,7 +34,7 @@ export function authRouter(pool,config) {
     if (!user?.password_hash || !await bcrypt.compare(password,user.password_hash)) {
       throw new ApiError(401,'INVALID_CREDENTIALS','The e-mail or the password is not correct.');
     }
-    res.json({token:jwt.sign({},config.JWT_SECRET,{algorithm:'HS256',subject:user.id,expiresIn:'24h'}),user:publicUser(user)});
+    res.json({token:jwt.sign({role:user.role},config.JWT_SECRET,{algorithm:'HS256',subject:user.id,expiresIn:'24h'}),user:publicUser(user)});
   });
   router.get('/me',authorize(pool,config,['applicant','interviewer','executive']),(req,res) => res.json(req.user));
   return router;
