@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { Router } from 'express';
+import { Router, json } from 'express';
 import { ApiError, Fields, unauthenticated, forbiddenRole } from './domain/http.mjs';
 
 const publicUser = row => ({id:row.id,role:row.role,email:row.email,...row.profile});
@@ -23,7 +23,7 @@ export function authorize(pool, config, roles) {
 
 export function authRouter(pool,config) {
   const router = Router();
-  router.post('/login',async (req,res) => {
+  router.post('/login',json({limit:'256kb'}),async (req,res) => {
     const {email,password} = req.body ?? {};
     const fields = new Fields();
     if (typeof email !== 'string' || !email.trim()) fields.add('email','Enter your e-mail address.');
