@@ -10,13 +10,15 @@
     "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" client/vite.config.js \"server/src/**/*.{js,mjs}\" eslint.config.mjs",
     "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" client/vite.config.js \"server/src/**/*.{js,mjs}\" eslint.config.mjs",
     "lint": "eslint --max-warnings 0 client/src client/vite.config.js server/src eslint.config.mjs",
-    "test": "node client/tests/slots.check.mjs && node client/tests/setup-risks.check.mjs && npm --prefix server test"
+    "test": "node client/tests/slots.check.mjs && node client/tests/setup-risks.check.mjs && npm --prefix server test",
+    "test:browser": "node client/tests/browser/review-fixes.mjs && node client/tests/browser/c5-c7-corrections.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
+    "playwright": "1.63.0",
     "prettier": "3.10.2"
   }
 }

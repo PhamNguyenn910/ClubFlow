@@ -54,3 +54,28 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
+
+  browser-regression:
+    name: Browser regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install test and client dependencies
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix client --ignore-scripts
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the client
+        run: npm --prefix client run build
+
+      - name: Run browser regression tests
+        run: npm run test:browser
