@@ -1,0 +1,22 @@
+{
+  "name": "clubflow",
+  "version": "0.5.0",
+  "private": true,
+  "description": "ClubFlow repository root: the gate commands for the formatter, the linter and the tests.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" client/vite.config.js \"server/src/**/*.{js,mjs}\" eslint.config.mjs",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" client/vite.config.js \"server/src/**/*.{js,mjs}\" eslint.config.mjs",
+    "lint": "eslint --max-warnings 0 client/src client/vite.config.js server/src eslint.config.mjs",
+    "test": "node client/tests/slots.check.mjs && node client/tests/setup-risks.check.mjs && npm --prefix server test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
+  }
+}
