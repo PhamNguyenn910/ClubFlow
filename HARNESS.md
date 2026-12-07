@@ -41,7 +41,7 @@ rule options, `argsIgnorePattern` and `caughtErrorsIgnorePattern` set to `^_`, w
 configuration before its first run: a parameter named with a leading underscore is unused on
 purpose, as `_req` in `server/src/app.js`.
 
-The original three gates passed in `checks/gates-final.txt`.
+All four gates passed in a fresh checkout of `ef34c3d` with Node.js 22 and a disposable PostgreSQL 17 database. The complete observed output is in `checks/gates-final.txt`. The documentation-only finalization commit records this run; the tagged final tree must be checked again before submission.
 
 **Additional browser gate.** Commit `c743db8` adds a separate Chromium job. It builds the client and runs `review-fixes.mjs` and `c5-c7-corrections.mjs` against the PA3 mock. Both CI jobs passed in [run 47817622243](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47817622243). The Mac run passed 22/22 and 7/7 checks with zero browser console/page errors and zero external network requests (`checks/pa5-enhancement/browser-regression-mac.txt`). This supplements the Express/PostgreSQL tests; it is not an end-to-end test against Express.
 
@@ -108,7 +108,7 @@ for word in `docs/harness/PA4-engineering-rules.md`.
 | 2026-12-07 | `9314f2e` | Added "Text PostgreSQL cannot store (U+0000, a lone surrogate) gets a 400 or a denied sign-in, never a 500." | Incident 4. |
 | 2026-12-07 | `9314f2e` | Added "A screen acts on an answer only while the user is still on it: a late answer never navigates." | Incident 2. |
 | 2026-12-07 | `9314f2e` | Added "The assistant commits or pushes only when a member asks, under that member's name with a `Co-Authored-By` line. It never merges into `main`, tags `final`, force-pushes or rewrites history." | Team decision for PA#5 (`AI-LOG.md` PA5-13 and PA5-14). |
-| 2026-12-07 | Documentation commit containing PA5-17 to PA5-19 | Added browser regression command and rule; check both CI jobs before tagging. | Verified gate in `c743db8`, especially incidents 1 and 2. |
+| 2026-12-07 | `ef34c3d` | Added browser regression command and rule; check both CI jobs before tagging. | Verified gate in `c743db8`, especially incidents 1 and 2. |
 
 ## 5. Self-review
 

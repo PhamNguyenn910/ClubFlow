@@ -1443,3 +1443,7 @@ The assistant proposed browser regression CI, historical evidence verification, 
 ### PA5-18 and PA5-19 — Verification follow-up
 
 The user supplied actual Mac Terminal output. The assistant checked historical test references, confirmed the CI result through GitHub and proposed documentation updates. These are summaries, not verbatim transcripts.
+
+### PA5-20 — Official rubric and final verification
+
+The user supplied the official PA5 rubric and the Classroom submission notice following the request for a rubric-based reassessment. The assistant compared the repository evidence with the six scoring criteria and recommended 91/100, subject to the team's approval and fresh-copy verification. The original rubric and the notice, rather than an invented prompt transcript, are the basis of this record.

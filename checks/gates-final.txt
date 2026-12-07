@@ -1,28 +1,58 @@
-# The three gates of HARNESS.md, sections 2 and 3, in a fresh copy of the final files
-# Run on 7 December 2026 by the assistant (AI-LOG.md PA5-12): a new clone, then the commands of
-# HARNESS.md, section 3, one after the other, with an empty PostgreSQL database on the same
-# machine. The JWT secret was generated for the run and is not printed.
+# PA5 fresh-copy gate verification
+# Tested commit: ef34c3debe55e4235b9ec5cce148ae2c892babba
+# Mode: candidate
+Mon Dec  7 19:42:23 +07 2026
 
-node v22.23.5, npm 10.9.9, PostgreSQL 16.15
+$ node -v
+v22.23.5
+[exit status 0]
+
+$ npm -v
+11.16.0
+[exit status 0]
+
+$ docker exec a90d305e998727eceb8e5c7c3fe3c4d4940692076a16409eacaf60a5eb4def5a postgres --version
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)
+[exit status 0]
+Disposable PostgreSQL 17, bound to loopback; temporary JWT generated, not printed.
 
 $ npm ci --ignore-scripts
 
-added 123 packages, and audited 124 packages in 1s
+added 125 packages, and audited 126 packages in 848ms
+
+24 packages are looking for funding
+  run `npm fund` for details
 
 found 0 vulnerabilities
 [exit status 0]
 
 $ npm ci --prefix server --ignore-scripts
 
-added 123 packages, and audited 124 packages in 761ms
+added 123 packages, and audited 124 packages in 560ms
+
+38 packages are looking for funding
+  run `npm fund` for details
 
 found 0 vulnerabilities
 [exit status 0]
 
-$ cp server/.env.example server/.env
+$ npm ci --prefix client --ignore-scripts
+
+added 66 packages, and audited 67 packages in 986ms
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (2 moderate, 2 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
 [exit status 0]
 
-$ (in server/.env: DATABASE_URL set to an empty local PostgreSQL database, JWT_SECRET set to the output of openssl rand -hex 32)
+$ npx --no-install playwright install chromium
+[exit status 0]
 
 $ npm run format:check
 
@@ -83,295 +113,295 @@ TAP version 13
 # Subtest: R2 validates submission fields, open period and applicant projections
 ok 1 - R2 validates submission fields, open period and applicant projections
   ---
-  duration_ms: 660.529637
+  duration_ms: 1048.605
   type: 'test'
   ...
 # Subtest: R3 concurrent submissions produce one application and one duplicate linked to it
 ok 2 - R3 concurrent submissions produce one application and one duplicate linked to it
   ---
-  duration_ms: 161.333169
+  duration_ms: 312.647958
   type: 'test'
   ...
 # Subtest: S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
 ok 3 - S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
   ---
-  duration_ms: 266.467871
+  duration_ms: 461.044375
   type: 'test'
   ...
 # Subtest: S1 login treats credentials as data and preserves identical denial responses
 ok 4 - S1 login treats credentials as data and preserves identical denial responses
   ---
-  duration_ms: 246.425648
+  duration_ms: 483.35375
   type: 'test'
   ...
 # Subtest: S4 verified bearer identifies only its signed account and expires on real time
 ok 5 - S4 verified bearer identifies only its signed account and expires on real time
   ---
-  duration_ms: 178.066543
+  duration_ms: 278.581
   type: 'test'
   ...
 # Subtest: S3 successful login and rejected login do not allow arbitrary origins
 ok 6 - S3 successful login and rejected login do not allow arbitrary origins
   ---
-  duration_ms: 198.985369
+  duration_ms: 307.676834
   type: 'test'
   ...
 # Subtest: R2 accepts exactly 300 words and preserves all selected windows
 ok 7 - R2 accepts exactly 300 words and preserves all selected windows
   ---
-  duration_ms: 219.512488
+  duration_ms: 393.269209
   type: 'test'
   ...
 # Subtest: R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
 ok 8 - R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
   ---
-  duration_ms: 333.872988
+  duration_ms: 594.943584
   type: 'test'
   ...
 # Subtest: R1 campaign draft validation, publication and closing follow the approved HTTP examples
 ok 9 - R1 campaign draft validation, publication and closing follow the approved HTTP examples
   ---
-  duration_ms: 453.685136
+  duration_ms: 799.849875
   type: 'test'
   ...
 # Subtest: S4 protected mutation verifies identity before parsing the request
 ok 10 - S4 protected mutation verifies identity before parsing the request
   ---
-  duration_ms: 205.663578
+  duration_ms: 396.651625
   type: 'test'
   ...
 # Subtest: API errors include contract fields and details even for unknown routes
 ok 11 - API errors include contract fields and details even for unknown routes
   ---
-  duration_ms: 70.272695
+  duration_ms: 173.50775
   type: 'test'
   ...
 # Subtest: R2 closing instant is exclusive and a rejected application leaves its ID available
 ok 12 - R2 closing instant is exclusive and a rejected application leaves its ID available
   ---
-  duration_ms: 276.233771
+  duration_ms: 505.393958
   type: 'test'
   ...
 # Subtest: S4 every contracted GET hides A01 internal notes across three workflow stages
 ok 13 - S4 every contracted GET hides A01 internal notes across three workflow stages
   ---
-  duration_ms: 1376.46636
+  duration_ms: 3289.338084
   type: 'test'
   ...
 # Subtest: R8 notification storage failure rolls back publication; separate sessions serialize retry
 ok 14 - R8 notification storage failure rolls back publication; separate sessions serialize retry
   ---
-  duration_ms: 253.44738
+  duration_ms: 226.072083
   type: 'test'
   ...
 # Subtest: Write validators name missing fields, ignore unknown properties and preserve identity
 ok 15 - Write validators name missing fields, ignore unknown properties and preserve identity
   ---
-  duration_ms: 399.939597
+  duration_ms: 377.059916
   type: 'test'
   ...
 # Subtest: Express serves an HTTP request through Supertest
 ok 16 - Express serves an HTTP request through Supertest
   ---
-  duration_ms: 15.353353
+  duration_ms: 41.05175
   type: 'test'
   ...
 # Subtest: Identifier type errors identify roomIds[0] without changing the resource
 ok 17 - Identifier type errors identify roomIds[0] without changing the resource
   ---
-  duration_ms: 260.937212
+  duration_ms: 522.35175
   type: 'test'
   ...
 # Subtest: Identifier type errors identify interviewers[0].id without changing the resource
 ok 18 - Identifier type errors identify interviewers[0].id without changing the resource
   ---
-  duration_ms: 200.769764
+  duration_ms: 443.705167
   type: 'test'
   ...
 # Subtest: Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
 ok 19 - Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
   ---
-  duration_ms: 191.70335
+  duration_ms: 456.840875
   type: 'test'
   ...
 # Subtest: Identifier type errors identify rows[0].applicationId without changing the resource
 ok 20 - Identifier type errors identify rows[0].applicationId without changing the resource
   ---
-  duration_ms: 208.752843
+  duration_ms: 411.567875
   type: 'test'
   ...
 # Subtest: Identifier type errors identify rows[0].interviewerId without changing the resource
 ok 21 - Identifier type errors identify rows[0].interviewerId without changing the resource
   ---
-  duration_ms: 201.478853
+  duration_ms: 384.188125
   type: 'test'
   ...
 # Subtest: Identifier type errors identify rows[0].roomId without changing the resource
 ok 22 - Identifier type errors identify rows[0].roomId without changing the resource
   ---
-  duration_ms: 210.578444
+  duration_ms: 433.725875
   type: 'test'
   ...
 # Subtest: R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
 ok 23 - R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
   ---
-  duration_ms: 401.963001
+  duration_ms: 706.473375
   type: 'test'
   ...
 # Subtest: S1 credentials, searches, filters and sorts treat SQL-like text as data
 ok 24 - S1 credentials, searches, filters and sorts treat SQL-like text as data
   ---
-  duration_ms: 329.986862
+  duration_ms: 563.021542
   type: 'test'
   ...
 # Subtest: S4 ownership denies wrong-role mutations and other participants’ records
 ok 25 - S4 ownership denies wrong-role mutations and other participants’ records
   ---
-  duration_ms: 427.469893
+  duration_ms: 728.121584
   type: 'test'
   ...
 # Subtest: S5 a valid PDF with an untrusted filename uses private generated storage
 ok 26 - S5 a valid PDF with an untrusted filename uses private generated storage
   ---
-  duration_ms: 183.171402
+  duration_ms: 288.174167
   type: 'test'
   ...
 # Subtest: Screening text preserves Unicode and rejects unrepresentable notes and messages
 ok 27 - Screening text preserves Unicode and rejects unrepresentable notes and messages
   ---
-  duration_ms: 224.687668
+  duration_ms: 369.243958
   type: 'test'
   ...
 # Subtest: Campaign rejects unrepresentable names and nested position text before JSONB storage
 ok 28 - Campaign rejects unrepresentable names and nested position text before JSONB storage
   ---
-  duration_ms: 182.550309
+  duration_ms: 397.356708
   type: 'test'
   ...
 # Subtest: Application rejects invalid multipart text without allocating a row or writing a CV
 ok 29 - Application rejects invalid multipart text without allocating a row or writing a CV
   ---
-  duration_ms: 174.168659
+  duration_ms: 282.489833
   type: 'test'
   ...
 # Subtest: Assessment and outcome reject invalid text before changing a confirmed interview
 ok 30 - Assessment and outcome reject invalid text before changing a confirmed interview
   ---
-  duration_ms: 278.271713
+  duration_ms: 589.901791
   type: 'test'
   ...
 # Subtest: Login rejects unrepresentable credential text with the same authentication denial
 ok 31 - Login rejects unrepresentable credential text with the same authentication denial
   ---
-  duration_ms: 217.121656
+  duration_ms: 297.216125
   type: 'test'
   ...
 # Subtest: S4 all protected method/path pairs require a valid signed session before reading a body
 ok 32 - S4 all protected method/path pairs require a valid signed session before reading a body
   ---
-  duration_ms: 377.727369
+  duration_ms: 470.773
   type: 'test'
   ...
 # Subtest: Malformed path encoding receives a client error in the API envelope
 ok 33 - Malformed path encoding receives a client error in the API envelope
   ---
-  duration_ms: 199.473878
+  duration_ms: 287.781875
   type: 'test'
   ...
 # Subtest: Screening searches preserve literal question marks and subsequent query parameters
 ok 34 - Screening searches preserve literal question marks and subsequent query parameters
   ---
-  duration_ms: 166.575719
+  duration_ms: 234.37025
   type: 'test'
   ...
 # Subtest: Pagination rejects unrepresentable integers without returning null or a rounded page
 ok 35 - Pagination rejects unrepresentable integers without returning null or a rounded page
   ---
-  duration_ms: 156.072477
+  duration_ms: 242.304208
   type: 'test'
   ...
 # Subtest: R8 results follow the complete independent publication walkthrough
 ok 36 - R8 results follow the complete independent publication walkthrough
   ---
-  duration_ms: 739.65572
+  duration_ms: 1112.125167
   type: 'test'
   ...
 # Subtest: R8 and S4 publication is atomic, single-success and scoped to each applicant
 ok 37 - R8 and S4 publication is atomic, single-success and scoped to each applicant
   ---
-  duration_ms: 366.138695
+  duration_ms: 659.629916
   type: 'test'
   ...
 # Subtest: R5 first-fit schedules shortlisted applicants deterministically and explains A06
 ok 38 - R5 first-fit schedules shortlisted applicants deterministically and explains A06
   ---
-  duration_ms: 224.858177
+  duration_ms: 338.229833
   type: 'test'
   ...
 # Subtest: R6 preview reports symmetric conflicts without changing draft rows
 ok 39 - R6 preview reports symmetric conflicts without changing draft rows
   ---
-  duration_ms: 179.85197
+  duration_ms: 341.482417
   type: 'test'
   ...
 # Subtest: R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
 ok 40 - R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
   ---
-  duration_ms: 377.108244
+  duration_ms: 675.6565
   type: 'test'
   ...
 # Subtest: R4 independently screens applications and protects their internal notes
 ok 41 - R4 independently screens applications and protects their internal notes
   ---
-  duration_ms: 616.091426
+  duration_ms: 854.873208
   type: 'test'
   ...
 # Subtest: S1 and S4 executive-only screening handles literal searches without exposing other records
 ok 42 - S1 and S4 executive-only screening handles literal searches without exposing other records
   ---
-  duration_ms: 235.037697
+  duration_ms: 275.81775
   type: 'test'
   ...
 # Subtest: Seed restores the approved application IDs, private note and CV metadata
 ok 43 - Seed restores the approved application IDs, private note and CV metadata
   ---
-  duration_ms: 135.958069
+  duration_ms: 271.7825
   type: 'test'
   ...
 # Subtest: Executive interview setup validates and persists the approved HTTP examples
 ok 44 - Executive interview setup validates and persists the approved HTTP examples
   ---
-  duration_ms: 362.278774
+  duration_ms: 439.502708
   type: 'test'
   ...
 # Subtest: S4 the verified role claim matches the current account, including after a role change
 ok 45 - S4 the verified role claim matches the current account, including after a role change
   ---
-  duration_ms: 267.336023
+  duration_ms: 371.736833
   type: 'test'
   ...
 # Subtest: S2 valid environment starts the HTTP listener
 ok 46 - S2 valid environment starts the HTTP listener
   ---
-  duration_ms: 195.604916
+  duration_ms: 195.142125
   type: 'test'
   ...
 # Subtest: S2 missing JWT_SECRET exits before listening and identifies the missing setting
 ok 47 - S2 missing JWT_SECRET exits before listening and identifies the missing setting
   ---
-  duration_ms: 158.620172
+  duration_ms: 163.776
   type: 'test'
   ...
 # Subtest: R7 a concurrent schedule edit cannot modify a confirmed assignment
 ok 48 - R7 a concurrent schedule edit cannot modify a confirmed assignment
   ---
-  duration_ms: 258.851698
+  duration_ms: 266.941666
   type: 'test'
   ...
 # Subtest: S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
 ok 49 - S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
   ---
-  duration_ms: 220.526811
+  duration_ms: 157.512666
   type: 'test'
   ...
 1..49
@@ -382,5 +412,128 @@ ok 49 - S5 failed CV metadata write rolls back bytes and application; reseed cle
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 17625.341993
+# duration_ms 4729.311917
 [exit status 0]
+
+$ npm --prefix client run build
+
+> clubflow-client@0.3.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 117 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.36 kB
+dist/assets/index-Cx2hTDcQ.css   24.21 kB │ gzip:   4.85 kB
+dist/assets/index-Y7bOMYQK.js   385.27 kB │ gzip: 111.46 kB
+✓ built in 463ms
+[exit status 0]
+
+$ git diff --exit-code -- client/dist
+[exit status 0]
+
+$ npm run test:browser
+
+> clubflow@0.5.0 test:browser
+> node client/tests/browser/review-fixes.mjs && node client/tests/browser/c5-c7-corrections.mjs
+
+The findings of the review of the final build. App: http://localhost:4173; the mock API is restarted by this script for each case. 2026-12-07T12:42:37.335Z
+
+Finding 2 — the date of the scheduling form (default fixture)
+PASS  2 the interview date is a field that can be chosen; another date is refused next to it before anything is sent, with the API's own words  [
+      review c8 date field @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 date field @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 date field @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 3 3 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=27 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Finding 5 — the promise of Notifications (default fixture, before publication)
+PASS  5 Notifications promise one notification per application with a published final decision, none for one rejected at CV screening
+
+Finding 4 — the closing date against the server's date
+PASS  4 default fixture: a closing date before the date of serverTime is refused before sending, as the API refuses it
+PASS  4 clean fixture, never published: the working copy gives the server's date, so the same rule is checked before sending
+
+Finding 1 — windows that hold no interview slot (clean fixture)
+PASS  1 C3: three windows of 10 minutes are refused before sending, one message at the end of each window, the API's words  [
+      review c3 windows without a slot @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=18 unlabelled=0 standalone targets=20 min height=44px title="Manage campaign | ClubFlow"
+      review c3 windows without a slot @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=18 unlabelled=0 standalone targets=20 min height=44px title="Manage campaign | ClubFlow"
+      review c3 windows without a slot @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3 3] inputs=18 unlabelled=0 standalone targets=20 min height=44px title="Manage campaign | ClubFlow"]
+PASS  1 C3: windows of 15 minutes on the grid of the earliest window are published
+  prepared through the API: Student A applied (201, A01) with the three windows, shortlisted (200); the setup keeps 20 minutes
+PASS  1 C4: a duration that fits no window is pointed out at once; 15 minutes fits every window  [
+      review c4 duration note @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 duration note @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 duration note @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+PASS  3 C8, normal mode: an empty `slots` is not a missing part; the screen says no 20-minute slot fits and generation stays open  [
+      review c8 no slot of the duration @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 no slot of the duration @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 no slot of the duration @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"]
+PASS  1 C8: 20 minutes is refused before sending with the API's words; 15 minutes generates a draft with slots
+
+Finding 3 — empty answers (MOCK_MODE=empty, default fixture)
+PASS  3 /applicant/apply/pos-design: the empty answer is an empty message ("No positions to apply for"), not an error or a warning  [
+      review empty c5 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"
+      review empty c5 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"
+      review empty c5 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="Apply for a position | ClubFlow"]
+PASS  3 /executive/campaign: the empty answer is an empty message ("No positions or availability windows to edit"), not an error or a warning  [
+      review empty c3 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      review empty c3 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"
+      review empty c3 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 2 2 3] inputs=7 unlabelled=0 standalone targets=15 min height=44px title="Manage campaign | ClubFlow"]
+PASS  3 /executive/interview-setup: the empty answer is an empty message ("No rooms or interviewers to set up"), not an error or a warning  [
+      review empty c4 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      review empty c4 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"
+      review empty c4 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2] inputs=3 unlabelled=0 standalone targets=11 min height=44px title="Interview setup | ClubFlow"]
+PASS  3 /executive/schedule: the empty answer is an empty message ("Nothing to schedule in this answer"), not an error or a warning  [
+      review empty c8 @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      review empty c8 @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"
+      review empty c8 @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 2 3 3 3] inputs=4 unlabelled=0 standalone targets=17 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Finding 6 (second review) — the note of Interview setup with windows that touch (clean fixture)
+  prepared through the API: windows 09:00–09:15, 09:15–09:30 and 10:00–10:15 saved (200) and published (200); the setup keeps 20 minutes
+PASS  6 C4: a slot across two windows that touch is named with both windows; the window no slot reaches is named apart  [
+      review c4 windows that touch @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 windows that touch @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 windows that touch @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+PASS  6 C4: the two other forms of the note: no slot at all with windows that touch; a slot across windows with every window reached
+PASS  6 the mock places an applicant who chose both windows in the slot across them (30 minutes), as the note says
+
+Finding 7 (third review) — windows that hold a 20-minute slot of their own but no 15-minute one (clean fixture)
+  prepared through the API: a draft with the windows of the review, 09:00–09:20, 10:20–10:40 and 11:00–11:20 (200)
+PASS  7 C3: the windows of the review are published from the form: nothing is refused before sending, and the API accepts them
+PASS  7 C3 through the API: three 20-minute windows that touch are published; three 10-minute windows are still refused
+  prepared through the API: Student A applied (201, A01) with the three windows, shortlisted (200); the setup keeps 20 minutes
+PASS  7 C4: no note with 20 minutes; with 15 minutes the note names 10:20–10:40 and says that 20 minutes gives every window a slot of its own  [
+      review c4 twenty-minute windows @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 twenty-minute windows @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"
+      review c4 twenty-minute windows @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 2 3 4 3 4 3 4 2] inputs=10 unlabelled=0 standalone targets=15 min height=44px title="Interview setup | ClubFlow"]
+PASS  7 C8: with 30 minutes no slot fits and the screen points to 20 minutes; with 20 minutes Student A is placed at 10:20–10:40, the only time of the interviewer  [
+      review c8 twenty-minute windows @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 twenty-minute windows @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"
+      review c8 twenty-minute windows @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 3 2 2 3 2 3 3 3] inputs=4 unlabelled=0 standalone targets=18 min height=44px title="Interview Scheduling | ClubFlow"]
+
+Finding 8 (third review) — leaving the application form while it is sent (MOCK_MODE=slow, default fixture)
+PASS  8 C5: an application sent before leaving for Notifications is created, and the applicant stays on Notifications
+PASS  8 C5: the same when the answer is 409 DUPLICATE_APPLICATION: the applicant stays on Notifications
+
+22 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0
+Corrections of Application Review and of answers kept with their query. App: http://localhost:4173; mock API (default fixture) started by this script. 2026-12-07T12:43:21.987Z
+
+Save note and the message for the applicant
+PASS  Save note on a shortlisted application sends only the note and keeps the message typed for a later rejection
+PASS  the unsaved message stays for the rest of the visit: it comes back when A03 is opened again
+PASS  a Shortlist Candidate that was sent still asks first and then removes the message (A01, submitted)
+
+Answers kept with the query or the application they were asked for
+PASS  TEST-ONLY delay: a new status filter shows its own loading state, never the rows of the previous query, until its answer arrives
+PASS  TEST-ONLY delay: a refresh of the same query after a decision keeps its rows on the screen, marked as updating
+PASS  TEST-ONLY delay: an earlier query that answers after a later one never replaces it; the earlier request is cancelled
+PASS  TEST-ONLY delay: My applications, Back and Forward faster than the answers: no screen ever shows another application than its address  [4 changes of the page recorded]
+
+7 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0
+[exit status 0]
+ALL FOUR GATES PASSED; REBUILT CLIENT MATCHES TRACKED DIST

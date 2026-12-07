@@ -1831,3 +1831,17 @@ are identified as such in brief.md.
 - **Evidence:** `checks/pa5-enhancement/history-audit.txt`.
 - **Pending:** Approval of final score, final tag and submission.
 - **Commit:** Documentation commit adding this entry.
+
+### PA5-20 — Rubric-based reassessment and fresh-copy verification
+
+- **Date:** 7 December 2026
+- **Tool:** ChatGPT (OpenAI); the team representative performed the Mac commands.
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên.
+- **Request:** Reassess PA5 using the official rubric and complete the required gate output (brief.md, PA5-20).
+- **Output:** A fresh-copy verification procedure with a temporary PostgreSQL 17 database and Node.js 22; rubric-based score recommendation.
+- **Kept:** All existing source, tests, gate configuration, contracts and commit history.
+- **Changed:** Replaced `checks/gates-final.txt` with observed output from the fresh checkout of `ef34c3d`, including all four gates. Updated the self-assessment after human approval to 91/100.
+- **Rejected:** Claiming a multi-milestone CI history that did not exist, rewriting old commits or claiming 95 without adequate support.
+- **How checked:** Full output in `checks/gates-final.txt`; the script checked all four exit statuses and the rebuilt client against tracked dist. Both jobs passed on `ef34c3d` (Actions run 47820766130).
+- **Pending at this entry:** The team creates `final`, reruns the same procedure on that tagged commit, verifies the ZIP and submits.
+- **Commit:** The documentation-only commit containing this entry.
