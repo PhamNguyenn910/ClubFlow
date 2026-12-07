@@ -1,0 +1,523 @@
+# The first run of the three gates (HARNESS.md, sections 2 and 3)
+# Tree: the PA#4 submission 79e015d with the files of the gates commit added (package.json,
+# package-lock.json, .prettierrc.json, eslint.config.mjs, .github/workflows/ci.yml); no source file
+# changed. Run on 7 December 2026 in a fresh clone by the assistant (AI-LOG.md PA5-04), with the
+# commands of HARNESS.md, section 3, and an empty PostgreSQL database on the same machine. The
+# JWT secret was generated for the run and is not printed.
+
+node v22.23.5, npm 10.9.9, PostgreSQL 16.15
+
+$ npm ci --ignore-scripts
+
+added 123 packages, and audited 124 packages in 1s
+
+found 0 vulnerabilities
+[exit status 0]
+
+$ npm ci --prefix server --ignore-scripts
+
+added 123 packages, and audited 124 packages in 895ms
+
+found 0 vulnerabilities
+[exit status 0]
+
+$ cp server/.env.example server/.env
+[exit status 0]
+
+$ (in server/.env: DATABASE_URL set to an empty local PostgreSQL database, JWT_SECRET set to the output of openssl rand -hex 32)
+
+$ npm run format:check
+
+> clubflow@0.5.0 format:check
+> prettier --check "client/src/**/*.{js,jsx,css}" client/vite.config.js "server/src/**/*.{js,mjs}" eslint.config.mjs
+
+Checking formatting...
+[warn] client/src/api/applications.js
+[warn] client/src/api/campaign.js
+[warn] client/src/api/client.js
+[warn] client/src/api/interviews.js
+[warn] client/src/api/schedule.js
+[warn] client/src/App.jsx
+[warn] client/src/auth/AuthContext.jsx
+[warn] client/src/auth/roles.js
+[warn] client/src/auth/session.js
+[warn] client/src/components/ApiErrorAlert.jsx
+[warn] client/src/components/AssessmentView.jsx
+[warn] client/src/components/CampaignDetails.jsx
+[warn] client/src/components/Choice.jsx
+[warn] client/src/components/ConfirmDialog.jsx
+[warn] client/src/components/CvViewer.jsx
+[warn] client/src/components/DataStates.jsx
+[warn] client/src/components/Field.jsx
+[warn] client/src/components/OutcomeControls.jsx
+[warn] client/src/components/RoleHome.jsx
+[warn] client/src/hooks/useApiData.js
+[warn] client/src/hooks/useFocusRequest.js
+[warn] client/src/hooks/useLeaveGuard.js
+[warn] client/src/layouts/AppLayout.jsx
+[warn] client/src/pages/ApplicantHome.jsx
+[warn] client/src/pages/ApplicationReviewPage.jsx
+[warn] client/src/pages/apply/ApplicationForm.jsx
+[warn] client/src/pages/ApplyPage.jsx
+[warn] client/src/pages/campaign/CampaignEditor.jsx
+[warn] client/src/pages/campaign/CampaignPreview.jsx
+[warn] client/src/pages/campaign/CampaignStatus.jsx
+[warn] client/src/pages/campaign/PositionRows.jsx
+[warn] client/src/pages/campaign/WindowRows.jsx
+[warn] client/src/pages/CampaignPage.jsx
+[warn] client/src/pages/dev/ComponentsPreview.jsx
+[warn] client/src/pages/ExecutiveHome.jsx
+[warn] client/src/pages/ForbiddenPage.jsx
+[warn] client/src/pages/InterviewerHome.jsx
+[warn] client/src/pages/InterviewPage.jsx
+[warn] client/src/pages/interviews/AssessmentForm.jsx
+[warn] client/src/pages/InterviewSetupPage.jsx
+[warn] client/src/pages/LoginPage.jsx
+[warn] client/src/pages/ManageCampaignPage.jsx
+[warn] client/src/pages/MyApplicationPage.jsx
+[warn] client/src/pages/MyApplicationsPage.jsx
+[warn] client/src/pages/MyInterviewsPage.jsx
+[warn] client/src/pages/NotFoundPage.jsx
+[warn] client/src/pages/NotificationsPage.jsx
+[warn] client/src/pages/results/ResultCard.jsx
+[warn] client/src/pages/results/ResultIssues.jsx
+[warn] client/src/pages/ResultsPage.jsx
+[warn] client/src/pages/review/ReviewDrawer.jsx
+[warn] client/src/pages/schedule/AssignmentEditor.jsx
+[warn] client/src/pages/schedule/BlockerList.jsx
+[warn] client/src/pages/schedule/GenerateCard.jsx
+[warn] client/src/pages/schedule/ScheduleRows.jsx
+[warn] client/src/pages/schedule/ScheduleWorkspace.jsx
+[warn] client/src/pages/SchedulePage.jsx
+[warn] client/src/pages/setup/InterviewerCard.jsx
+[warn] client/src/pages/setup/SetupEditor.jsx
+[warn] client/src/styles/base.css
+[warn] client/src/styles/components.css
+[warn] client/src/styles/layout.css
+[warn] client/src/utils/applicationForm.js
+[warn] client/src/utils/applicationStatus.js
+[warn] client/src/utils/campaignForm.js
+[warn] client/src/utils/dates.js
+[warn] client/src/utils/fieldErrors.js
+[warn] client/src/utils/interviews.js
+[warn] client/src/utils/reviewQuery.js
+[warn] client/src/utils/schedule.js
+[warn] client/src/utils/setupForm.js
+[warn] client/src/utils/slots.js
+[warn] server/src/app.js
+[warn] server/src/auth.js
+[warn] server/src/config.js
+[warn] server/src/db/recruitment.js
+[warn] server/src/db/seed.js
+[warn] server/src/domain/applications.mjs
+[warn] server/src/domain/availability.mjs
+[warn] server/src/domain/campaign.mjs
+[warn] server/src/domain/csv.mjs
+[warn] server/src/domain/http.mjs
+[warn] server/src/domain/interviews.mjs
+[warn] server/src/domain/results.mjs
+[warn] server/src/domain/schedule.mjs
+[warn] server/src/domain/screening.mjs
+[warn] server/src/domain/setup.mjs
+[warn] server/src/domain/store.mjs
+[warn] server/src/resources.js
+[warn] server/src/uploads.js
+[warn] Code style issues found in 90 files. Run Prettier with --write to fix.
+[exit status 1]
+
+$ npm run lint
+
+> clubflow@0.5.0 lint
+> eslint --max-warnings 0 client/src client/vite.config.js server/src eslint.config.mjs
+
+
+/tmp/gates-first/ClubFlow/client/src/utils/returnTo.js
+  16:7  error  Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+
+/tmp/gates-first/ClubFlow/server/src/db/recruitment.js
+  60:35  error  'assessment' is assigned a value but never used     no-unused-vars
+  64:14  error  'interviewerId' is assigned a value but never used  no-unused-vars
+  64:28  error  'roomId' is assigned a value but never used         no-unused-vars
+
+/tmp/gates-first/ClubFlow/server/src/domain/applications.mjs
+   5:98  error  'scheduleConfirmed' is defined but never used                      no-unused-vars
+  75:64  error  Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+
+/tmp/gates-first/ClubFlow/server/src/domain/availability.mjs
+  2:10   error  'dayAfter' is defined but never used               no-unused-vars
+  2:20   error  'instantOf' is defined but never used              no-unused-vars
+  3:10   error  'applicationState' is defined but never used       no-unused-vars
+  3:28   error  'hasUnpublishedChanges' is defined but never used  no-unused-vars
+  5:3    error  'Fields' is defined but never used                 no-unused-vars
+  5:11   error  'REQUIRED' is defined but never used               no-unused-vars
+  5:21   error  'SLOT_MINUTES' is defined but never used           no-unused-vars
+  5:35   error  'conflict' is defined but never used               no-unused-vars
+  5:45   error  'isDate' is defined but never used                 no-unused-vars
+  5:53   error  'isObject' is defined but never used               no-unused-vars
+  5:71   error  'issue' is defined but never used                  no-unused-vars
+  5:90   error  'overlaps' is defined but never used               no-unused-vars
+  5:100  error  'plural' is defined but never used                 no-unused-vars
+  5:108  error  'scheduleConfirmed' is defined but never used      no-unused-vars
+  7:39   error  'confirmed' is defined but never used              no-unused-vars
+
+/tmp/gates-first/ClubFlow/server/src/domain/csv.mjs
+  3:51  error  Irregular whitespace not allowed  no-irregular-whitespace
+
+/tmp/gates-first/ClubFlow/server/src/domain/interviews.mjs
+  4:78  error  'issue' is defined but never used   no-unused-vars
+  4:95  error  'plural' is defined but never used  no-unused-vars
+
+/tmp/gates-first/ClubFlow/server/src/domain/results.mjs
+  5:38  error  'forbidden' is defined but never used  no-unused-vars
+
+/tmp/gates-first/ClubFlow/server/src/domain/schedule.mjs
+  5:78  error  'mergeSpans' is defined but never used  no-unused-vars
+
+✖ 26 problems (26 errors, 0 warnings)
+
+[exit status 1]
+
+$ npm test
+
+> clubflow@0.5.0 test
+> node client/tests/slots.check.mjs && node client/tests/setup-risks.check.mjs && npm --prefix server test
+
+ok    the review's example, 30 minutes: 09:00–09:15 and 09:15–09:30 share 09:00–09:30; 10:00–10:15 holds none
+ok    the same windows, 20 minutes: 09:00–09:20 lies across the first two; 10:00–10:15 holds none
+ok    a chain of three windows of 20 minutes, 30 minutes: each slot needs the two windows it lies across
+ok    a window with no slot of its own next to one that has one: the slot across both is named with both windows
+ok    no note when every window holds a slot of its own, even with a slot across two windows
+ok    no slot at all: every window is named, and no duration gives each window a slot of its own
+ok    two windows that touch and still hold no slot together are named as touching (15-minute windows, 20 minutes)
+ok    the windows of the default fixture hold a slot of their own with every duration
+ok    windows that cannot be read are left out, and an empty list gives no note
+ok    publication: the 20-minute windows of the third review are accepted; the mock places in the middle window alone a slot of 20 minutes, none of 15
+ok    publication: three 20-minute windows that touch are accepted; three 10-minute windows are refused, each with its 15-minute example
+ok    publication: every window fits some duration, but no one duration fits them all, so the window that 15 minutes misses is refused
+ok    3000 random campaigns (1000 of them on a 20- or 30-minute grid), 15, 20 and 30 minutes: the slots, the note and the publication rule agree with the mock
+      checked: 46725 windows with a duration, 12820 of them without a slot of their own, 8909 slots across windows, 4274 windows no slot reaches
+      publication rule: 1507 of 3000 campaigns can be published, 98 of them only with 20 or 30 minutes
+
+13 passed, 0 failed
+ok    the reported case: 09:00-10:00 split into 09:00-09:30 and 09:30-10:00 asks (an interview at 09:20-09:40 no longer fits)
+ok    the same split given in the other order asks too
+ok    a span split with a gap asks
+ok    a shortened span asks
+ok    a removed span asks
+ok    a span moved to another time asks
+ok    unchanged spans do not ask, in any order
+ok    a widened span does not ask
+ok    two touching spans joined into one span do not ask (each old span lies inside the new one)
+ok    an added span does not ask
+ok    the other risks are unchanged: a new slot duration, a room or a position taken away
+
+11 passed, 0 failed
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --test
+
+TAP version 13
+# Subtest: R2 validates submission fields, open period and applicant projections
+ok 1 - R2 validates submission fields, open period and applicant projections
+  ---
+  duration_ms: 729.335371
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions produce one application and one duplicate linked to it
+ok 2 - R3 concurrent submissions produce one application and one duplicate linked to it
+  ---
+  duration_ms: 219.133731
+  type: 'test'
+  ...
+# Subtest: S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
+ok 3 - S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
+  ---
+  duration_ms: 300.637334
+  type: 'test'
+  ...
+# Subtest: S1 login treats credentials as data and preserves identical denial responses
+ok 4 - S1 login treats credentials as data and preserves identical denial responses
+  ---
+  duration_ms: 286.598665
+  type: 'test'
+  ...
+# Subtest: S4 verified bearer identifies only its signed account and expires on real time
+ok 5 - S4 verified bearer identifies only its signed account and expires on real time
+  ---
+  duration_ms: 164.720416
+  type: 'test'
+  ...
+# Subtest: S3 successful login and rejected login do not allow arbitrary origins
+ok 6 - S3 successful login and rejected login do not allow arbitrary origins
+  ---
+  duration_ms: 232.830321
+  type: 'test'
+  ...
+# Subtest: R2 accepts exactly 300 words and preserves all selected windows
+ok 7 - R2 accepts exactly 300 words and preserves all selected windows
+  ---
+  duration_ms: 274.413737
+  type: 'test'
+  ...
+# Subtest: R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
+ok 8 - R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
+  ---
+  duration_ms: 360.806787
+  type: 'test'
+  ...
+# Subtest: R1 campaign draft validation, publication and closing follow the approved HTTP examples
+ok 9 - R1 campaign draft validation, publication and closing follow the approved HTTP examples
+  ---
+  duration_ms: 506.601042
+  type: 'test'
+  ...
+# Subtest: S4 protected mutation verifies identity before parsing the request
+ok 10 - S4 protected mutation verifies identity before parsing the request
+  ---
+  duration_ms: 232.396894
+  type: 'test'
+  ...
+# Subtest: API errors include contract fields and details even for unknown routes
+ok 11 - API errors include contract fields and details even for unknown routes
+  ---
+  duration_ms: 86.593343
+  type: 'test'
+  ...
+# Subtest: R2 closing instant is exclusive and a rejected application leaves its ID available
+ok 12 - R2 closing instant is exclusive and a rejected application leaves its ID available
+  ---
+  duration_ms: 294.401221
+  type: 'test'
+  ...
+# Subtest: S4 every contracted GET hides A01 internal notes across three workflow stages
+ok 13 - S4 every contracted GET hides A01 internal notes across three workflow stages
+  ---
+  duration_ms: 1643.913116
+  type: 'test'
+  ...
+# Subtest: R8 notification storage failure rolls back publication; separate sessions serialize retry
+ok 14 - R8 notification storage failure rolls back publication; separate sessions serialize retry
+  ---
+  duration_ms: 325.409913
+  type: 'test'
+  ...
+# Subtest: Write validators name missing fields, ignore unknown properties and preserve identity
+ok 15 - Write validators name missing fields, ignore unknown properties and preserve identity
+  ---
+  duration_ms: 511.012546
+  type: 'test'
+  ...
+# Subtest: Express serves an HTTP request through Supertest
+ok 16 - Express serves an HTTP request through Supertest
+  ---
+  duration_ms: 16.408033
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify roomIds[0] without changing the resource
+ok 17 - Identifier type errors identify roomIds[0] without changing the resource
+  ---
+  duration_ms: 336.872765
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify interviewers[0].id without changing the resource
+ok 18 - Identifier type errors identify interviewers[0].id without changing the resource
+  ---
+  duration_ms: 237.938507
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
+ok 19 - Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
+  ---
+  duration_ms: 229.909386
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].applicationId without changing the resource
+ok 20 - Identifier type errors identify rows[0].applicationId without changing the resource
+  ---
+  duration_ms: 223.434731
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].interviewerId without changing the resource
+ok 21 - Identifier type errors identify rows[0].interviewerId without changing the resource
+  ---
+  duration_ms: 239.942273
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].roomId without changing the resource
+ok 22 - Identifier type errors identify rows[0].roomId without changing the resource
+  ---
+  duration_ms: 237.302955
+  type: 'test'
+  ...
+# Subtest: R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
+ok 23 - R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
+  ---
+  duration_ms: 452.257669
+  type: 'test'
+  ...
+# Subtest: S1 credentials, searches, filters and sorts treat SQL-like text as data
+ok 24 - S1 credentials, searches, filters and sorts treat SQL-like text as data
+  ---
+  duration_ms: 345.907096
+  type: 'test'
+  ...
+# Subtest: S4 ownership denies wrong-role mutations and other participants’ records
+ok 25 - S4 ownership denies wrong-role mutations and other participants’ records
+  ---
+  duration_ms: 484.00493
+  type: 'test'
+  ...
+# Subtest: S5 a valid PDF with an untrusted filename uses private generated storage
+ok 26 - S5 a valid PDF with an untrusted filename uses private generated storage
+  ---
+  duration_ms: 214.431679
+  type: 'test'
+  ...
+# Subtest: Screening text preserves Unicode and rejects unrepresentable notes and messages
+ok 27 - Screening text preserves Unicode and rejects unrepresentable notes and messages
+  ---
+  duration_ms: 251.249014
+  type: 'test'
+  ...
+# Subtest: Campaign rejects unrepresentable names and nested position text before JSONB storage
+ok 28 - Campaign rejects unrepresentable names and nested position text before JSONB storage
+  ---
+  duration_ms: 212.86403
+  type: 'test'
+  ...
+# Subtest: Application rejects invalid multipart text without allocating a row or writing a CV
+ok 29 - Application rejects invalid multipart text without allocating a row or writing a CV
+  ---
+  duration_ms: 193.401733
+  type: 'test'
+  ...
+# Subtest: Assessment and outcome reject invalid text before changing a confirmed interview
+ok 30 - Assessment and outcome reject invalid text before changing a confirmed interview
+  ---
+  duration_ms: 312.622246
+  type: 'test'
+  ...
+# Subtest: Login rejects unrepresentable credential text with the same authentication denial
+ok 31 - Login rejects unrepresentable credential text with the same authentication denial
+  ---
+  duration_ms: 259.970296
+  type: 'test'
+  ...
+# Subtest: S4 all protected method/path pairs require a valid signed session before reading a body
+ok 32 - S4 all protected method/path pairs require a valid signed session before reading a body
+  ---
+  duration_ms: 351.214743
+  type: 'test'
+  ...
+# Subtest: Malformed path encoding receives a client error in the API envelope
+ok 33 - Malformed path encoding receives a client error in the API envelope
+  ---
+  duration_ms: 231.309075
+  type: 'test'
+  ...
+# Subtest: Screening searches preserve literal question marks and subsequent query parameters
+ok 34 - Screening searches preserve literal question marks and subsequent query parameters
+  ---
+  duration_ms: 184.278318
+  type: 'test'
+  ...
+# Subtest: Pagination rejects unrepresentable integers without returning null or a rounded page
+ok 35 - Pagination rejects unrepresentable integers without returning null or a rounded page
+  ---
+  duration_ms: 174.396001
+  type: 'test'
+  ...
+# Subtest: R8 results follow the complete independent publication walkthrough
+ok 36 - R8 results follow the complete independent publication walkthrough
+  ---
+  duration_ms: 752.103676
+  type: 'test'
+  ...
+# Subtest: R8 and S4 publication is atomic, single-success and scoped to each applicant
+ok 37 - R8 and S4 publication is atomic, single-success and scoped to each applicant
+  ---
+  duration_ms: 406.529564
+  type: 'test'
+  ...
+# Subtest: R5 first-fit schedules shortlisted applicants deterministically and explains A06
+ok 38 - R5 first-fit schedules shortlisted applicants deterministically and explains A06
+  ---
+  duration_ms: 244.963171
+  type: 'test'
+  ...
+# Subtest: R6 preview reports symmetric conflicts without changing draft rows
+ok 39 - R6 preview reports symmetric conflicts without changing draft rows
+  ---
+  duration_ms: 214.5755
+  type: 'test'
+  ...
+# Subtest: R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
+ok 40 - R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
+  ---
+  duration_ms: 443.09165
+  type: 'test'
+  ...
+# Subtest: R4 independently screens applications and protects their internal notes
+ok 41 - R4 independently screens applications and protects their internal notes
+  ---
+  duration_ms: 632.720571
+  type: 'test'
+  ...
+# Subtest: S1 and S4 executive-only screening handles literal searches without exposing other records
+ok 42 - S1 and S4 executive-only screening handles literal searches without exposing other records
+  ---
+  duration_ms: 274.880508
+  type: 'test'
+  ...
+# Subtest: Seed restores the approved application IDs, private note and CV metadata
+ok 43 - Seed restores the approved application IDs, private note and CV metadata
+  ---
+  duration_ms: 158.310216
+  type: 'test'
+  ...
+# Subtest: Executive interview setup validates and persists the approved HTTP examples
+ok 44 - Executive interview setup validates and persists the approved HTTP examples
+  ---
+  duration_ms: 379.7642
+  type: 'test'
+  ...
+# Subtest: S4 the verified role claim matches the current account, including after a role change
+ok 45 - S4 the verified role claim matches the current account, including after a role change
+  ---
+  duration_ms: 308.728993
+  type: 'test'
+  ...
+# Subtest: S2 valid environment starts the HTTP listener
+ok 46 - S2 valid environment starts the HTTP listener
+  ---
+  duration_ms: 202.338855
+  type: 'test'
+  ...
+# Subtest: S2 missing JWT_SECRET exits before listening and identifies the missing setting
+ok 47 - S2 missing JWT_SECRET exits before listening and identifies the missing setting
+  ---
+  duration_ms: 196.466926
+  type: 'test'
+  ...
+# Subtest: R7 a concurrent schedule edit cannot modify a confirmed assignment
+ok 48 - R7 a concurrent schedule edit cannot modify a confirmed assignment
+  ---
+  duration_ms: 307.161788
+  type: 'test'
+  ...
+# Subtest: S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
+ok 49 - S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
+  ---
+  duration_ms: 278.674847
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19869.001811
+[exit status 0]
