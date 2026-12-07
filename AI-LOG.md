@@ -1762,3 +1762,28 @@ are identified as such in brief.md.
 - **Limitation:** This is a summarized review record,
   not a verbatim transcript of the member's review.
 - **Commit reference:** The commit adding this entry.
+
+
+### PA5-16 — Review of incident 4 and PostgreSQL text validation
+
+- **Date:** 7 December 2026
+- **Member:** 24127455 Lại Phan Nhật Nam
+- **Activity:** Review confirmed by the team.
+  Documentation integrated by Nguyên with ChatGPT assistance.
+- **Review summary:** PostgreSQL text and JSONB cannot
+  represent U+0000 or malformed Unicode scalar sequences.
+  Earlier validation allowed these values to reach the
+  persistence layer, producing HTTP 500 responses.
+- **Fix:** Commit 2dc1331 introduced isStorageText to check
+  string type, Unicode well-formedness and the absence of NUL.
+  Invalid stored fields receive a field-level 400 response;
+  invalid credential text receives the ordinary authentication
+  denial instead of reaching the database.
+- **Evidence:** server/test/persisted-text.test.js at 48ff5f3
+  and server/src/domain/http.mjs at 2dc1331.
+  PA4-17 records the historical RED/GREEN results.
+- **Rejected approach:** Blanket conversion of HTTP 500
+  responses into HTTP 400, or silently replacing invalid text.
+- **Limitation:** This is a summarized review record,
+  not a verbatim transcript of the member's review.
+- **Commit reference:** The commit adding this entry.
