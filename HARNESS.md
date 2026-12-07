@@ -265,6 +265,9 @@ database without a password that exists only in the run and a JWT secret generat
 
 Before finalization a team member must review the documentation diff, confirm both CI jobs pass on the intended HEAD, approve the assessment and personally create the final tag and submit the ZIP.
 
+**Recovered human approval evidence (7 December 2026).** S1 entry 02 records the requester's choice to keep responsibility for selecting options and reviewing errors. S2 section 2 quotes the approval of the proposed harness configuration. S3 p. 21 records Nguyên's later express authorization for Claude to create the repository, commit and push; this superseded the earlier plan for manual integration of those initial changes. Nguyên retained the screenshot task and later performed the Git integration and fresh-copy verification (`ccc6373`, `923c4fc`), because these establish the evidence and the intended build. Release approval, tagging and submission remain distinct human decisions. PA5-21–23 and `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md` link these actions to the supplied records. The original logs do not establish individual PA4 authorship or prove that the member reviews were performed without assistance.
+
+
 ## 7. What we would change
 
 On our next project we would set up CI with the formatter, the linter and the tests on the first

@@ -3,7 +3,7 @@
 **Course:** CSC13008 Web Application Development — 24KTPM1, Semester 1 (2026–2027)
 **Milestone:** PA#5 — Harness and AI dossier
 **Team:** Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431), Lại Phan Nhật Nam (24127455)
-**Total we claim:** 91 / 100, the number in our file name `24127295-24127431-24127455_91.zip`
+**Total we claim:** 93 / 100, the number in our file name `24127295-24127431-24127455_93.zip`
 
 The Classroom template was not among the materials we gave our assistant, so this report follows
 the rubric's own wording, as our PA#3 report did:
@@ -20,10 +20,10 @@ the rubric's own wording, as our PA#3 report did:
 | 1 | The rules file and how it changed | 15 | 15 | `AGENTS.md` and `HARNESS.md`, section 4: stack, documented commands, conventions and product-specific never list; history from `72177bb` (PA2) through `ef34c3d` (PA5). Multiple lines trace to incidents 2–6 and AI log entries. Browser checks added after `c743db8`. |
 | 2 | Gates that run and can fail | 25 | 21 | Four documented commands in `HARNESS.md`, sections 2–3, verified in a fresh copy at `ef34c3d` (`checks/gates-final.txt`); CI uses the same commands. Actual red runs on `82f6d10`, `acf8e81`, `0c19cac`; green on `72a57ad` and both jobs on `c743db8` (run 47817622243) and `ef34c3d` (run 47820766130). Historical browser RED evidence and unchanged PA4 test blobs in `checks/pa5-enhancement/incident-evidence.txt`. No multi-milestone Actions history: we do not claim the top band. |
 | 3 | Self-review: what the harness caught | 25 | 25 | Six concrete incidents across PA3, PA4 and the final build; `HARNESS.md`, sections 4, 5 and 5.1, names checks, fix commits and the corresponding rules or why none was needed. Four incidents caught by automated checks; two externally reviewed and reproduced. Historical RED/GREEN and identical test blobs are retained, with the new browser gate in `c743db8`. |
-| 4 | `AI-LOG.md` for the whole project | 20 | 17 | PA2 through PA5, with history growing during the semester; PA2 original text restored from `8ef8ea0` and correction recorded as PA5-11; PA3 and PA4 retained. PA5-15 and PA5-16 record the two confirmed member reviews; PA5-17 to PA5-20 record the enhancements and final verification. Earlier prompt transcripts, dates and individual attribution remain incomplete; some entries are retrospective. |
-| 5 | Human gates | 10 | 9 | `HARNESS.md`, section 6, and `AGENTS.md` list database reset, schedule confirmation, publication, CV handling, Git operations and human finalization. See PA4-19, PA5-14, PA5-19 and PA5-20. The team representative ran the fresh checks and history audit; the 90-commit scan found zero matches under its configured patterns (`checks/pa5-enhancement/history-audit.txt`). `.env.example` leaves authentication values empty; only non-secret demo settings have defaults. Tagging and submission remain human operations. |
+| 4 | `AI-LOG.md` for the whole project | 20 | 18 | PA2 through PA5, with history growing during the semester; PA2 original text restored from `8ef8ea0` and correction recorded as PA5-11; PA3 and PA4 retained. PA5-15 and PA5-16 record the two confirmed member reviews; PA5-17 to PA5-20 record the enhancements and final verification. PA5-21–23 add actual recovered request excerpts, decisions and commit mappings in `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`. Earlier full transcripts, dates and individual attribution remain incomplete; the additions are explicitly retrospective. |
+| 5 | Human gates | 10 | 10 | `HARNESS.md`, section 6, and `AGENTS.md` list database reset, schedule confirmation, publication, CV handling, Git operations and human finalization. See PA4-19, PA5-14, PA5-19 and PA5-20. The team representative ran the fresh checks and history audit; the 90-commit scan found zero matches under its configured patterns (`checks/pa5-enhancement/history-audit.txt`). `.env.example` leaves authentication values empty; only non-secret demo settings have defaults. PA5-23 and the recovered evidence index identify actual approvals, express Claude push authorization and the representative’s personally executed screenshot and fresh-copy verification. Tagging and submission remain human operations. |
 | 6 | Commit history of the harness | 5 | 4 | Separate gate, lint, formatting, hook, build, rules, evidence and assessment commits, plus later member reviews and browser gate; see `git log`, `c743db8` and `ef34c3d`. The PA3 integration and the last-day PA5 work remain limitations; no history was rewritten. |
-| | **Total** | **100** | **91** | |
+| | **Total** | **100** | **93** | |
 
 ## 2. What we did not manage
 
@@ -47,3 +47,7 @@ the rubric's own wording, as our PA#3 report did:
 - AI log: PA5-17 to PA5-19 document the additional work. Earlier original prompts remain unavailable in this update.
 
 After reading the official PA5 rubric (pp. 3–5), we reassessed the evidence to 91/100. The multi-milestone CI requirement and incomplete historical AI records remain limitations. The fresh-copy log records the tested code and gate configuration at `ef34c3d`; this subsequent documentation-only commit records that output. We will check out the actual `final` tag in a separate fresh copy to confirm the same gates before submission.
+
+## 4. Recovered conversation evidence — 7 December 2026
+
+The team provided ChatGPT and Codex retrospective summaries and a printed Claude conversation. PA5-21–23 and the evidence index document concrete requests, changes, rejected approaches and human approval boundaries. The earlier score of 91 remains in Git history. We now claim 93/100 after team approval; Criterion 4 is 18/20 and Criterion 5 is 10/10. The 18-point AI-log claim is a lower-edge top-band estimate based on recovered concrete evidence and preserved history, subject to marking; missing older attribution and contemporaneous entries may keep it in the lower band. The multi-milestone CI and mixed/late commit limitations still apply. No historical test, source file or commit was changed. The final tag and submission are still human decisions.

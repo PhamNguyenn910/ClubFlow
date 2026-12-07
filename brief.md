@@ -1447,3 +1447,13 @@ The user supplied actual Mac Terminal output. The assistant checked historical t
 ### PA5-20 — Official rubric and final verification
 
 The user supplied the official PA5 rubric and the Classroom submission notice following the request for a rubric-based reassessment. The assistant compared the repository evidence with the six scoring criteria and recommended 91/100, subject to the team's approval and fresh-copy verification. The original rubric and the notice, rather than an invented prompt transcript, are the basis of this record.
+
+### PA5-21–23 — Recovered actual requests and decisions (7 December 2026)
+
+The team supplied three conversation records after PA5-20. The selected original-language excerpts and source locations are in `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`. They are recovered excerpts, not a complete original prompt transcript.
+
+The ChatGPT requester explicitly said “Tôi sẽ chịu trách nhiệm lựa chọn phương án và kiểm duyệt qua lại nếu có lỗi xảy ra” (S1 entry 02: the requester will select options and review errors). The Codex record quotes “Start ClubFlow PA5 in PREPARATION ONLY mode.”, “Approve these proposals” and “Use as the same with PA4” (S2 §§1–2). These identify preparation scope and actual configuration/identity approval, not final release authorization.
+
+In the Claude chat (S3 p. 21), the user asked “Bạn push lên github của tôi luôn được không”, then “Bạn tự tạo repo cho tôi đi được không” and “Author là tôi”. The choice was Claude commit and push. On pp. 22–23 the user asked whether the red CI runs should be fixed; Claude explained the distinction between historical failing runs and the corrected current commit. See PA5-22 and the evidence index for the resulting commits.
+
+The three supplied sources are retrospective summaries (S1/S2) and a printed conversation (S3). Original historical entries are retained; the external Codex candidate is not part of the submitted branch. No new runtime result or release action is asserted by recovering these excerpts.

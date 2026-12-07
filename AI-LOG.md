@@ -1845,3 +1845,45 @@ are identified as such in brief.md.
 - **How checked:** Full output in `checks/gates-final.txt`; the script checked all four exit statuses and the rebuilt client against tracked dist. Both jobs passed on `ef34c3d` (Actions run 47820766130).
 - **Pending at this entry:** The team creates `final`, reruns the same procedure on that tagged commit, verifies the ZIP and submits.
 - **Commit:** The documentation-only commit containing this entry.
+
+### PA5-21 — Recover preparation and Codex handoff decisions (retrospective supplement to PA5-01/02)
+
+- **Date:** 7 December 2026 (record added now; work on 5–7 December).
+- **Tool:** ChatGPT and Codex (OpenAI); ChatGPT assisted this recovery.
+- **Member:** All three team members (team confirmation); individual requester for each earlier turn is not established. Nguyên integrates this supplement.
+- **Request:** Prepare PA5 without blocking on missing infrastructure, preserve the PA4 baseline and let the team review choices; see `brief.md`, PA5-21–23, and recovered evidence S1/S2.
+- **AI output:** Preparation and freeze handoffs, targeted corrections F01–F06, external execution/review candidates and maintainer handoff.
+- **Kept:** PA4 baseline, historical tests, contract and log; conditional human approvals.
+- **Changed:** Deferred infrastructure-dependent acceptance; rechecked the three PA2 log differences traced to `6759c70`; refined evidence paths, transcript conventions and environment handling; moved the baseline from `0a4c5d5` to `79e015d`.
+- **Rejected:** Calling preparation checks final acceptance, inventing earlier CI or forcing the requested 96-point target. The external candidate review estimated 81, not a grade for this submitted branch.
+- **How checked:** Compared the recovered ChatGPT/Codex summaries with the submitted branch and the original baseline commits. External candidate `778e2e1` and its reported checks are not independently rerun or represented as submitted Git history.
+- **Evidence:** `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`, S1/S2; PA5-11; `8ef8ea0`, `6759c70`, `79e015d`.
+- **Commit reference:** The documentation commit containing this supplement.
+
+### PA5-22 — Recover Claude implementation decisions (retrospective supplement to PA5-03–13)
+
+- **Date:** 7 December 2026 (record added now).
+- **Tool:** Claude (Anthropic), ChatGPT for evidence comparison.
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên.
+- **Request:** Complete PA5 on the accepted PA4 baseline; later explicitly authorize Claude to create the repository, commit and push. See actual prompt excerpts in `brief.md` and recovered evidence S3 pp. 19–23.
+- **AI output:** Three initial gates and CI, fixes, concise rules, dossier and red/green history.
+- **Kept:** Baseline `79e015d`, existing tests and contract, and the demo-clock configuration needed for the PA6 scenario.
+- **Changed:** Claude reported replacing the external Codex proposal rather than importing its branch, preserving the demo clock, removing four inherited hook suppressions, and not adopting its reported environment guard that blocked fresh-copy tests. The initial gate captured formatting and lint failures, then code was corrected.
+- **Rejected:** Treating old red CI runs as unresolved current failures or removing them. The user's question and Claude's answer are retained in the source extract. The claims about the external Codex tree are Claude-reported, not independently verified here.
+- **How checked:** Submitted commits `82f6d10`, `acf8e81`, `0c19cac`, `72a57ad`, `aef8c9a`, `3b6544d`; genuine CI runs 47767543346, 47767721859, 47767895915 and 47768034079. Subsequent CI and fresh-copy evidence are in PA5-17–20.
+- **Evidence:** `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`, S3 pp. 6–7 and 19–23; `checks/gates-first-run.txt`, `checks/ci-runs.png`.
+- **Commit reference:** The documentation commit containing this supplement.
+
+### PA5-23 — Recover actual human authorization and retained work
+
+- **Date:** 7 December 2026 (record added now).
+- **Tool:** ChatGPT, Codex and Claude for the recorded discussions and this compilation; human execution where explicitly evidenced.
+- **Member:** Team decisions and 24127295 Phạm Hoàng Khôi Nguyên as integrating representative.
+- **Request:** Preserve the team's authority over choices, review and release; recover original conversation evidence before final submission.
+- **Kept:** The actual human approval boundary. The initial Claude push was explicitly authorized, not performed manually by the whole team. The representative subsequently took the Actions screenshot and performed Git integration and fresh-copy verification.
+- **Changed:** Linked the actual quoted approvals and later authorization to the existing human-gates records instead of inferring `Tool: none` from a proposed template.
+- **Rejected:** Inventing earlier individual contributions, claiming the external candidate is on the submitted branch, or claiming release approval, tag creation or submission before they happen.
+- **How checked:** Conversation evidence S1 entry 02, S2 section 2, S3 pp. 21–26; screenshot commit `ccc6373`, review commits `7e8132c` and `7b714bc`, fresh-copy record `923c4fc`. The screenshot, terminal operation and independent choice of release are human responsibilities, even when instructions came from AI.
+- **Evidence:** `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`; `HARNESS.md` section 6; PA5-14–20.
+- **Pending:** Final tag and submission approval/execution, unless separately recorded later.
+- **Commit reference:** The documentation commit containing this supplement.
