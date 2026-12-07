@@ -1,7 +1,7 @@
 // docs/api/07-interviews.md, 08-results.md and 09-notifications.md: interviews of the confirmed
 // schedule, assessments and outcomes, final decisions, publication and in-app notifications.
 import { instantOf } from './clock.mjs';
-import { isStorageText, INVALID_TEXT, Fields, REQUIRED, conflict, forbidden, issue, notFound, plural, resultsPublished } from './http.mjs';
+import { isStorageText, INVALID_TEXT, Fields, REQUIRED, conflict, forbidden, notFound, resultsPublished } from './http.mjs';
 import { applicationOf, byId, confirmed, positionOf, roomOf, userOf } from './store.mjs';
 
 export const interviewDate = (S) => S.campaign.published.interviewDate;

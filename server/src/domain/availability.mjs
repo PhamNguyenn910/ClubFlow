@@ -1,10 +1,6 @@
 // docs/api/06-schedule.md: slots, First-Fit generation, manual edits, conflicts, confirmation.
-import { dayAfter, instantOf } from './clock.mjs';
-import { applicationState, hasUnpublishedChanges } from './campaign.mjs';
-import {
-  Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, mergeSpans, overlaps, plural, scheduleConfirmed, span, toMin, toTime,
-} from './http.mjs';
-import { applicationOf, bySubmission, confirmed, positionOf, roomOf, userOf } from './store.mjs';
+import { isTime, mergeSpans, span, toMin, toTime } from './http.mjs';
+import { applicationOf, bySubmission, positionOf, roomOf, userOf } from './store.mjs';
 
 // ---------------------------------------------------------------- slots and availability
 

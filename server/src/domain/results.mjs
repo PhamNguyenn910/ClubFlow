@@ -2,7 +2,7 @@ import { interviewed,assessmentOf,finished } from './interviews.mjs';
 // docs/api/07-interviews.md, 08-results.md and 09-notifications.md: interviews of the confirmed
 // schedule, assessments and outcomes, final decisions, publication and in-app notifications.
 import { applicationOf, byId, confirmed, positionOf, roomOf, userOf } from './store.mjs';
-import { Fields, REQUIRED, conflict, forbidden, issue, notFound, plural, resultsPublished } from './http.mjs';
+import { Fields, REQUIRED, conflict, issue, notFound, plural, resultsPublished } from './http.mjs';
 function resultItem(S, clock, a) {
   const i = a.interview;
   return {

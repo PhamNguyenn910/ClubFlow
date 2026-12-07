@@ -2,7 +2,7 @@
 // Executive's review, the application list and its CSV export).
 import { startOfDay } from './clock.mjs';
 import { applicationState } from './campaign.mjs';
-import { isStorageText, INVALID_TEXT, Fields, conflict, forbidden, invalidBody, issue, notFound, scheduleConfirmed, validation } from './http.mjs';
+import { isStorageText, INVALID_TEXT, Fields, conflict, forbidden, invalidBody, issue, notFound, validation } from './http.mjs';
 import { applicationOf, bySubmission, confirmed, positionOf, roomOf, userOf } from './store.mjs';
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024;
@@ -70,9 +70,13 @@ export function getMine({ S, user, params }) {
 /** The first value of a text part, trimmed; '' when the part is missing or empty. */
 const part = (form, name) => (form.texts.get(name)?.[0] ?? '').trim();
 
+/** U+0000 to U+001F and U+007F. */
+const isControlCharacter = (ch) => ch.codePointAt(0) < 0x20 || ch === '\u007f';
+
 /** Keeps the file's own name: no folders, no control characters, at most 120 characters. */
 function safeFileName(name) {
-  const base = String(name || '').split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  const last = String(name || '').split(/[\\/]/).pop();
+  const base = Array.from(last).filter((ch) => !isControlCharacter(ch)).join('').trim();
   return Array.from(base).slice(-120).join('') || 'cv.pdf';
 }
 

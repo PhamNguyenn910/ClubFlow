@@ -5,6 +5,10 @@ import { isDeepStrictEqual as equal } from 'node:util';
 import { toInstant } from '../domain/clock.mjs';
 import { canonicalConfig } from '../domain/store.mjs';
 
+/** Interview keys kept in their own columns or table, not in interviews.details. */
+const STORED_APART = ['interviewerId','roomId','assessment'];
+const withoutKeys = (object,keys) => Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));
+
 export async function loadRecruitment(db, write) {
   const {rows:[row]} = await db.query(write ? 'SELECT * FROM campaigns FOR UPDATE' : 'SELECT * FROM campaigns FOR SHARE');
   if (!row) throw new Error('Campaign seed missing');
@@ -57,11 +61,13 @@ export async function saveRecruitment(db, before, after, config, createdFiles) {
   for (const [index,prior] of before.applications.entries()) {
     const current = after.applications[index];
     if (!prior.interview && current.interview) {
-      const {interviewerId,roomId,assessment,...details} = current.interview;
+      const {interviewerId,roomId} = current.interview;
+      const details = withoutKeys(current.interview,STORED_APART);
       await db.query('INSERT INTO interviews VALUES ($1,$2,$3,$4)',[current.id,interviewerId,roomId,details]);
     }
     if (prior.interview && !equal(prior.interview,current.interview)) {
-      const {interviewerId,roomId,assessment,...details} = current.interview;
+      const {assessment} = current.interview;
+      const details = withoutKeys(current.interview,STORED_APART);
       await db.query('UPDATE interviews SET details=$2 WHERE application_id=$1',[current.id,details]);
       if (!prior.interview.assessment && assessment) {
         await db.query('INSERT INTO assessments VALUES ($1,$2)',[current.id,assessment]);

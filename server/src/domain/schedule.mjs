@@ -2,7 +2,7 @@
 import { dayAfter, instantOf } from './clock.mjs';
 import { applicationState, hasUnpublishedChanges } from './campaign.mjs';
 import {
-  Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, mergeSpans, overlaps, plural, scheduleConfirmed, span, toMin, toTime,
+  Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, overlaps, plural, scheduleConfirmed, span, toMin, toTime,
 } from './http.mjs';
 import { applicationOf, bySubmission, confirmed, positionOf, roomOf, userOf } from './store.mjs';
 
