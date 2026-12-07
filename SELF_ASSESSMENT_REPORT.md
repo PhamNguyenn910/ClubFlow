@@ -1,25 +1,40 @@
-# PA4 self-assessment after final audit
+# Self-assessment report — ClubFlow PA#5
 
-Team: Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431), Lại Phan Nhật Nam (24127455).
+**Course:** CSC13008 Web Application Development — 24KTPM1, Semester 1 (2026–2027)
+**Milestone:** PA#5 — Harness and AI dossier
+**Team:** Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431), Lại Phan Nhật Nam (24127455)
+**Total we claim:** 81 / 100, the number in our file name `24127295-24127431-24127455_81.zip`
 
-| Criterion | Estimate | Evidence and remaining deduction |
-|---|---:|---|
-| 1. Contract | 14/15 | 173/173 independently and typed request tests. Malformed path and two query defects fixed. No exhaustive validation of every possible input. The 43 continuous failures are outside primary acceptance. |
-| 2. R1–R8 | 14/15 | All eight exercised over HTTP with real PostgreSQL. Boundary, duplicate, locking, conflict and publication tests pass. All 19 HTTP check groups passed in the reported official-image run; see docs/verification/pa4/official-docker-run-20261207.txt. |
-| 3. Full flow | 9/10 | C1–C11 on Chromium and client/dist; restart and secret rotation passed. The container reproduction repeated them through a static server that forwards /api, with browser time zones Asia/Saigon and UTC; the official-image run covered API-level acceptance, not the browser walk. |
-| 4. Structure / DB / seed | 5/5 | Separate config, routes, DB and domain modules, checked-in schema, DATABASE_URL, equal logical seeds, nine matching PDFs. The volume/crash observations are outside these five stated points. |
-| 5. Auth / JWT / roles | 10/10 | HS256 expiry <=24h; signature, signed role, DB role recheck, bcrypt, identical credential denials, session clearance, 145 protected-route denials. Original 10 included an overlooked missing role claim, now corrected. |
-| 6. S1–S5 | 14/15 | Parameterized SQL and checked application sort, history scan, startup fail-fast, restrictive origin behavior, ownership and upload checks. Finite input/history-pattern checks. |
-| 7. Tests | 8/10 | 49 passing native; original tests intact; initial 404s and grouped controls do not prove independent historical rule defects. Official images on linux/arm64 (team-supplied summary): 49/49 in 16 s; stand-in images on amd64: 49/49 in 17.7 s, both with one CPU, 1 GB and 256 processes; each R1–R8 and S1–S5 test fails at the commit that added it. |
-| 8. Brief and rules | 5/5 | English prompts in brief.md, test-first policy and never-list in AGENTS.md, approved stack and environment/check commands. |
-| 9. AI log | 9/10 | Prior entries retained, traceable failures and corrections including syntax error, missing result helper and genuine signed-role RED. Earlier autonomous subtasks were grouped; some historical user correction evidence is limited. |
-| 10. Git history | 4/5 | Original contract precedes implementation, named RED/GREEN pairs and protected baseline. Several graded rules share resource commits. The team confirms joint development and testing; all 58 pre-finalization PA4 commits are recorded under one member's identity. The history is preserved, and individual contributions are not inferred from the shared work. |
-| **Total** | **92/100** | Team self-assessment, not the lecturer's mark. |
+The Classroom template was not among the materials we gave our assistant, so this report follows
+the rubric's own wording, as our PA#3 report did:
 
-The previous 91 was 14 + 14 + 9 + 4 + 10 + 14 + 8 + 5 + 9 + 4. The one-point revision reflects direct confirmation of the five published structure/database/seed requirements. The signed-role correction restores support for the previous sign-in claim. No points were added for a diagnostic shared seed. See BACKEND.md, server/test and docs/verification/final-audit for reproducible evidence.
+- one row per criterion;
+- the marks we claim;
+- evidence that points at a file, a section of `HARNESS.md`, a commit or a CI run;
+- what we did not manage.
 
-**What we did not manage.** A container reproduction with locally built stand-in images (Node 22.23.5, PostgreSQL 16.15) enforced the resource ceilings and the offline network and passed; the subsequent team-reported API-level run with the official node:22-slim and postgres:17 images on linux/arm64 also passed. The official images were not rerun on linux/amd64 or with the browser walkthrough, and the full official-run logs were not independently inspected in this documentation update. Historical route-level REDs cannot be upgraded retrospectively; file/SQL reconciliation following an abrupt host failure was not tested.
+## 1. Scorecard
 
-PA4-17 retains the provisional 92/100. Two input-validation corrections, three new test files and expanded independent HTTP instructions improve the evidence for existing claims. The team keeps 92/100 after the reported official-image API-level pass. The remaining deductions reflect finite coverage, the distinct browser environment, and the historical test-first and process limitations; no automatic point increase is claimed.
+| # | Criterion | Max | Claimed | Evidence |
+|---|---|---|---|---|
+| 1 | The rules file and how it changed | 15 | 13 | `AGENTS.md`: one page (about 550 words) with the stack, the commands of `HARNESS.md`, section 3, the conventions and a never list about ClubFlow. Its history has six commits from PA#2 to PA#5 (`HARNESS.md`, section 4). Lines traced through the timeline: `8ef8ea0` to `AI-LOG.md` PA#2 sections 5 and 6; `0cd11af` to PA#3 entry 15; the PA#5 lines to incidents 2 to 6 of `HARNESS.md`, section 5, and to `AI-LOG.md` PA5-13 and PA5-14. Not 15: the PA#3 rewrite sits inside the integration commit `6759c70`, and the incident lines came in PA#5. |
+| 2 | Gates that run and can fail | 25 | 20 | Three gates, one command each from the root (`HARNESS.md`, sections 2 and 3); all pass on the final commit in a fresh copy (`checks/gates-final.txt`). CI runs the same three commands on every push (`.github/workflows/ci.yml`): red on `82f6d10` (format, lint), `acf8e81` (format) and `0c19cac` (lint), then green from `72a57ad` on (`checks/ci-runs.png`; the run links in `HARNESS.md`, sections 2 and 3). Each gate names where it went red: `checks/gates-first-run.txt`, `4b26080`, `48ff5f3`. No rule off, no `eslint-disable`, no skipped test. Not in the top band: our Actions page has runs from PA#5 only. |
+| 3 | Self-review: what the harness caught | 25 | 22 | Six incidents from PA#3 (C3, C5: `1bfe4b1`), PA#4 (S4 precedence: `4b26080` to `1bb2185`; PostgreSQL text: `48ff5f3` to `2dc1331`) and the final build (copied imports; silenced hook rule), each with the check that caught it, the fix commit and the rule added or why none (`HARNESS.md`, section 5). Four were caught by an automated check: a test (3, 4) or the linter (5, 6). The PA#4 RED commits were run again: `AI-LOG.md` PA5-12. |
+| 4 | `AI-LOG.md` for the whole project | 20 | 15 | One file with PA#2, PA#3, PA#4 and PA#5; the PA#5 entries cover the preparation and the first version made with ChatGPT and Codex (PA5-01, PA5-02) and this version, made with Claude (PA5-03 to PA5-13), with the tag and the submission kept by hand (PA5-14). The PA#2 entries again read as handed in, and what was changed in them in `6759c70` is now a dated correction (PA5-11); the PA#3 and PA#4 entries are unchanged. The file grew in 13 commits from PA#2 to PA#4 (`git log --follow -- AI-LOG.md`). Changed and Rejected name files and commits. Lower: the PA#2 edit in place is in the history, the PA#2 entries have no dates, the PA#4 entries name no member, and the PA#5 entries are in one commit. |
+| 5 | Human gates | 10 | 8 | `HARNESS.md`, section 6: the seed, the confirmation, the publication, CV uploads, the commits and pushes (made by Claude at our request, each with a `Co-Authored-By` line), the tag and the submission, each with who ran it and where it is recorded; the work we kept, with `AI-LOG.md` PA5-14 (Tool: none) and PA#3 entry 16 (Rejected). No secret in any commit (`python3 tools/audit-pa4-history.py`: 0 matches; `AI-LOG.md` PA5-09). `server/.env.example` leaves `DATABASE_URL` and `JWT_SECRET` empty; four variables without secrets keep the values the demo needs. |
+| 6 | Commit history of the harness | 5 | 3 | PA#5: one commit per part (gates, lint fixes, formatting, hook rule, build, `.env.example`, rules file, `HARNESS.md`, self-assessment, screenshot, `AI-LOG.md`), each message saying what changed and why; Claude made them at Nguyên's request, under his name with a `Co-Authored-By` line (`AI-LOG.md` PA5-13). Lower: the PA#5 harness commits are all from 7 December, the PA#3 rules rewrite is inside a feature commit (`6759c70`), and the PA#2 log was committed with other documents. |
+| | **Total** | **100** | **81** | |
 
-Evidence: [team-supplied official-image summary](docs/verification/pa4/official-docker-run-20261207.txt), [cloud acceptance report](docs/verification/pa4/container-acceptance-20261207.md), and [current verification status](docs/verification/pa4/FINAL_ACCEPTANCE_STATUS.md).
+## 2. What we did not manage
+
+- Our CI exists only from PA#5, so the Actions page cannot show runs from earlier milestones.
+- The formatter and the linter came only in PA#5: incidents 5 and 6 were caught a milestone or
+  two after the code was written.
+- The PA#3 phases have no commits of their own; the PA#3 rules rewrite is inside the integration
+  commit `6759c70`.
+- Three PA#2 entries of `AI-LOG.md` were edited in place in `6759c70`. In PA#5 we restored them as
+  handed in and moved what the edits said into a dated correction; the edit itself stays in the
+  history.
+- The PA#4 entries of `AI-LOG.md` name no member, and the PA#4 commits are all under one name,
+  although the back end was built and tested by the team together.
+- The PA#5 harness commits were all made on the last day of the milestone.
