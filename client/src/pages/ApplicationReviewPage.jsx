@@ -145,18 +145,20 @@ export function ApplicationReviewPage() {
 
   // A page past the last one (after a decision, or typed in the address) moves to the last page.
   const [pageNotice, setPageNotice] = useState(null); // { text, search }: shown while that query is
+  // It runs when the list answers or the page changes; the rest of the query is read from `latest`.
   useEffect(() => {
     if (list.status !== 'ready') return;
     const { totalPages } = list.data.pagination;
-    if (list.data.items.length === 0 && query.page > 1 && query.page > totalPages) {
+    const { query: current } = latest.current;
+    if (list.data.items.length === 0 && current.page > 1 && current.page > totalPages) {
       const last = Math.max(totalPages, 1);
       setPageNotice({
-        text: `Page ${query.page} has no applications, so page ${last} is shown.`,
-        search: searchOf({ ...query, page: last }),
+        text: `Page ${current.page} has no applications, so page ${last} is shown.`,
+        search: searchOf({ ...current, page: last }),
       });
       applyQuery({ page: last }, { replace: true });
     }
-  }, [list.status, list.data, query.page, applyQuery]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [list.status, list.data, query.page, applyQuery]);
 
   // Focus: opening the drawer moves to its heading; closing it returns to the row it came from.
   const previousSelected = useRef(selectedId);
@@ -171,6 +173,9 @@ export function ApplicationReviewPage() {
   // A decision made in the drawer: the list and the statistics are read again with the same query.
   const [lastDecision, setLastDecision] = useState(null); // { id, label, search }
   const drafts = useRef(new Map()); // unsaved notes and messages, per application, for this visit
+  // reload() of useApiData keeps its identity across renders, so these callbacks keep theirs too.
+  const reloadList = list.reload;
+  const reloadCampaign = campaign.reload;
   const onDecided = useCallback(
     (updated) => {
       setLastDecision({
@@ -178,14 +183,14 @@ export function ApplicationReviewPage() {
         label: screeningOf(updated.screening.status).short.toLowerCase(),
         search: latest.current ? searchOf(latest.current.query) : '',
       });
-      list.reload();
+      reloadList();
     },
-    [list.reload],
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+    [reloadList],
+  );
   const reloadAll = useCallback(() => {
-    campaign.reload();
-    list.reload();
-  }, [campaign.reload, list.reload]); // eslint-disable-line react-hooks/exhaustive-deps
+    reloadCampaign();
+    reloadList();
+  }, [reloadCampaign, reloadList]);
 
   // CSV export: every matching application on all pages, in the chosen order.
   const [exporting, setExporting] = useState(false);

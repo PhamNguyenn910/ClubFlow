@@ -33,6 +33,12 @@ export function useApiData(load, deps = []) {
   useLayoutEffect(() => {
     currentKey.current = key;
   }, [key]);
+  // `load` is a new function on every render. The load below runs again only when the caller's
+  // deps (key) change or reload() is pressed (attempt), and then calls the `load` of that render.
+  const loadRef = useRef(load);
+  useLayoutEffect(() => {
+    loadRef.current = load;
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,7 +49,7 @@ export function useApiData(load, deps = []) {
         ? before
         : { key, status: 'loading', data: null, error: null },
     );
-    load(controller.signal).then(
+    loadRef.current(controller.signal).then(
       (data) => {
         if (current()) setState({ key, status: 'ready', data, error: null });
       },
@@ -52,8 +58,6 @@ export function useApiData(load, deps = []) {
       },
     );
     return () => controller.abort();
-    // `load` is a new function on every render; the caller lists what it depends on in `deps`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
