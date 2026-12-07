@@ -1,0 +1,7 @@
+dns registry.npmjs.org: EAI_AGAIN
+dns example.com: EAI_AGAIN
+tcp 1.1.1.1:443: ENETUNREACH
+tcp 8.8.8.8:53: ENETUNREACH
+tcp 104.16.0.35:443: ENETUNREACH
+tcp db:5432: CONNECTED
+internal=true driver=bridge

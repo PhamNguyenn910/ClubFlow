@@ -11,3 +11,7 @@
 Reviewed candidate only. Do not submit until the team's required final acceptance and score review.
 
 Final audit: docker was absent from PATH and /var/run/docker.sock was absent. The original and revised candidates were exercised on native Linux. The Docker limits are one CPU, 1 GiB and 256 processes. The official startup deadline is 30 seconds and the test deadline is five minutes. Record actual image IDs, a successful internal SQL check, external TCP denial independent of DNS and cold-copy timings from the revised archive.
+
+## Update — 7 December 2026
+
+The earlier pending statements above are historical, not the current status. The team reported a passing API-level run with official node:22-slim and postgres:17 images on linux/arm64: 49/49 tests (16 s), startup 1.22 s, 173/173 fresh-file examples, 19 HTTP check groups without failures and fail-fast without JWT_SECRET. The official-image summary is [here](../pa4/official-docker-run-20261207.txt); the current consolidated status is [here](../pa4/FINAL_ACCEPTANCE_STATUS.md). Browser walkthrough, restart and rotation passed in the earlier stand-in container run. No official-image amd64 or browser rerun was performed. The earlier native and cloud figures remain historical evidence.

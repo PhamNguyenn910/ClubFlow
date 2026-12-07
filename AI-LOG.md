@@ -1518,3 +1518,45 @@ Do not implement business rules during this task.
 **Rejected.** No blanket 500-to-400 middleware mapping, text substitution on incoming fields, new endpoint or contract changes. The exact special-object HTTP 500 was not independently re-observed in these local RED tests. Three marking checks that were already GREEN were committed as coverage, not historical REDs (40421b3).
 
 **How checked.** Ran node --test on identifier-types.test.js and persisted-text.test.js both before and after their respective implementation commits; the RED commands exited 1, GREEN exited 0. The only test diffs since debb44e are additions: identifier-types.test.js, persisted-text.test.js and marking-checks.test.js. Full npm test: 49/49, zero skips. npm ci --ignore-scripts, production client build, original checker over nine fresh seeds, continuous diagnostic, Chromium C1–C11 and restart/key rotation were exercised on native Node 22/PostgreSQL 17. Fresh-file results were 173/173; continuous diagnostic 130/173. Original contract, checker and earlier tests preserved. Docker acceptance and official score remain open.
+
+
+### PA4-18 — Container acceptance of the 92-point candidate
+
+**Tool and actual request.** Claude (claude.ai, Claude Opus 5.5, a cloud workspace with Docker). The handover package and the verbatim English prompt are in brief.md, PA4-18. The assistant was not a Git author: it changed no repository file, made no commit and returned a report, sanitized logs, its test scripts and this proposed documentation patch.
+
+**Observed.** Docker Hub was blocked in the assistant's environment, so node:22-slim and postgres:17 could not be pulled; that item is BLOCKED. The assistant built stand-in images from installed software (Node 22.23.5, PostgreSQL 16.15) and reproduced the marking order with one CPU, 1 GB and 256 processes on an internal network with no Internet access: npm ci --ignore-scripts; npm test 49/49 in 17.7 s on an empty database; seed twice with identical rows in 12 tables; API ready 0.6 s after npm start; each of the nine contract files on its own fresh seed, 173/173 examples and 31/31 endpoints; 19 independent check groups for R1–R8, S1, S3–S5 and criteria 1 and 5, 289 assertions, all passing; S2 history scan with zero findings and a startup without JWT_SECRET that exits 1 naming the variable; C1–C11 from the submitted client/dist through a static server that forwards /api, with the browser in Asia/Saigon and in UTC; restart without seeding and JWT_SECRET rotation. At the commit that added it, each R1–R8 and S1–S5 test fails on an assertion; every test file is unchanged since the commit that added it.
+
+**Assistant mistakes it caught in its own checks.** Its first seed comparison reported identical digests because both were the same psql error (\gexec inside -c); reading the digest files showed it, the SQL was sent on standard input and the rerun compared 12 real tables. Its R8 check took "A10" out of the room id "A101" and reported a 404 failure; reading the failed request showed it, and the IDs were taken from applicationId fields instead. Its S1 check expected the CSV export to apply page and pageSize, which the contract defines only for the list; the expectation was corrected. All three reruns passed. No application defect was found, so no test or code patch was proposed.
+
+**Rejected.** Running PostgreSQL 17 from binaries downloaded from npm was refused by the assistant environment's safety check; the Ubuntu PostgreSQL 16.15 package was used instead and recorded as a deviation. No change to tests, contract, seed, checker or code was made.
+
+**How the assistant checked.** Each run started from a fresh extract of the checksum-verified ZIP at 0a4c5d5 with 75 commits and a clean tree; git status showed no tracked change after each run; the logs were searched for the run's secret values before packaging.
+
+### PA4-19 — Official-image run on the team's Mac
+
+**Tool and actual request.** Claude (claude.ai, Claude Opus 5.5). The team's supplied report and proposed patch describe the terminal guidance and the translated messages reproduced in brief.md, PA4-19. The team subsequently supplied the run summary and confirmed that development and testing were joint team work. The reported machine was a team Mac with Apple silicon and Docker Desktop 4.57.0. This documentation does not assign the terminal operation to a particular individual without confirmation.
+
+**Observed in the team-supplied summary.** Official node:22-slim and postgres:17 images, linux/arm64, Node 22.23.5, PostgreSQL 17.12, candidate HEAD 0a4c5d5 and matching candidate archive SHA-256; dependency installation exited 0; one CPU, 1 GiB and 256 processes; internal network denied public DNS and TCP but reached the database; npm test 49/49 in 16 s; identical rows in 12 tables after reseeding; API ready in 1.22 s; nine contract files 173/173 on fresh seeds; 19 check groups without failures; startup refused without JWT_SECRET. The summary is preserved in docs/verification/pa4/official-docker-run-20261207.txt. These are supplied observations, not a rerun by ChatGPT. The earlier cloud run independently exercised C1–C11, restart and rotation using stand-in images.
+
+**Changed / rejected.** Claude proposed documentation updates only. No application defect or code patch was proposed. The official images as linux/amd64 and the browser walkthrough with the official images were not executed. The historical cloud report remains unchanged; the official-image full logs were not supplied in this conversation.
+
+### PA4-20 — Documentation-only finalization and team attribution
+
+**Tool and actual request.** ChatGPT (OpenAI). The actual translated request is in brief.md, PA4-20. The team supplied the updated acceptance report and stated that its members worked on the project and tested it together.
+
+**Changed.** Prepared a documentation-only update recording the reported official-image result, preserving the earlier cloud report and selected verified evidence, retaining 92/100, and clarifying that the project and testing were team work. Historical reports remain identifiable as earlier snapshots. The recorded commits and their authors remain unchanged; no retrospective redistribution of credit or individual work is claimed.
+
+**How checked.** Matched the original candidate ZIP SHA-256 to the supplied run summary, checked HEAD 0a4c5d5 and the original 75 reachable commits, verified all 275 entries in the cloud acceptance package manifest, and inspected the documentation-only diff. The team-supplied official-image transcript was not independently executed or backed by a fresh full official log archive in this conversation. No application, test, contract, seed, checker or client build change was requested or made.
+
+**Rejected / remaining.** No speculative implementation, no rewritten history, no invented test pass or author, no push or submission. Final review and the documentation commit must be performed or explicitly approved by an authorized team member using their own Git identity.
+
+
+### PA4-21 — Final documentation commit and submission archive
+
+**Tool and actual request.** ChatGPT (OpenAI). The user explicitly authorized the final documentation commit under their own identity; see brief.md, PA4-21. The assistant used the previously established PA4 Git identity, Phạm Hoàng Khôi Nguyên (24127295), for the authorized documentation commit. The record identifies the human authorization and AI assistance; it does not claim that this individual performed every team task or personally executed every test.
+
+**Changed.** Finalized the PA4-20 documentation and evidence update, retained the team self-assessment of 92/100, and prepared the submission archive with the complete Git history and existing client/dist. No application, test, schema, seed, checker, API contract or historical commit was changed.
+
+**How checked.** Matched all prepared documentation files against the handoff manifest before finalization; verified that the baseline is 0a4c5d5 with 75 reachable commits. Checked the documentation-only diff, the 21 protected test files, archive contents, and Git integrity during packaging. The official-image results remain team-supplied evidence; no runtime test was rerun during this documentation-only task.
+
+**Rejected.** No retrospective attribution changes, no new application features, no backdated or fabricated RED/GREEN evidence, no push or submission. The final commit records this actual authorized task.

@@ -1,0 +1,11 @@
+C1 public campaign and four positions
+C2 three roles signed in through the frontend
+C3 draft saved then published
+C4 room selection persisted after reload
+C5 A10 created, repeat opens existing application
+C6 Student B has A09 and A10 and reads a protected CV
+C7 independent screening preserves the six-interview fixture
+C8 conflicts, unassigned slot and draft save; open campaign still blocks confirmation
+C9 six confirmed interviews
+C10 assigned interviewer completed assessment
+C11 one publication, Student A sees two notifications after reload

@@ -9,3 +9,7 @@
 5. Repeat fresh-file contract checks, separate continuous diagnostic, persistence and production C1–C11 browser flow offline. Record actual exits and durations. Remove only resources created for this run.
 
 Reviewed candidate only. Do not submit until the team's required final acceptance and score review.
+
+## Update — 7 December 2026
+
+The earlier pending statements above are historical, not the current status. The team reported a passing API-level run with official node:22-slim and postgres:17 images on linux/arm64: 49/49 tests (16 s), startup 1.22 s, 173/173 fresh-file examples, 19 HTTP check groups without failures and fail-fast without JWT_SECRET. The official-image summary is [here](official-docker-run-20261207.txt); the current consolidated status is [here](FINAL_ACCEPTANCE_STATUS.md). Browser walkthrough, restart and rotation passed in the earlier stand-in container run. No official-image amd64 or browser rerun was performed. The earlier native and cloud figures remain historical evidence.

@@ -19,3 +19,7 @@ Team: Phạm Hoàng Khôi Nguyên (24127295), Vũ Huỳnh Đăng Khôi (24127431
 The previous 91 was 14 + 14 + 9 + 4 + 10 + 14 + 8 + 5 + 9 + 4. The one-point revision reflects direct confirmation of the five published structure/database/seed requirements. The signed-role correction restores support for the previous sign-in claim. No points were added for a diagnostic shared seed. See BACKEND.md, server/test and docs/verification/final-audit for reproducible evidence.
 
 **What we did not manage.** The official offline Docker cold run, deadlines and enforced resource ceilings remain open. Historical route-level REDs cannot be upgraded retrospectively; file/SQL reconciliation following an abrupt host failure was not tested.
+
+## Update — 7 December 2026
+
+The earlier pending statements above are historical, not the current status. The team reported a passing API-level run with official node:22-slim and postgres:17 images on linux/arm64: 49/49 tests (16 s), startup 1.22 s, 173/173 fresh-file examples, 19 HTTP check groups without failures and fail-fast without JWT_SECRET. The official-image summary is [here](../pa4/official-docker-run-20261207.txt); the current consolidated status is [here](../pa4/FINAL_ACCEPTANCE_STATUS.md). Browser walkthrough, restart and rotation passed in the earlier stand-in container run. No official-image amd64 or browser rerun was performed. The earlier native and cloud figures remain historical evidence.

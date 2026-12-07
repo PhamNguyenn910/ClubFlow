@@ -1,0 +1,12 @@
+public.accounts|13|4ca5349551c6df4019eb6438feb4bf34
+public.applications|9|f2f89ec0d5dcf7107bd91eb64c24063e
+public.assessments|0|d41d8cd98f00b204e9800998ecf8427e
+public.campaigns|1|9ee2c965e4cbf8acd83953d9d42bfbc3
+public.cv_files|9|c17ea867546f98527f5cce044b45ad07
+public.decisions|0|d41d8cd98f00b204e9800998ecf8427e
+public.draft_assignments|3|a0a23d9a02816d874809d965077e06e2
+public.interviews|0|d41d8cd98f00b204e9800998ecf8427e
+public.notifications|0|d41d8cd98f00b204e9800998ecf8427e
+public.positions|4|3bd9f4a8667ee08cc7ef41a4fd5954a4
+public.rooms|4|77a66d968ae260cca7e8fcc3c7207a99
+public.screening|9|529fdb19d70f9932b9d41083a9bea258

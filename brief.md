@@ -1292,3 +1292,105 @@ Do not push or submit.
 ```
 
 Verification record for PA4-17: F05 six HTTP type-diagnostic assertions failed at 2de2b3e and passed with e0c403f. The independent reviewer supplied the domain TypeError observation; the local REDs used ordinary invalid JSON types. F06 five HTTP/PostgreSQL tests returned 500 at 48ff5f3; the same tests passed with 2dc1331. Commit 40421b3 added three passing security marking checks. All original test files remained byte-identical. The native suite passed 49/49, independently seeded checker 173/173, shared-state diagnostic 130/173, and production browser C1–C11 and restart/key rotation passed. No prior RED was recreated or reclassified. See PA4-17 in AI-LOG.md for commands and decisions.
+
+
+### PA4-18 — Docker acceptance handover to Claude
+
+Attachments: in the first message, the rubric, the project brief, `contract-check.mjs` and its README; in the second, `ClubFlow_PA4_Docker_Handoff.zip` (`00_DOC_TRUOC.txt`, `01_CODEX_PROMPT.txt`, the candidate `24127295-24127431-24127455_92.zip`, the rubric, the project brief, the checker README and the latest correction report).
+
+English translation of the user's first Vietnamese message (the PA#4 assignment text it quoted is retained in Request 1):
+
+```text
+Below are the PA4 requirements of my web application development course: [the PA#4 assignment text]. Just look through them and confirm that you have looked through them first; you do not need to return anything yet.
+```
+
+English translation of the user's second Vietnamese message, sent with the handover ZIP:
+
+```text
+Your friend only needs to do 4 steps:
+Unzip the handoff package and read 00_DOC_TRUOC.txt.
+Start Docker and unzip the project.
+Open the ClubFlow folder with Codex Local.
+Copy the whole of 01_CODEX_PROMPT.txt into Codex.
+The prompt already includes the Docker acceptance procedure, testing, fixing defects if any are found, preserving the Git history and packaging the result to return.
+You only need to send this one ZIP file. I kept the candidate version at commit 0a4c5d5 and verified the checksum. This is a handoff package for the helper, not the ZIP to submit to the lecturer, because the Docker acceptance has not been completed yet.
+```
+
+The English prompt in the package, `01_CODEX_PROMPT.txt`, verbatim:
+
+```text
+# CLUBFLOW PA4 — FINAL DOCKER ACCEPTANCE (LOCAL HANDOVER)
+
+## Scope and verified candidate
+Run the final Docker acceptance of the supplied ClubFlow PA4 candidate, not a new implementation. The handover contains the original candidate ZIP, PA4 grading rubric, final project brief, original checker README, and the latest correction report. Read the official rubric first and follow AGENTS.md, BACKEND.md, FRONTEND.md, brief.md, AI-LOG.md, SELF_ASSESSMENT_REPORT.md, docs/api/, and tools/contract-check.mjs in the extracted repository. Official grading instructions take precedence over this prompt. If a needed document is inaccessible, report the limitation, request that file, and continue independently verifiable work.
+
+Expected baseline: pa4/develop at 0a4c5d5b6266ea10b598c9a4b9877d145960b0ec, main at 90ef7ed, 75 reachable commits, clean tree, approved P02 contract with 31 endpoints and 173 independent examples. All 21 existing test files must remain unchanged. The previous native report recorded 49/49 tests and the C1–C11 walkthrough, but it is not proof of Docker success. The candidate's 92/100 self-assessment is provisional. Verify the supplied ZIP checksum and baseline; do not overwrite a different working repository.
+
+## Environment and grading reproduction
+1. Confirm that this is a LOCAL Codex session and that Docker Client and Server work. Record host architecture, platform, Docker version, actual image IDs/digests and in-container versions of official node:22-slim and postgres:17. If the host platform differs from any platform specified by the rubric, report the difference and verify that platform if practical. If Docker is unavailable, stop Docker tasks and report the blocker without claiming a pass.
+2. Use a fresh extracted candidate workspace and unique, disposable database/network/container/volume names. Reproduce the official marking environment, not the team's development Compose file. Do not use a production database, mount the Docker socket into application containers, expose PostgreSQL publicly, or access unrelated Docker resources. Use randomly generated temporary credentials; sanitize logs and keep real .env files out of all deliverables. Take .env.example as the basis, override the marking PORT=3001, DATABASE_URL and JWT_SECRET, and retain the other approved example defaults as required by the rubric.
+3. Apply and inspect one CPU, 1 GB memory, and 256-process limits on the Node marking container. Prepare dependencies in the connected installation stage with npm ci --ignore-scripts, without changing lockfiles. Prepare any external browser test tooling separately, outside the application dependencies. After preparation, run on an isolated internal Docker network, verify actual external Internet blocking (DNS and direct external connectivity) while retaining database connectivity. Record configuration and results; a failed DNS lookup alone is not sufficient evidence.
+4. Execute npm test against an empty dedicated PostgreSQL 17 database using the exact marking command and a five-minute deadline. Record elapsed time, exit code, test count, failures/skips, actual container limits and logs. Do not count native runs as Docker runs.
+5. Use a separate empty database for seeded marking checks. Verify seed from empty DB, repeated seed logical equivalence, startup/readiness within 30 seconds, and correct CV fixtures and demo accounts. Do not reseed on server startup. Verify the expected initial application IDs, A01 private note and A09 CV metadata; confirm that uploaded data remains private.
+6. Run all nine approved contract files individually: stop the API, reseed the disposable database and restart before each file, using the original checker from the repository root, e.g. node tools/contract-check.mjs --base http://127.0.0.1:3001 --only 06-schedule.md. Use the appropriate base URL inside the test network. Collect each exit code and JSON/text report; verify 173 examples and aggregate coverage of all 31 method/path pairs. Treat a shared-state continuous run as a separate diagnostic; the previous 130/173 and 43 failures were state conflicts. Do not weaken requirements to force it green.
+7. Run every documented independent R1–R8 and S1–S5 check in BACKEND.md with a fresh seed and ordinary HTTP setup requests for each. Inspect authorization controls, error fields, injection handling, upload boundaries, scheduling/confirmation, atomic results and notifications. Run the history scanner tools/audit-pa4-history.py using its documented arguments and verify all refs. Do not disclose secret values.
+8. Use submitted client/dist first, not a rebuilt replacement. Serve it through a marking-style static server/proxy forwarding relative /api calls to the real backend. Prepare Chromium/Playwright before offline execution; keep test tooling outside the submission. Run the official C1–C11 continuous workflow and browser checks with real login, six confirmed interviews, result publication, and no external runtime network. Existing client/tests/pa4/walkthrough.mjs and restart.mjs can help; inspect their prerequisites (the helper accepts PLAYWRIGHT_MODULE and APP_URL; restart.mjs owns its API process and expects the already published data, no reseed). If adapting the harness to the marking topology, do it externally or in a separate new test, not by weakening existing assertions or using mock tokens. Verify persistence across server restart without reseeding, then JWT secret rotation causes a 401 and login redirect. Record the actual procedure, network isolation and screenshots/logs. If browser tools or offline browser acceptance cannot run, report them as pending, not passing.
+
+## Correction and Git policy
+Preserve the original candidate and all 75 existing commits, approved contract, original checker, historical mock and 21 existing test files. Do not refactor or add features speculatively. Only fix confirmed reproducible defects. For a behavioral defect, reproduce it with an executable failing regression test before the fix, include a valid control when applicable, preserve the genuine RED and GREEN evidence, and rerun original tests unchanged plus the affected marking checks. Never fabricate history, alter tests to achieve a pass, or backdate AI requests. Confirm that the person making changes is an authorized team member with their own correct Git author/committer identity before committing. If this cannot be confirmed (e.g. a friend is only providing the machine), make no commits under another person's identity: return the reproducible RED test patch and separate fix patch plus logs for the team to review and commit in order. Do not push, submit, force-push, squash, or rewrite history. Stop only affected tasks for genuine contract contradictions, permissions or material new decisions. Continue independent verification where possible.
+
+## Reporting and return package
+Produce ONE consolidated handover ZIP outside the project, including:
+- FINAL_DOCKER_REPORT.md: expected vs actual baseline, platform, image identifiers, resource limits, network evidence, elapsed timings, each marking command and result, totals, C1–C11, persistence and JWT rotation. Mark each item PASS, FAIL, or BLOCKED with reason. Clearly distinguish earlier native evidence from this run.
+- Sanitized logs and issue register: severity, repro, expected/actual, files, rule/criterion, fixes and remaining limitations. Preserve logs of failed attempts.
+- Evidence matrix for all ten criteria of the rubric, including honest assessment of the historical RED/GREEN limitations. Docker success does not automatically justify 100/100. Distinguish actual requests and observed AI mistakes from proposed tasks; never invent entries.
+- If authorized to modify the repository, record this exact English request and actual verification in brief.md and AI-LOG.md, update BACKEND.md and the self-assessment consistently, keep genuine commits, and produce a verified Git bundle and final candidate ZIP named with the evidence-supported score. Retain .git, server source, docs, tests, tracked .env.example, and client/dist; exclude node_modules, real env files, uploaded CVs, temporary runtimes, DB artifacts and secrets. Validate archive contents, hashes and clean extraction. If not authorized, return the report and proposed documentation/implementation patches for the team instead; do not misrepresent the unchanged 92-point archive as a newly finalized submission.
+
+Clean up only the temporary Docker resources created for this task; no global prune. Do not disclose secrets or credentials. Do not push or submit. If Docker or a required test remains unavailable, return the actual checkpoint and remaining blockers rather than asserting final acceptance.
+```
+
+### PA4-19 — Official-image run on the team's Mac
+
+English translations of the user messages reproduced in the team's supplied PA4-19 proposed patch (not independently retrieved). Messages about PA5 belong to PA5.
+
+```text
+About the two PA4 files you returned earlier: if I let you use the Docker on my machine, or some plugin that has Docker, could you finish it completely?
+"Because Claude's cloud cannot reach Docker Hub, the acceptance with the official images is not complete yet. That does not mean PA4 is broken. The earlier native run used PostgreSQL 17.12, and this run confirmed that it works in containers with resource limits."
+```
+
+```text
+Show me the terminal command to type so that you can connect to the Docker on my machine.
+```
+
+```text
+Show me how to type the command to find the file's path with the terminal as well. [with an excerpt of the assistant's previous message]
+```
+
+```text
+Which part do I paste? [with an excerpt of the assistant's previous message and a Terminal screenshot]
+```
+
+```text
+It returned this. [with the Terminal output of run-official-docker-check.sh]
+```
+
+### PA4-20 — Documentation-only finalization and team attribution
+
+Actual request to ChatGPT, translated from Vietnamese:
+
+```text
+Please revise it for me. Our team worked on it and tested it together.
+```
+
+The user supplied the updated container acceptance report and proposed documentation changes immediately before this request. The request concerns the final documentation, not a new implementation or a retrospective change to commit authorship.
+
+
+### PA4-21 — Final documentation commit and submission archive
+
+Actual user request to ChatGPT, translated from Vietnamese:
+
+```text
+Just put my name as the creator, because that way we can see who worked on each PA, making the oral defense more convenient.
+```
+
+The user authorized finalizing the documentation commit and archive directly rather than running the local handoff script. Preserve the actual history and the team attribution; the approval does not assign earlier shared work to any one person.

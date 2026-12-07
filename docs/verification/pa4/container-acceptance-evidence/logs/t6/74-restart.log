@@ -1,0 +1,7 @@
+state after walk: {"scheduleState":"confirmed","confirmed":6,"published":true,"studentB":["A09","A10"],"a10cv":200}
+  api-ctl restart JWT1 -> ready status=200 after=0.61s
+PASS restart without seeding: same notifications in the browser and same API state {"scheduleState":"confirmed","confirmed":6,"published":true,"studentB":["A09","A10"],"a10cv":200}
+  api-ctl restart JWT2 -> ready status=200 after=0.59s
+PASS secret rotation: old token refused, redirected to /login?returnTo=%2Fapplicant%2Fapplications with the session message; session cleared
+PASS signing in again after rotation lands on /applicant/applications
+PASS no external network request from the browser
