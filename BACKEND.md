@@ -20,8 +20,8 @@ npm start
 | Variable | Meaning |
 |---|---|
 | PORT | TCP port, default 3001. Listen on all interfaces. |
-| DATABASE_URL | Required PostgreSQL connection string. Sole database locator. |
-| JWT_SECRET | Required signing secret; replace the placeholder. Use a long randomly generated value. |
+| DATABASE_URL | Required PostgreSQL connection string, left empty in .env.example. Sole database locator. |
+| JWT_SECRET | Required signing secret, left empty in .env.example. Use a long randomly generated value. |
 | UPLOAD_DIR | Private filesystem directory, default ./uploads relative to server/. Keep outside server/src and all static roots. |
 | DEMO_NOW | Initial demonstration instant at seed. Example 2026-11-12T09:00:00+07:00. Remove for real business time. Reseed when changing demonstrations. |
 | DEMO_CLOCK | step (default) moves persisted time forward on confirmation to 09:00 Vietnam time on the day after interview; fixed keeps the instant. JWT uses real time in both modes. |
