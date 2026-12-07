@@ -1739,3 +1739,26 @@ are identified as such in brief.md.
   submission score, creation of the final tag and submission.
 - **Pending at the time of this entry:** Final documentation
   commits, final CI confirmation, tag and submission.
+
+
+### PA5-15 — Review of incident 2 and the hook fix
+
+- **Date:** 7 December 2026
+- **Member:** 24127431 Vũ Huỳnh Đăng Khôi
+- **Activity:** Review confirmed by the team.
+  Documentation integrated by Nguyên with ChatGPT assistance.
+- **Review summary:** Incident 2 occurred when a delayed API
+  answer triggered navigation after the applicant had left
+  the form. Commit 1bfe4b1 guards navigation using mounted
+  state for both a successful application and a duplicate
+  application response.
+- **Related hook fix:** Commit 72a57ad separately removes
+  lint suppressions. A ref supplies the latest load callback
+  while the effect remains tied to the request key and retry
+  attempt. Stable reload callbacks and the latest query ref
+  preserve the intended review-page behaviour.
+- **Evidence:** git show 1bfe4b1 and git show 72a57ad;
+  successful CI run 47768034079.
+- **Limitation:** This is a summarized review record,
+  not a verbatim transcript of the member's review.
+- **Commit reference:** The commit adding this entry.
