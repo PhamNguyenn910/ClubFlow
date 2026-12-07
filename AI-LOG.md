@@ -1887,3 +1887,17 @@ are identified as such in brief.md.
 - **Evidence:** `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md`; `HARNESS.md` section 6; PA5-14–20.
 - **Pending:** Final tag and submission approval/execution, unless separately recorded later.
 - **Commit reference:** The documentation commit containing this supplement.
+
+### PA5-24 — Close the release review and synchronize the dossier
+
+- **Date:** 7 December 2026
+- **Tool:** Claude (separate release review reported by the user); ChatGPT (GitHub and archive/document review, documentation patch).
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên, integrating representative.
+- **Request:** Correct the remaining future-tense release-status text in the 93-point dossier and make the documentation consistent with the completed verification (brief.md, PA5-24).
+- **AI output:** A documentation-only correction of HARNESS, self-assessment and the evidence index, with this appended log entry. The earlier historical entries remain intact.
+- **Kept:** The score 93/100, source, API contract, dependency lockfiles, tests, gate configuration, production build, Git history and original fresh-copy output in `checks/gates-final.txt`.
+- **Changed:** The current dossier now records the verified tag on `02b8abf` and successful CI run 47829352214 instead of describing those checks as future work. Claude's separate fresh-clone review is explicitly attributed to its reported results.
+- **Rejected:** Erasing old log statuses, fabricating a raw transcript or a submission receipt, silently lowering or inflating the score, and rewriting any commit. The exact release revision is determined by the Git tag rather than a hash embedded in its own tree.
+- **How checked:** The prior 93-point archive contained `HEAD` and `final` at `02b8abfd68b83edca73b639eb082ed57951426d4`; the remote tag matched and both CI jobs completed successfully. Claude reported that format, lint, 13 + 11 client checks, 49 server tests, 22 + 7 browser checks and the tracked-build comparison all passed on a fresh clone of that tag. The raw transcript of Claude's run was not supplied. The retained raw fresh-copy output at `ef34c3d` and actual CI remain separate evidence. The final closing delta is inspectable with `git diff --name-only 02b8abf final`.
+- **Status closure:** The earlier approval, integration, tagging and verification notes in PA5-14, PA5-19, PA5-20 and PA5-23 describe those stages at the time they were written. This record supersedes their status for the reviewed release. The representative alone controls the tag and Classroom hand-in; no submission receipt is claimed in this dossier.
+- **Commit reference:** The documentation-only commit containing this entry.

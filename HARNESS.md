@@ -41,16 +41,17 @@ rule options, `argsIgnorePattern` and `caughtErrorsIgnorePattern` set to `^_`, w
 configuration before its first run: a parameter named with a leading underscore is unused on
 purpose, as `_req` in `server/src/app.js`.
 
-All four gates passed in a fresh checkout of `ef34c3d` with Node.js 22 and a disposable PostgreSQL 17 database. The complete observed output is in `checks/gates-final.txt`. The documentation-only finalization commit records this run; the tagged final tree must be checked again before submission.
+All four gates passed in a fresh checkout of `ef34c3d` with Node.js 22 and a disposable PostgreSQL 17 database. The complete observed output is in `checks/gates-final.txt`. Both jobs passed on the subsequently tagged release `02b8abf` ([CI run 47829352214](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47829352214)). In a separate release review shared by Nguyên on 7 December, Claude reported all four gates passing again from a fresh clone of that tag (13 + 11 client checks, 49 server tests, 22 + 7 browser checks), with the rebuilt client matching the tracked `dist`. The raw transcript of that separate review was not supplied; its result is a reported check, distinct from the retained raw output at `ef34c3d` and the directly checked CI result. This closing revision changes documentation only; the tested source, dependencies, contracts, build, tests and gate configuration are unchanged. See PA5-24 and `git diff --name-only 02b8abf final` for the release delta.
 
 **Additional browser gate.** Commit `c743db8` adds a separate Chromium job. It builds the client and runs `review-fixes.mjs` and `c5-c7-corrections.mjs` against the PA3 mock. Both CI jobs passed in [run 47817622243](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47817622243). The Mac run passed 22/22 and 7/7 checks with zero browser console/page errors and zero external network requests (`checks/pa5-enhancement/browser-regression-mac.txt`). This supplements the Express/PostgreSQL tests; it is not an end-to-end test against Express.
 
 ## 3. How to run them
 
-From a fresh copy, with Node.js 22 and Docker (any PostgreSQL 17 server works instead):
+From a fresh copy, with Node.js 22 and Docker (any PostgreSQL 17 server works instead). The submitted ZIP contains the Git history and tag; the grader can clone the extracted repository locally without access to the private GitHub repository:
 
 ```sh
-git clone <repository> ClubFlow && cd ClubFlow && git checkout final
+git clone --no-local /path/to/extracted/ClubFlow ClubFlow
+cd ClubFlow && git checkout --detach final
 npm ci --ignore-scripts                    # Prettier and ESLint (root package-lock.json)
 npm ci --prefix server --ignore-scripts    # the server's dependencies, for the tests
 docker run -d --name clubflow-db -p 127.0.0.1:5432:5432 \
@@ -66,7 +67,7 @@ DATABASE_URL=postgresql://postgres@localhost:5432/clubflow   # an empty database
 JWT_SECRET=                                                   # the output of: openssl rand -hex 32
 ```
 
-Then the three gates, one command each, from the repository root:
+Run the original three gates from the repository root (the fourth, browser regression, follows below):
 
 ```sh
 npm run format:check
@@ -240,7 +241,7 @@ Steps in ClubFlow that one command cannot undo:
 | Confirming a schedule (the interviews become read-only) and publishing results (every applicant is notified) | An Executive account, in the app; tests and checks only on throwaway schemas and databases | Server rules R6–R8 and their tests (`server/test/schedule.test.js`, `results.test.js`); `docs/harness/PA4-engineering-rules.md`, section 10 ("never bypass a rule of the flow … never add a hidden shortcut for grading") |
 | Uploading a CV | Only the nine synthetic PDFs of `server/src/fixtures/cv/` and files made by the tests; no real student's CV | `AGENTS.md` never list ("never put a real student's CV or personal data in a prompt, the seed or a test") |
 | Committing and pushing the PA#5 work to GitHub | Claude, at Nguyên's request, for the earlier harness commits; Nguyên personally integrated the screenshot and later documentation | `git log` (author and trailer of each commit); `AGENTS.md` never list ("only when a member asks"); `AI-LOG.md` PA5-13 |
-| Merging into `main`, tagging `final` and handing in the ZIP | The team, by hand | `AGENTS.md` never list ("never merges into `main`, tags `final`, force-pushes or rewrites history"); `AI-LOG.md` PA5-14 (human operations with ChatGPT guidance) |
+| Release tag and submission | Nguyên, the team representative, owns these actions; the tag on `02b8abf` was verified on GitHub and in the prior archive. No merge to `main` is needed. | `AGENTS.md` never list; `AI-LOG.md` PA5-14, PA5-23 and PA5-24; the `final` Git ref identifies the submitted revision |
 
 Work we did not hand to the assistant:
 
@@ -263,9 +264,9 @@ database without a password that exists only in the run and a JWT secret generat
 
 **Additional human verification, 7 December 2026.** Nguyên ran `python3 tools/audit-pa4-history.py` on the Mac at HEAD `c743db8`: 90 reachable commits, 1,111 unique blobs, 908 unique paths and zero matches requiring review. Output: `checks/pa5-enhancement/history-audit.txt`. This is a pattern-based audit, not a guarantee that every possible secret is absent.
 
-Before finalization a team member must review the documentation diff, confirm both CI jobs pass on the intended HEAD, approve the assessment and personally create the final tag and submit the ZIP.
+The closing review confirmed the prior release tag `02b8abf`, the successful CI run on that commit and the matching 93-point assessment. PA5-24 closes the historical status notes for this verification and records the documentation-only correction. The human release boundary remains the same: the representative controls the `final` ref and Classroom submission; `git rev-parse final` identifies the exact build, rather than a self-referential hash embedded in this document.
 
-**Recovered human approval evidence (7 December 2026).** S1 entry 02 records the requester's choice to keep responsibility for selecting options and reviewing errors. S2 section 2 quotes the approval of the proposed harness configuration. S3 p. 21 records Nguyên's later express authorization for Claude to create the repository, commit and push; this superseded the earlier plan for manual integration of those initial changes. Nguyên retained the screenshot task and later performed the Git integration and fresh-copy verification (`ccc6373`, `923c4fc`), because these establish the evidence and the intended build. Release approval, tagging and submission remain distinct human decisions. PA5-21–23 and `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md` link these actions to the supplied records. The original logs do not establish individual PA4 authorship or prove that the member reviews were performed without assistance.
+**Recovered human approval evidence (7 December 2026).** S1 entry 02 records the requester's choice to keep responsibility for selecting options and reviewing errors. S2 section 2 quotes the approval of the proposed harness configuration. S3 p. 21 records Nguyên's later express authorization for Claude to create the repository, commit and push; this superseded the earlier plan for manual integration of those initial changes. Nguyên retained the screenshot task and later performed the Git integration and fresh-copy verification (`ccc6373`, `923c4fc`), because these establish the evidence and the intended build. Release approval, tagging and Classroom submission are distinct human responsibilities; the earlier authorization to let Claude push did not delegate them. PA5-21–23 and `docs/verification/pa5/conversation-evidence/Conversation_Evidence.md` link these actions to the supplied records. The original logs do not establish individual PA4 authorship or prove that the member reviews were performed without assistance.
 
 
 ## 7. What we would change

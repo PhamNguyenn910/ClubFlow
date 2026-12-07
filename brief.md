@@ -1457,3 +1457,11 @@ The ChatGPT requester explicitly said “Tôi sẽ chịu trách nhiệm lựa c
 In the Claude chat (S3 p. 21), the user asked “Bạn push lên github của tôi luôn được không”, then “Bạn tự tạo repo cho tôi đi được không” and “Author là tôi”. The choice was Claude commit and push. On pp. 22–23 the user asked whether the red CI runs should be fixed; Claude explained the distinction between historical failing runs and the corrected current commit. See PA5-22 and the evidence index for the resulting commits.
 
 The three supplied sources are retrospective summaries (S1/S2) and a printed conversation (S3). Original historical entries are retained; the external Codex candidate is not part of the submitted branch. No new runtime result or release action is asserted by recovering these excerpts.
+
+### PA5-24 — Closing document review (7 December 2026)
+
+After supplying Claude's separate review of the tagged ZIP, the user requested the final documentation correction. Original request in Vietnamese:
+
+> nộp thì chưa, vạy giờ chỉnh lại những thứ cần chỉnh giúp tôi đi. Nhớ chỉnh cho logic và hoàn thiện giùm
+
+English translation: the submission has not been made; correct the remaining necessary items and make the result logically consistent and complete. ChatGPT checked the prior archive and GitHub tag/CI, retained historical entries, and distinguished Claude's reported fresh-clone results from the saved raw log. The correction leaves the 93-point assessment and all executable files unchanged; submission remains a human action.
