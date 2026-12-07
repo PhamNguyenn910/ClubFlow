@@ -50,7 +50,7 @@ This log records the main development requests, the proposed results, what was c
 
 **Kept:** Each application is reviewed independently. Shortlisted means eligible for scheduling, not final acceptance. The initial example has 2 Proposed, 1 Conflict and 1 Unassigned assignment; A001 and A002 genuinely overlap because they belong to the same applicant.
 
-**Changed / rejected:** We rejected treating a Conflict banner as sufficient without a matching conflict in the timetable. We also rejected enabling confirmation while required assignments are invalid, and rejected updating both applications simply because the applicant is the same person. During the static-screen audit, the placeholder Edit/Resolve/Assign slot buttons were non-interactive when JavaScript was disabled; we replaced them with native links to specific resolution examples, without changing the working JavaScript-based editor.
+**Changed / rejected:** We rejected treating a Conflict banner as sufficient without a matching conflict in the timetable. We also rejected enabling confirmation while required assignments are invalid, and rejected updating both applications simply because the applicant is the same person.
 
 **How checked:** `node tools/test_core_v3.mjs` reports 14 domain checks covering counts, overlapping assignments, generation, constraints, persistence and reset; `node tools/test_interactions.mjs` checks the shared module and page scripts. `checks/browser-interactions-local.txt` also records the visible blocked-confirmation state. The Node scripts overlap and should not be counted as 28 independent domain tests.
 
@@ -62,7 +62,7 @@ This log records the main development requests, the proposed results, what was c
 
 **Kept:** Observed local test outputs are saved rather than merely listing expected results. The responsive records include viewport width, page overflow and a mobile tap-target audit. The screenshot capture used the source HTML and exact CSS content in Chromium with JavaScript disabled; the CSS was temporarily inlined in the capture browser because local URL navigation was restricted in that environment.
 
-**Changed / rejected:** The local structural checker cannot certify W3C HTML validity. We therefore added a separate official Nu API check (`tools/validate_w3c.py`), and treat its three saved responses as evidence only if the service actually returned results. The local demonstration is not evidence of production authentication or server-side persistence.
+**Changed / rejected:** The local structural checker cannot certify W3C HTML validity. No official Nu checker results are included in the archive, so we do not describe the three pages as independently confirmed to have zero W3C errors. Similarly, the local demonstration is not evidence of production authentication or server-side persistence.
 
 **How checked:** `checks/local-structure-results.txt`, `checks/local-core-tests.txt`, `checks/responsive-summary.md`, `screenshots/README.md`, and `TEST_GUIDE.md`.
 
@@ -76,7 +76,7 @@ This log records the main development requests, the proposed results, what was c
 
 **Changed / rejected:** We removed inaccurate statements that the repository had no commits after the Git history was created. We also separated verified local test results from checks that have not been evidenced by an official validator.
 
-**How checked:** `git log --oneline` (rules-file commit first, followed by feature, testing and documentation commits), `git status`, and the files referenced throughout this log.
+**How checked:** `git log --oneline` (seven commits, beginning with the rules file), `git status`, and the files referenced throughout this log.
 
 ## Reflection
 
@@ -1560,3 +1560,182 @@ Do not implement business rules during this task.
 **How checked.** Matched all prepared documentation files against the handoff manifest before finalization; verified that the baseline is 0a4c5d5 with 75 reachable commits. Checked the documentation-only diff, the 21 protected test files, archive contents, and Git integrity during packaging. The official-image results remain team-supplied evidence; no runtime test was rerun during this documentation-only task.
 
 **Rejected.** No retrospective attribution changes, no new application features, no backdated or fabricated RED/GREEN evidence, no push or submission. The final commit records this actual authorized task.
+
+
+## PA#5 — Harness and AI dossier
+
+These entries were consolidated on 7 December 2026 from the
+retained commits, verification records, HARNESS.md and team
+confirmations. They are retrospective records, not contemporaneous
+copies of every assistant conversation. Unavailable original prompts
+are identified as such in brief.md.
+
+### PA5-01 — Preparation with ChatGPT
+
+- **Date:** 5–6 December 2026
+- **Tool:** ChatGPT (OpenAI)
+- **Member:** All three team members.
+- **Request:** PA#5 preparation and planning.
+- **How checked:** Team confirmation on 7 December.
+- **Limitation:** Original prompts and preparation artifacts
+  were not available for this documentation update.
+
+### PA5-02 — Initial Codex implementation
+
+- **Date:** 7 December 2026
+- **Tool:** Codex (OpenAI)
+- **Member:** All three team members.
+- **Request:** Initial PA#5 implementation.
+- **How checked:** Team confirmation.
+- **Limitation:** The original candidate and exact prompts
+  were not available for this documentation update.
+
+### PA5-03 — Establish the harness baseline
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
+- **Kept:** The existing PA#4 baseline 79e015d and its history.
+- **Changed:** Added root gate commands, Prettier, ESLint,
+  package lock and GitHub Actions.
+- **Commit reference:** 82f6d10.
+
+### PA5-04 — First gate run
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Observed:** Formatting flagged 90 files; lint found
+  26 errors; server tests passed 49/49.
+- **Rejected:** Treating a passing test suite as evidence
+  that formatting and lint also passed.
+- **How checked:** checks/gates-first-run.txt and
+  GitHub Actions run 47767543346.
+- **Commit reference:** 82f6d10.
+
+### PA5-05 — Correct lint findings
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Removed 20 unused imports and addressed
+  the remaining six initial lint errors.
+- **Kept:** Existing lint rules and options.
+- **Rejected:** Disabling rules to hide failures.
+- **How checked:** Commit diff and CI run 47767721859.
+- **Commit reference:** acf8e81.
+
+### PA5-06 — Format the application
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Formatted 90 source files with Prettier.
+- **Observed:** Formatting exposed an ineffective
+  eslint-disable-line directive; lint reported one
+  error and one warning.
+- **How checked:** CI run 47767895915.
+- **Commit reference:** 0c19cac.
+
+### PA5-07 — Fix React hook dependencies
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Removed four lint suppression comments.
+  useApiData reads the latest load callback through a ref.
+  ApplicationReviewPage reads the latest query and uses
+  stable reload callbacks.
+- **Rejected:** Silencing react-hooks/exhaustive-deps.
+- **How checked:** Diff of 72a57ad and successful CI
+  run 47768034079.
+- **Commit reference:** 72a57ad.
+
+### PA5-08 — Rebuild and regression verification
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Rebuilt client/dist from the corrected source.
+- **Kept:** Existing application flow and API contract.
+- **How checked:** Build commit e43aea1.
+  HARNESS.md records the browser regression and
+  C1–C11 walkthrough results reported by Claude.
+  These browser checks were not independently rerun
+  during this documentation update.
+
+### PA5-09 — Environment and secret handling
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Left DATABASE_URL and JWT_SECRET empty
+  in server/.env.example.
+- **Kept:** Non-secret demo configuration.
+- **How checked:** Commit aef8c9a. HARNESS.md section 6
+  records the earlier history scan with zero secret matches.
+- **Commit reference:** aef8c9a.
+
+### PA5-10 — Rules file and harness dossier
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Changed:** Shortened AGENTS.md, preserved the PA#4
+  engineering rules and linked the new rules to incidents.
+  Added the seven-section HARNESS.md.
+- **How checked:** Rules timeline and incident references.
+- **Commit references:** 9314f2e, 9e25a02.
+
+### PA5-11 — Preserve the historical PA#2 log
+
+- **Date:** 7 December 2026
+- **Tool:** ChatGPT (OpenAI)
+- **Changed:** Restored the PA#2 text from 8ef8ea0.
+  PA#3 and PA#4 entries were retained.
+- **Historical correction:** The PA#3 integration had
+  expanded the PA#2 discussion of no-JavaScript controls,
+  revised the description of Nu validation evidence, and
+  generalized the description of the Git commit sequence.
+  Those later clarifications remain visible in Git history.
+  Their presence does not establish additional historical
+  test results.
+- **Rejected:** Rewriting earlier Git history.
+- **How checked:** Original AI-LOG.md at 8ef8ea0 and
+  the diff against 6759c70.
+- **Commit reference:** The documentation commit adding
+  this entry.
+
+### PA5-12 — Final quality gates
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5
+- **Observed:** Format check passed; lint passed;
+  server tests passed 49/49 with zero skips.
+- **How checked:** checks/gates-final.txt records all
+  three successful commands. CI uses PostgreSQL 17.
+  The local assistant log records PostgreSQL 16.15.
+  HARNESS.md also records the earlier RED test replay.
+- **Commit reference:** 3b6544d.
+
+### PA5-13 — Final assessment and commit provenance
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Opus 5.5 and ChatGPT (OpenAI)
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
+- **Kept:** The team-approved self-assessment of 81/100.
+  The earlier Claude commits retain their authors and
+  co-author trailers.
+- **Changed:** Completed the retrospective PA#5 log and
+  brief using retained evidence.
+- **Rejected:** Invented prompts, rewritten commit history
+  and reassignment of earlier completed commits.
+- **How checked:** Git history, HARNESS.md and
+  SELF_ASSESSMENT_REPORT.md.
+
+### PA5-14 — Human integration and submission gates
+
+- **Date:** 7 December 2026
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên,
+  representing the team.
+- **Tool:** Human Git operations with ChatGPT guidance.
+- **Completed:** Captured and committed the GitHub Actions
+  evidence. The screenshot commit is ccc6373.
+  Its CI run 47807833633 completed successfully.
+- **Kept by the team:** Final review, approval of the
+  submission score, creation of the final tag and submission.
+- **Pending at the time of this entry:** Final documentation
+  commits, final CI confirmation, tag and submission.

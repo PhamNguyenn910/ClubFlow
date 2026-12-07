@@ -1394,3 +1394,40 @@ Just put my name as the creator, because that way we can see who worked on each 
 ```
 
 The user authorized finalizing the documentation commit and archive directly rather than running the local handoff script. Preserve the actual history and the team attribution; the approval does not assign earlier shared work to any one person.
+
+
+## PA#5 — Harness and AI dossier
+
+The following is a retrospective request record. Earlier original
+prompts were unavailable when this section was assembled. Descriptions
+are summaries of the work, not verbatim quotations.
+
+| Reference | Tool | Request or work summary |
+|---|---|---|
+| PA5-01 | ChatGPT | PA#5 preparation, 5–6 December; team work |
+| PA5-02 | Codex | Initial PA#5 implementation, 7 December; team work |
+| PA5-03–04 | Claude | Establish the harness and run the initial gates |
+| PA5-05–07 | Claude | Resolve lint and formatting findings without weakening rules |
+| PA5-08 | Claude | Rebuild and verify the application after the fixes |
+| PA5-09 | Claude | Correct environment examples and review secret handling |
+| PA5-10 | Claude | Update AGENTS.md and prepare HARNESS.md |
+| PA5-11 | ChatGPT | Preserve the original PA#2 log and disclose later corrections |
+| PA5-12–13 | Claude / ChatGPT | Record final verification and retain the assessment of 81 |
+| PA5-14 | ChatGPT | Guide centralized Git integration and final packaging |
+
+### Actual team confirmation — 7 December 2026
+
+Original Vietnamese request:
+
+> Xác nhận thông tin PA5: Gói chuẩn bị ChatGPT 5–6/12: cả nhóm.
+> Bản Codex sáng 7/12: cả nhóm. Review Khôi và Nam: cả hai đã
+> review và xác nhận. Hãy hướng dẫn tôi hoàn thiện tài liệu
+> và commit tập trung trên MacBook.
+
+English translation:
+
+> PA5 confirmation: the ChatGPT preparation on 5–6 December
+> was done by the whole team. The Codex version on the morning
+> of 7 December was also team work. Both Khoi and Nam completed
+> and confirmed their reviews. Please guide me in completing
+> the documentation and centralizing commits on my MacBook.
