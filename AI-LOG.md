@@ -1787,3 +1787,47 @@ are identified as such in brief.md.
 - **Limitation:** This is a summarized review record,
   not a verbatim transcript of the member's review.
 - **Commit reference:** The commit adding this entry.
+
+### PA5-17 — Automate the browser regression gate
+
+- **Date:** 7 December 2026
+- **Tool:** ChatGPT (OpenAI)
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
+- **Request:** Improve PA5 and investigate whether the assessment can rise from 81 toward 95 (brief.md).
+- **Output:** Instructions for adding Playwright, the browser command and CI job.
+- **Kept:** Existing browser tests and assertions, and original three gates.
+- **Changed:** Playwright 1.63.0, `test:browser` and separate CI job building the client.
+- **Observed issue:** First invocation failed because the npm script was missing; added it and reran.
+- **Rejected:** Weakening assertions or blindly running `npm audit fix --force`.
+- **How checked:** Mac browser tests 29/29; format and lint passed. Both CI jobs passed in run 47817622243.
+- **Evidence:** `checks/pa5-enhancement/browser-regression-mac.txt`.
+- **Commit:** `c743db8`.
+
+### PA5-18 — Verify retained RED/GREEN evidence
+
+- **Date:** 7 December 2026
+- **Tool:** ChatGPT (OpenAI)
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
+- **Request:** Strengthen the evidence for the six incidents.
+- **Changed:** Consolidated historical logs and compared original test blobs.
+- **Observed:** PA3 RED 17 passes and 5 failures; GREEN 22 passes and no failures. Both PA4 test blob pairs match exactly.
+- **Kept:** Original history and assertions.
+- **Rejected:** Inventing historical failures.
+- **How checked:** Git diff, git rev-parse and retained logs.
+- **Evidence:** `checks/pa5-enhancement/incident-evidence.txt`.
+- **Limitation:** Historical runs were inspected, not rerun in this enhancement.
+- **Commit:** Documentation commit adding this entry.
+
+### PA5-19 — History audit and human finalization
+
+- **Date:** 7 December 2026
+- **Tool:** ChatGPT (OpenAI); terminal operations by Nguyên.
+- **Member:** 24127295 Phạm Hoàng Khôi Nguyên
+- **Request:** Check repository history and synchronize the dossier before finalization.
+- **Observed:** 90 reachable commits, 1111 unique blobs, 908 unique paths, zero pattern matches requiring review.
+- **Changed:** Rules, harness and assessment evidence to reflect the additional gate.
+- **Kept:** Human approvals and earlier chronology limitations.
+- **How checked:** `tools/audit-pa4-history.py` and GitHub CI.
+- **Evidence:** `checks/pa5-enhancement/history-audit.txt`.
+- **Pending:** Approval of final score, final tag and submission.
+- **Commit:** Documentation commit adding this entry.

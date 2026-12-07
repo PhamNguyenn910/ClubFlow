@@ -23,9 +23,10 @@ npm run format:check   # Prettier
 npm run lint           # ESLint, no warning allowed
 npm test               # client slot and setup checks, then the server tests on PostgreSQL
 npm --prefix client run build
+npm run test:browser    # regression against the PA3 mock
 ```
 
-CI runs the same three gates on every push. All three pass before every commit.
+CI runs four gates on every push and pull request. Keep the original three pre-commit checks; run browser regression for client or browser-test changes (setup in HARNESS.md). Check both CI jobs before tagging final.
 
 ## Conventions
 
@@ -55,6 +56,7 @@ CI runs the same three gates on every push. All three pass before every commit.
 - Text PostgreSQL cannot store (U+0000, a lone surrogate) gets a 400 or a denied sign-in, never
   a 500.
 - A screen acts on an answer only while the user is still on it: a late answer never navigates.
+  Preserve these regression assertions and run `npm run test:browser` after related changes.
 - Never sign the user out on a 403, a 500 or a lost connection; never retry by itself.
 - Never make one person both applicant and interviewer, call an account "verified", or add a
   template footer.

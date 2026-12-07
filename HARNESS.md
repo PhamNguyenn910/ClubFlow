@@ -19,8 +19,9 @@ changed afterwards. Commits are named by their short hash; dates are Vietnam tim
 | Format | The layout of the JavaScript, JSX and CSS in `client/src`, `client/vite.config.js`, `server/src` and `eslint.config.mjs` | Prettier 3.10.2, `.prettierrc.json` | `npm run format:check` | CI, step *Format check*, on every push and pull request; by hand before a commit | `82f6d10` | `checks/gates-first-run.txt`: 90 files on the PA#4 code. CI: [run on `82f6d10`](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47767543346) and [run on `acf8e81`](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47767721859), 90 files each |
 | Lint | ESLint's recommended rules on the same files (among them `no-unused-vars`, `no-undef`, `no-control-regex`), and `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` on `client/src`; a warning fails too (`--max-warnings 0`) | ESLint 10.16.0, `eslint-plugin-react-hooks` 7.1.1, `eslint.config.mjs` | `npm run lint` | CI, step *Lint*; by hand before a commit | `82f6d10` | `checks/gates-first-run.txt`: 26 errors (incident 5). CI: [run on `82f6d10`](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47767543346), 26 errors; [run on `0c19cac`](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47767895915), the formatting commit, 1 error and 1 warning (incident 6) |
 | Tests | `client/tests/slots.check.mjs` and `setup-risks.check.mjs` compare the client's slot and setup rules with the mock's own functions; then 49 server tests send real HTTP to Express on PostgreSQL: R1–R8, S1–S5, the error envelope, the seed and startup | `node:test`, Supertest, PostgreSQL 17 | `npm test` | CI, step *Tests*, with a `postgres:17` service; by hand before a commit | Server tests `a80ea70`; client checks `6759c70`; the root command `82f6d10` | `4b26080` (2 failing tests) and `48ff5f3` (5 failing tests), each committed with its test failing before the fix (incidents 3 and 4) |
+| Browser regression | Campaign publication, slot rules, delayed navigation and stale queries | Playwright 1.63.0 | `npm run test:browser` | CI, Browser regression job | `c743db8` | Historical PA3 Phase 09.2: 17 passes, 5 failures; the CI gate itself was added in PA5 |
 
-**CI.** `.github/workflows/ci.yml` runs on every push and pull request: one job on `ubuntu-latest`
+**CI.** `.github/workflows/ci.yml` runs on every push and pull request: the original job on `ubuntu-latest`
 with Node 22 and a `postgres:17` service, `npm ci --ignore-scripts` at the root and in `server/`,
 then the three commands above as three steps. A failing step makes the run red; the later gate
 steps still run, so one run shows all three results. The database exists only inside the run and
@@ -40,7 +41,9 @@ rule options, `argsIgnorePattern` and `caughtErrorsIgnorePattern` set to `^_`, w
 configuration before its first run: a parameter named with a leading underscore is unused on
 purpose, as `_req` in `server/src/app.js`.
 
-On the final commit the three commands pass: `checks/gates-final.txt`.
+The original three gates passed in `checks/gates-final.txt`.
+
+**Additional browser gate.** Commit `c743db8` adds a separate Chromium job. It builds the client and runs `review-fixes.mjs` and `c5-c7-corrections.mjs` against the PA3 mock. Both CI jobs passed in [run 47817622243](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47817622243). The Mac run passed 22/22 and 7/7 checks with zero browser console/page errors and zero external network requests (`checks/pa5-enhancement/browser-regression-mac.txt`). This supplements the Express/PostgreSQL tests; it is not an end-to-end test against Express.
 
 ## 3. How to run them
 
@@ -73,6 +76,17 @@ npm test
 
 `npm test` creates and drops its own schema for each server test and needs no `npm run seed`.
 
+For the browser gate, with ports 3001 and 4173 free:
+
+```sh
+npm ci --prefix client --ignore-scripts
+npx playwright install chromium
+npm --prefix client run build
+npm run test:browser
+```
+
+Ubuntu CI installs Chromium with `--with-deps`.
+
 Actions page: <https://github.com/PhamNguyenn910/ClubFlow/actions> (a private repository; the
 runs are also in `checks/ci-runs.png`).
 
@@ -94,6 +108,7 @@ for word in `docs/harness/PA4-engineering-rules.md`.
 | 2026-12-07 | `9314f2e` | Added "Text PostgreSQL cannot store (U+0000, a lone surrogate) gets a 400 or a denied sign-in, never a 500." | Incident 4. |
 | 2026-12-07 | `9314f2e` | Added "A screen acts on an answer only while the user is still on it: a late answer never navigates." | Incident 2. |
 | 2026-12-07 | `9314f2e` | Added "The assistant commits or pushes only when a member asks, under that member's name with a `Co-Authored-By` line. It never merges into `main`, tags `final`, force-pushes or rewrites history." | Team decision for PA#5 (`AI-LOG.md` PA5-13 and PA5-14). |
+| 2026-12-07 | Documentation commit containing PA5-17 to PA5-19 | Added browser regression command and rule; check both CI jobs before tagging. | Verified gate in `c743db8`, especially incidents 1 and 2. |
 
 ## 5. Self-review
 
@@ -198,6 +213,23 @@ were caught by an automated check: incidents 3 and 4 by a test, 5 and 6 by the l
 - **Rule.** Added in PA#5: "Never add `eslint-disable`, switch a lint rule off or make a CI step
   unable to fail. Fix the code, or give the reason in HARNESS.md and the commit message."
 
+### 5.1. Consolidated regression evidence
+
+| Incident | RED evidence | GREEN evidence | Preventive gate |
+|---|---|---|---|
+| 1 — publication | PA3 Phase 09.2 historical browser failures | `1bfe4b1`; Phase 09.3 browser log | Browser regression and slot tests |
+| 2 — late navigation | PA3 Phase 09.2, two C5 failures | `1bfe4b1`; both C5 checks pass | Browser regression |
+| 3 — auth precedence | `4b26080` | `1bb2185` | Server tests |
+| 4 — invalid stored text | `48ff5f3` | `2dc1331` | Server tests |
+| 5 — unused imports | `82f6d10`, lint errors | `acf8e81`, lint corrections | ESLint |
+| 6 — hook dependencies | `0c19cac`, lint failure | `72a57ad`, green CI | ESLint and browser regression |
+
+The team inspected the retained PA3 RED report (17 passes, 5 failures) and GREEN report (22 passes, no failures). The `errors.test.js` blobs at `4b26080` and `1bb2185` match exactly; so do `persisted-text.test.js` at `48ff5f3` and `2dc1331`. The Mac browser run has 29 passing checks, and the browser CI job passed.
+
+Evidence: `checks/pa5-enhancement/incident-evidence.txt`, `checks/pa5-enhancement/browser-regression-mac.txt` and [CI run 47817622243](https://github.com/PhamNguyenn910/ClubFlow/actions/runs/47817622243).
+
+Historical runs were inspected, not rerun in this enhancement. Incidents 1 and 2 were initially found by external review and later reproduced by automated checks, not originally caught by PA5 CI.
+
 ## 6. Human gates
 
 Steps in ClubFlow that one command cannot undo:
@@ -208,19 +240,19 @@ Steps in ClubFlow that one command cannot undo:
 | Confirming a schedule (the interviews become read-only) and publishing results (every applicant is notified) | An Executive account, in the app; tests and checks only on throwaway schemas and databases | Server rules R6–R8 and their tests (`server/test/schedule.test.js`, `results.test.js`); `docs/harness/PA4-engineering-rules.md`, section 10 ("never bypass a rule of the flow … never add a hidden shortcut for grading") |
 | Uploading a CV | Only the nine synthetic PDFs of `server/src/fixtures/cv/` and files made by the tests; no real student's CV | `AGENTS.md` never list ("never put a real student's CV or personal data in a prompt, the seed or a test") |
 | Committing and pushing the PA#5 work to GitHub | Claude, at Nguyên's request, for the earlier harness commits; Nguyên personally integrated the screenshot and later documentation | `git log` (author and trailer of each commit); `AGENTS.md` never list ("only when a member asks"); `AI-LOG.md` PA5-13 |
-| Merging into `main`, tagging `final` and handing in the ZIP | The team, by hand | `AGENTS.md` never list ("never merges into `main`, tags `final`, force-pushes or rewrites history"); `AI-LOG.md` PA5-14 (Tool: none) |
+| Merging into `main`, tagging `final` and handing in the ZIP | The team, by hand | `AGENTS.md` never list ("never merges into `main`, tags `final`, force-pushes or rewrites history"); `AI-LOG.md` PA5-14 (human operations with ChatGPT guidance) |
 
 Work we did not hand to the assistant:
 
 - **The tag `final`, the screenshot of the Actions page and the submission.** The tag decides
   which commit PA#6 runs, and a submission cannot be taken back with one command. `AI-LOG.md`
-  PA5-14, Tool: none.
+  PA5-14, human operations with ChatGPT guidance.
 - **The score we claim.** The assistant proposes, the team decides: PA#3 entry 16, *Rejected*
   (the proposed 95 was not kept on the assistant's word), PA4-20 (the team kept 92).
 - **The official-image run of PA#4,** done by the team on a team Mac (PA4-19), after the
   assistant's run with stand-in images (PA4-18).
 
-**Secrets.** No secret has ever been committed. No `.env` file was ever tracked. On 7 December
+**Secrets.** Retained history scans found no matches requiring review under their configured secret patterns. No `.env` file was ever tracked. On 7 December
 2026, before the PA#5 commits, `python3 tools/audit-pa4-history.py` read every blob of every ref
 (76 commits, 983 blobs) and reported 0 matches; a wider scan, which also flags any `JWT_SECRET`
 assignment, found five lines, all variable names or a log line, not secrets (`AI-LOG.md`
@@ -228,6 +260,10 @@ PA5-09). The files added in PA#5 hold no secret value. `server/.env.example` lis
 variables; `DATABASE_URL` and `JWT_SECRET` have no value, and the four with a value are settings
 without secrets that the demo needs (the port, the upload folder, the demo clock). CI uses a
 database without a password that exists only in the run and a JWT secret generated for each run.
+
+**Additional human verification, 7 December 2026.** Nguyên ran `python3 tools/audit-pa4-history.py` on the Mac at HEAD `c743db8`: 90 reachable commits, 1,111 unique blobs, 908 unique paths and zero matches requiring review. Output: `checks/pa5-enhancement/history-audit.txt`. This is a pattern-based audit, not a guarantee that every possible secret is absent.
+
+Before finalization a team member must review the documentation diff, confirm both CI jobs pass on the intended HEAD, approve the assessment and personally create the final tag and submit the ZIP.
 
 ## 7. What we would change
 
@@ -238,3 +274,5 @@ PA#3 (incident 6); on the first day, each would have been a red run in front of 
 caused it, while the change was still fresh. CI from the start would also have given us an
 Actions history across the milestones, which this dossier cannot show: our first run is from
 PA#5.
+
+The browser regression suite was promoted to a recurring CI gate in `c743db8`. This improves future defect detection but does not create a CI history before PA5.

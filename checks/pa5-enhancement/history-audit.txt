@@ -1,0 +1,3 @@
+Reachable commits: 90 unique blobs: 1111 unique paths: 908
+Pattern families: key material, provider token, password-bearing database URL, JWT literal ; tracked env paths
+Matches requiring review: 0

@@ -1431,3 +1431,15 @@ English translation:
 > of 7 December was also team work. Both Khoi and Nam completed
 > and confirmed their reviews. Please guide me in completing
 > the documentation and centralizing commits on my MacBook.
+
+### PA5-17 — Request to improve PA5
+
+English translation of the actual user request:
+
+> What else do I need to do now? The final task? Why is the self-assessment only 81? Can anything be improved to raise the score toward 95? Guide me through changes or additions so that I can commit them and revise the self-assessment.
+
+The assistant proposed browser regression CI, historical evidence verification, improved AI records and human gates. The team implemented the browser gate.
+
+### PA5-18 and PA5-19 — Verification follow-up
+
+The user supplied actual Mac Terminal output. The assistant checked historical test references, confirmed the CI result through GitHub and proposed documentation updates. These are summaries, not verbatim transcripts.

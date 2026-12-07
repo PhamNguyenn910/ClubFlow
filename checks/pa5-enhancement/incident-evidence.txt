@@ -1,0 +1,27 @@
+PA5 historical evidence verification
+Mon Dec  7 19:14:40 +07 2026
+Current HEAD:
+c743db805901c21d13eb57600a765fb1d6552ee6
+
+PA3 historical RED:
+FAIL  1 C3: three windows of 10 minutes are refused before sending, one message at the end of each window, the API's words
+FAIL  7 C3: the windows of the review are published from the form: nothing is refused before sending, and the API accepts them
+FAIL  7 C8: with 30 minutes no slot fits and the screen points to 20 minutes; with 20 minutes Student A is placed at 10:20–10:40, the only time of the interviewer
+FAIL  8 C5: an application sent before leaving for Notifications is created, and the applicant stays on Notifications
+FAIL  8 C5: the same when the answer is 409 DUPLICATE_APPLICATION: the applicant stays on Notifications
+17 passed, 5 failed
+
+PA3 historical GREEN:
+22 passed, 0 failed
+
+Incident 3 test blobs:
+01718eabe81b643e725292b855b496dce8a1f431
+01718eabe81b643e725292b855b496dce8a1f431
+
+Incident 4 test blobs:
+e22879c497b08bb6e3d15ee6fbc7a53e6d9bc6b3
+e22879c497b08bb6e3d15ee6fbc7a53e6d9bc6b3
+
+Latest local browser regression:
+22 passed, 0 failed
+7 passed, 0 failed
