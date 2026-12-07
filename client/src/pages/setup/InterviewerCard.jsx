@@ -8,7 +8,19 @@ import { fieldPath } from '../../utils/fieldErrors.js';
  * day in which they are available. `index` is the interviewer's place in the list of the API,
  * which is also their place in the request ("interviewers[1].availability[0].endTime").
  */
-export function InterviewerCard({ index, person, values, positions, readOnly, errorAt, positionsError, onTogglePosition, onChangeSpan, onAddSpan, onRemoveSpan }) {
+export function InterviewerCard({
+  index,
+  person,
+  values,
+  positions,
+  readOnly,
+  errorAt,
+  positionsError,
+  onTogglePosition,
+  onChangeSpan,
+  onAddSpan,
+  onRemoveSpan,
+}) {
   const base = `interviewers-${index}`;
   const listPath = fieldPath('interviewers', index, 'availability');
   const listError = errorAt(listPath);
@@ -39,9 +51,15 @@ export function InterviewerCard({ index, person, values, positions, readOnly, er
             ))}
           </div>
         )}
-        {positionsError ? <p className="field-error" id={`${base}-positionIds-error`}>{positionsError}</p> : null}
+        {positionsError ? (
+          <p className="field-error" id={`${base}-positionIds-error`}>
+            {positionsError}
+          </p>
+        ) : null}
         {values.positionIds.length === 0 && positions.length > 0 ? (
-          <p className="field-hint">No position selected: this interviewer is not scheduled for any interview.</p>
+          <p className="field-hint">
+            No position selected: this interviewer is not scheduled for any interview.
+          </p>
         ) : null}
       </fieldset>
 
@@ -58,8 +76,22 @@ export function InterviewerCard({ index, person, values, positions, readOnly, er
                   <fieldset className="row-card">
                     <legend>Span {j + 1}</legend>
                     <div className="field-grid field-grid-2">
-                      <Field label="Start time" type="time" name={path('startTime')} value={row.startTime} onChange={(event) => onChangeSpan(row.key, 'startTime', event.target.value)} error={errorAt(path('startTime'))} />
-                      <Field label="End time" type="time" name={path('endTime')} value={row.endTime} onChange={(event) => onChangeSpan(row.key, 'endTime', event.target.value)} error={errorAt(path('endTime'))} />
+                      <Field
+                        label="Start time"
+                        type="time"
+                        name={path('startTime')}
+                        value={row.startTime}
+                        onChange={(event) => onChangeSpan(row.key, 'startTime', event.target.value)}
+                        error={errorAt(path('startTime'))}
+                      />
+                      <Field
+                        label="End time"
+                        type="time"
+                        name={path('endTime')}
+                        value={row.endTime}
+                        onChange={(event) => onChangeSpan(row.key, 'endTime', event.target.value)}
+                        error={errorAt(path('endTime'))}
+                      />
                     </div>
                     {readOnly ? null : (
                       <div className="button-row">
@@ -80,7 +112,11 @@ export function InterviewerCard({ index, person, values, positions, readOnly, er
             })}
           </ol>
         )}
-        {listError ? <p className="field-error" id={`${base}-availability-error`}>{listError}</p> : null}
+        {listError ? (
+          <p className="field-error" id={`${base}-availability-error`}>
+            {listError}
+          </p>
+        ) : null}
         {readOnly ? null : (
           <div className="button-row">
             <button
@@ -95,7 +131,9 @@ export function InterviewerCard({ index, person, values, positions, readOnly, er
             >
               Add availability span
             </button>
-            {full ? <span className="muted">An interviewer has at most {MAX_SPANS} spans.</span> : null}
+            {full ? (
+              <span className="muted">An interviewer has at most {MAX_SPANS} spans.</span>
+            ) : null}
           </div>
         )}
       </div>

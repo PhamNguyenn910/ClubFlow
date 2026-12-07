@@ -6,5 +6,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 export function ExecutiveHome() {
   const { user } = useAuth();
   useDocumentTitle('Executive home');
-  return <RoleHome user={user} intro="From here you manage the club's recruitment campaign, from its publication to the final results." />;
+  return (
+    <RoleHome
+      user={user}
+      intro="From here you manage the club's recruitment campaign, from its publication to the final results."
+    />
+  );
 }

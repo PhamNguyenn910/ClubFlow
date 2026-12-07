@@ -33,16 +33,22 @@ async function loadApplication(id, signal) {
 }
 
 const NOTICES = {
-  submitted: { tone: 'success', title: 'Application submitted', text: (a) => `Your application ${a.id} for ${a.positionTitle} was received.` },
+  submitted: {
+    tone: 'success',
+    title: 'Application submitted',
+    text: (a) => `Your application ${a.id} for ${a.positionTitle} was received.`,
+  },
   duplicate: {
     tone: 'info',
     title: 'You have already applied for this position',
-    text: (a) => `Nothing new was sent. This is your existing application ${a.id} for ${a.positionTitle}; there is one application per position.`,
+    text: (a) =>
+      `Nothing new was sent. This is your existing application ${a.id} for ${a.positionTitle}; there is one application per position.`,
   },
   'already-applied': {
     tone: 'info',
     title: 'You have already applied for this position',
-    text: (a) => `This is your existing application ${a.id} for ${a.positionTitle}; there is one application per position.`,
+    text: (a) =>
+      `This is your existing application ${a.id} for ${a.positionTitle}; there is one application per position.`,
   },
 };
 
@@ -53,21 +59,40 @@ export function MyApplicationPage() {
   const navigate = useNavigate();
   const source = useApiData((signal) => loadApplication(applicationId, signal), [applicationId]);
   // The notice of the screen that sent the applicant here is shown once, not again after a reload.
-  const [notice] = useState(() => (location.state && NOTICES[location.state.notice] ? location.state.notice : null));
+  const [notice] = useState(() =>
+    location.state && NOTICES[location.state.notice] ? location.state.notice : null,
+  );
   useEffect(() => {
-    if (location.state) navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
+    if (location.state)
+      navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
   }, [location.state, location.pathname, location.search, navigate]);
 
   const application = source.status === 'ready' ? source.data.application : null;
   useDocumentTitle(application ? `Application ${application.id}` : 'My application');
 
-  const back = <p><Link className="link-standalone" to="/applicant/applications">All my applications</Link></p>;
+  const back = (
+    <p>
+      <Link className="link-standalone" to="/applicant/applications">
+        All my applications
+      </Link>
+    </p>
+  );
   if (source.status === 'loading') {
-    return <><PageHeader eyebrow="Step C6" title="My application" /><Loading label={`Loading application ${applicationId}…`} /></>;
+    return (
+      <>
+        <PageHeader eyebrow="Step C6" title="My application" />
+        <Loading label={`Loading application ${applicationId}…`} />
+      </>
+    );
   }
   if (source.status === 'error') {
     const { error } = source;
-    const title = error.status === 403 ? 'This application is not available to you' : error.status === 404 ? 'Application not found' : 'My application';
+    const title =
+      error.status === 403
+        ? 'This application is not available to you'
+        : error.status === 404
+          ? 'Application not found'
+          : 'My application';
     return (
       <>
         <PageHeader eyebrow="Step C6" title={title} />
@@ -80,7 +105,11 @@ export function MyApplicationPage() {
             <p>Check the address, or open the application from your list.</p>
           </EmptyState>
         ) : (
-          <ErrorState title="The application could not be loaded" error={error} onRetry={source.reload} />
+          <ErrorState
+            title="The application could not be loaded"
+            error={error}
+            onRetry={source.reload}
+          />
         )}
         {back}
       </>
@@ -110,9 +139,13 @@ export function MyApplicationPage() {
         <ol className="stage-list">
           {stagesOf(application).map((stage) => (
             <li key={stage.key} className="stage">
-              <h3>{stage.name}: {stage.label}</h3>
+              <h3>
+                {stage.name}: {stage.label}
+              </h3>
               <p>{stage.text}</p>
-              {stage.key === 'screening' && application.screening.status === 'rejected' && application.screening.message ? (
+              {stage.key === 'screening' &&
+              application.screening.status === 'rejected' &&
+              application.screening.message ? (
                 <div className="club-message">
                   <p className="club-message-title">Message from the club</p>
                   <p className="prose">{application.screening.message}</p>
@@ -127,12 +160,34 @@ export function MyApplicationPage() {
       <section className="card" aria-labelledby="sent-title">
         <h2 id="sent-title">What you sent</h2>
         <dl className="facts">
-          <div><dt>Submitted</dt><dd><time dateTime={application.submittedAt}>{formatInstant(application.submittedAt)}</time></dd></div>
-          <div><dt>Full name</dt><dd>{application.fullName}</dd></div>
-          <div><dt>Student ID</dt><dd>{application.studentId}</dd></div>
-          <div><dt>Faculty</dt><dd>{application.faculty}</dd></div>
-          <div><dt>E-mail for this application</dt><dd>{application.email}</dd></div>
-          <div><dt>Phone for this application</dt><dd>{application.phone}</dd></div>
+          <div>
+            <dt>Submitted</dt>
+            <dd>
+              <time dateTime={application.submittedAt}>
+                {formatInstant(application.submittedAt)}
+              </time>
+            </dd>
+          </div>
+          <div>
+            <dt>Full name</dt>
+            <dd>{application.fullName}</dd>
+          </div>
+          <div>
+            <dt>Student ID</dt>
+            <dd>{application.studentId}</dd>
+          </div>
+          <div>
+            <dt>Faculty</dt>
+            <dd>{application.faculty}</dd>
+          </div>
+          <div>
+            <dt>E-mail for this application</dt>
+            <dd>{application.email}</dd>
+          </div>
+          <div>
+            <dt>Phone for this application</dt>
+            <dd>{application.phone}</dd>
+          </div>
         </dl>
       </section>
 
@@ -143,14 +198,19 @@ export function MyApplicationPage() {
 
       <section className="card" aria-labelledby="windows-title">
         <h2 id="windows-title">Availability you chose</h2>
-        <p className="muted">The windows of the interview day in which you said you could come. They are not interview appointments.</p>
+        <p className="muted">
+          The windows of the interview day in which you said you could come. They are not interview
+          appointments.
+        </p>
         {application.availabilityWindowIds.length === 0 ? (
           <p>No availability windows were returned for this application.</p>
         ) : (
           <ul className="badge-row">
             {application.availabilityWindowIds.map((id) => (
               <li key={id}>
-                <span className="badge">{windows[id] ? `${windows[id].startTime}–${windows[id].endTime}` : `Window ${id}`}</span>
+                <span className="badge">
+                  {windows[id] ? `${windows[id].startTime}–${windows[id].endTime}` : `Window ${id}`}
+                </span>
               </li>
             ))}
           </ul>
@@ -165,7 +225,13 @@ export function MyApplicationPage() {
       </section>
 
       <div className="card">
-        <CvViewer key={application.id} applicationId={application.id} fileName={application.cvFileName} sizeBytes={application.cvSizeBytes} headingLevel={2} />
+        <CvViewer
+          key={application.id}
+          applicationId={application.id}
+          fileName={application.cvFileName}
+          sizeBytes={application.cvSizeBytes}
+          headingLevel={2}
+        />
       </div>
       {back}
     </div>

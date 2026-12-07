@@ -14,7 +14,12 @@ export const generateSchedule = ({ date, windowStart, windowEnd, slotMinutes }) 
   api.post('/api/schedule/generate', { json: { date, windowStart, windowEnd, slotMinutes } });
 
 /** One row of a check or a save: the three assignment keys are always sent, all given or all null. */
-const rowOf = ({ applicationId, startTime, interviewerId, roomId }) => ({ applicationId, startTime, interviewerId, roomId });
+const rowOf = ({ applicationId, startTime, interviewerId, roomId }) => ({
+  applicationId,
+  startTime,
+  interviewerId,
+  roomId,
+});
 
 /**
  * POST /api/schedule/draft/check: the schedule as it would be after saving `rows`. Nothing is
@@ -24,7 +29,8 @@ export const checkScheduleDraft = (rows, { signal } = {}) =>
   api.post('/api/schedule/draft/check', { json: { rows: rows.map(rowOf) }, signal });
 
 /** PUT /api/schedule/draft: Save Changes. Stores `rows` in the draft; it does not confirm anything. */
-export const saveScheduleDraft = (rows) => api.put('/api/schedule/draft', { json: { rows: rows.map(rowOf) } });
+export const saveScheduleDraft = (rows) =>
+  api.put('/api/schedule/draft', { json: { rows: rows.map(rowOf) } });
 
 /** POST /api/schedule/confirm: Approve & Confirm Schedule. No body: the stored draft is confirmed. */
 export const confirmSchedule = () => api.post('/api/schedule/confirm');

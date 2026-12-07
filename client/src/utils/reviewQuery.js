@@ -2,7 +2,12 @@
 // kept in the address, so a reload, Back and Forward, and opening or closing the drawer keep the
 // search, the filters, the order and the page. Every value is checked before it is sent.
 
-export const STATUS_OPTIONS = [['', 'All statuses'], ['submitted', 'Submitted'], ['shortlisted', 'Shortlisted'], ['rejected', 'Rejected']];
+export const STATUS_OPTIONS = [
+  ['', 'All statuses'],
+  ['submitted', 'Submitted'],
+  ['shortlisted', 'Shortlisted'],
+  ['rejected', 'Rejected'],
+];
 export const SORT_OPTIONS = [
   ['submittedAt', 'Submitted, oldest first'],
   ['-submittedAt', 'Submitted, newest first'],
@@ -11,7 +16,14 @@ export const SORT_OPTIONS = [
 ];
 export const PAGE_SIZES = [5, 10, 20, 50];
 export const Q_MAX = 100;
-export const DEFAULT_QUERY = { q: '', status: '', positionId: '', sort: 'submittedAt', page: 1, pageSize: 5 };
+export const DEFAULT_QUERY = {
+  q: '',
+  status: '',
+  positionId: '',
+  sort: 'submittedAt',
+  page: 1,
+  pageSize: 5,
+};
 const KEYS = Object.keys(DEFAULT_QUERY);
 
 /** The address's search parameters -> a list query in which every value is one the API accepts. */
@@ -28,14 +40,18 @@ export function readReviewQuery(params) {
     positionId: /^[A-Za-z0-9_-]{1,64}$/.test(positionId) ? positionId : '',
     sort: SORT_OPTIONS.some(([value]) => value === sort) ? sort : DEFAULT_QUERY.sort,
     page: /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1,
-    pageSize: /^\d+$/.test(pageSize) && PAGE_SIZES.includes(Number(pageSize)) ? Number(pageSize) : DEFAULT_QUERY.pageSize,
+    pageSize:
+      /^\d+$/.test(pageSize) && PAGE_SIZES.includes(Number(pageSize))
+        ? Number(pageSize)
+        : DEFAULT_QUERY.pageSize,
   };
 }
 
 /** A list query -> "?status=shortlisted&page=2": defaults left out, always in the same order. */
 export function searchOf(query) {
   const params = new URLSearchParams();
-  for (const key of KEYS) if (query[key] !== DEFAULT_QUERY[key]) params.set(key, String(query[key]));
+  for (const key of KEYS)
+    if (query[key] !== DEFAULT_QUERY[key]) params.set(key, String(query[key]));
   const text = params.toString();
   return text ? `?${text}` : '';
 }
@@ -46,6 +62,8 @@ export const isFiltered = (query) => Boolean(query.q.trim() || query.status || q
 /** The page numbers to offer: all of them when there are few, else the first, the last and those around the current one. */
 export function pageNumbers(page, totalPages) {
   if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-  const shown = new Set([1, totalPages, page - 1, page, page + 1].filter((n) => n >= 1 && n <= totalPages));
+  const shown = new Set(
+    [1, totalPages, page - 1, page, page + 1].filter((n) => n >= 1 && n <= totalPages),
+  );
   return [...shown].sort((a, b) => a - b);
 }

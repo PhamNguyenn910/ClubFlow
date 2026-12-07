@@ -38,16 +38,18 @@ export class ApiError extends Error {
 export const isAborted = (error) => error instanceof ApiError && error.kind === 'aborted';
 
 const aborted = () => new ApiError({ kind: 'aborted', message: 'The request was cancelled.' });
-const unexpected = (status) => new ApiError({
-  kind: 'unavailable',
-  status,
-  code: 'UNEXPECTED_RESPONSE',
-  message: `The server did not answer as expected (HTTP ${status}). Try again in a moment.`,
-});
+const unexpected = (status) =>
+  new ApiError({
+    kind: 'unavailable',
+    status,
+    code: 'UNEXPECTED_RESPONSE',
+    message: `The server did not answer as expected (HTTP ${status}). Try again in a moment.`,
+  });
 
 /** /api/applications + { status: 'shortlisted', page: 2 } -> /api/applications?status=shortlisted&page=2 */
 function buildUrl(path, query) {
-  if (!path.startsWith('/api/')) throw new Error(`An API path is relative and starts with /api/: ${path}`);
+  if (!path.startsWith('/api/'))
+    throw new Error(`An API path is relative and starts with /api/: ${path}`);
   if (!query) return path;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
@@ -69,9 +71,11 @@ async function errorFrom(response, token) {
     }
   }
   const e = payload && payload.error;
-  if (!e || typeof e.code !== 'string' || typeof e.message !== 'string') return unexpected(response.status);
+  if (!e || typeof e.code !== 'string' || typeof e.message !== 'string')
+    return unexpected(response.status);
   // Only this answer means the session is over. A 403, a 500 or no answer never does.
-  if (response.status === 401 && e.code === 'UNAUTHENTICATED' && token) unauthenticatedHandler(token);
+  if (response.status === 401 && e.code === 'UNAUTHENTICATED' && token)
+    unauthenticatedHandler(token);
   return new ApiError({
     status: response.status,
     code: e.code,
@@ -93,7 +97,11 @@ async function errorFrom(response, token) {
  * @param {boolean} [options.auth=true] false for the public endpoints
  * @param {string} [options.accept]
  */
-async function send(method, path, { query, json, form, signal, auth = true, accept = 'application/json' } = {}) {
+async function send(
+  method,
+  path,
+  { query, json, form, signal, auth = true, accept = 'application/json' } = {},
+) {
   const headers = { Accept: accept };
   const token = auth ? currentToken : null;
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -110,7 +118,10 @@ async function send(method, path, { query, json, form, signal, auth = true, acce
     response = await fetch(url, { method, headers, body, signal });
   } catch (error) {
     if (error && error.name === 'AbortError') throw aborted();
-    throw new ApiError({ kind: 'network', message: 'The server could not be reached. Check the connection and try again.' });
+    throw new ApiError({
+      kind: 'network',
+      message: 'The server could not be reached. Check the connection and try again.',
+    });
   }
   if (!response.ok) throw await errorFrom(response, token);
   return response;
@@ -118,7 +129,8 @@ async function send(method, path, { query, json, form, signal, auth = true, acce
 
 /** The JSON of a successful answer. */
 async function readJson(response, signal) {
-  if (!(response.headers.get('content-type') || '').includes('application/json')) throw unexpected(response.status);
+  if (!(response.headers.get('content-type') || '').includes('application/json'))
+    throw unexpected(response.status);
   try {
     return await response.json();
   } catch {
@@ -140,7 +152,10 @@ function fileNameFrom(disposition) {
   return plain ? plain[1] : '';
 }
 
-const json = (method) => async (path, options = {}) => readJson(await send(method, path, options), options.signal);
+const json =
+  (method) =>
+  async (path, options = {}) =>
+    readJson(await send(method, path, options), options.signal);
 
 export const api = {
   get: json('GET'),
@@ -156,9 +171,14 @@ export const api = {
   async getFile(path, options = {}) {
     const response = await send('GET', path, { ...options, accept: '*/*' });
     const type = response.headers.get('content-type') || '';
-    if (type.includes('application/json') || type.includes('text/html')) throw unexpected(response.status);
+    if (type.includes('application/json') || type.includes('text/html'))
+      throw unexpected(response.status);
     try {
-      return { blob: await response.blob(), type, fileName: fileNameFrom(response.headers.get('content-disposition')) };
+      return {
+        blob: await response.blob(),
+        type,
+        fileName: fileNameFrom(response.headers.get('content-disposition')),
+      };
     } catch {
       throw options.signal && options.signal.aborted ? aborted() : unexpected(response.status);
     }

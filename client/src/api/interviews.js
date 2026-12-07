@@ -8,7 +8,8 @@ const one = (id) => encodeURIComponent(id);
 export const getMyInterviews = ({ signal } = {}) => api.get('/api/interviews', { signal });
 
 /** GET /api/interviews/:applicationId -> one interview assigned to the caller (403 another's, 404 none). */
-export const getInterview = (applicationId, { signal } = {}) => api.get(`/api/interviews/${one(applicationId)}`, { signal });
+export const getInterview = (applicationId, { signal } = {}) =>
+  api.get(`/api/interviews/${one(applicationId)}`, { signal });
 
 /**
  * POST /api/interviews/:applicationId/assessment -> 201 with the interview object, outcome `completed`.

@@ -5,7 +5,8 @@ import { PageHeader } from '../../components/PageHeader.jsx';
 import { quotaOf } from '../../utils/campaignForm.js';
 import { formatDate } from '../../utils/dates.js';
 
-const day = (value) => (value ? <time dateTime={value}>{formatDate(value)}</time> : <Missing>Not set yet</Missing>);
+const day = (value) =>
+  value ? <time dateTime={value}>{formatDate(value)}</time> : <Missing>Not set yet</Missing>;
 
 /**
  * Preview Campaign: the values that are in the form now, laid out like the public campaign page.
@@ -30,18 +31,25 @@ export function CampaignPreview({ form, onBack }) {
       <div data-message tabIndex={-1} className="message-region">
         <Alert tone="warning" title="Preview of unpublished form content">
           <p>
-            This is how the campaign page would show the values that are in the form right now. Opening the preview has not saved or
-            published anything, and visitors do not see this.
+            This is how the campaign page would show the values that are in the form right now.
+            Opening the preview has not saved or published anything, and visitors do not see this.
           </p>
           <div className="button-row">
-            <button type="button" className="btn btn-secondary" onClick={onBack}>Back to editing</button>
+            <button type="button" className="btn btn-secondary" onClick={onBack}>
+              Back to editing
+            </button>
           </div>
         </Alert>
       </div>
 
       <div className="preview-frame">
-        <PageHeader eyebrow={form.club.trim() || 'Club name not filled in'} title={form.name.trim() || 'Campaign name not filled in'}>
-          <p className="lead prose">{form.description.trim() || <Missing>Description not filled in</Missing>}</p>
+        <PageHeader
+          eyebrow={form.club.trim() || 'Club name not filled in'}
+          title={form.name.trim() || 'Campaign name not filled in'}
+        >
+          <p className="lead prose">
+            {form.description.trim() || <Missing>Description not filled in</Missing>}
+          </p>
         </PageHeader>
 
         <CampaignDetails
@@ -53,11 +61,11 @@ export function CampaignPreview({ form, onBack }) {
           datesNote="The preview shows the dates of the form. The opening and closing times of the public page are set by the server when the campaign is published."
           instructions={form.instructions.trim()}
           positions={positions}
-          noPositions={(
+          noPositions={
             <EmptyState title="No positions have been added yet">
               <p>Positions added in the form appear here.</p>
             </EmptyState>
-          )}
+          }
         />
 
         <section className="card" aria-labelledby="preview-windows-title">
@@ -69,7 +77,9 @@ export function CampaignPreview({ form, onBack }) {
             <ul className="badge-row">
               {form.availabilityWindows.map((row) => (
                 <li key={row.key}>
-                  <span className="badge">{row.startTime || 'start not set'} – {row.endTime || 'end not set'}</span>
+                  <span className="badge">
+                    {row.startTime || 'start not set'} – {row.endTime || 'end not set'}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -78,7 +88,9 @@ export function CampaignPreview({ form, onBack }) {
       </div>
 
       <div className="button-row">
-        <button type="button" className="btn btn-secondary" onClick={onBack}>Back to editing</button>
+        <button type="button" className="btn btn-secondary" onClick={onBack}>
+          Back to editing
+        </button>
       </div>
     </>
   );

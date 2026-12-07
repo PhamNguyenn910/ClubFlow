@@ -23,11 +23,30 @@ export function MyInterviewsPage() {
   const list = useApiData((signal) => getMyInterviews({ signal }), [visit]);
   const header = (
     <PageHeader eyebrow="Step C10" title="My interviews">
-      <p className="lead">The interviews assigned to you in the confirmed schedule, earliest first. Open one to read the statement and the CV, and to record your assessment.</p>
+      <p className="lead">
+        The interviews assigned to you in the confirmed schedule, earliest first. Open one to read
+        the statement and the CV, and to record your assessment.
+      </p>
     </PageHeader>
   );
-  if (list.status === 'loading') return <>{header}<Loading label="Loading your interviews…" /></>;
-  if (list.status === 'error') return <>{header}<ErrorState title="Your interviews could not be loaded" error={list.error} onRetry={list.reload} /></>;
+  if (list.status === 'loading')
+    return (
+      <>
+        {header}
+        <Loading label="Loading your interviews…" />
+      </>
+    );
+  if (list.status === 'error')
+    return (
+      <>
+        {header}
+        <ErrorState
+          title="Your interviews could not be loaded"
+          error={list.error}
+          onRetry={list.reload}
+        />
+      </>
+    );
 
   const { scheduleConfirmedAt, items } = list.data;
   if (!scheduleConfirmedAt) {
@@ -35,7 +54,10 @@ export function MyInterviewsPage() {
       <>
         {header}
         <EmptyState title="The interview schedule is not confirmed yet">
-          <p>Interviews appear here once the Executive confirms the schedule. A draft schedule is not shown to interviewers.</p>
+          <p>
+            Interviews appear here once the Executive confirms the schedule. A draft schedule is not
+            shown to interviewers.
+          </p>
         </EmptyState>
       </>
     );
@@ -45,7 +67,10 @@ export function MyInterviewsPage() {
       <>
         {header}
         <EmptyState title="No interview is assigned to you">
-          <p>The schedule was confirmed on {formatInstant(scheduleConfirmedAt)}; it has no interview with you as the interviewer.</p>
+          <p>
+            The schedule was confirmed on {formatInstant(scheduleConfirmedAt)}; it has no interview
+            with you as the interviewer.
+          </p>
         </EmptyState>
       </>
     );
@@ -54,7 +79,8 @@ export function MyInterviewsPage() {
     <>
       {header}
       <p className="muted">
-        {items.length === 1 ? '1 interview' : `${items.length} interviews`}. Schedule confirmed on {formatInstant(scheduleConfirmedAt)}. All times are Vietnam time (UTC+7).
+        {items.length === 1 ? '1 interview' : `${items.length} interviews`}. Schedule confirmed on{' '}
+        {formatInstant(scheduleConfirmedAt)}. All times are Vietnam time (UTC+7).
       </p>
       <ol className="my-list">
         {items.map((item) => {
@@ -65,7 +91,9 @@ export function MyInterviewsPage() {
             <li className="card my-application" key={item.applicationId} aria-labelledby={titleId}>
               <div className="position-head">
                 <h2 id={titleId} className="my-application-title">
-                  <Link to={`/interviewer/interviews/${encodeURIComponent(item.applicationId)}`}>{item.applicationId} · {item.applicantName}</Link>
+                  <Link to={`/interviewer/interviews/${encodeURIComponent(item.applicationId)}`}>
+                    {item.applicationId} · {item.applicantName}
+                  </Link>
                 </h2>
                 <div className="badge-row">
                   <Badge tone={outcome.tone}>{outcome.label}</Badge>
@@ -74,11 +102,30 @@ export function MyInterviewsPage() {
                 </div>
               </div>
               <dl className="facts">
-                <div><dt>Student ID</dt><dd>{item.studentId}</dd></div>
-                <div><dt>Position</dt><dd>{item.positionTitle}</dd></div>
-                <div><dt>Date</dt><dd><time dateTime={item.date}>{formatDate(item.date)}</time></dd></div>
-                <div><dt>Time</dt><dd>{item.startTime}–{item.endTime}</dd></div>
-                <div><dt>Room</dt><dd>{item.roomName}</dd></div>
+                <div>
+                  <dt>Student ID</dt>
+                  <dd>{item.studentId}</dd>
+                </div>
+                <div>
+                  <dt>Position</dt>
+                  <dd>{item.positionTitle}</dd>
+                </div>
+                <div>
+                  <dt>Date</dt>
+                  <dd>
+                    <time dateTime={item.date}>{formatDate(item.date)}</time>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>
+                    {item.startTime}–{item.endTime}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Room</dt>
+                  <dd>{item.roomName}</dd>
+                </div>
               </dl>
             </li>
           );

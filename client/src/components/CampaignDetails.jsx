@@ -34,7 +34,14 @@ function byDepartment(positions) {
  * @param {import('react').ReactNode} props.noPositions  what to show when the list is empty
  * @param {(position: object, titleId: string) => import('react').ReactNode} [props.positionAction]
  */
-export function CampaignDetails({ dates, datesNote, instructions, positions, noPositions, positionAction }) {
+export function CampaignDetails({
+  dates,
+  datesNote,
+  instructions,
+  positions,
+  noPositions,
+  positionAction,
+}) {
   const departments = byDepartment(positions);
   return (
     <>
@@ -59,31 +66,42 @@ export function CampaignDetails({ dates, datesNote, instructions, positions, noP
       <section className="section" aria-labelledby="positions-title">
         <h2 id="positions-title">Positions</h2>
         <p className="muted">
-          {count(positions.length, 'position', 'positions')} in {count(departments.length, 'department', 'departments')}
+          {count(positions.length, 'position', 'positions')} in{' '}
+          {count(departments.length, 'department', 'departments')}
         </p>
-        {positions.length === 0 ? noPositions : departments.map((department, d) => (
-          <section className="department" key={department.name || `department-${d}`}>
-            <h3>{department.name || <Missing>Department not filled in</Missing>}</h3>
-            <ul className="position-list">
-              {department.positions.map((position) => {
-                const titleId = `position-${position.key}`;
-                return (
-                  <li className="card position" key={position.key}>
-                    <div className="position-head">
-                      <h4 id={titleId}>{position.title || <Missing>Title not filled in</Missing>}</h4>
-                      {position.quota === null
-                        ? <Badge>Quota not set</Badge>
-                        : <Badge tone="primary">{count(position.quota, 'place', 'places')}</Badge>}
-                    </div>
-                    <p className="prose">{position.description || <Missing>Description not filled in</Missing>}</p>
-                    <p className="prose"><strong>Requirements:</strong> {position.requirements || <Missing />}</p>
-                    {positionAction ? positionAction(position, titleId) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+        {positions.length === 0
+          ? noPositions
+          : departments.map((department, d) => (
+              <section className="department" key={department.name || `department-${d}`}>
+                <h3>{department.name || <Missing>Department not filled in</Missing>}</h3>
+                <ul className="position-list">
+                  {department.positions.map((position) => {
+                    const titleId = `position-${position.key}`;
+                    return (
+                      <li className="card position" key={position.key}>
+                        <div className="position-head">
+                          <h4 id={titleId}>
+                            {position.title || <Missing>Title not filled in</Missing>}
+                          </h4>
+                          {position.quota === null ? (
+                            <Badge>Quota not set</Badge>
+                          ) : (
+                            <Badge tone="primary">{count(position.quota, 'place', 'places')}</Badge>
+                          )}
+                        </div>
+                        <p className="prose">
+                          {position.description || <Missing>Description not filled in</Missing>}
+                        </p>
+                        <p className="prose">
+                          <strong>Requirements:</strong> {position.requirements || <Missing />}
+                        </p>
+                        {positionAction ? positionAction(position, titleId) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
       </section>
     </>
   );

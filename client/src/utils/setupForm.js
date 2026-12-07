@@ -16,7 +16,11 @@ export function setupFormFrom(setup) {
     interviewers: setup.interviewers.map((interviewer) => ({
       id: interviewer.id,
       positionIds: [...interviewer.positionIds],
-      availability: interviewer.availability.map((a) => ({ key: rowKey('s'), startTime: a.startTime || '', endTime: a.endTime || '' })),
+      availability: interviewer.availability.map((a) => ({
+        key: rowKey('s'),
+        startTime: a.startTime || '',
+        endTime: a.endTime || '',
+      })),
     })),
   };
 }
@@ -33,7 +37,10 @@ export function setupBodyFrom(form) {
     interviewers: form.interviewers.map((interviewer) => ({
       id: interviewer.id,
       positionIds: [...interviewer.positionIds],
-      availability: interviewer.availability.map((a) => ({ startTime: a.startTime, endTime: a.endTime })),
+      availability: interviewer.availability.map((a) => ({
+        startTime: a.startTime,
+        endTime: a.endTime,
+      })),
     })),
   };
 }
@@ -50,7 +57,8 @@ export function validateSetup(form) {
   if (form.roomIds.length === 0) errors.roomIds = 'Select at least one room.';
   form.interviewers.forEach((interviewer, i) => {
     const list = `interviewers[${i}].availability`;
-    if (interviewer.availability.length > MAX_SPANS) errors[list] = `An interviewer has at most ${MAX_SPANS} availability spans.`;
+    if (interviewer.availability.length > MAX_SPANS)
+      errors[list] = `An interviewer has at most ${MAX_SPANS} availability spans.`;
     const earlier = [];
     interviewer.availability.forEach((row, j) => {
       const at = `${list}[${j}]`;
@@ -58,11 +66,14 @@ export function validateSetup(form) {
       if (!row.endTime) errors[`${at}.endTime`] = 'Enter the end time.';
       if (!row.startTime || !row.endTime) return;
       if (row.endTime <= row.startTime) {
-        errors[`${at}.endTime`] = `The end time must be later than the start time (${row.startTime}).`;
+        errors[`${at}.endTime`] =
+          `The end time must be later than the start time (${row.startTime}).`;
         return;
       }
       const other = earlier.find((o) => row.startTime < o.endTime && o.startTime < row.endTime);
-      if (other) errors[`${at}.startTime`] = `This span overlaps the span ${other.startTime}–${other.endTime} of the same interviewer.`;
+      if (other)
+        errors[`${at}.startTime`] =
+          `This span overlaps the span ${other.startTime}–${other.endTime} of the same interviewer.`;
       earlier.push(row);
     });
   });
@@ -78,7 +89,9 @@ export function validateSetup(form) {
  * a possible loss and the screen asks before saving.
  */
 function stillCovers(storedSpans, newSpans) {
-  return storedSpans.every((old) => newSpans.some((span) => span.startTime <= old.startTime && old.endTime <= span.endTime));
+  return storedSpans.every((old) =>
+    newSpans.some((span) => span.startTime <= old.startTime && old.endTime <= span.endTime),
+  );
 }
 
 /**
@@ -94,7 +107,11 @@ export function setupRisks(form, stored) {
   return {
     durationChanged: after.slotMinutes !== before.slotMinutes,
     roomsRemoved: before.roomIds.some((id) => !after.roomIds.includes(id)),
-    positionsRemoved: before.interviewers.some((b, i) => b.positionIds.some((id) => !after.interviewers[i].positionIds.includes(id))),
-    availabilityReduced: before.interviewers.some((b, i) => !stillCovers(b.availability, after.interviewers[i].availability)),
+    positionsRemoved: before.interviewers.some((b, i) =>
+      b.positionIds.some((id) => !after.interviewers[i].positionIds.includes(id)),
+    ),
+    availabilityReduced: before.interviewers.some(
+      (b, i) => !stillCovers(b.availability, after.interviewers[i].availability),
+    ),
   };
 }

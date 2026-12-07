@@ -7,7 +7,8 @@
 export function fieldErrorsFrom(error) {
   const errors = {};
   for (const item of (error && error.fields) || []) {
-    if (item && typeof item.field === 'string' && !(item.field in errors)) errors[item.field] = item.message;
+    if (item && typeof item.field === 'string' && !(item.field in errors))
+      errors[item.field] = item.message;
   }
   return errors;
 }
@@ -15,7 +16,8 @@ export function fieldErrorsFrom(error) {
 /** fieldPath('positions', 4, 'quota') -> "positions[4].quota": the path of an input in a repeated row. */
 export function fieldPath(...parts) {
   let path = '';
-  for (const part of parts) path += typeof part === 'number' ? `[${part}]` : path ? `.${part}` : part;
+  for (const part of parts)
+    path += typeof part === 'number' ? `[${part}]` : path ? `.${part}` : part;
   return path;
 }
 
@@ -26,7 +28,9 @@ export function fieldId(path) {
 
 /** The messages whose field has no input on the form (for example "body"), to show above it. */
 export function unplacedMessages(errors, placedPaths) {
-  return Object.entries(errors).filter(([path]) => !placedPaths.includes(path)).map(([, message]) => message);
+  return Object.entries(errors)
+    .filter(([path]) => !placedPaths.includes(path))
+    .map(([, message]) => message);
 }
 
 /**
@@ -54,5 +58,7 @@ export function pinnedPath(path, keyOf) {
 
 /** { path: message } -> { pinned path: message } */
 export function pinErrors(errors, keyOf) {
-  return Object.fromEntries(Object.entries(errors).map(([path, message]) => [pinnedPath(path, keyOf), message]));
+  return Object.fromEntries(
+    Object.entries(errors).map(([path, message]) => [pinnedPath(path, keyOf), message]),
+  );
 }

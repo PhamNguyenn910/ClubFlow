@@ -27,15 +27,23 @@ async function loadCampaign(signal) {
 export function ManageCampaignPage() {
   const source = useApiData(loadCampaign, []);
   const [previewing, setPreviewing] = useState(false);
-  useDocumentTitle(previewing && source.status === 'ready' ? 'Campaign preview' : 'Manage campaign');
+  useDocumentTitle(
+    previewing && source.status === 'ready' ? 'Campaign preview' : 'Manage campaign',
+  );
 
   if (source.status !== 'ready') {
     return (
       <>
         <PageHeader eyebrow="Step C3" title="Manage campaign" />
-        {source.status === 'loading'
-          ? <Loading label="Loading the campaign…" />
-          : <ErrorState title="The campaign could not be loaded" error={source.error} onRetry={source.reload} />}
+        {source.status === 'loading' ? (
+          <Loading label="Loading the campaign…" />
+        ) : (
+          <ErrorState
+            title="The campaign could not be loaded"
+            error={source.error}
+            onRetry={source.reload}
+          />
+        )}
       </>
     );
   }

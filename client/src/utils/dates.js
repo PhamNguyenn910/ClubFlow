@@ -3,9 +3,21 @@
 
 const ZONE = 'Asia/Ho_Chi_Minh';
 const instantFormat = new Intl.DateTimeFormat('en-GB', {
-  timeZone: ZONE, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: ZONE,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 });
-const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'UTC',
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
 
 /** "2026-11-21T00:00:00+07:00" -> "21 Nov 2026, 00:00" in Vietnam time, whatever zone the browser is in. */
 export function formatInstant(instant) {

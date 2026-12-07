@@ -29,12 +29,30 @@ export function InterviewSetupPage() {
 
   const header = (
     <PageHeader eyebrow="Step C4" title="Interview setup">
-      <p className="lead">Who interviews for which position, when they are available, which rooms are used and how long one interview takes.</p>
+      <p className="lead">
+        Who interviews for which position, when they are available, which rooms are used and how
+        long one interview takes.
+      </p>
     </PageHeader>
   );
-  if (source.status === 'loading') return <>{header}<Loading label="Loading the interview setup…" /></>;
+  if (source.status === 'loading')
+    return (
+      <>
+        {header}
+        <Loading label="Loading the interview setup…" />
+      </>
+    );
   if (source.status === 'error') {
-    return <>{header}<ErrorState title="The interview setup could not be loaded" error={source.error} onRetry={source.reload} /></>;
+    return (
+      <>
+        {header}
+        <ErrorState
+          title="The interview setup could not be loaded"
+          error={source.error}
+          onRetry={source.reload}
+        />
+      </>
+    );
   }
 
   const { setup, campaign } = source.data;
@@ -44,11 +62,16 @@ export function InterviewSetupPage() {
         {header}
         <EmptyState title="Publish the campaign first">
           <p>
-            Interviewers are assigned to the positions of the published campaign, and the interview date comes from it.
-            No campaign has been published yet, so there is nothing to set up here.
+            Interviewers are assigned to the positions of the published campaign, and the interview
+            date comes from it. No campaign has been published yet, so there is nothing to set up
+            here.
           </p>
-          <Link className="btn btn-primary" to="/executive/campaign">Go to Manage campaign</Link>
-          <button type="button" className="btn btn-secondary" onClick={source.reload}>Check again</button>
+          <Link className="btn btn-primary" to="/executive/campaign">
+            Go to Manage campaign
+          </Link>
+          <button type="button" className="btn btn-secondary" onClick={source.reload}>
+            Check again
+          </button>
         </EmptyState>
       </>
     );

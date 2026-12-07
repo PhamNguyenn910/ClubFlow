@@ -9,10 +9,23 @@ function executiveView(S, a) {
     availabilityWindowIds: [...a.availabilityWindowIds],
     cvFileName: a.cvFileName,
     cvSizeBytes: a.cvSizeBytes,
-    screening: { status: a.screening.status, decidedAt: a.screening.decidedAt, internalNote: a.screening.internalNote, message: a.screening.message },
+    screening: {
+      status: a.screening.status,
+      decidedAt: a.screening.decidedAt,
+      internalNote: a.screening.internalNote,
+      message: a.screening.message,
+    },
   };
 }
-const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim();
+const fold = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
 const collator = new Intl.Collator('vi');
 const STATUSES = ['submitted', 'shortlisted', 'rejected'];
 const SORTS = ['submittedAt', '-submittedAt', 'applicantName', '-applicantName'];
@@ -24,16 +37,26 @@ function readListQuery(query, paged) {
   const q = get('q');
   if (q.length > 100) f.add('q', 'The search text must be at most 100 characters.');
   const status = get('status');
-  if (status && !STATUSES.includes(status)) f.add('status', 'Use submitted, shortlisted or rejected.');
+  if (status && !STATUSES.includes(status))
+    f.add('status', 'Use submitted, shortlisted or rejected.');
   const positionId = get('positionId');
   const sort = get('sort') || 'submittedAt';
-  if (!SORTS.includes(sort)) f.add('sort', 'Use submittedAt, -submittedAt, applicantName or -applicantName.');
+  if (!SORTS.includes(sort))
+    f.add('sort', 'Use submittedAt, -submittedAt, applicantName or -applicantName.');
   let page = 1;
   let pageSize = 5;
   if (paged) {
     const whole = (name) => (/^\d+$/.test(get(name)) ? Number(get(name)) : NaN);
-    if (get('page')) { page = whole('page'); if (!Number.isSafeInteger(page) || page < 1) f.add('page', 'The page must be a whole number from 1.'); }
-    if (get('pageSize')) { pageSize = whole('pageSize'); if (!(pageSize >= 1 && pageSize <= 50)) f.add('pageSize', 'The page size must be a whole number from 1 to 50.'); }
+    if (get('page')) {
+      page = whole('page');
+      if (!Number.isSafeInteger(page) || page < 1)
+        f.add('page', 'The page must be a whole number from 1.');
+    }
+    if (get('pageSize')) {
+      pageSize = whole('pageSize');
+      if (!(pageSize >= 1 && pageSize <= 50))
+        f.add('pageSize', 'The page size must be a whole number from 1 to 50.');
+    }
   }
   f.check();
   return { q, status, positionId, sort, page, pageSize };
@@ -46,7 +69,9 @@ function matching(S, { q, status, positionId, sort }) {
     const needle = fold(q);
     list = list.filter((a) => {
       const p = positionOf(S, a.positionId);
-      return [a.id, a.fullName, a.studentId, p.title, p.department].some((v) => fold(v).includes(needle));
+      return [a.id, a.fullName, a.studentId, p.title, p.department].some((v) =>
+        fold(v).includes(needle),
+      );
     });
   }
   if (status) list = list.filter((a) => a.screening.status === status);
@@ -54,7 +79,9 @@ function matching(S, { q, status, positionId, sort }) {
   const descending = sort.startsWith('-');
   const byName = sort.endsWith('applicantName');
   list.sort((a, b) => {
-    const order = byName ? collator.compare(a.fullName, b.fullName) || (a.id < b.id ? -1 : 1) : bySubmission(a, b);
+    const order = byName
+      ? collator.compare(a.fullName, b.fullName) || (a.id < b.id ? -1 : 1)
+      : bySubmission(a, b);
     return descending ? -order : order;
   });
   return list;
@@ -81,9 +108,23 @@ export function list({ S, query }) {
     json: {
       items: all.slice((page - 1) * pageSize, page * pageSize).map((a) => {
         const p = positionOf(S, a.positionId);
-        return { id: a.id, applicantName: a.fullName, studentId: a.studentId, positionId: a.positionId, positionTitle: p.title, department: p.department, submittedAt: a.submittedAt, screeningStatus: a.screening.status };
+        return {
+          id: a.id,
+          applicantName: a.fullName,
+          studentId: a.studentId,
+          positionId: a.positionId,
+          positionTitle: p.title,
+          department: p.department,
+          submittedAt: a.submittedAt,
+          screeningStatus: a.screening.status,
+        };
       }),
-      pagination: { page, pageSize, totalItems: all.length, totalPages: Math.ceil(all.length / pageSize) },
+      pagination: {
+        page,
+        pageSize,
+        totalItems: all.length,
+        totalPages: Math.ceil(all.length / pageSize),
+      },
       stats: stats(S),
     },
   };
@@ -92,13 +133,32 @@ export function list({ S, query }) {
 export function exportApplications({ S, query, empty }) {
   const rows = matching(S, readListQuery(query, false)).map((a) => {
     const p = positionOf(S, a.positionId);
-    return [a.id, a.studentId, a.fullName, p.title, p.department, a.submittedAt, a.screening.status]; // no internal note
+    return [
+      a.id,
+      a.studentId,
+      a.fullName,
+      p.title,
+      p.department,
+      a.submittedAt,
+      a.screening.status,
+    ]; // no internal note
   });
   return {
     status: 200,
     type: 'text/csv; charset=utf-8',
     headers: { 'Content-Disposition': 'attachment; filename="clubflow-applications.csv"' },
-    bytes: csv(['Application ID', 'Student ID', 'Applicant', 'Position', 'Department', 'Submitted at', 'CV screening'], empty ? null : rows),
+    bytes: csv(
+      [
+        'Application ID',
+        'Student ID',
+        'Applicant',
+        'Position',
+        'Department',
+        'Submitted at',
+        'CV screening',
+      ],
+      empty ? null : rows,
+    ),
   };
 }
 
@@ -117,18 +177,34 @@ export function patch({ S, clock, params, json }) {
   if (confirmed(S)) throw scheduleConfirmed();
   const body = json();
   const { internalNote, screeningStatus, screeningMessage } = body;
-  if (internalNote === undefined && screeningStatus === undefined && screeningMessage === undefined) {
+  if (
+    internalNote === undefined &&
+    screeningStatus === undefined &&
+    screeningMessage === undefined
+  ) {
     throw invalidBody('Send at least one of internalNote, screeningStatus and screeningMessage.');
   }
   const f = new Fields();
-  if (internalNote !== undefined && (!isStorageText(internalNote) || internalNote.trim().length > 1000)) {
+  if (
+    internalNote !== undefined &&
+    (!isStorageText(internalNote) || internalNote.trim().length > 1000)
+  ) {
     f.add('internalNote', 'The internal note must be text of at most 1000 characters.');
   }
-  if (screeningStatus !== undefined && !['shortlisted', 'rejected'].includes(screeningStatus)) f.add('screeningStatus', 'Use shortlisted or rejected.');
+  if (screeningStatus !== undefined && !['shortlisted', 'rejected'].includes(screeningStatus))
+    f.add('screeningStatus', 'Use shortlisted or rejected.');
   if (screeningMessage !== undefined) {
-    const status = ['shortlisted', 'rejected'].includes(screeningStatus) ? screeningStatus : a.screening.status;
-    if (screeningMessage !== null && (!isStorageText(screeningMessage) || screeningMessage.trim().length > 300)) {
-      f.add('screeningMessage', 'The message for the applicant must be text of at most 300 characters.');
+    const status = ['shortlisted', 'rejected'].includes(screeningStatus)
+      ? screeningStatus
+      : a.screening.status;
+    if (
+      screeningMessage !== null &&
+      (!isStorageText(screeningMessage) || screeningMessage.trim().length > 300)
+    ) {
+      f.add(
+        'screeningMessage',
+        'The message for the applicant must be text of at most 300 characters.',
+      );
     } else if (screeningMessage !== null && screeningMessage.trim() && status !== 'rejected') {
       f.add('screeningMessage', 'A message for the applicant is saved only with a rejection.');
     }
@@ -146,6 +222,7 @@ export function patch({ S, clock, params, json }) {
       S.schedule.savedAt = clock.now();
     }
   }
-  if (screeningMessage !== undefined && a.screening.status === 'rejected') a.screening.message = screeningMessage === null ? null : screeningMessage.trim() || null;
+  if (screeningMessage !== undefined && a.screening.status === 'rejected')
+    a.screening.message = screeningMessage === null ? null : screeningMessage.trim() || null;
   return { status: 200, json: executiveView(S, a) };
 }

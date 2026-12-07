@@ -37,7 +37,13 @@ async function loadInterview(applicationId, signal) {
   return { interview, ...campaign };
 }
 
-const back = <p><Link className="link-standalone" to="/interviewer/interviews">All my interviews</Link></p>;
+const back = (
+  <p>
+    <Link className="link-standalone" to="/interviewer/interviews">
+      All my interviews
+    </Link>
+  </p>
+);
 
 /** C10: an assigned interview with the applicant's statement and CV, the assessment and the outcome. */
 export function InterviewPage() {
@@ -47,16 +53,34 @@ export function InterviewPage() {
   useDocumentTitle(interview ? `Interview ${interview.applicationId}` : 'Interview');
 
   if (source.status === 'loading') {
-    return <><PageHeader eyebrow="Step C10" title="Interview" /><Loading label={`Loading the interview of ${applicationId}…`} /></>;
+    return (
+      <>
+        <PageHeader eyebrow="Step C10" title="Interview" />
+        <Loading label={`Loading the interview of ${applicationId}…`} />
+      </>
+    );
   }
   if (source.status === 'error') {
     const { error } = source;
     if (error.status === 403 || error.status === 404) {
       return (
         <>
-          <PageHeader eyebrow="Step C10" title={error.status === 403 ? 'This interview is not yours' : 'Interview not found'} />
-          <EmptyState title={error.status === 403 ? `Application ${applicationId} is interviewed by someone else` : `There is no confirmed interview for ${applicationId}`}>
-            <p>{error.status === 403 ? 'You can open only the interviews assigned to you, and their CVs.' : 'Interviews exist for the applications of the confirmed schedule only.'}</p>
+          <PageHeader
+            eyebrow="Step C10"
+            title={error.status === 403 ? 'This interview is not yours' : 'Interview not found'}
+          />
+          <EmptyState
+            title={
+              error.status === 403
+                ? `Application ${applicationId} is interviewed by someone else`
+                : `There is no confirmed interview for ${applicationId}`
+            }
+          >
+            <p>
+              {error.status === 403
+                ? 'You can open only the interviews assigned to you, and their CVs.'
+                : 'Interviews exist for the applications of the confirmed schedule only.'}
+            </p>
           </EmptyState>
           {back}
         </>
@@ -65,7 +89,11 @@ export function InterviewPage() {
     return (
       <>
         <PageHeader eyebrow="Step C10" title="Interview" />
-        <ErrorState title="The interview could not be loaded" error={error} onRetry={source.reload} />
+        <ErrorState
+          title="The interview could not be loaded"
+          error={error}
+          onRetry={source.reload}
+        />
         {back}
       </>
     );
@@ -94,7 +122,9 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true; // also after React's development double mount
-    return () => { alive.current = false; };
+    return () => {
+      alive.current = false;
+    };
   }, []);
   const begin = (kind) => {
     if (lock.current) return false;
@@ -132,51 +162,115 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
 
   let assessmentNote = null;
   if (!hasAssessment && !canAssess) {
-    if (!statusKnown) assessmentNote = 'It is not known whether the final results are published, so the assessment form is not offered. Load the interview again.';
-    else if (published) assessmentNote = 'The final results are published: no assessment can be submitted any more.';
-    else if (!interview.finished) assessmentNote = `The interview has not ended yet on the server's clock. The assessment form opens after it ends (${formatDate(interview.date)}, ${interview.endTime}).`;
-    else if (interview.outcome === 'no_show') assessmentNote = 'The applicant is recorded as absent, so this interview takes no assessment. If the applicant did attend, record the outcome as completed first.';
+    if (!statusKnown)
+      assessmentNote =
+        'It is not known whether the final results are published, so the assessment form is not offered. Load the interview again.';
+    else if (published)
+      assessmentNote = 'The final results are published: no assessment can be submitted any more.';
+    else if (!interview.finished)
+      assessmentNote = `The interview has not ended yet on the server's clock. The assessment form opens after it ends (${formatDate(interview.date)}, ${interview.endTime}).`;
+    else if (interview.outcome === 'no_show')
+      assessmentNote =
+        'The applicant is recorded as absent, so this interview takes no assessment. If the applicant did attend, record the outcome as completed first.';
   }
   let outcomeNote = null;
   if (!canRecord) {
-    if (!statusKnown) outcomeNote = 'It is not known whether the final results are published, so the outcome cannot be recorded from here. Load the interview again.';
+    if (!statusKnown)
+      outcomeNote =
+        'It is not known whether the final results are published, so the outcome cannot be recorded from here. Load the interview again.';
     else if (published) outcomeNote = 'The final results are published: the outcome is read-only.';
-    else if (!interview.finished) outcomeNote = `The outcome can be recorded after the interview ends (${formatDate(interview.date)}, ${interview.endTime}).`;
+    else if (!interview.finished)
+      outcomeNote = `The outcome can be recorded after the interview ends (${formatDate(interview.date)}, ${interview.endTime}).`;
   }
 
   return (
     <div className="page-stack" ref={rootRef}>
-      <PageHeader eyebrow={`Interview ${id} · ${interview.positionTitle}`} title={interview.applicantName}>
+      <PageHeader
+        eyebrow={`Interview ${id} · ${interview.positionTitle}`}
+        title={interview.applicantName}
+      >
         <div className="badge-row">
           <Badge tone={outcome.tone}>{outcome.label}</Badge>
-          <Badge tone={caseLabel.tone}>{hasAssessment ? 'Assessment submitted' : assessmentCase === 'absent' ? 'No assessment: absent' : 'No assessment yet'}</Badge>
+          <Badge tone={caseLabel.tone}>
+            {hasAssessment
+              ? 'Assessment submitted'
+              : assessmentCase === 'absent'
+                ? 'No assessment: absent'
+                : 'No assessment yet'}
+          </Badge>
           {interview.finished ? null : <Badge tone="warning">Not ended yet</Badge>}
         </div>
       </PageHeader>
 
       {campaignProblem ? (
         <Alert tone="warning" title="Whether the final results are published could not be checked">
-          <p>The published campaign could not be loaded ({campaignProblem.message}), so nothing can be recorded until it is known.</p>
-          <div className="button-row"><button type="button" className="btn btn-secondary" onClick={reload}>Retry</button></div>
+          <p>
+            The published campaign could not be loaded ({campaignProblem.message}), so nothing can
+            be recorded until it is known.
+          </p>
+          <div className="button-row">
+            <button type="button" className="btn btn-secondary" onClick={reload}>
+              Retry
+            </button>
+          </div>
         </Alert>
       ) : null}
       {published ? (
         <Alert tone="info" title="The final results are published">
-          <p>The assessment and the outcome of this interview are read-only. The statement and the CV can still be read.</p>
-          {publishedElsewhere ? <div className="button-row"><button type="button" className="btn btn-secondary" onClick={reload}>Load the current state</button></div> : null}
+          <p>
+            The assessment and the outcome of this interview are read-only. The statement and the CV
+            can still be read.
+          </p>
+          {publishedElsewhere ? (
+            <div className="button-row">
+              <button type="button" className="btn btn-secondary" onClick={reload}>
+                Load the current state
+              </button>
+            </div>
+          ) : null}
         </Alert>
       ) : null}
-      {notice ? <div data-message tabIndex={-1} className="message-region" id="interview-message"><Alert tone="success" title={notice.title}><p>{notice.text}</p></Alert></div> : null}
+      {notice ? (
+        <div data-message tabIndex={-1} className="message-region" id="interview-message">
+          <Alert tone="success" title={notice.title}>
+            <p>{notice.text}</p>
+          </Alert>
+        </div>
+      ) : null}
 
       <section className="card" aria-labelledby="interview-title">
         <h2 id="interview-title">The interview</h2>
         <dl className="facts">
-          <div><dt>Date</dt><dd><time dateTime={interview.date}>{formatDate(interview.date)}</time></dd></div>
-          <div><dt>Time</dt><dd>{interview.startTime}–{interview.endTime}</dd></div>
-          <div><dt>Room</dt><dd>{interview.roomName}</dd></div>
-          <div><dt>Interviewer</dt><dd>{interview.interviewerName}</dd></div>
-          <div><dt>Position</dt><dd>{interview.positionTitle}</dd></div>
-          <div><dt>Ended</dt><dd>{interview.finished ? 'Yes, on the server\'s clock' : 'Not yet, on the server\'s clock'}</dd></div>
+          <div>
+            <dt>Date</dt>
+            <dd>
+              <time dateTime={interview.date}>{formatDate(interview.date)}</time>
+            </dd>
+          </div>
+          <div>
+            <dt>Time</dt>
+            <dd>
+              {interview.startTime}–{interview.endTime}
+            </dd>
+          </div>
+          <div>
+            <dt>Room</dt>
+            <dd>{interview.roomName}</dd>
+          </div>
+          <div>
+            <dt>Interviewer</dt>
+            <dd>{interview.interviewerName}</dd>
+          </div>
+          <div>
+            <dt>Position</dt>
+            <dd>{interview.positionTitle}</dd>
+          </div>
+          <div>
+            <dt>Ended</dt>
+            <dd>
+              {interview.finished ? "Yes, on the server's clock" : "Not yet, on the server's clock"}
+            </dd>
+          </div>
         </dl>
         <p className="muted">All times are Vietnam time (UTC+7).</p>
       </section>
@@ -184,10 +278,22 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
       <section className="card" aria-labelledby="applicant-title">
         <h2 id="applicant-title">Applicant</h2>
         <dl className="facts">
-          <div><dt>Full name</dt><dd>{interview.applicantName}</dd></div>
-          <div><dt>Student ID</dt><dd>{interview.studentId}</dd></div>
-          <div><dt>Faculty</dt><dd>{interview.faculty}</dd></div>
-          <div><dt>Application</dt><dd>{id}</dd></div>
+          <div>
+            <dt>Full name</dt>
+            <dd>{interview.applicantName}</dd>
+          </div>
+          <div>
+            <dt>Student ID</dt>
+            <dd>{interview.studentId}</dd>
+          </div>
+          <div>
+            <dt>Faculty</dt>
+            <dd>{interview.faculty}</dd>
+          </div>
+          <div>
+            <dt>Application</dt>
+            <dd>{id}</dd>
+          </div>
         </dl>
       </section>
 
@@ -197,7 +303,13 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
       </section>
 
       <div className="card">
-        <CvViewer key={id} applicationId={id} fileName={interview.cvFileName} sizeBytes={interview.cvSizeBytes} headingLevel={2} />
+        <CvViewer
+          key={id}
+          applicationId={id}
+          fileName={interview.cvFileName}
+          sizeBytes={interview.cvSizeBytes}
+          headingLevel={2}
+        />
       </div>
 
       <section className="card" aria-labelledby="assessment-title">
@@ -209,7 +321,10 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
             onSubmitted={(answer) => {
               if (!alive.current) return;
               apply(answer);
-              setNotice({ title: 'Assessment submitted', text: `Your assessment of ${id} is recorded and the interview is marked as completed. The Executive makes the final decision.` });
+              setNotice({
+                title: 'Assessment submitted',
+                text: `Your assessment of ${id} is recorded and the interview is marked as completed. The Executive makes the final decision.`,
+              });
               focusOn({ id: 'interview-message' });
             }}
             onRefused={(error) => {
@@ -229,13 +344,17 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
       <section className="card" aria-labelledby="outcome-title">
         <h2 id="outcome-title">Outcome</h2>
         <p>
-          <Badge tone={outcome.tone}>{outcome.label}</Badge>{' '}
-          {outcome.text}
+          <Badge tone={outcome.tone}>{outcome.label}</Badge> {outcome.text}
         </p>
-        {interview.outcomeNote ? <p className="prose"><strong>Note:</strong> {interview.outcomeNote}</p> : null}
+        {interview.outcomeNote ? (
+          <p className="prose">
+            <strong>Note:</strong> {interview.outcomeNote}
+          </p>
+        ) : null}
         <p className="muted">
-          The outcome says whether the interview took place. It is not a decision: the Executive records the final decision, and the
-          applicant sees only the final result once it is published.
+          The outcome says whether the interview took place. It is not a decision: the Executive
+          records the final decision, and the applicant sees only the final result once it is
+          published.
         </p>
         {showOutcome ? (
           <OutcomeControls

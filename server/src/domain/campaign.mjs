@@ -1,7 +1,25 @@
 // docs/api/02-campaign.md: the published campaign, the Executive's working copy, publication
 // and early closing.
 import { dayAfter, startOfDay } from './clock.mjs';
-import { isStorageText, INVALID_TEXT, Fields, REQUIRED, SLOT_MINUTES, conflict, isDate, isObject, isTime, issue, notFound, overlaps, plural, scheduleConfirmed, span, toMin, toTime } from './http.mjs';
+import {
+  isStorageText,
+  INVALID_TEXT,
+  Fields,
+  REQUIRED,
+  SLOT_MINUTES,
+  conflict,
+  isDate,
+  isObject,
+  isTime,
+  issue,
+  notFound,
+  overlaps,
+  plural,
+  scheduleConfirmed,
+  span,
+  toMin,
+  toTime,
+} from './http.mjs';
 import { canonicalConfig, confirmed } from './store.mjs';
 
 const sameConfig = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -14,9 +32,11 @@ export function applicationState(S, clock) {
   return clock.reached(closesAt) ? 'closed' : 'open';
 }
 
-export const hasUnpublishedChanges = (S) => Boolean(S.campaign.published) && !sameConfig(S.campaign.draft, S.campaign.published);
+export const hasUnpublishedChanges = (S) =>
+  Boolean(S.campaign.published) && !sameConfig(S.campaign.draft, S.campaign.published);
 
-const applicationCount = (S, positionId) => S.applications.filter((a) => a.positionId === positionId).length;
+const applicationCount = (S, positionId) =>
+  S.applications.filter((a) => a.positionId === positionId).length;
 
 /** Which fields of the campaign can no longer be changed (02-campaign.md, "What can change, and when"). */
 function locks(S, clock) {
@@ -111,41 +131,84 @@ function readConfiguration(S, clock, body, publish) {
   const f = new Fields();
 
   const text = (field, value, min, max, emptyMessage, what) => {
-    if (value === undefined) { f.add(field, REQUIRED); return ''; }
-    if (typeof value !== 'string') { f.add(field, `${what} must be text.`); return ''; }
-    if (!isStorageText(value)) { f.add(field, INVALID_TEXT); return ''; }
+    if (value === undefined) {
+      f.add(field, REQUIRED);
+      return '';
+    }
+    if (typeof value !== 'string') {
+      f.add(field, `${what} must be text.`);
+      return '';
+    }
+    if (!isStorageText(value)) {
+      f.add(field, INVALID_TEXT);
+      return '';
+    }
     const t = value.trim();
     if (publish && !t) f.add(field, emptyMessage);
     else if (t.length > max || (publish && t.length < min)) {
-      f.add(field, publish && min > 1 ? `${what} must have ${min} to ${max} characters.` : `${what} must have at most ${max} characters.`);
+      f.add(
+        field,
+        publish && min > 1
+          ? `${what} must have ${min} to ${max} characters.`
+          : `${what} must have at most ${max} characters.`,
+      );
     }
     return t;
   };
   const date = (field, value, emptyMessage) => {
-    if (value === undefined) { f.add(field, REQUIRED); return null; }
-    if (value === null) { if (publish) f.add(field, emptyMessage); return null; }
-    if (!isDate(value)) { f.add(field, 'Use the date format YYYY-MM-DD.'); return null; }
+    if (value === undefined) {
+      f.add(field, REQUIRED);
+      return null;
+    }
+    if (value === null) {
+      if (publish) f.add(field, emptyMessage);
+      return null;
+    }
+    if (!isDate(value)) {
+      f.add(field, 'Use the date format YYYY-MM-DD.');
+      return null;
+    }
     return value;
   };
   const time = (field, value, emptyMessage) => {
-    if (value === undefined) { f.add(field, REQUIRED); return null; }
-    if (value === null) { if (publish) f.add(field, emptyMessage); return null; }
-    if (!isTime(value)) { f.add(field, 'Use the time format HH:mm.'); return null; }
+    if (value === undefined) {
+      f.add(field, REQUIRED);
+      return null;
+    }
+    if (value === null) {
+      if (publish) f.add(field, emptyMessage);
+      return null;
+    }
+    if (!isTime(value)) {
+      f.add(field, 'Use the time format HH:mm.');
+      return null;
+    }
     return value;
   };
   /** An id is null for a new row, or an id the server gave to a row of either version. */
   const rowId = (field, value, known, seen) => {
-    if (value === undefined) { f.add(field, REQUIRED); return null; }
+    if (value === undefined) {
+      f.add(field, REQUIRED);
+      return null;
+    }
     if (value === null) return null;
-    if (typeof value !== 'string' || !known.has(value)) { f.add(field, 'Use the id the server gave this row, or null for a new row.'); return null; }
-    if (seen.has(value)) { f.add(field, `${value} appears in more than one row.`); return null; }
+    if (typeof value !== 'string' || !known.has(value)) {
+      f.add(field, 'Use the id the server gave this row, or null for a new row.');
+      return null;
+    }
+    if (seen.has(value)) {
+      f.add(field, `${value} appears in more than one row.`);
+      return null;
+    }
     seen.add(value);
     return value;
   };
-  const knownIds = (key) => new Set([...S.campaign.draft[key], ...(S.campaign.published?.[key] || [])].map((x) => x.id));
+  const knownIds = (key) =>
+    new Set([...S.campaign.draft[key], ...(S.campaign.published?.[key] || [])].map((x) => x.id));
 
   const config = { positions: [], availabilityWindows: [] };
-  for (const [key, min, max, emptyMessage, what] of TEXTS) config[key] = text(key, body[key], min, max, emptyMessage, what);
+  for (const [key, min, max, emptyMessage, what] of TEXTS)
+    config[key] = text(key, body[key], min, max, emptyMessage, what);
 
   config.opensOn = date('opensOn', body.opensOn, 'Enter the opening date.');
   config.closesOn = date('closesOn', body.closesOn, 'Enter the closing date.');
@@ -153,13 +216,24 @@ function readConfiguration(S, clock, body, publish) {
   if (publish && config.closesOn && !f.has('closesOn')) {
     const closesOnLocked = applicationState(S, clock) === 'closed';
     if (config.opensOn && config.closesOn < config.opensOn) {
-      f.add('closesOn', `The closing date must be on or after the opening date (${config.opensOn}).`);
+      f.add(
+        'closesOn',
+        `The closing date must be on or after the opening date (${config.opensOn}).`,
+      );
     } else if (!closesOnLocked && config.closesOn < clock.today()) {
       f.add('closesOn', `The closing date cannot be before today (${clock.today()}).`);
     }
   }
-  if (publish && config.interviewDate && config.closesOn && config.interviewDate <= config.closesOn) {
-    f.add('interviewDate', `The interview date must be later than the closing date (${config.closesOn}).`);
+  if (
+    publish &&
+    config.interviewDate &&
+    config.closesOn &&
+    config.interviewDate <= config.closesOn
+  ) {
+    f.add(
+      'interviewDate',
+      `The interview date must be later than the closing date (${config.closesOn}).`,
+    );
   }
 
   // positions
@@ -173,49 +247,80 @@ function readConfiguration(S, clock, body, publish) {
     const titles = new Set();
     body.positions.forEach((row, i) => {
       const at = `positions[${i}]`;
-      if (!isObject(row)) { f.add(at, 'A position must be an object.'); return; }
+      if (!isObject(row)) {
+        f.add(at, 'A position must be an object.');
+        return;
+      }
       const p = { id: rowId(`${at}.id`, row.id, known, seen) };
-      for (const [key, max, emptyMessage, what] of POSITION_TEXTS) p[key] = text(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
+      for (const [key, max, emptyMessage, what] of POSITION_TEXTS)
+        p[key] = text(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
       if (publish && p.department && p.title) {
         const pair = `${p.department.toLowerCase()}\n${p.title.toLowerCase()}`;
-        if (titles.has(pair)) f.add(`${at}.title`, 'Another position already has this department and title.');
+        if (titles.has(pair))
+          f.add(`${at}.title`, 'Another position already has this department and title.');
         titles.add(pair);
       }
       p.quota = null;
       if (row.quota === undefined) f.add(`${at}.quota`, REQUIRED);
       else if (publish) {
-        if (!Number.isInteger(row.quota) || row.quota < 1 || row.quota > 50) f.add(`${at}.quota`, 'The quota must be a whole number from 1 to 50.');
+        if (!Number.isInteger(row.quota) || row.quota < 1 || row.quota > 50)
+          f.add(`${at}.quota`, 'The quota must be a whole number from 1 to 50.');
         else p.quota = row.quota;
       } else if (row.quota !== null) {
-        if (!Number.isInteger(row.quota)) f.add(`${at}.quota`, 'Enter a whole number, or leave the quota empty while the campaign is a draft.');
-        else if (row.quota < 0 || row.quota > 50) f.add(`${at}.quota`, 'The quota must be a whole number from 0 to 50.');
+        if (!Number.isInteger(row.quota))
+          f.add(
+            `${at}.quota`,
+            'Enter a whole number, or leave the quota empty while the campaign is a draft.',
+          );
+        else if (row.quota < 0 || row.quota > 50)
+          f.add(`${at}.quota`, 'The quota must be a whole number from 0 to 50.');
         else p.quota = row.quota;
       }
-      for (const [key, max, emptyMessage, what] of POSITION_LONG_TEXTS) p[key] = text(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
+      for (const [key, max, emptyMessage, what] of POSITION_LONG_TEXTS)
+        p[key] = text(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
       config.positions.push(p);
     });
   }
 
   // availability windows
   if (body.availabilityWindows === undefined) f.add('availabilityWindows', REQUIRED);
-  else if (!Array.isArray(body.availabilityWindows)) f.add('availabilityWindows', 'Send the availability windows as a list.');
-  else if (body.availabilityWindows.length > 12) f.add('availabilityWindows', 'A campaign has at most 12 availability windows.');
+  else if (!Array.isArray(body.availabilityWindows))
+    f.add('availabilityWindows', 'Send the availability windows as a list.');
+  else if (body.availabilityWindows.length > 12)
+    f.add('availabilityWindows', 'A campaign has at most 12 availability windows.');
   else {
-    if (publish && body.availabilityWindows.length < 3) f.add('availabilityWindows', 'Add at least 3 availability windows.');
+    if (publish && body.availabilityWindows.length < 3)
+      f.add('availabilityWindows', 'Add at least 3 availability windows.');
     const known = knownIds('availabilityWindows');
     const seen = new Set();
     body.availabilityWindows.forEach((row, i) => {
       const at = `availabilityWindows[${i}]`;
-      if (!isObject(row)) { f.add(at, 'An availability window must be an object.'); return; }
+      if (!isObject(row)) {
+        f.add(at, 'An availability window must be an object.');
+        return;
+      }
       const w = { id: rowId(`${at}.id`, row.id, known, seen) };
       w.startTime = time(`${at}.startTime`, row.startTime, 'Enter the start time.');
       w.endTime = time(`${at}.endTime`, row.endTime, 'Enter the end time.');
       if (publish && w.startTime && w.endTime) {
-        if (w.endTime <= w.startTime) f.add(`${at}.endTime`, `The end time must be later than the start time (${w.startTime}).`);
+        if (w.endTime <= w.startTime)
+          f.add(
+            `${at}.endTime`,
+            `The end time must be later than the start time (${w.startTime}).`,
+          );
         else {
-          const other = config.availabilityWindows.find((o) => o.startTime && o.endTime && o.endTime > o.startTime
-            && overlaps(toMin(w.startTime), toMin(w.endTime), toMin(o.startTime), toMin(o.endTime)));
-          if (other) f.add(`${at}.startTime`, `This window overlaps the window ${span(other.startTime, other.endTime)}.`);
+          const other = config.availabilityWindows.find(
+            (o) =>
+              o.startTime &&
+              o.endTime &&
+              o.endTime > o.startTime &&
+              overlaps(toMin(w.startTime), toMin(w.endTime), toMin(o.startTime), toMin(o.endTime)),
+          );
+          if (other)
+            f.add(
+              `${at}.startTime`,
+              `This window overlaps the window ${span(other.startTime, other.endTime)}.`,
+            );
         }
       }
       config.availabilityWindows.push(w);
@@ -239,7 +344,8 @@ function windowsWithoutSlot(f, windows) {
   const valid = windows.filter((w) => w.startTime && w.endTime && w.endTime > w.startTime);
   if (!valid.length) return;
   const earliest = Math.min(...valid.map((w) => toMin(w.startTime)));
-  const first = (w, minutes) => earliest + Math.ceil((toMin(w.startTime) - earliest) / minutes) * minutes;
+  const first = (w, minutes) =>
+    earliest + Math.ceil((toMin(w.startTime) - earliest) / minutes) * minutes;
   let best = null;
   for (const minutes of SLOT_MINUTES) {
     const missing = valid.filter((w) => first(w, minutes) + minutes > toMin(w.endTime));
@@ -252,9 +358,12 @@ function windowsWithoutSlot(f, windows) {
     const at = `availabilityWindows[${i}]`;
     if (!best.missing.includes(w) || f.has(`${at}.startTime`) || f.has(`${at}.endTime`)) return;
     const start = first(w, minutes);
-    f.add(`${at}.endTime`, `No slot duration of ${durations} gives every window an interview slot of its own. With ${minutes} minutes, `
-      + `slots are counted every ${minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window `
-      + `holds none: make it cover one, for example ${span(toTime(start), toTime(start + minutes))}.`);
+    f.add(
+      `${at}.endTime`,
+      `No slot duration of ${durations} gives every window an interview slot of its own. With ${minutes} minutes, ` +
+        `slots are counted every ${minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window ` +
+        `holds none: make it cover one, for example ${span(toTime(start), toTime(start + minutes))}.`,
+    );
   });
 }
 
@@ -264,30 +373,50 @@ function checkAgainstPublished(S, clock, config) {
   if (!published) return;
 
   const kept = new Set(config.positions.map((p) => p.id));
-  const removed = published.positions.filter((p) => !kept.has(p.id) && applicationCount(S, p.id) > 0);
+  const removed = published.positions.filter(
+    (p) => !kept.has(p.id) && applicationCount(S, p.id) > 0,
+  );
   if (removed.length) {
-    throw conflict('POSITION_HAS_APPLICATIONS', 'A position that already has applications cannot be removed.', [], removed.map((p) => {
-      const n = applicationCount(S, p.id);
-      return issue('POSITION_HAS_APPLICATIONS', `${p.title} has ${n} ${plural(n, 'application', 'applications')} and must stay in the campaign.`, [p.id]);
-    }));
+    throw conflict(
+      'POSITION_HAS_APPLICATIONS',
+      'A position that already has applications cannot be removed.',
+      [],
+      removed.map((p) => {
+        const n = applicationCount(S, p.id);
+        return issue(
+          'POSITION_HAS_APPLICATIONS',
+          `${p.title} has ${n} ${plural(n, 'application', 'applications')} and must stay in the campaign.`,
+          [p.id],
+        );
+      }),
+    );
   }
 
   const lock = locks(S, clock);
   const received = 'because the campaign has received applications.';
   const f = new Fields();
-  if (lock.opensOn && config.opensOn !== published.opensOn) f.add('opensOn', `The opening date is locked ${received}`);
-  if (lock.closesOn && config.closesOn !== published.closesOn) f.add('closesOn', 'The closing date is locked because applications are closed.');
-  if (lock.interviewDate && config.interviewDate !== published.interviewDate) f.add('interviewDate', `The interview date is locked ${received}`);
-  if (lock.availabilityWindows && !sameConfig(config.availabilityWindows, published.availabilityWindows)) {
+  if (lock.opensOn && config.opensOn !== published.opensOn)
+    f.add('opensOn', `The opening date is locked ${received}`);
+  if (lock.closesOn && config.closesOn !== published.closesOn)
+    f.add('closesOn', 'The closing date is locked because applications are closed.');
+  if (lock.interviewDate && config.interviewDate !== published.interviewDate)
+    f.add('interviewDate', `The interview date is locked ${received}`);
+  if (
+    lock.availabilityWindows &&
+    !sameConfig(config.availabilityWindows, published.availabilityWindows)
+  ) {
     f.add('availabilityWindows', `The availability windows are locked ${received}`);
   }
-  if (f.list.length) throw conflict('CAMPAIGN_FIELD_LOCKED', 'Some fields can no longer be changed.', f.list);
+  if (f.list.length)
+    throw conflict('CAMPAIGN_FIELD_LOCKED', 'Some fields can no longer be changed.', f.list);
 }
 
 /** Gives new rows their ids. Called only when the request is going to succeed. */
 function assignIds(S, config) {
-  for (const p of config.positions) if (p.id === null) p.id = `pos-${S.campaign.nextPositionNumber++}`;
-  for (const w of config.availabilityWindows) if (w.id === null) w.id = `win-${S.campaign.nextWindowNumber++}`;
+  for (const p of config.positions)
+    if (p.id === null) p.id = `pos-${S.campaign.nextPositionNumber++}`;
+  for (const w of config.availabilityWindows)
+    if (w.id === null) w.id = `win-${S.campaign.nextWindowNumber++}`;
 }
 
 // ---------------------------------------------------------------- endpoints
@@ -331,7 +460,8 @@ export function publish({ S, clock, json }) {
   c.publishedAt = clock.now();
   // A position that left the campaign cannot stay assigned to an interviewer.
   const positionIds = new Set(config.positions.map((p) => p.id));
-  for (const i of S.setup.interviewers) i.positionIds = i.positionIds.filter((id) => positionIds.has(id));
+  for (const i of S.setup.interviewers)
+    i.positionIds = i.positionIds.filter((id) => positionIds.has(id));
   return { status: 200, json: workingCopy(S, clock) };
 }
 
@@ -339,9 +469,21 @@ export function publish({ S, clock, json }) {
 export function closeApplications({ S, clock }) {
   const state = applicationState(S, clock);
   const c = S.campaign;
-  if (state === 'closed') throw conflict('APPLICATIONS_ALREADY_CLOSED', `Applications are already closed, since ${c.closesAt}.`);
-  if (state === 'unpublished') throw conflict('CAMPAIGN_NOT_OPEN', 'No campaign is published yet, so there are no applications to close.');
-  if (state === 'upcoming') throw conflict('CAMPAIGN_NOT_OPEN', `Applications have not opened yet. They open at ${startOfDay(c.published.opensOn)}.`);
+  if (state === 'closed')
+    throw conflict(
+      'APPLICATIONS_ALREADY_CLOSED',
+      `Applications are already closed, since ${c.closesAt}.`,
+    );
+  if (state === 'unpublished')
+    throw conflict(
+      'CAMPAIGN_NOT_OPEN',
+      'No campaign is published yet, so there are no applications to close.',
+    );
+  if (state === 'upcoming')
+    throw conflict(
+      'CAMPAIGN_NOT_OPEN',
+      `Applications have not opened yet. They open at ${startOfDay(c.published.opensOn)}.`,
+    );
   c.closesAt = clock.now();
   c.closedEarly = true;
   // The working copy follows the effective closing; nothing else in it is touched.

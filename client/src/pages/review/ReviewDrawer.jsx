@@ -24,7 +24,10 @@ const FAILED = {
   reject: 'The application was not rejected',
 };
 /** The note and the message as the server holds them, as the text boxes show them. */
-const savedOf = (application) => ({ note: application.screening.internalNote || '', message: application.screening.message || '' });
+const savedOf = (application) => ({
+  note: application.screening.internalNote || '',
+  message: application.screening.message || '',
+});
 
 /** The drawer: the application of the address, beside the list. The child route of Application Review. */
 export function ReviewDrawer() {
@@ -45,23 +48,56 @@ function ReviewPanel({ applicationId, closeTo, ...rest }) {
           Application {applicationId}
           {application ? <span className="drawer-subtitle">{application.fullName}</span> : null}
         </h2>
-        <Link className="btn btn-small" to={closeTo} aria-label={`Close application ${applicationId}`}>Close</Link>
+        <Link
+          className="btn btn-small"
+          to={closeTo}
+          aria-label={`Close application ${applicationId}`}
+        >
+          Close
+        </Link>
       </div>
-      {detail.status === 'loading' ? <Loading label={`Loading application ${applicationId}…`} /> : null}
+      {detail.status === 'loading' ? (
+        <Loading label={`Loading application ${applicationId}…`} />
+      ) : null}
       {detail.status === 'error' && detail.error.status === 404 ? (
         <EmptyState title={`There is no application ${applicationId}`}>
-          <p>The address names an application that does not exist. Close this panel to go back to the list.</p>
+          <p>
+            The address names an application that does not exist. Close this panel to go back to the
+            list.
+          </p>
         </EmptyState>
       ) : null}
       {detail.status === 'error' && detail.error.status !== 404 ? (
-        <ErrorState title="The application could not be loaded" error={detail.error} onRetry={detail.reload} />
+        <ErrorState
+          title="The application could not be loaded"
+          error={detail.error}
+          onRetry={detail.reload}
+        />
       ) : null}
-      {application ? <ReviewDetail application={application} setApplication={detail.setData} reloadDetail={detail.reload} {...rest} /> : null}
+      {application ? (
+        <ReviewDetail
+          application={application}
+          setApplication={detail.setData}
+          reloadDetail={detail.reload}
+          {...rest}
+        />
+      ) : null}
     </section>
   );
 }
 
-function ReviewDetail({ application, setApplication, reloadDetail, campaignState, reloadCampaign, confirmedAt, windows, drafts, onDecided, reloadAll }) {
+function ReviewDetail({
+  application,
+  setApplication,
+  reloadDetail,
+  campaignState,
+  reloadCampaign,
+  confirmedAt,
+  windows,
+  drafts,
+  onDecided,
+  reloadAll,
+}) {
   const { id } = application;
   const rootRef = useRef(null);
   const focusOn = useFocusRequest(rootRef);
@@ -80,7 +116,9 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
   const noteDirty = note !== saved.note;
   const messageDirty = message !== saved.message;
   const errorAt = (path) => fieldErrors[path];
-  const unplaced = Object.entries(fieldErrors).filter(([path]) => !PLACED.includes(path)).map(([, text]) => text);
+  const unplaced = Object.entries(fieldErrors)
+    .filter(([path]) => !PLACED.includes(path))
+    .map(([, text]) => text);
   // Screening can change only while the schedule is not confirmed, and only once that is known.
   const canEdit = campaignState === 'ready' && !confirmedAt;
 
@@ -101,7 +139,8 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
   /** The checks of the form before anything is sent. */
   function valid(fields) {
     const errors = {};
-    if (fields.includes('internalNote') && note.trim().length > NOTE_MAX) errors.internalNote = `The internal note must be text of at most ${NOTE_MAX} characters.`;
+    if (fields.includes('internalNote') && note.trim().length > NOTE_MAX)
+      errors.internalNote = `The internal note must be text of at most ${NOTE_MAX} characters.`;
     if (fields.includes('screeningMessage') && message.trim().length > MESSAGE_MAX) {
       errors.screeningMessage = `The message for the applicant must be text of at most ${MESSAGE_MAX} characters.`;
     }
@@ -126,7 +165,10 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
       // removes the message. Saving the note of a shortlisted application keeps a message typed
       // for a possible rejection: it was not part of the request.
       const nextNote = 'internalNote' in changes ? now.note : note;
-      const nextMessage = 'screeningMessage' in changes || changes.screeningStatus === 'shortlisted' ? now.message : message;
+      const nextMessage =
+        'screeningMessage' in changes || changes.screeningStatus === 'shortlisted'
+          ? now.message
+          : message;
       setNote(nextNote);
       setMessage(nextMessage);
       remember(nextNote, nextMessage, now);
@@ -149,7 +191,8 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
     if (valid(['internalNote'])) send('note', { internalNote: note });
   }
   function saveMessage() {
-    if (valid(['internalNote', 'screeningMessage'])) send('message', withNote({ screeningMessage: message.trim() ? message : null }));
+    if (valid(['internalNote', 'screeningMessage']))
+      send('message', withNote({ screeningMessage: message.trim() ? message : null }));
   }
   function shortlist() {
     if (valid(['internalNote'])) send('shortlist', withNote({ screeningStatus: 'shortlisted' }));
@@ -160,7 +203,14 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
     else shortlist();
   }
   function reject() {
-    if (valid(['internalNote', 'screeningMessage'])) send('reject', withNote({ screeningStatus: 'rejected', screeningMessage: message.trim() ? message : null }));
+    if (valid(['internalNote', 'screeningMessage']))
+      send(
+        'reject',
+        withNote({
+          screeningStatus: 'rejected',
+          screeningMessage: message.trim() ? message : null,
+        }),
+      );
   }
 
   let success = null;
@@ -169,8 +219,14 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
     success = {
       note: ['Internal note saved', 'The note is private. The CV screening status did not change.'],
       message: ['Message saved', `${name} sees the new message with the rejection of ${id}.`],
-      shortlist: ['Application shortlisted', `${name} sees “Shortlisted” for ${id} now. Their other applications did not change.`],
-      reject: ['Application rejected', `${name} sees “Rejected at CV screening” for ${id} now${result.answer.screening.message ? ', with your message' : ''}. Their other applications did not change.`],
+      shortlist: [
+        'Application shortlisted',
+        `${name} sees “Shortlisted” for ${id} now. Their other applications did not change.`,
+      ],
+      reject: [
+        'Application rejected',
+        `${name} sees “Rejected at CV screening” for ${id} now${result.answer.screening.message ? ', with your message' : ''}. Their other applications did not change.`,
+      ],
     }[result.action];
   }
   const chosenWindows = application.availabilityWindowIds;
@@ -180,26 +236,60 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
       <div className="drawer-section">
         <h3>Applicant</h3>
         <dl className="facts">
-          <div><dt>Full name</dt><dd>{application.fullName}</dd></div>
-          <div><dt>Student ID</dt><dd>{application.studentId}</dd></div>
-          <div><dt>Faculty</dt><dd>{application.faculty}</dd></div>
-          <div><dt>E-mail for this application</dt><dd>{application.email}</dd></div>
-          <div><dt>Phone for this application</dt><dd>{application.phone}</dd></div>
+          <div>
+            <dt>Full name</dt>
+            <dd>{application.fullName}</dd>
+          </div>
+          <div>
+            <dt>Student ID</dt>
+            <dd>{application.studentId}</dd>
+          </div>
+          <div>
+            <dt>Faculty</dt>
+            <dd>{application.faculty}</dd>
+          </div>
+          <div>
+            <dt>E-mail for this application</dt>
+            <dd>{application.email}</dd>
+          </div>
+          <div>
+            <dt>Phone for this application</dt>
+            <dd>{application.phone}</dd>
+          </div>
         </dl>
       </div>
 
       <div className="drawer-section">
         <h3>Application</h3>
         <dl className="facts">
-          <div><dt>Position</dt><dd>{application.positionTitle}</dd></div>
-          <div><dt>Department</dt><dd>{application.department}</dd></div>
-          <div><dt>Submitted</dt><dd><time dateTime={application.submittedAt}>{formatInstant(application.submittedAt)}</time></dd></div>
+          <div>
+            <dt>Position</dt>
+            <dd>{application.positionTitle}</dd>
+          </div>
+          <div>
+            <dt>Department</dt>
+            <dd>{application.department}</dd>
+          </div>
+          <div>
+            <dt>Submitted</dt>
+            <dd>
+              <time dateTime={application.submittedAt}>
+                {formatInstant(application.submittedAt)}
+              </time>
+            </dd>
+          </div>
           <div>
             <dt>Availability chosen</dt>
             <dd>
-              {chosenWindows.length === 0 ? 'None returned' : chosenWindows.map((windowId) => (
-                windows[windowId] ? `${windows[windowId].startTime}–${windows[windowId].endTime}` : `window ${windowId}`
-              )).join(', ')}
+              {chosenWindows.length === 0
+                ? 'None returned'
+                : chosenWindows
+                    .map((windowId) =>
+                      windows[windowId]
+                        ? `${windows[windowId].startTime}–${windows[windowId].endTime}`
+                        : `window ${windowId}`,
+                    )
+                    .join(', ')}
             </dd>
           </div>
         </dl>
@@ -208,11 +298,20 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
       <div className="drawer-section">
         <h3>Motivation statement</h3>
         <p className="prose">{application.motivation}</p>
-        <p className="muted">{application.motivationWordCount} {application.motivationWordCount === 1 ? 'word' : 'words'}</p>
+        <p className="muted">
+          {application.motivationWordCount}{' '}
+          {application.motivationWordCount === 1 ? 'word' : 'words'}
+        </p>
       </div>
 
       <div className="drawer-section">
-        <CvViewer key={id} applicationId={id} fileName={application.cvFileName} sizeBytes={application.cvSizeBytes} headingLevel={3} />
+        <CvViewer
+          key={id}
+          applicationId={id}
+          fileName={application.cvFileName}
+          sizeBytes={application.cvSizeBytes}
+          headingLevel={3}
+        />
       </div>
 
       <div className="drawer-section">
@@ -220,7 +319,9 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
         <p className="screening-status">
           <Badge tone={label.tone}>{label.short}</Badge>
           <span className="muted">
-            {application.screening.decidedAt ? `Decided ${formatInstant(application.screening.decidedAt)}` : 'Not reviewed yet'}
+            {application.screening.decidedAt
+              ? `Decided ${formatInstant(application.screening.decidedAt)}`
+              : 'Not reviewed yet'}
           </span>
         </p>
 
@@ -228,28 +329,63 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
           <div data-message tabIndex={-1} className="message-region">
             {result.error ? (
               <ApiErrorAlert title={FAILED[result.action]} error={result.error} more={unplaced}>
-                <p>{Object.keys(fieldErrors).some((path) => PLACED.includes(path)) ? 'The messages are next to the fields. ' : ''}Your note and message are still in the form.</p>
+                <p>
+                  {Object.keys(fieldErrors).some((path) => PLACED.includes(path))
+                    ? 'The messages are next to the fields. '
+                    : ''}
+                  Your note and message are still in the form.
+                </p>
                 {result.error.code === 'SCHEDULE_CONFIRMED' ? (
                   <div className="button-row">
-                    <button type="button" className="btn btn-secondary" onClick={() => { reloadAll(); reloadDetail(); }}>Load the current state</button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => {
+                        reloadAll();
+                        reloadDetail();
+                      }}
+                    >
+                      Load the current state
+                    </button>
                   </div>
                 ) : null}
               </ApiErrorAlert>
             ) : (
-              <Alert tone="success" title={success[0]}><p>{success[1]}</p></Alert>
+              <Alert tone="success" title={success[0]}>
+                <p>{success[1]}</p>
+              </Alert>
             )}
           </div>
         ) : null}
 
         {confirmedAt ? (
-          <ReadOnlyScreening saved={saved} note={note} message={message} confirmedAt={confirmedAt} />
+          <ReadOnlyScreening
+            saved={saved}
+            note={note}
+            message={message}
+            confirmedAt={confirmedAt}
+          />
         ) : (
-          <form className="screening-form" noValidate onSubmit={(event) => event.preventDefault()} aria-labelledby={`screening-${id}-title`}>
-            {campaignState === 'loading' ? <p className="muted">Checking whether the interview schedule is confirmed…</p> : null}
+          <form
+            className="screening-form"
+            noValidate
+            onSubmit={(event) => event.preventDefault()}
+            aria-labelledby={`screening-${id}-title`}
+          >
+            {campaignState === 'loading' ? (
+              <p className="muted">Checking whether the interview schedule is confirmed…</p>
+            ) : null}
             {campaignState === 'error' ? (
               <Alert tone="warning" title="Screening actions are unavailable">
-                <p>The published campaign could not be loaded, so it is not known whether the schedule is confirmed.</p>
-                <div className="button-row"><button type="button" className="btn btn-secondary" onClick={reloadCampaign}>Retry</button></div>
+                <p>
+                  The published campaign could not be loaded, so it is not known whether the
+                  schedule is confirmed.
+                </p>
+                <div className="button-row">
+                  <button type="button" className="btn btn-secondary" onClick={reloadCampaign}>
+                    Retry
+                  </button>
+                </div>
               </Alert>
             ) : null}
             <fieldset className="form-shell" disabled={pending !== null || !canEdit}>
@@ -269,7 +405,12 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
                 hint={`Only Executives see this note; it is never shown to the applicant or to interviewers. ${note.trim().length} of ${NOTE_MAX} characters.`}
               />
               <div className="button-row">
-                <button type="button" className="btn btn-secondary" onClick={saveNote} disabled={!noteDirty}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={saveNote}
+                  disabled={!noteDirty}
+                >
                   {pending === 'note' ? 'Saving the note…' : 'Save note'}
                 </button>
                 {noteDirty ? <Badge tone="warning">Note not saved</Badge> : null}
@@ -292,7 +433,12 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
               />
               {status === 'rejected' ? (
                 <div className="button-row">
-                  <button type="button" className="btn btn-secondary" onClick={saveMessage} disabled={!messageDirty}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={saveMessage}
+                    disabled={!messageDirty}
+                  >
                     {pending === 'message' ? 'Saving the message…' : 'Save message'}
                   </button>
                   {messageDirty ? <Badge tone="warning">Message not saved</Badge> : null}
@@ -302,15 +448,26 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
               <div className="action-group">
                 <h4>Decision</h4>
                 <p className="muted">
-                  Shortlist Candidate and Reject record the decision for this application only and show it to the applicant at once.
-                  Both also save the internal note if it has unsaved changes. Reject sends the message above; Shortlist Candidate
-                  does not send it and removes any earlier message.
+                  Shortlist Candidate and Reject record the decision for this application only and
+                  show it to the applicant at once. Both also save the internal note if it has
+                  unsaved changes. Reject sends the message above; Shortlist Candidate does not send
+                  it and removes any earlier message.
                 </p>
                 <div className="button-row">
-                  <button type="button" className="btn btn-primary" onClick={startShortlist} disabled={status === 'shortlisted'}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={startShortlist}
+                    disabled={status === 'shortlisted'}
+                  >
                     {pending === 'shortlist' ? 'Shortlisting…' : 'Shortlist Candidate'}
                   </button>
-                  <button type="button" className="btn btn-danger" onClick={() => setDialog('reject')} disabled={status === 'rejected'}>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={() => setDialog('reject')}
+                    disabled={status === 'rejected'}
+                  >
                     {pending === 'reject' ? 'Rejecting…' : 'Reject'}
                   </button>
                 </div>
@@ -328,9 +485,19 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
         onConfirm={reject}
         onCancel={() => setDialog(null)}
       >
-        <p>{application.fullName} sees “Rejected at CV screening” for {id} ({application.positionTitle}) at once.</p>
-        <p>{message.trim() ? 'Your message for the applicant is sent with it.' : 'No message for the applicant is sent.'}</p>
-        <p>The student&apos;s other applications do not change. The decision can be changed until the interview schedule is confirmed.</p>
+        <p>
+          {application.fullName} sees “Rejected at CV screening” for {id} (
+          {application.positionTitle}) at once.
+        </p>
+        <p>
+          {message.trim()
+            ? 'Your message for the applicant is sent with it.'
+            : 'No message for the applicant is sent.'}
+        </p>
+        <p>
+          The student&apos;s other applications do not change. The decision can be changed until the
+          interview schedule is confirmed.
+        </p>
       </ConfirmDialog>
       <ConfirmDialog
         open={dialog === 'shortlist'}
@@ -340,10 +507,14 @@ function ReviewDetail({ application, setApplication, reloadDetail, campaignState
         onConfirm={shortlist}
         onCancel={() => setDialog(null)}
       >
-        <p>{application.fullName} sees “Shortlisted” for {id} at once. Shortlisted is not an admission.</p>
+        <p>
+          {application.fullName} sees “Shortlisted” for {id} at once. Shortlisted is not an
+          admission.
+        </p>
         <p>
           {status === 'rejected' ? 'This replaces the rejection. ' : ''}
-          The message for the applicant is not sent{message.trim() || saved.message ? ' and is removed' : ''}.
+          The message for the applicant is not sent
+          {message.trim() || saved.message ? ' and is removed' : ''}.
         </p>
       </ConfirmDialog>
     </div>
@@ -355,15 +526,32 @@ function ReadOnlyScreening({ saved, note, message, confirmedAt }) {
   const unsaved = note !== saved.note || message !== saved.message;
   return (
     <div className="screening-readonly">
-      <p className="muted">The interview schedule was confirmed on {formatInstant(confirmedAt)}: the CV screening of this application is final.</p>
+      <p className="muted">
+        The interview schedule was confirmed on {formatInstant(confirmedAt)}: the CV screening of
+        this application is final.
+      </p>
       <dl className="facts">
-        <div><dt>Internal note (private)</dt><dd className="prose">{saved.note || 'No internal note.'}</dd></div>
-        <div><dt>Message for the applicant</dt><dd className="prose">{saved.message || 'No message.'}</dd></div>
+        <div>
+          <dt>Internal note (private)</dt>
+          <dd className="prose">{saved.note || 'No internal note.'}</dd>
+        </div>
+        <div>
+          <dt>Message for the applicant</dt>
+          <dd className="prose">{saved.message || 'No message.'}</dd>
+        </div>
       </dl>
       {unsaved ? (
         <Alert tone="warning" title="Text from this visit that was not saved">
-          {note !== saved.note ? <p className="prose"><strong>Internal note:</strong> {note || '(empty)'}</p> : null}
-          {message !== saved.message ? <p className="prose"><strong>Message:</strong> {message || '(empty)'}</p> : null}
+          {note !== saved.note ? (
+            <p className="prose">
+              <strong>Internal note:</strong> {note || '(empty)'}
+            </p>
+          ) : null}
+          {message !== saved.message ? (
+            <p className="prose">
+              <strong>Message:</strong> {message || '(empty)'}
+            </p>
+          ) : null}
           <p>It was not saved before the schedule was confirmed, and it can no longer be.</p>
         </Alert>
       ) : null}

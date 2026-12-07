@@ -6,14 +6,28 @@ import { ApiErrorAlert } from '../../components/ApiErrorAlert.jsx';
 import { Choice } from '../../components/Choice.jsx';
 import { Field } from '../../components/Field.jsx';
 import { useFocusRequest } from '../../hooks/useFocusRequest.js';
-import { CV_MAX_BYTES, MAX_WORDS, MIN_WINDOWS, applicationFormData, checkCv, validateApplication, wordCount } from '../../utils/applicationForm.js';
+import {
+  CV_MAX_BYTES,
+  MAX_WORDS,
+  MIN_WINDOWS,
+  applicationFormData,
+  checkCv,
+  validateApplication,
+  wordCount,
+} from '../../utils/applicationForm.js';
 import { formatDate } from '../../utils/dates.js';
 import { fieldErrorsFrom } from '../../utils/fieldErrors.js';
 import { formatBytes } from '../../utils/files.js';
 
 const PLACED = ['email', 'phone', 'motivation', 'availabilityWindowIds', 'cv'];
 const NO_CV = { file: null, state: 'none', message: null };
-const contactOf = (user) => ({ userId: user.id, email: user.email || '', phone: user.phone || '', emailEdited: false, phoneEdited: false });
+const contactOf = (user) => ({
+  userId: user.id,
+  email: user.email || '',
+  phone: user.phone || '',
+  emailEdited: false,
+  phoneEdited: false,
+});
 const FAILED = {
   CAMPAIGN_CLOSED: 'Applications are closed: the application was not sent',
   CAMPAIGN_NOT_OPEN: 'Applications are not open: the application was not sent',
@@ -23,7 +37,9 @@ const FAILED = {
 function existingApplicationId(error) {
   if (!error || error.code !== 'DUPLICATE_APPLICATION') return null;
   const first = Array.isArray(error.details) ? error.details[0] : null;
-  return first && Array.isArray(first.ids) && typeof first.ids[0] === 'string' ? first.ids[0] : null;
+  return first && Array.isArray(first.ids) && typeof first.ids[0] === 'string'
+    ? first.ids[0]
+    : null;
 }
 
 /**
@@ -66,16 +82,23 @@ export function ApplicationForm({ campaign, position, user }) {
     setContact((current) => {
       const email = current.emailEdited ? current.email : user.email || '';
       const phone = current.phoneEdited ? current.phone : user.phone || '';
-      return email === current.email && phone === current.phone ? current : { ...current, email, phone };
+      return email === current.email && phone === current.phone
+        ? current
+        : { ...current, email, phone };
     });
   }, [user]);
 
   const values = { email: contact.email, phone: contact.phone, motivation, windowIds, cv };
   const localErrors = attempted ? validateApplication(values, offeredIds) : {};
   // A file that failed its check is reported at once, before any attempt to send.
-  const errorAt = (path) => localErrors[path] || apiErrors[path] || (path === 'cv' && cv.state === 'invalid' ? cv.message : undefined);
+  const errorAt = (path) =>
+    localErrors[path] ||
+    apiErrors[path] ||
+    (path === 'cv' && cv.state === 'invalid' ? cv.message : undefined);
   const localCount = Object.keys(localErrors).length;
-  const unplaced = Object.entries(apiErrors).filter(([path]) => !PLACED.includes(path)).map(([, message]) => message);
+  const unplaced = Object.entries(apiErrors)
+    .filter(([path]) => !PLACED.includes(path))
+    .map(([, message]) => message);
   const showFailure = failure && (!failure.hadFields || Object.keys(apiErrors).length > 0);
   const words = wordCount(motivation);
 
@@ -94,7 +117,9 @@ export function ApplicationForm({ campaign, position, user }) {
   };
   function toggleWindow(id, on) {
     // kept in the order of the campaign's windows, each id once
-    setWindowIds((current) => offeredIds.filter((windowId) => (windowId === id ? on : current.includes(windowId))));
+    setWindowIds((current) =>
+      offeredIds.filter((windowId) => (windowId === id ? on : current.includes(windowId))),
+    );
     forget('availabilityWindowIds');
   }
 
@@ -114,10 +139,16 @@ export function ApplicationForm({ campaign, position, user }) {
     setCv({ file, state: 'checking', message: null });
     checkCv(file).then(
       (message) => {
-        if (check === cvChecks.current) setCv({ file, state: message ? 'invalid' : 'valid', message });
+        if (check === cvChecks.current)
+          setCv({ file, state: message ? 'invalid' : 'valid', message });
       },
       () => {
-        if (check === cvChecks.current) setCv({ file, state: 'invalid', message: 'The file could not be read. Choose it again.' });
+        if (check === cvChecks.current)
+          setCv({
+            file,
+            state: 'invalid',
+            message: 'The file could not be read. Choose it again.',
+          });
       },
     );
   }
@@ -142,21 +173,27 @@ export function ApplicationForm({ campaign, position, user }) {
     sending.current = true;
     setPending(true);
     try {
-      const created = await submitApplication(applicationFormData({
-        positionId: position.id,
-        email: contact.email,
-        phone: contact.phone,
-        motivation,
-        windowIds: offeredIds.filter((id) => windowIds.includes(id)),
-        file: cv.file,
-      }));
+      const created = await submitApplication(
+        applicationFormData({
+          positionId: position.id,
+          email: contact.email,
+          phone: contact.phone,
+          motivation,
+          windowIds: offeredIds.filter((id) => windowIds.includes(id)),
+          file: cv.file,
+        }),
+      );
       if (!mounted.current) return; // the applicant went elsewhere while it was sent: they stay there
-      navigate(`/applicant/applications/${encodeURIComponent(created.id)}`, { state: { notice: 'submitted' } });
+      navigate(`/applicant/applications/${encodeURIComponent(created.id)}`, {
+        state: { notice: 'submitted' },
+      });
     } catch (error) {
       if (!mounted.current) return;
       const existingId = existingApplicationId(error);
       if (existingId) {
-        navigate(`/applicant/applications/${encodeURIComponent(existingId)}`, { state: { notice: 'duplicate' } });
+        navigate(`/applicant/applications/${encodeURIComponent(existingId)}`, {
+          state: { notice: 'duplicate' },
+        });
         return;
       }
       sending.current = false;
@@ -178,19 +215,33 @@ export function ApplicationForm({ campaign, position, user }) {
   }
 
   return (
-    <form className="page-stack" ref={rootRef} noValidate onSubmit={submit} aria-label={`Application for ${position.title}`}>
+    <form
+      className="page-stack"
+      ref={rootRef}
+      noValidate
+      onSubmit={submit}
+      aria-label={`Application for ${position.title}`}
+    >
       {showFailure || localCount > 0 ? (
         <div data-message tabIndex={-1} className="message-region">
           {showFailure ? (
-            <ApiErrorAlert title={FAILED[failure.error.code] || 'The application was not sent'} error={failure.error} more={unplaced}>
+            <ApiErrorAlert
+              title={FAILED[failure.error.code] || 'The application was not sent'}
+              error={failure.error}
+              more={unplaced}
+            >
               <p>
                 {failure.hadFields ? 'The messages are next to the fields. ' : ''}
-                Everything you entered is still in the form, including the CV file and the windows you chose.
+                Everything you entered is still in the form, including the CV file and the windows
+                you chose.
               </p>
             </ApiErrorAlert>
           ) : (
             <Alert tone="danger" title="The application was not sent">
-              <p>{localCount === 1 ? '1 field needs' : `${localCount} fields need`} attention. Nothing was sent, and your values are still in the form.</p>
+              <p>
+                {localCount === 1 ? '1 field needs' : `${localCount} fields need`} attention.
+                Nothing was sent, and your values are still in the form.
+              </p>
             </Alert>
           )}
         </div>
@@ -200,8 +251,9 @@ export function ApplicationForm({ campaign, position, user }) {
         <section className="card" aria-labelledby="details-title">
           <h2 id="details-title">Your details</h2>
           <p className="muted">
-            Your name, student ID and faculty come from your account and cannot be changed here. The e-mail address and phone number
-            are used for this application only: changing them does not change your account or your other applications.
+            Your name, student ID and faculty come from your account and cannot be changed here. The
+            e-mail address and phone number are used for this application only: changing them does
+            not change your account or your other applications.
           </p>
           <div className="field-grid field-grid-3">
             <Field label="Full name" name="fullName" value={user.fullName || ''} readOnly />
@@ -209,8 +261,29 @@ export function ApplicationForm({ campaign, position, user }) {
             <Field label="Faculty" name="faculty" value={user.faculty || ''} readOnly />
           </div>
           <div className="field-grid field-grid-2">
-            <Field label="E-mail" name="email" inputMode="email" autoComplete="email" spellCheck={false} maxLength={254} value={contact.email} onChange={changeContact('email')} error={errorAt('email')} />
-            <Field label="Phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} value={contact.phone} onChange={changeContact('phone')} error={errorAt('phone')} hint="9 to 15 digits, with an optional + in front" />
+            <Field
+              label="E-mail"
+              name="email"
+              inputMode="email"
+              autoComplete="email"
+              spellCheck={false}
+              maxLength={254}
+              value={contact.email}
+              onChange={changeContact('email')}
+              error={errorAt('email')}
+            />
+            <Field
+              label="Phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={16}
+              value={contact.phone}
+              onChange={changeContact('phone')}
+              error={errorAt('phone')}
+              hint="9 to 15 digits, with an optional + in front"
+            />
           </div>
         </section>
 
@@ -234,9 +307,11 @@ export function ApplicationForm({ campaign, position, user }) {
         <section className="card" aria-labelledby="availability-title">
           <h2 id="availability-title">Availability on the interview day</h2>
           <p className="muted">
-            Interviews take place on <time dateTime={campaign.interviewDate}>{formatDate(campaign.interviewDate)}</time>. Tick every window in
-            which you could come, at least {MIN_WINDOWS}. These are your availability choices, not interview appointments: if you are
-            shortlisted, the club confirms one interview time later. Times are Vietnam time (UTC+7).
+            Interviews take place on{' '}
+            <time dateTime={campaign.interviewDate}>{formatDate(campaign.interviewDate)}</time>.
+            Tick every window in which you could come, at least {MIN_WINDOWS}. These are your
+            availability choices, not interview appointments: if you are shortlisted, the club
+            confirms one interview time later. Times are Vietnam time (UTC+7).
           </p>
           <fieldset className="choice-group">
             <legend>Windows in which you are available (at least {MIN_WINDOWS})</legend>
@@ -249,21 +324,42 @@ export function ApplicationForm({ campaign, position, user }) {
                   checked={windowIds.includes(w.id)}
                   onChange={(event) => toggleWindow(w.id, event.target.checked)}
                   invalid={Boolean(windowError)}
-                  describedBy={windowError ? 'availability-count availabilityWindowIds-error' : 'availability-count'}
+                  describedBy={
+                    windowError
+                      ? 'availability-count availabilityWindowIds-error'
+                      : 'availability-count'
+                  }
                 />
               ))}
             </div>
-            <p className="field-hint" id="availability-count">{windowIds.length} of {windows.length} windows chosen.</p>
-            {windowError ? <p className="field-error" id="availabilityWindowIds-error">{windowError}</p> : null}
+            <p className="field-hint" id="availability-count">
+              {windowIds.length} of {windows.length} windows chosen.
+            </p>
+            {windowError ? (
+              <p className="field-error" id="availabilityWindowIds-error">
+                {windowError}
+              </p>
+            ) : null}
           </fieldset>
         </section>
 
         <section className="card" aria-labelledby="cv-title">
           <h2 id="cv-title">CV</h2>
-          <Field key={fileInputKey} type="file" label="CV file (PDF)" name="cv" accept=".pdf,application/pdf" onChange={chooseFile} error={errorAt('cv')} hint={cvHint} />
+          <Field
+            key={fileInputKey}
+            type="file"
+            label="CV file (PDF)"
+            name="cv"
+            accept=".pdf,application/pdf"
+            onChange={chooseFile}
+            error={errorAt('cv')}
+            hint={cvHint}
+          />
           {cv.file ? (
             <div className="button-row">
-              <button type="button" className="btn btn-small" onClick={removeFile}>Remove the file</button>
+              <button type="button" className="btn btn-small" onClick={removeFile}>
+                Remove the file
+              </button>
             </div>
           ) : null}
         </section>
@@ -272,12 +368,20 @@ export function ApplicationForm({ campaign, position, user }) {
       <section className="card" aria-labelledby="send-title">
         <h2 id="send-title">Send the application</h2>
         <p className="muted">
-          The club sees the application as soon as it is sent. You can apply for other positions too; each application is a separate
-          record and is decided on its own.
+          The club sees the application as soon as it is sent. You can apply for other positions
+          too; each application is a separate record and is decided on its own.
         </p>
         <div className="button-row">
-          <button type="submit" className="btn btn-primary" disabled={pending || cv.state === 'checking'}>
-            {pending ? 'Submitting…' : cv.state === 'checking' ? 'Checking the CV…' : 'Submit application'}
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={pending || cv.state === 'checking'}
+          >
+            {pending
+              ? 'Submitting…'
+              : cv.state === 'checking'
+                ? 'Checking the CV…'
+                : 'Submit application'}
           </button>
         </div>
       </section>

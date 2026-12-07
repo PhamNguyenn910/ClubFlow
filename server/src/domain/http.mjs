@@ -12,16 +12,25 @@ export class ApiError extends Error {
 }
 
 export const issue = (code, message, ids = []) => ({ code, message, ids });
-export const validation = (fields) => new ApiError(400, 'VALIDATION_FAILED', 'Some fields are not valid.', fields);
+export const validation = (fields) =>
+  new ApiError(400, 'VALIDATION_FAILED', 'Some fields are not valid.', fields);
 export const invalidBody = (message) => validation([{ field: 'body', message }]);
 export const unauthenticated = () =>
-  new ApiError(401, 'UNAUTHENTICATED', 'Sign in to continue: the Authorization header is missing or its token is not valid.');
+  new ApiError(
+    401,
+    'UNAUTHENTICATED',
+    'Sign in to continue: the Authorization header is missing or its token is not valid.',
+  );
 export const forbidden = (message) => new ApiError(403, 'FORBIDDEN', message);
 export const forbiddenRole = (role) => forbidden(`Your role (${role}) cannot use this endpoint.`);
 export const notFound = (message) => new ApiError(404, 'NOT_FOUND', message);
-export const conflict = (code, message, fields = [], details = []) => new ApiError(409, code, message, fields, details);
+export const conflict = (code, message, fields = [], details = []) =>
+  new ApiError(409, code, message, fields, details);
 export const scheduleConfirmed = () =>
-  conflict('SCHEDULE_CONFIRMED', 'The interview schedule is confirmed. The campaign, the applications and the schedule are read-only.');
+  conflict(
+    'SCHEDULE_CONFIRMED',
+    'The interview schedule is confirmed. The campaign, the applications and the schedule are read-only.',
+  );
 export const resultsPublished = () =>
   conflict('RESULTS_PUBLISHED', 'The final results are published and can no longer be changed.');
 
@@ -46,7 +55,7 @@ export class Fields {
 // ---------------------------------------------------------------- values
 
 // PostgreSQL UTF-8 text and JSONB accept Unicode scalar values except U+0000.
-export const isStorageText = value =>
+export const isStorageText = (value) =>
   typeof value === 'string' && value.isWellFormed() && !value.includes('\u0000');
 export const INVALID_TEXT = 'Use valid Unicode text without a null character.';
 
@@ -61,7 +70,8 @@ export const isDate = (v) => {
 };
 export const isTime = (v) => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 export const toMin = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-export const toTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+export const toTime = (min) =>
+  `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 export const span = (startTime, endTime) => `${startTime}–${endTime}`;
 /** Two spans overlap when each starts before the other ends (README, section 5). */
 export const overlaps = (s1, e1, s2, e2) => s1 < e2 && s2 < e1;

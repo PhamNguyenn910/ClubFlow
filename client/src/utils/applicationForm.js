@@ -24,9 +24,11 @@ export function wordCount(text) {
  */
 export async function checkCv(file) {
   if (file.size === 0) return 'The CV file is empty.';
-  if (file.size > CV_MAX_BYTES) return `The CV is ${file.size} bytes; the limit is 5 MB (${CV_MAX_BYTES} bytes).`;
+  if (file.size > CV_MAX_BYTES)
+    return `The CV is ${file.size} bytes; the limit is 5 MB (${CV_MAX_BYTES} bytes).`;
   const head = new Uint8Array(await file.slice(0, PDF_SIGNATURE.length).arrayBuffer());
-  const isPdf = head.length === PDF_SIGNATURE.length && PDF_SIGNATURE.every((byte, i) => head[i] === byte);
+  const isPdf =
+    head.length === PDF_SIGNATURE.length && PDF_SIGNATURE.every((byte, i) => head[i] === byte);
   return isPdf ? null : 'The CV must be a PDF file.';
 }
 
@@ -38,11 +40,14 @@ export function validateApplication({ email, phone, motivation, windowIds, cv },
   const errors = {};
   const mail = email.trim();
   if (!mail) errors.email = 'Enter your e-mail address.';
-  else if (mail.length > EMAIL_MAX || !EMAIL.test(mail)) errors.email = 'Enter an e-mail address of the form name@domain.tld, without spaces.';
-  if (!PHONE.test(phone.trim())) errors.phone = 'Enter a phone number of 9 to 15 digits, with an optional leading +.';
+  else if (mail.length > EMAIL_MAX || !EMAIL.test(mail))
+    errors.email = 'Enter an e-mail address of the form name@domain.tld, without spaces.';
+  if (!PHONE.test(phone.trim()))
+    errors.phone = 'Enter a phone number of 9 to 15 digits, with an optional leading +.';
   const words = wordCount(motivation);
   if (!words) errors.motivation = 'Write your motivation statement.';
-  else if (words > MAX_WORDS) errors.motivation = `The motivation statement has ${words} words; the limit is ${MAX_WORDS}.`;
+  else if (words > MAX_WORDS)
+    errors.motivation = `The motivation statement has ${words} words; the limit is ${MAX_WORDS}.`;
   const chosen = new Set(windowIds.filter((id) => offeredIds.includes(id))).size;
   if (chosen < MIN_WINDOWS) {
     errors.availabilityWindowIds = `Choose at least ${MIN_WINDOWS} different availability windows; ${chosen} ${chosen === 1 ? 'was' : 'were'} chosen.`;

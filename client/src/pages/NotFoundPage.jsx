@@ -12,11 +12,23 @@ export function NotFoundPage() {
   return (
     <>
       <PageHeader title="Page not found">
-        <p className="lead">There is no screen at <code>{pathname}</code>.</p>
+        <p className="lead">
+          There is no screen at <code>{pathname}</code>.
+        </p>
       </PageHeader>
       <div className="button-row">
-        <Link className="btn btn-primary" to="/">See the campaign</Link>
-        {user ? <Link className="btn" to={homeOf(user.role)}>Go to your home</Link> : <Link className="btn" to="/login">Sign in</Link>}
+        <Link className="btn btn-primary" to="/">
+          See the campaign
+        </Link>
+        {user ? (
+          <Link className="btn" to={homeOf(user.role)}>
+            Go to your home
+          </Link>
+        ) : (
+          <Link className="btn" to="/login">
+            Sign in
+          </Link>
+        )}
       </div>
     </>
   );

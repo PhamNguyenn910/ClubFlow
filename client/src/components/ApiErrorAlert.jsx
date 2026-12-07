@@ -15,7 +15,9 @@ export function ApiErrorAlert({ title, error, more = [], children }) {
       <p>{error.message || 'Something went wrong.'}</p>
       {lines.length ? (
         <ul className="detail-list">
-          {lines.map((line, i) => <li key={i}>{line}</li>)}
+          {lines.map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
         </ul>
       ) : null}
       {children}

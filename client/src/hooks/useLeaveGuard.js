@@ -20,12 +20,22 @@ export function useLeaveGuard(active, onLeave) {
       event.returnValue = ''; // the browser shows its own text
     };
     const click = (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download'))
+        return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search)
+        return;
       // Captured before the router sees the click: the screen decides.
       event.preventDefault();
       event.stopPropagation();

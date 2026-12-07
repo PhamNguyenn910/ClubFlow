@@ -14,10 +14,15 @@ export const SLOT_DURATIONS = [15, 20, 30];
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const toMin = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-const toTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+const toTime = (min) =>
+  `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 
 /** The windows with two valid times and an end after the start. */
-const usable = (windows) => (windows || []).filter((w) => w && TIME.test(w.startTime || '') && TIME.test(w.endTime || '') && w.endTime > w.startTime);
+const usable = (windows) =>
+  (windows || []).filter(
+    (w) =>
+      w && TIME.test(w.startTime || '') && TIME.test(w.endTime || '') && w.endTime > w.startTime,
+  );
 
 /** The start of the earliest usable window in minutes, or null. */
 function earliestStart(windows) {
@@ -28,7 +33,9 @@ function earliestStart(windows) {
 /** Every slot of the interview date for `minutes`: [{ startTime, endTime }], earliest first. */
 export function daySlots(windows, minutes) {
   const spans = [];
-  for (const [s, e] of usable(windows).map((w) => [toMin(w.startTime), toMin(w.endTime)]).sort((a, b) => a[0] - b[0])) {
+  for (const [s, e] of usable(windows)
+    .map((w) => [toMin(w.startTime), toMin(w.endTime)])
+    .sort((a, b) => a[0] - b[0])) {
     const last = spans[spans.length - 1];
     if (last && last[1] >= s) last[1] = Math.max(last[1], e);
     else spans.push([s, e]);
@@ -36,7 +43,8 @@ export function daySlots(windows, minutes) {
   const slots = [];
   if (!spans.length || !minutes) return slots;
   for (let start = spans[0][0]; start + minutes <= spans[spans.length - 1][1]; start += minutes) {
-    if (spans.some(([a, b]) => a <= start && start + minutes <= b)) slots.push({ startTime: toTime(start), endTime: toTime(start + minutes) });
+    if (spans.some(([a, b]) => a <= start && start + minutes <= b))
+      slots.push({ startTime: toTime(start), endTime: toTime(start + minutes) });
   }
   return slots;
 }
@@ -48,7 +56,11 @@ export function daySlots(windows, minutes) {
 function firstSlotOf(window, earliest, minutes) {
   const start = toMin(window.startTime);
   const first = earliest + Math.ceil((start - earliest) / minutes) * minutes;
-  return { startTime: toTime(first), endTime: toTime(first + minutes), fits: first + minutes <= toMin(window.endTime) };
+  return {
+    startTime: toTime(first),
+    endTime: toTime(first + minutes),
+    fits: first + minutes <= toMin(window.endTime),
+  };
 }
 
 /**
@@ -72,9 +84,10 @@ export function windowsWithoutSlot(windows) {
   const durations = `${SLOT_DURATIONS.slice(0, -1).join(', ')} or ${SLOT_DURATIONS[SLOT_DURATIONS.length - 1]} minutes`;
   for (const [w, i] of best.missing) {
     const slot = firstSlotOf(w, earliest, best.minutes);
-    problems[i] = `No slot duration of ${durations} gives every window an interview slot of its own. With ${best.minutes} minutes, `
-      + `slots are counted every ${best.minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window `
-      + `holds none: make it cover one, for example ${slot.startTime}–${slot.endTime}.`;
+    problems[i] =
+      `No slot duration of ${durations} gives every window an interview slot of its own. With ${best.minutes} minutes, ` +
+      `slots are counted every ${best.minutes} minutes from ${toTime(earliest)}, the start of the earliest window, and this window ` +
+      `holds none: make it cover one, for example ${slot.startTime}–${slot.endTime}.`;
   }
   return problems;
 }
@@ -87,7 +100,9 @@ const byStart = (x, y) => (x.startTime < y.startTime ? -1 : x.startTime > y.star
 
 /** The usable windows with none of `slots` inside the window itself. */
 function withoutOwnSlot(windows, slots) {
-  return usable(windows).filter((w) => !slots.some((s) => w.startTime <= s.startTime && s.endTime <= w.endTime));
+  return usable(windows).filter(
+    (w) => !slots.some((s) => w.startTime <= s.startTime && s.endTime <= w.endTime),
+  );
 }
 
 /**
@@ -116,18 +131,37 @@ export function slotCover(windows, minutes) {
     const shared = slots.filter((s) => overlap(w, s));
     if (shared.length === 0) none.push(label(w));
     for (const s of shared) {
-      if (!across.has(label(s))) across.set(label(s), { slot: label(s), windows: list.filter((v) => overlap(v, s)).sort(byStart).map(label) });
+      if (!across.has(label(s)))
+        across.set(label(s), {
+          slot: label(s),
+          windows: list
+            .filter((v) => overlap(v, s))
+            .sort(byStart)
+            .map(label),
+        });
     }
   }
-  const touching = list.filter((w) => list.some((v) => v !== w && (v.endTime === w.startTime || v.startTime === w.endTime))).map(label);
-  return { slots, across: [...across.values()].sort((x, y) => (x.slot < y.slot ? -1 : 1)), none, touching };
+  const touching = list
+    .filter((w) =>
+      list.some((v) => v !== w && (v.endTime === w.startTime || v.startTime === w.endTime)),
+    )
+    .map(label);
+  return {
+    slots,
+    across: [...across.values()].sort((x, y) => (x.slot < y.slot ? -1 : 1)),
+    none,
+    touching,
+  };
 }
 
 /** The durations among `durations` with which every window holds a slot of its own. */
 export function durationsForEveryWindow(windows, durations) {
   if (usable(windows).length === 0) return [];
-  return durations.filter((minutes) => withoutOwnSlot(windows, daySlots(windows, minutes)).length === 0);
+  return durations.filter(
+    (minutes) => withoutOwnSlot(windows, daySlots(windows, minutes)).length === 0,
+  );
 }
 
 /** The slots of `minutes` that lie inside the time window from `start` to `end`. */
-export const slotsBetween = (windows, minutes, start, end) => daySlots(windows, minutes).filter((s) => s.startTime >= start && s.endTime <= end);
+export const slotsBetween = (windows, minutes, start, end) =>
+  daySlots(windows, minutes).filter((s) => s.startTime >= start && s.endTime <= end);

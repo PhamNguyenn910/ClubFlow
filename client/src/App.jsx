@@ -24,7 +24,9 @@ import { ReviewDrawer } from './pages/review/ReviewDrawer.jsx';
 import { SchedulePage } from './pages/SchedulePage.jsx';
 
 // Only under `npm run dev`; the build contains neither the route nor the file.
-const ComponentsPreview = import.meta.env.DEV ? lazy(() => import('./pages/dev/ComponentsPreview.jsx')) : null;
+const ComponentsPreview = import.meta.env.DEV
+  ? lazy(() => import('./pages/dev/ComponentsPreview.jsx'))
+  : null;
 
 /**
  * Every address of the app. Three areas, one per role, each behind its guard; the public
@@ -66,7 +68,14 @@ export default function App() {
             </Route>
 
             {ComponentsPreview ? (
-              <Route path="dev/components" element={<Suspense fallback={<Loading />}><ComponentsPreview /></Suspense>} />
+              <Route
+                path="dev/components"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <ComponentsPreview />
+                  </Suspense>
+                }
+              />
             ) : null}
             <Route path="*" element={<NotFoundPage />} />
           </Route>

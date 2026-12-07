@@ -13,12 +13,17 @@ export function ForbiddenPage({ roles }) {
     <>
       <PageHeader title="This screen is not available to your account">
         <p className="lead">
-          You are signed in as {user.fullName} ({roleLabel(user.role)}). This screen is for the {forWhom} role.
+          You are signed in as {user.fullName} ({roleLabel(user.role)}). This screen is for the{' '}
+          {forWhom} role.
         </p>
       </PageHeader>
       <div className="button-row">
-        <Link className="btn btn-primary" to={homeOf(user.role)}>Go to your home</Link>
-        <Link className="btn" to="/">See the campaign</Link>
+        <Link className="btn btn-primary" to={homeOf(user.role)}>
+          Go to your home
+        </Link>
+        <Link className="btn" to="/">
+          See the campaign
+        </Link>
       </div>
     </>
   );

@@ -18,14 +18,23 @@ const PERIODS = {
  */
 export function CampaignStatus({ copy, dirty }) {
   const published = copy.status === 'published';
-  const period = PERIODS[copy.applicationState] || { tone: 'neutral', label: copy.applicationState };
+  const period = PERIODS[copy.applicationState] || {
+    tone: 'neutral',
+    label: copy.applicationState,
+  };
   return (
     <section className="card" aria-labelledby="status-title">
       <h2 id="status-title">Campaign status</h2>
       <dl className="facts">
         <div>
           <dt>Status</dt>
-          <dd>{published ? <Badge tone="success">Published</Badge> : <Badge tone="warning">Draft, not published</Badge>}</dd>
+          <dd>
+            {published ? (
+              <Badge tone="success">Published</Badge>
+            ) : (
+              <Badge tone="warning">Draft, not published</Badge>
+            )}
+          </dd>
         </div>
         <div>
           <dt>Application period</dt>
@@ -37,25 +46,51 @@ export function CampaignStatus({ copy, dirty }) {
           </dd>
         </div>
         <div>
-          <dt>{copy.applicationState === 'closed' ? 'Applications closed at' : 'Applications close at'}</dt>
-          <dd>{copy.closesAt ? <time dateTime={copy.closesAt}>{formatInstant(copy.closesAt)}</time> : 'Set when the campaign is published'}</dd>
+          <dt>
+            {copy.applicationState === 'closed'
+              ? 'Applications closed at'
+              : 'Applications close at'}
+          </dt>
+          <dd>
+            {copy.closesAt ? (
+              <time dateTime={copy.closesAt}>{formatInstant(copy.closesAt)}</time>
+            ) : (
+              'Set when the campaign is published'
+            )}
+          </dd>
         </div>
         <div>
           <dt>Last saved</dt>
-          <dd>{copy.savedAt ? <time dateTime={copy.savedAt}>{formatInstant(copy.savedAt)}</time> : 'Not saved yet'}</dd>
+          <dd>
+            {copy.savedAt ? (
+              <time dateTime={copy.savedAt}>{formatInstant(copy.savedAt)}</time>
+            ) : (
+              'Not saved yet'
+            )}
+          </dd>
         </div>
         <div>
           <dt>Last published</dt>
-          <dd>{copy.publishedAt ? <time dateTime={copy.publishedAt}>{formatInstant(copy.publishedAt)}</time> : 'Not published yet'}</dd>
+          <dd>
+            {copy.publishedAt ? (
+              <time dateTime={copy.publishedAt}>{formatInstant(copy.publishedAt)}</time>
+            ) : (
+              'Not published yet'
+            )}
+          </dd>
         </div>
         <div>
           <dt>Saved changes not yet published</dt>
           <dd>
-            {!published
-              ? 'Nothing is published yet'
-              : copy.hasUnpublishedChanges
-                ? <Badge tone="warning">Yes: the saved working copy differs from the public campaign</Badge>
-                : 'None'}
+            {!published ? (
+              'Nothing is published yet'
+            ) : copy.hasUnpublishedChanges ? (
+              <Badge tone="warning">
+                Yes: the saved working copy differs from the public campaign
+              </Badge>
+            ) : (
+              'None'
+            )}
           </dd>
         </div>
         <div>
@@ -65,18 +100,38 @@ export function CampaignStatus({ copy, dirty }) {
         <div>
           <dt>Interview schedule</dt>
           <dd>
-            {copy.scheduleConfirmedAt
-              ? <>Confirmed at <time dateTime={copy.scheduleConfirmedAt}>{formatInstant(copy.scheduleConfirmedAt)}</time>: the campaign is read-only</>
-              : 'Not confirmed'}
+            {copy.scheduleConfirmedAt ? (
+              <>
+                Confirmed at{' '}
+                <time dateTime={copy.scheduleConfirmedAt}>
+                  {formatInstant(copy.scheduleConfirmedAt)}
+                </time>
+                : the campaign is read-only
+              </>
+            ) : (
+              'Not confirmed'
+            )}
           </dd>
         </div>
       </dl>
       <p className="muted">All times are Vietnam time (UTC+7).</p>
       {published ? (
         <ul className="link-row" aria-label="Where the published campaign is used">
-          <li><Link className="link-standalone" to="/">View the public campaign</Link></li>
-          <li><Link className="link-standalone" to="/executive/interview-setup">Interview setup</Link></li>
-          <li><Link className="link-standalone" to="/executive/applications">Application review</Link></li>
+          <li>
+            <Link className="link-standalone" to="/">
+              View the public campaign
+            </Link>
+          </li>
+          <li>
+            <Link className="link-standalone" to="/executive/interview-setup">
+              Interview setup
+            </Link>
+          </li>
+          <li>
+            <Link className="link-standalone" to="/executive/applications">
+              Application review
+            </Link>
+          </li>
         </ul>
       ) : null}
     </section>

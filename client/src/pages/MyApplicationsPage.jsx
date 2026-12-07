@@ -17,11 +17,30 @@ export function MyApplicationsPage() {
 
   const header = (
     <PageHeader eyebrow="Step C6" title="My applications">
-      <p className="lead">Each application is a separate record: it has its own CV, statement, decision, interview and result.</p>
+      <p className="lead">
+        Each application is a separate record: it has its own CV, statement, decision, interview and
+        result.
+      </p>
     </PageHeader>
   );
-  if (list.status === 'loading') return <>{header}<Loading label="Loading your applications…" /></>;
-  if (list.status === 'error') return <>{header}<ErrorState title="Your applications could not be loaded" error={list.error} onRetry={list.reload} /></>;
+  if (list.status === 'loading')
+    return (
+      <>
+        {header}
+        <Loading label="Loading your applications…" />
+      </>
+    );
+  if (list.status === 'error')
+    return (
+      <>
+        {header}
+        <ErrorState
+          title="Your applications could not be loaded"
+          error={list.error}
+          onRetry={list.reload}
+        />
+      </>
+    );
 
   const items = list.data.items;
   if (items.length === 0) {
@@ -30,7 +49,9 @@ export function MyApplicationsPage() {
         {header}
         <EmptyState title="You have not applied yet">
           <p>Choose a position of the published campaign and send an application for it.</p>
-          <Link className="btn btn-primary" to="/">See the campaign and its positions</Link>
+          <Link className="btn btn-primary" to="/">
+            See the campaign and its positions
+          </Link>
         </EmptyState>
       </>
     );
@@ -38,7 +59,9 @@ export function MyApplicationsPage() {
   return (
     <>
       {header}
-      <p className="muted">{items.length === 1 ? '1 application' : `${items.length} applications`}, oldest first.</p>
+      <p className="muted">
+        {items.length === 1 ? '1 application' : `${items.length} applications`}, oldest first.
+      </p>
       <ol className="my-list">
         {items.map((application) => {
           const status = applicantStatus(application);
@@ -47,14 +70,29 @@ export function MyApplicationsPage() {
             <li className="card my-application" key={application.id} aria-labelledby={titleId}>
               <div className="position-head">
                 <h2 id={titleId} className="my-application-title">
-                  <Link to={`/applicant/applications/${encodeURIComponent(application.id)}`}>{application.positionTitle}</Link>
+                  <Link to={`/applicant/applications/${encodeURIComponent(application.id)}`}>
+                    {application.positionTitle}
+                  </Link>
                 </h2>
                 <Badge tone={status.tone}>{status.label}</Badge>
               </div>
               <dl className="facts">
-                <div><dt>Application</dt><dd>{application.id}</dd></div>
-                <div><dt>Department</dt><dd>{application.department}</dd></div>
-                <div><dt>Submitted</dt><dd><time dateTime={application.submittedAt}>{formatInstant(application.submittedAt)}</time></dd></div>
+                <div>
+                  <dt>Application</dt>
+                  <dd>{application.id}</dd>
+                </div>
+                <div>
+                  <dt>Department</dt>
+                  <dd>{application.department}</dd>
+                </div>
+                <div>
+                  <dt>Submitted</dt>
+                  <dd>
+                    <time dateTime={application.submittedAt}>
+                      {formatInstant(application.submittedAt)}
+                    </time>
+                  </dd>
+                </div>
                 {stagesOf(application).map((stage) => (
                   <div key={stage.key}>
                     <dt>{stage.name}</dt>

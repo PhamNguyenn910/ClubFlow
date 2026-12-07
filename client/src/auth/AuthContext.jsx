@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { getMe, login } from '../api/auth.js';
 import { ApiError, setAuthToken, setUnauthenticatedHandler } from '../api/client.js';
 import { clearSession, readSession, writeSession } from './session.js';
@@ -34,16 +42,20 @@ export function AuthProvider({ children }) {
     setSession(next);
   }, []);
 
-  const signIn = useCallback(async (email, password) => {
-    const attempt = ++attempts.current;
-    const answer = await login(email, password);
-    // Signed out, or signed in again, while this request was out: its answer is outdated.
-    if (attempt !== attempts.current) throw new ApiError({ kind: 'aborted', message: 'The request was cancelled.' });
-    confirmedToken.current = answer.token;
-    setSessionExpired(false);
-    replaceSession({ token: answer.token, user: answer.user });
-    return answer.user;
-  }, [replaceSession]);
+  const signIn = useCallback(
+    async (email, password) => {
+      const attempt = ++attempts.current;
+      const answer = await login(email, password);
+      // Signed out, or signed in again, while this request was out: its answer is outdated.
+      if (attempt !== attempts.current)
+        throw new ApiError({ kind: 'aborted', message: 'The request was cancelled.' });
+      confirmedToken.current = answer.token;
+      setSessionExpired(false);
+      replaceSession({ token: answer.token, user: answer.user });
+      return answer.user;
+    },
+    [replaceSession],
+  );
 
   /** Signing out happens here only: there is no request for it (docs/api/README.md, section 13). */
   const signOut = useCallback(() => {
@@ -74,7 +86,8 @@ export function AuthProvider({ children }) {
     const controller = new AbortController();
     getMe({ signal: controller.signal }).then(
       (user) => {
-        if (controller.signal.aborted || !current.current || current.current.token !== token) return;
+        if (controller.signal.aborted || !current.current || current.current.token !== token)
+          return;
         confirmedToken.current = token;
         replaceSession({ token, user });
       },

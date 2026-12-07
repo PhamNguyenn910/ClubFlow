@@ -6,5 +6,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 export function ApplicantHome() {
   const { user } = useAuth();
   useDocumentTitle('Applicant home');
-  return <RoleHome user={user} intro="From here you apply for positions of the published campaign and follow your applications." />;
+  return (
+    <RoleHome
+      user={user}
+      intro="From here you apply for positions of the published campaign and follow your applications."
+    />
+  );
 }

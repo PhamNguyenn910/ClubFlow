@@ -27,7 +27,14 @@ import { Field } from './Field.jsx';
  * @param {Function} [props.end]      tells the screen this change has its answer
  */
 export function OutcomeControls({
-  item, send, onDone, onRefused = () => {}, disabled = false, locked = false, begin = () => true, end = () => {},
+  item,
+  send,
+  onDone,
+  onRefused = () => {},
+  disabled = false,
+  locked = false,
+  begin = () => true,
+  end = () => {},
 }) {
   const [note, setNote] = useState('');
   const [failure, setFailure] = useState(null); // { error, fields }
@@ -42,7 +49,9 @@ export function OutcomeControls({
   const current = item.outcome;
   const hasAssessment = Boolean(item.assessment && item.assessment.submittedAt);
   const tooLong = note.trim().length > NOTE_MAX;
-  const noteError = tooLong ? `The note must be at most ${NOTE_MAX} characters (now ${note.trim().length}).` : failure && failure.fields.note;
+  const noteError = tooLong
+    ? `The note must be at most ${NOTE_MAX} characters (now ${note.trim().length}).`
+    : failure && failure.fields.note;
 
   function start(outcome) {
     if (busy.current || disabled || locked) return;
@@ -88,7 +97,12 @@ export function OutcomeControls({
   const canNoShow = current !== 'no_show' && !hasAssessment;
   if (!canComplete && !canNoShow && !locked) {
     // Completed with an assessment: no other outcome is allowed, so there is nothing to record.
-    return <p className="muted">Completed, with a submitted assessment: an interview with an assessment cannot be recorded as a no-show, so there is nothing more to record.</p>;
+    return (
+      <p className="muted">
+        Completed, with a submitted assessment: an interview with an assessment cannot be recorded
+        as a no-show, so there is nothing more to record.
+      </p>
+    );
   }
   return (
     <div className="outcome-controls" ref={rootRef}>
@@ -103,33 +117,58 @@ export function OutcomeControls({
           if (failure && failure.fields.note) setFailure({ ...failure, fields: {} });
         }}
         error={noteError || undefined}
-        hint={locked ? 'Kept here for reference: it was not recorded and can no longer be.' : `At most ${NOTE_MAX} characters; ${note.trim().length} used. Sent with the outcome you record.`}
+        hint={
+          locked
+            ? 'Kept here for reference: it was not recorded and can no longer be.'
+            : `At most ${NOTE_MAX} characters; ${note.trim().length} used. Sent with the outcome you record.`
+        }
         disabled={disabled || locked || pending !== null}
       />
       {locked ? null : (
         <div className="button-row">
           {canComplete ? (
-            <button type="button" className="btn btn-secondary" onClick={() => start('completed')} disabled={disabled || pending !== null}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => start('completed')}
+              disabled={disabled || pending !== null}
+            >
               {pending === 'completed' ? 'Recording…' : `Mark ${id} completed`}
             </button>
           ) : null}
           {canNoShow ? (
-            <button type="button" className="btn btn-danger" onClick={() => start('no_show')} disabled={disabled || pending !== null}>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => start('no_show')}
+              disabled={disabled || pending !== null}
+            >
               {pending === 'no_show' ? 'Recording…' : `Mark ${id} as no-show`}
             </button>
           ) : null}
         </div>
       )}
-      {hasAssessment && !locked ? <p className="muted">An interview with a submitted assessment cannot be recorded as a no-show.</p> : null}
+      {hasAssessment && !locked ? (
+        <p className="muted">
+          An interview with a submitted assessment cannot be recorded as a no-show.
+        </p>
+      ) : null}
       <div data-message tabIndex={-1} className="message-region" id={`outcome-message-${id}`}>
         {failure ? (
           <ApiErrorAlert title={`The outcome of ${id} was not recorded`} error={failure.error}>
-            <p>{failure.fields.note ? 'The message is next to the note. ' : ''}Your note is still in the box.</p>
+            <p>
+              {failure.fields.note ? 'The message is next to the note. ' : ''}Your note is still in
+              the box.
+            </p>
           </ApiErrorAlert>
         ) : null}
         {recorded ? (
           <Alert tone="success" title={`Outcome of ${id} recorded: ${outcomeOf(recorded).label}`}>
-            <p>{recorded === 'completed' ? 'This does not create an assessment.' : 'An absent applicant\'s interview takes no assessment.'}</p>
+            <p>
+              {recorded === 'completed'
+                ? 'This does not create an assessment.'
+                : "An absent applicant's interview takes no assessment."}
+            </p>
           </Alert>
         ) : null}
       </div>
@@ -137,19 +176,34 @@ export function OutcomeControls({
       {createPortal(
         <ConfirmDialog
           open={asking !== null}
-          title={asking === 'no_show' ? `Record ${id} as a no-show?` : `Record the interview of ${id} as completed?`}
-          confirmLabel={pending ? 'Recording…' : asking === 'no_show' ? 'Record no-show' : 'Record completed'}
+          title={
+            asking === 'no_show'
+              ? `Record ${id} as a no-show?`
+              : `Record the interview of ${id} as completed?`
+          }
+          confirmLabel={
+            pending ? 'Recording…' : asking === 'no_show' ? 'Record no-show' : 'Record completed'
+          }
           busy={pending !== null}
           onConfirm={() => record(asking)}
           onCancel={() => setAsking(null)}
         >
           {asking === 'no_show' ? (
-            <p>The applicant is recorded as not having attended. An absent applicant&apos;s interview takes no assessment.</p>
+            <p>
+              The applicant is recorded as not having attended. An absent applicant&apos;s interview
+              takes no assessment.
+            </p>
           ) : (
-            <p>The interview is recorded as having taken place. This does not create an assessment: the interviewer can still submit one until the results are published.</p>
+            <p>
+              The interview is recorded as having taken place. This does not create an assessment:
+              the interviewer can still submit one until the results are published.
+            </p>
           )}
           {changing ? <p>This replaces the outcome {outcomeOf(current).label}.</p> : null}
-          <p>The outcome can be changed between completed and no-show until the results are published.</p>
+          <p>
+            The outcome can be changed between completed and no-show until the results are
+            published.
+          </p>
         </ConfirmDialog>,
         document.body,
       )}

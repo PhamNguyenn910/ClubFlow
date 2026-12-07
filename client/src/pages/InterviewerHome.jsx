@@ -6,5 +6,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 export function InterviewerHome() {
   const { user } = useAuth();
   useDocumentTitle('Interviewer home');
-  return <RoleHome user={user} intro="From here you see the interviews assigned to you and record your assessments." />;
+  return (
+    <RoleHome
+      user={user}
+      intro="From here you see the interviews assigned to you and record your assessments."
+    />
+  );
 }

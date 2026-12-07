@@ -33,16 +33,42 @@ export function ResultBlockers({ blockers, actions }) {
             <p>{blocker.message}</p>
             {ids.length ? <p className="muted">Applications: {ids.join(', ')}</p> : null}
             <div className="button-row">
-              {info.fix === 'schedule' ? <Link className="btn btn-small btn-secondary" to="/executive/schedule">Go to Interview Scheduling</Link> : null}
-              {info.fix === 'decision' && actions ? ids.map((id) => (
-                <button key={id} type="button" className="btn btn-small btn-secondary" onClick={() => goTo(`decision-${id}`)}>Decide {id}</button>
-              )) : null}
-              {info.fix === 'outcome' && actions ? ids.map((id) => (
-                <button key={id} type="button" className="btn btn-small btn-secondary" onClick={() => goTo(`outcome-${id}`)}>Record the outcome of {id}</button>
-              )) : null}
-              {(info.fix === 'decision' || info.fix === 'outcome') && !actions ? ids.map((id) => (
-                <a key={id} className="btn btn-small" href={`#result-${id}`}>See {id}</a>
-              )) : null}
+              {info.fix === 'schedule' ? (
+                <Link className="btn btn-small btn-secondary" to="/executive/schedule">
+                  Go to Interview Scheduling
+                </Link>
+              ) : null}
+              {info.fix === 'decision' && actions
+                ? ids.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="btn btn-small btn-secondary"
+                      onClick={() => goTo(`decision-${id}`)}
+                    >
+                      Decide {id}
+                    </button>
+                  ))
+                : null}
+              {info.fix === 'outcome' && actions
+                ? ids.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="btn btn-small btn-secondary"
+                      onClick={() => goTo(`outcome-${id}`)}
+                    >
+                      Record the outcome of {id}
+                    </button>
+                  ))
+                : null}
+              {(info.fix === 'decision' || info.fix === 'outcome') && !actions
+                ? ids.map((id) => (
+                    <a key={id} className="btn btn-small" href={`#result-${id}`}>
+                      See {id}
+                    </a>
+                  ))
+                : null}
             </div>
           </li>
         );
@@ -59,11 +85,22 @@ export function ResultWarnings({ warnings }) {
         const ids = Array.isArray(warning.ids) ? warning.ids : [];
         return (
           <li key={warning.code} className="blocker warning-item" data-warning={warning.code}>
-            <p className="blocker-title">{warning.code === 'MISSING_ASSESSMENTS' ? 'Completed interviews without an assessment' : warning.code}</p>
+            <p className="blocker-title">
+              {warning.code === 'MISSING_ASSESSMENTS'
+                ? 'Completed interviews without an assessment'
+                : warning.code}
+            </p>
             <p>{warning.message}</p>
             {ids.length ? (
               <p className="muted">
-                Applications: {ids.map((id, i) => <Fragment key={id}>{i ? ', ' : ''}<a href={`#result-${id}`}>{id}</a></Fragment>)}. A warning does not stop publication.
+                Applications:{' '}
+                {ids.map((id, i) => (
+                  <Fragment key={id}>
+                    {i ? ', ' : ''}
+                    <a href={`#result-${id}`}>{id}</a>
+                  </Fragment>
+                ))}
+                . A warning does not stop publication.
               </p>
             ) : null}
           </li>

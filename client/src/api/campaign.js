@@ -12,10 +12,12 @@ export const getCampaign = ({ signal } = {}) => api.get('/api/campaign', { signa
 export const getCampaignDraft = ({ signal } = {}) => api.get('/api/campaign/draft', { signal });
 
 /** PUT /api/campaign/draft: Save as Draft. `configuration` is the whole campaign configuration. */
-export const saveCampaignDraft = (configuration) => api.put('/api/campaign/draft', { json: configuration });
+export const saveCampaignDraft = (configuration) =>
+  api.put('/api/campaign/draft', { json: configuration });
 
 /** POST /api/campaign/publish: Publish Campaign. Nothing is stored unless the answer is 200. */
-export const publishCampaign = (configuration) => api.post('/api/campaign/publish', { json: configuration });
+export const publishCampaign = (configuration) =>
+  api.post('/api/campaign/publish', { json: configuration });
 
 /** POST /api/campaign/close-applications: closes the application period now. No body. */
 export const closeApplications = () => api.post('/api/campaign/close-applications');

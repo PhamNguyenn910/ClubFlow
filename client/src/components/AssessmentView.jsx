@@ -9,7 +9,11 @@ import { SCORE_FIELDS, recommendationOf } from '../utils/interviews.js';
 export function AssessmentView({ assessment }) {
   return (
     <div className="assessment-view">
-      <p className="muted">Submitted <time dateTime={assessment.submittedAt}>{formatInstant(assessment.submittedAt)}</time>. An assessment cannot be edited.</p>
+      <p className="muted">
+        Submitted{' '}
+        <time dateTime={assessment.submittedAt}>{formatInstant(assessment.submittedAt)}</time>. An
+        assessment cannot be edited.
+      </p>
       <div className="assessment-comments">
         <p className="assessment-label">Written assessment</p>
         <p className="prose">{assessment.comments}</p>
@@ -18,12 +22,24 @@ export function AssessmentView({ assessment }) {
         {SCORE_FIELDS.map(([key, label]) => (
           <div key={key}>
             <dt>{label}</dt>
-            <dd>{Number.isInteger(assessment[key]) ? `${assessment[key]} of 5` : <span className="missing">Not given</span>}</dd>
+            <dd>
+              {Number.isInteger(assessment[key]) ? (
+                `${assessment[key]} of 5`
+              ) : (
+                <span className="missing">Not given</span>
+              )}
+            </dd>
           </div>
         ))}
         <div>
           <dt>Recommendation (advice only)</dt>
-          <dd>{assessment.recommendation ? recommendationOf(assessment.recommendation) : <span className="missing">No recommendation given</span>}</dd>
+          <dd>
+            {assessment.recommendation ? (
+              recommendationOf(assessment.recommendation)
+            ) : (
+              <span className="missing">No recommendation given</span>
+            )}
+          </dd>
         </div>
       </dl>
     </div>

@@ -43,7 +43,9 @@ export function RoleHome({ user, intro, children }) {
         <ul className="area-list">
           {role.areas.map((area) => (
             <li className="card area" key={area.to}>
-              <h3><Link to={area.to}>{area.label}</Link></h3>
+              <h3>
+                <Link to={area.to}>{area.label}</Link>
+              </h3>
               <p>{area.about}</p>
               <div className="badge-row">
                 <Badge>Step {area.step}</Badge>
@@ -52,9 +54,13 @@ export function RoleHome({ user, intro, children }) {
             </li>
           ))}
           <li className="card area">
-            <h3><Link to="/">Published campaign</Link></h3>
+            <h3>
+              <Link to="/">Published campaign</Link>
+            </h3>
             <p>The campaign as visitors and applicants see it.</p>
-            <div className="badge-row"><Badge>Step C1</Badge></div>
+            <div className="badge-row">
+              <Badge>Step C1</Badge>
+            </div>
           </li>
         </ul>
       </section>

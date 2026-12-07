@@ -36,14 +36,30 @@ export function SchedulePage() {
   const header = (
     <PageHeader eyebrow="Steps C8–C9" title="Interview Scheduling">
       <p className="lead">
-        Generate a draft for the shortlisted applications, adjust it by hand, save it, and confirm it once nothing blocks
-        confirmation. Every time, interviewer and room is checked by the server.
+        Generate a draft for the shortlisted applications, adjust it by hand, save it, and confirm
+        it once nothing blocks confirmation. Every time, interviewer and room is checked by the
+        server.
       </p>
     </PageHeader>
   );
-  if (source.status === 'loading') return <>{header}<Loading label="Loading the interview schedule…" /></>;
+  if (source.status === 'loading')
+    return (
+      <>
+        {header}
+        <Loading label="Loading the interview schedule…" />
+      </>
+    );
   if (source.status === 'error') {
-    return <>{header}<ErrorState title="The interview schedule could not be loaded" error={source.error} onRetry={source.reload} /></>;
+    return (
+      <>
+        {header}
+        <ErrorState
+          title="The interview schedule could not be loaded"
+          error={source.error}
+          onRetry={source.reload}
+        />
+      </>
+    );
   }
   if (!source.data.campaign) {
     return (
@@ -51,11 +67,16 @@ export function SchedulePage() {
         {header}
         <EmptyState title="Publish the campaign first">
           <p>
-            The schedule is made for the interview date and the availability windows of the published campaign, for applications
-            that were shortlisted. No campaign has been published yet, so there is nothing to schedule.
+            The schedule is made for the interview date and the availability windows of the
+            published campaign, for applications that were shortlisted. No campaign has been
+            published yet, so there is nothing to schedule.
           </p>
-          <Link className="btn btn-primary" to="/executive/campaign">Go to Manage campaign</Link>
-          <button type="button" className="btn btn-secondary" onClick={source.reload}>Check again</button>
+          <Link className="btn btn-primary" to="/executive/campaign">
+            Go to Manage campaign
+          </Link>
+          <button type="button" className="btn btn-secondary" onClick={source.reload}>
+            Check again
+          </button>
         </EmptyState>
       </>
     );

@@ -19,26 +19,57 @@ export function BlockerList({ blockers, editable, onOpen }) {
             <p>{blocker.message}</p>
             {ids.length ? <p className="muted">Applications: {ids.join(', ')}</p> : null}
             <div className="button-row">
-              {info.fix === 'campaign' ? <Link className="btn btn-small btn-secondary" to="/executive/campaign">{info.action}</Link> : null}
-              {info.fix === 'review' ? <Link className="btn btn-small btn-secondary" to="/executive/applications">{info.action}</Link> : null}
+              {info.fix === 'campaign' ? (
+                <Link className="btn btn-small btn-secondary" to="/executive/campaign">
+                  {info.action}
+                </Link>
+              ) : null}
+              {info.fix === 'review' ? (
+                <Link className="btn btn-small btn-secondary" to="/executive/applications">
+                  {info.action}
+                </Link>
+              ) : null}
               {info.fix === 'unreviewed' ? (
                 <>
-                  <Link className="btn btn-small btn-secondary" to={{ pathname: '/executive/applications', search: '?status=submitted' }}>{info.action}</Link>
+                  <Link
+                    className="btn btn-small btn-secondary"
+                    to={{ pathname: '/executive/applications', search: '?status=submitted' }}
+                  >
+                    {info.action}
+                  </Link>
                   {ids.map((id) => (
-                    <Link key={id} className="btn btn-small" to={{ pathname: `/executive/applications/${encodeURIComponent(id)}`, search: '?status=submitted' }}>
+                    <Link
+                      key={id}
+                      className="btn btn-small"
+                      to={{
+                        pathname: `/executive/applications/${encodeURIComponent(id)}`,
+                        search: '?status=submitted',
+                      }}
+                    >
                       Review {id}
                     </Link>
                   ))}
                 </>
               ) : null}
-              {(info.fix === 'assign' || info.fix === 'resolve') && editable ? ids.map((id) => (
-                <button key={id} type="button" className="btn btn-small btn-secondary" onClick={() => onOpen(id)}>
-                  {info.fix === 'assign' ? `+ Assign Slot to ${id}` : `Resolve ${id}`}
-                </button>
-              )) : null}
-              {(info.fix === 'assign' || info.fix === 'resolve') && !editable ? ids.map((id) => (
-                <a key={id} className="btn btn-small" href={`#row-${id}`}>See {id} in the list</a>
-              )) : null}
+              {(info.fix === 'assign' || info.fix === 'resolve') && editable
+                ? ids.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="btn btn-small btn-secondary"
+                      onClick={() => onOpen(id)}
+                    >
+                      {info.fix === 'assign' ? `+ Assign Slot to ${id}` : `Resolve ${id}`}
+                    </button>
+                  ))
+                : null}
+              {(info.fix === 'assign' || info.fix === 'resolve') && !editable
+                ? ids.map((id) => (
+                    <a key={id} className="btn btn-small" href={`#row-${id}`}>
+                      See {id} in the list
+                    </a>
+                  ))
+                : null}
             </div>
           </li>
         );

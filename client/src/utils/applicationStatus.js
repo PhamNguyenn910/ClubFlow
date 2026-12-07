@@ -15,7 +15,8 @@ export const FINAL = {
   fail: { label: 'Not selected', tone: 'neutral' },
 };
 
-export const screeningOf = (status) => SCREENING[status] || { label: status, short: status, tone: 'neutral' };
+export const screeningOf = (status) =>
+  SCREENING[status] || { label: status, short: status, tone: 'neutral' };
 
 /**
  * The label of an application in My applications, first match first (04-applications.md):
@@ -24,13 +25,15 @@ export const screeningOf = (status) => SCREENING[status] || { label: status, sho
 export function applicantStatus(application) {
   const decision = application.finalResult ? application.finalResult.decision : null;
   if (decision && FINAL[decision]) return FINAL[decision];
-  if (application.interview && application.interview.startTime) return { label: 'Interview scheduled', tone: 'success' };
+  if (application.interview && application.interview.startTime)
+    return { label: 'Interview scheduled', tone: 'success' };
   return screeningOf(application.screening ? application.screening.status : '');
 }
 
 /** { 'win-1': { startTime, endTime } } from the published campaign; {} when it is not known. */
 export function windowsById(campaign) {
-  const windows = campaign && Array.isArray(campaign.availabilityWindows) ? campaign.availabilityWindows : [];
+  const windows =
+    campaign && Array.isArray(campaign.availabilityWindows) ? campaign.availabilityWindows : [];
   return Object.fromEntries(windows.map((w) => [w.id, w]));
 }
 
@@ -43,11 +46,12 @@ export function windowsById(campaign) {
 export function stagesOf(application) {
   const { screening, interview, finalResult } = application;
   const rejected = screening.status === 'rejected';
-  const screeningText = {
-    submitted: 'Received. The club has not reviewed it yet.',
-    shortlisted: 'Passed CV screening. This is not an admission: the next step is an interview.',
-    rejected: 'Not shortlisted at CV screening.',
-  }[screening.status] || '';
+  const screeningText =
+    {
+      submitted: 'Received. The club has not reviewed it yet.',
+      shortlisted: 'Passed CV screening. This is not an admission: the next step is an interview.',
+      rejected: 'Not shortlisted at CV screening.',
+    }[screening.status] || '';
 
   let interviewText;
   if (interview && interview.startTime) {
@@ -55,7 +59,8 @@ export function stagesOf(application) {
   } else if (rejected) {
     interviewText = 'No interview: the application was not shortlisted.';
   } else {
-    interviewText = 'No interview time yet. It appears here when the club confirms the interview schedule.';
+    interviewText =
+      'No interview time yet. It appears here when the club confirms the interview schedule.';
   }
 
   let resultText;
@@ -64,25 +69,40 @@ export function stagesOf(application) {
   } else if (rejected) {
     resultText = 'No final result: the application was not shortlisted.';
   } else {
-    resultText = 'Not published yet. The club publishes the final results of the whole campaign at once.';
+    resultText =
+      'Not published yet. The club publishes the final results of the whole campaign at once.';
   }
   const confirmed = Boolean(interview && interview.startTime);
   const published = Boolean(finalResult && finalResult.decision && FINAL[finalResult.decision]);
   // `short` is what the list of applications shows; `text` is the sentence of the application's page.
   return [
-    { key: 'screening', name: 'CV screening', label: screeningOf(screening.status).label, short: screeningOf(screening.status).label, text: screeningText },
+    {
+      key: 'screening',
+      name: 'CV screening',
+      label: screeningOf(screening.status).label,
+      short: screeningOf(screening.status).label,
+      text: screeningText,
+    },
     {
       key: 'interview',
       name: 'Interview',
       label: confirmed ? 'Confirmed' : 'Not scheduled',
-      short: confirmed ? `${formatDate(interview.date)}, ${interview.startTime}–${interview.endTime}, room ${interview.roomName}` : rejected ? 'No interview' : 'Not scheduled yet',
+      short: confirmed
+        ? `${formatDate(interview.date)}, ${interview.startTime}–${interview.endTime}, room ${interview.roomName}`
+        : rejected
+          ? 'No interview'
+          : 'Not scheduled yet',
       text: interviewText,
     },
     {
       key: 'result',
       name: 'Final result',
       label: published ? 'Published' : 'Not published',
-      short: published ? FINAL[finalResult.decision].label : rejected ? 'None: not shortlisted' : 'Not published yet',
+      short: published
+        ? FINAL[finalResult.decision].label
+        : rejected
+          ? 'None: not shortlisted'
+          : 'Not published yet',
       text: resultText,
     },
   ];

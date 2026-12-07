@@ -35,19 +35,42 @@ export function CvViewer({ applicationId, fileName, sizeBytes, headingLevel = 3 
         </p>
       </div>
       {cv.status === 'loading' ? <Loading label={`Loading the CV of ${applicationId}…`} /> : null}
-      {cv.status === 'error' ? <ErrorState title="The CV could not be loaded" error={cv.error} onRetry={cv.reload} /> : null}
+      {cv.status === 'error' ? (
+        <ErrorState title="The CV could not be loaded" error={cv.error} onRetry={cv.reload} />
+      ) : null}
       {file ? (
         <>
           <div className="button-row">
-            <button type="button" className="btn btn-secondary" onClick={() => saveBlob(file.blob, name)}>Download CV</button>
-            {url ? <a className="btn" href={url} target="_blank" rel="noopener">Open the CV in a new tab</a> : null}
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => saveBlob(file.blob, name)}
+            >
+              Download CV
+            </button>
+            {url ? (
+              <a className="btn" href={url} target="_blank" rel="noopener">
+                Open the CV in a new tab
+              </a>
+            ) : null}
           </div>
           {url && pdfInPage() ? (
-            <object className="cv-frame" data={url} type="application/pdf" title={`CV of application ${applicationId}: ${name}`}>
-              <p className="cv-fallback">This browser cannot show the PDF inside the page. Use Download CV, or open it in a new tab.</p>
+            <object
+              className="cv-frame"
+              data={url}
+              type="application/pdf"
+              title={`CV of application ${applicationId}: ${name}`}
+            >
+              <p className="cv-fallback">
+                This browser cannot show the PDF inside the page. Use Download CV, or open it in a
+                new tab.
+              </p>
             </object>
           ) : (
-            <p className="cv-fallback">This browser cannot show the PDF inside the page. Use Download CV, or open it in a new tab.</p>
+            <p className="cv-fallback">
+              This browser cannot show the PDF inside the page. Use Download CV, or open it in a new
+              tab.
+            </p>
           )}
         </>
       ) : null}

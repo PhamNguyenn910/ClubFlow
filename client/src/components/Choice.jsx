@@ -7,7 +7,17 @@
  *
  * `invalid` marks a checkbox of a group that has a message; `describedBy` is the id of that message.
  */
-export function Choice({ type = 'checkbox', id, name, label, checked, disabled, onChange, invalid = false, describedBy }) {
+export function Choice({
+  type = 'checkbox',
+  id,
+  name,
+  label,
+  checked,
+  disabled,
+  onChange,
+  invalid = false,
+  describedBy,
+}) {
   return (
     <label className={disabled ? 'choice choice-disabled' : 'choice'} htmlFor={id}>
       <input

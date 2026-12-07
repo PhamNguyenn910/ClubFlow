@@ -20,20 +20,38 @@ const STATES = {
 /** What a visitor can do about one position, given the state of the campaign and who is signed in. */
 function ApplyAction({ campaign, position, user, titleId }) {
   if (campaign.applicationState === 'upcoming') {
-    return <p className="muted">Applications open on <time dateTime={campaign.opensAt}>{formatInstant(campaign.opensAt)}</time>.</p>;
+    return (
+      <p className="muted">
+        Applications open on{' '}
+        <time dateTime={campaign.opensAt}>{formatInstant(campaign.opensAt)}</time>.
+      </p>
+    );
   }
-  if (campaign.applicationState !== 'open') return <p className="muted">Applications are closed.</p>;
+  if (campaign.applicationState !== 'open')
+    return <p className="muted">Applications are closed.</p>;
   const form = `/applicant/apply/${encodeURIComponent(position.id)}`;
   if (!user) {
     return (
       <p className="apply">
-        <Link className="btn btn-primary" to={`/login?returnTo=${encodeURIComponent(form)}`} aria-describedby={titleId}>Apply</Link>
+        <Link
+          className="btn btn-primary"
+          to={`/login?returnTo=${encodeURIComponent(form)}`}
+          aria-describedby={titleId}
+        >
+          Apply
+        </Link>
         <span className="muted">You will be asked to sign in first.</span>
       </p>
     );
   }
   if (user.role === 'applicant') {
-    return <p className="apply"><Link className="btn btn-primary" to={form} aria-describedby={titleId}>Apply</Link></p>;
+    return (
+      <p className="apply">
+        <Link className="btn btn-primary" to={form} aria-describedby={titleId}>
+          Apply
+        </Link>
+      </p>
+    );
   }
   return <p className="muted">Applications are sent from an applicant account.</p>;
 }
@@ -61,11 +79,19 @@ export function CampaignPage() {
         <PageHeader title="Recruitment campaign" />
         {nonePublished ? (
           <EmptyState title="No campaign has been published yet">
-            <p>When the club publishes its recruitment campaign, its positions and dates appear here.</p>
-            <button type="button" className="btn btn-secondary" onClick={campaign.reload}>Check again</button>
+            <p>
+              When the club publishes its recruitment campaign, its positions and dates appear here.
+            </p>
+            <button type="button" className="btn btn-secondary" onClick={campaign.reload}>
+              Check again
+            </button>
           </EmptyState>
         ) : (
-          <ErrorState title="The campaign could not be loaded" error={campaign.error} onRetry={campaign.reload} />
+          <ErrorState
+            title="The campaign could not be loaded"
+            error={campaign.error}
+            onRetry={campaign.reload}
+          />
         )}
       </>
     );
@@ -86,22 +112,34 @@ export function CampaignPage() {
 
       <CampaignDetails
         dates={[
-          { label: 'Applications open', value: <time dateTime={c.opensAt}>{formatInstant(c.opensAt)}</time> },
           {
-            label: closed ? (c.closedEarly ? 'Applications closed early' : 'Applications closed') : 'Applications close',
+            label: 'Applications open',
+            value: <time dateTime={c.opensAt}>{formatInstant(c.opensAt)}</time>,
+          },
+          {
+            label: closed
+              ? c.closedEarly
+                ? 'Applications closed early'
+                : 'Applications closed'
+              : 'Applications close',
             value: <time dateTime={c.closesAt}>{formatInstant(c.closesAt)}</time>,
           },
-          { label: 'Interviews', value: <time dateTime={c.interviewDate}>{formatDate(c.interviewDate)}</time> },
+          {
+            label: 'Interviews',
+            value: <time dateTime={c.interviewDate}>{formatDate(c.interviewDate)}</time>,
+          },
         ]}
         datesNote="All times are Vietnam time (UTC+7)."
         instructions={c.instructions}
         positions={c.positions.map((position) => ({ ...position, key: position.id }))}
-        noPositions={(
+        noPositions={
           <EmptyState title="No positions are listed for this campaign">
             <p>There is nothing to apply for at the moment.</p>
           </EmptyState>
+        }
+        positionAction={(position, titleId) => (
+          <ApplyAction campaign={c} position={position} user={user} titleId={titleId} />
         )}
-        positionAction={(position, titleId) => <ApplyAction campaign={c} position={position} user={user} titleId={titleId} />}
       />
     </>
   );

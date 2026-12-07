@@ -8,7 +8,16 @@ import { useEffect, useId, useRef } from 'react';
  *   <ConfirmDialog open={asking} title="Close applications?" confirmLabel="Close applications"
  *     onConfirm={close} onCancel={() => setAsking(false)}>…what will happen…</ConfirmDialog>
  */
-export function ConfirmDialog({ open, title, children, confirmLabel = 'Confirm', cancelLabel = 'Cancel', busy = false, onConfirm, onCancel }) {
+export function ConfirmDialog({
+  open,
+  title,
+  children,
+  confirmLabel = 'Confirm',
+  cancelLabel = 'Cancel',
+  busy = false,
+  onConfirm,
+  onCancel,
+}) {
   const ref = useRef(null);
   const titleId = useId();
 
@@ -32,8 +41,12 @@ export function ConfirmDialog({ open, title, children, confirmLabel = 'Confirm',
       <h2 id={titleId}>{title}</h2>
       <div className="dialog-body">{children}</div>
       <div className="button-row dialog-actions">
-        <button type="button" className="btn" onClick={onCancel} disabled={busy}>{cancelLabel}</button>
-        <button type="button" className="btn btn-primary" onClick={onConfirm} disabled={busy}>{confirmLabel}</button>
+        <button type="button" className="btn" onClick={onCancel} disabled={busy}>
+          {cancelLabel}
+        </button>
+        <button type="button" className="btn btn-primary" onClick={onConfirm} disabled={busy}>
+          {confirmLabel}
+        </button>
       </div>
     </dialog>
   );

@@ -38,7 +38,11 @@ export function useApiData(load, deps = []) {
     const controller = new AbortController();
     const mine = ++latest.current;
     const current = () => !controller.signal.aborted && mine === latest.current;
-    setState((before) => (before.key === key && before.status === 'loading' ? before : { key, status: 'loading', data: null, error: null }));
+    setState((before) =>
+      before.key === key && before.status === 'loading'
+        ? before
+        : { key, status: 'loading', data: null, error: null },
+    );
     load(controller.signal).then(
       (data) => {
         if (current()) setState({ key, status: 'ready', data, error: null });
@@ -55,11 +59,14 @@ export function useApiData(load, deps = []) {
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   // Bound to the deps of the render it comes from: an answer to a change made for an earlier id
   // that arrives after the screen moved on is not put on the screen of the new id.
-  const setData = useCallback((data) => {
-    if (currentKey.current !== key) return;
-    latest.current += 1; // a load that is still out must not replace this
-    setState({ key, status: 'ready', data, error: null });
-  }, [key]);
+  const setData = useCallback(
+    (data) => {
+      if (currentKey.current !== key) return;
+      latest.current += 1; // a load that is still out must not replace this
+      setState({ key, status: 'ready', data, error: null });
+    },
+    [key],
+  );
 
   const shown = state.key === key ? state : { key, status: 'loading', data: null, error: null };
   return { status: shown.status, data: shown.data, error: shown.error, reload, setData };

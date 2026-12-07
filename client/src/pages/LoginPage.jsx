@@ -52,7 +52,9 @@ export function LoginPage() {
       setErrors(fromApi);
       const others = unplacedMessages(fromApi, FIELDS);
       // A 400 with messages for our two fields needs nothing above the form; anything else does.
-      setFormError(Object.keys(fromApi).length && !others.length ? null : [error.message, ...others].join(' '));
+      setFormError(
+        Object.keys(fromApi).length && !others.length ? null : [error.message, ...others].join(' '),
+      );
     } finally {
       sending.current = false;
       setPending(false);
@@ -64,11 +66,24 @@ export function LoginPage() {
       <PageHeader title="Sign in">
         <p className="lead">Use your ClubFlow account to continue.</p>
       </PageHeader>
-      {sessionExpired ? <Alert tone="warning">Your session is no longer valid. Sign in again to continue.</Alert> : null}
-      {returnTo && !sessionExpired ? <Alert tone="info">Sign in to continue to the screen you asked for.</Alert> : null}
-      <form className="card form" onSubmit={handleSubmit} noValidate aria-labelledby="sign-in-form-title">
+      {sessionExpired ? (
+        <Alert tone="warning">Your session is no longer valid. Sign in again to continue.</Alert>
+      ) : null}
+      {returnTo && !sessionExpired ? (
+        <Alert tone="info">Sign in to continue to the screen you asked for.</Alert>
+      ) : null}
+      <form
+        className="card form"
+        onSubmit={handleSubmit}
+        noValidate
+        aria-labelledby="sign-in-form-title"
+      >
         <h2 id="sign-in-form-title">Your account</h2>
-        {formError ? <Alert tone="danger" title="Sign-in did not work">{formError}</Alert> : null}
+        {formError ? (
+          <Alert tone="danger" title="Sign-in did not work">
+            {formError}
+          </Alert>
+        ) : null}
         <Field
           label="E-mail"
           name="email"
@@ -92,10 +107,14 @@ export function LoginPage() {
           error={errors.password}
         />
         <div className="button-row">
-          <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
+          <button type="submit" className="btn btn-primary" disabled={pending}>
+            {pending ? 'Signing in…' : 'Sign in'}
+          </button>
         </div>
       </form>
-      <p className="muted">The demo accounts of this project are listed in <code>FRONTEND.md</code>.</p>
+      <p className="muted">
+        The demo accounts of this project are listed in <code>FRONTEND.md</code>.
+      </p>
     </div>
   );
 }

@@ -58,7 +58,14 @@ export function applicationCounts(copy) {
 }
 
 export const emptyPosition = () => ({
-  key: rowKey('p'), id: null, department: '', title: '', quota: '', description: '', requirements: '', applicationCount: 0,
+  key: rowKey('p'),
+  id: null,
+  department: '',
+  title: '',
+  quota: '',
+  description: '',
+  requirements: '',
+  applicationCount: 0,
 });
 export const emptyWindow = () => ({ key: rowKey('w'), id: null, startTime: '', endTime: '' });
 
@@ -83,7 +90,10 @@ export function formFrom(configuration, counts = {}) {
       applicationCount: (p.id && counts[p.id]) || 0,
     })),
     availabilityWindows: configuration.availabilityWindows.map((w) => ({
-      key: rowKey('w'), id: w.id, startTime: w.startTime || '', endTime: w.endTime || '',
+      key: rowKey('w'),
+      id: w.id,
+      startTime: w.startTime || '',
+      endTime: w.endTime || '',
     })),
   };
 }
@@ -118,7 +128,9 @@ export function configurationFrom(form) {
       requirements: p.requirements.trim(),
     })),
     availabilityWindows: form.availabilityWindows.map((w) => ({
-      id: w.id, startTime: w.startTime || null, endTime: w.endTime || null,
+      id: w.id,
+      startTime: w.startTime || null,
+      endTime: w.endTime || null,
     })),
   };
 }
@@ -165,11 +177,17 @@ export function validate(form, action, context = {}) {
     const t = value.trim();
     if (publish && !t) add(path, emptyMessage);
     else if (t.length > max || (publish && t.length < min)) {
-      add(path, publish && min > 1 ? `${what} must have ${min} to ${max} characters.` : `${what} must have at most ${max} characters.`);
+      add(
+        path,
+        publish && min > 1
+          ? `${what} must have ${min} to ${max} characters.`
+          : `${what} must have at most ${max} characters.`,
+      );
     }
   };
 
-  for (const [key, min, max, emptyMessage, what] of TEXTS) checkText(key, form[key], min, max, emptyMessage, what);
+  for (const [key, min, max, emptyMessage, what] of TEXTS)
+    checkText(key, form[key], min, max, emptyMessage, what);
 
   if (publish) {
     if (!form.opensOn) add('opensOn', 'Enter the opening date.');
@@ -181,34 +199,47 @@ export function validate(form, action, context = {}) {
     }
     if (!form.interviewDate) add('interviewDate', 'Enter the interview date.');
     else if (form.closesOn && form.interviewDate <= form.closesOn) {
-      add('interviewDate', `The interview date must be later than the closing date (${form.closesOn}).`);
+      add(
+        'interviewDate',
+        `The interview date must be later than the closing date (${form.closesOn}).`,
+      );
     }
   }
 
-  if (form.positions.length > MAX_POSITIONS) add('positions', `A campaign has at most ${MAX_POSITIONS} positions.`);
+  if (form.positions.length > MAX_POSITIONS)
+    add('positions', `A campaign has at most ${MAX_POSITIONS} positions.`);
   else if (publish && form.positions.length === 0) add('positions', 'Add at least one position.');
   const pairs = new Set();
   form.positions.forEach((row, i) => {
     const at = `positions[${i}]`;
-    for (const [key, max, emptyMessage, what] of POSITION_TEXTS) checkText(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
+    for (const [key, max, emptyMessage, what] of POSITION_TEXTS)
+      checkText(`${at}.${key}`, row[key], 1, max, emptyMessage, what);
     const department = row.department.trim().toLowerCase();
     const title = row.title.trim().toLowerCase();
     if (publish && department && title) {
       const pair = `${department}\n${title}`;
-      if (pairs.has(pair)) add(`${at}.title`, 'Another position already has this department and title.');
+      if (pairs.has(pair))
+        add(`${at}.title`, 'Another position already has this department and title.');
       pairs.add(pair);
     }
     const quota = quotaOf(row.quota);
     if (publish) {
-      if (typeof quota !== 'number' || quota < 1 || quota > 50) add(`${at}.quota`, 'The quota must be a whole number from 1 to 50.');
+      if (typeof quota !== 'number' || quota < 1 || quota > 50)
+        add(`${at}.quota`, 'The quota must be a whole number from 1 to 50.');
     } else if (quota !== null) {
-      if (typeof quota !== 'number') add(`${at}.quota`, 'Enter a whole number, or leave the quota empty while the campaign is a draft.');
+      if (typeof quota !== 'number')
+        add(
+          `${at}.quota`,
+          'Enter a whole number, or leave the quota empty while the campaign is a draft.',
+        );
       else if (quota > 50) add(`${at}.quota`, 'The quota must be a whole number from 0 to 50.');
     }
   });
 
-  if (form.availabilityWindows.length > MAX_WINDOWS) add('availabilityWindows', `A campaign has at most ${MAX_WINDOWS} availability windows.`);
-  else if (publish && form.availabilityWindows.length < MIN_WINDOWS) add('availabilityWindows', `Add at least ${MIN_WINDOWS} availability windows.`);
+  if (form.availabilityWindows.length > MAX_WINDOWS)
+    add('availabilityWindows', `A campaign has at most ${MAX_WINDOWS} availability windows.`);
+  else if (publish && form.availabilityWindows.length < MIN_WINDOWS)
+    add('availabilityWindows', `Add at least ${MIN_WINDOWS} availability windows.`);
   if (publish) {
     const earlier = [];
     form.availabilityWindows.forEach((row, i) => {
@@ -222,13 +253,18 @@ export function validate(form, action, context = {}) {
       }
       // "HH:mm" compares as text; two windows that only touch do not overlap
       const other = earlier.find((o) => row.startTime < o.endTime && o.startTime < row.endTime);
-      if (other) add(`${at}.startTime`, `This window overlaps the window ${other.startTime}–${other.endTime}.`);
+      if (other)
+        add(
+          `${at}.startTime`,
+          `This window overlaps the window ${other.startTime}–${other.endTime}.`,
+        );
       earlier.push(row);
     });
     // at least one slot duration of 15, 20 or 30 minutes gives every window a slot of its own (02-campaign.md)
     for (const [i, message] of Object.entries(windowsWithoutSlot(form.availabilityWindows))) {
       const at = `availabilityWindows[${i}]`;
-      if (!(`${at}.startTime` in errors) && !(`${at}.endTime` in errors)) add(`${at}.endTime`, message);
+      if (!(`${at}.startTime` in errors) && !(`${at}.endTime` in errors))
+        add(`${at}.endTime`, message);
     }
   }
   return errors;
