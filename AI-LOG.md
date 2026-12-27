@@ -2008,3 +2008,27 @@ passed.
 
 The commit containing this entry and the new authentication regression suite.
 
+
+## PA6-02 — Demonstration seed and F1–F4 verification
+
+- Date of work: 27 December 2026. Member: Phạm Hoàng Khôi Nguyên (24127295).
+- Tools: Claude for the implementation package, ChatGPT for integration guidance and this log draft.
+- Request summary: prepare a repeatable demonstration dataset and check campaign publication, setup and the main flow on the real back end. Authentication isolation was covered separately in PA6-01.
+- Output and kept work: guarded demonstration seed, server and browser tests, run instructions and evidence. Seven checkpoints imported after 197cd29, from 7ce50a4 through d947fb3.
+- Changed by Claude: the new seed command could exit successfully without seeding when invoked via a symbolic link. The regression in 0d4cb38 reproduces it. The entry-point fix in 6d6e824 preserves the assertion. See docs/verification/pa6/phase01-f1-f4/demo-seed/03-symlink-test-before-the-fix.txt and 04-symlink-test-after-the-fix.txt in the same directory.
+- Human decision / deferred: keep the existing session model for this integration and demonstrate roles in independent browser contexts, as recorded in PA6-01. Three shared-context checks remained unresolved. No separate manual patch to the seed is claimed.
+- Checks: Claude recorded 6/7 seed tests before the symbolic-link fix and 7/7 after it. The Mac verification of the package passed 68 server tests, 13 slot checks, 11 setup checks, 22 and 7 mock browser checks, 22 campaign checks, 16 main-flow checks and 8 official authentication checks.
+- Integration record: the package arrived in one delivery. The local commits preserve the checkpoint order. The before-fix results above come from the package evidence.
+
+## PA6-03 — Applications, CV handling and screening
+
+- Date of work: 27 December 2026. Member: Vũ Huỳnh Đăng Khôi (24127431).
+- Tools: Claude for the implementation package, ChatGPT for review, integration automation and this log draft.
+- Request summary: verify F5–F7 against the real back end and fix the two-click Retry issue from PA3.
+- Output and kept work: twelve checkpoints imported after d947fb3, from 4148823 through aa79eeb. The integrated source matched the supplied FINAL_SOURCE.
+- Changed by Claude: Retry now reloads failed resources in one action (4148823, 134cc48). Uploaded CV names preserve Vietnamese characters (8e2681d, 6b40699). A closed campaign updates the open form while retaining input (d9872d4, 0804f94). List rows and the order selector were corrected (a812187, a597c31, b6ed883). Server coverage was added in 32c169b.
+- Test review: 8fb456a changed two new browser checks to wait for focus after rendering. The focus assertion remains. This timing correction is separate from application fixes.
+- Rejected by Claude: calling reloadAll() for every Retry would repeat successful requests and miss the open drawer. The delivered implementation retries failed resources. No independent human rejection of that proposal is claimed.
+- Checks: Claude recorded Retry improving from 3/11 to 11/11. See docs/verification/pa6/phase02-f5-f7/retry/. On macOS, aa79eebafd83a84cdcd37d94df09e87cbbac2373 passed format, lint, build, 13 slot checks, 11 setup checks, 81 server tests, 22 and 7 mock browser checks, 22 campaign checks, 16 main-flow checks, 19 application checks, 14 review-list checks, 11 Retry checks and 8 official authentication checks (224 passes).
+- Limits: the Mac run excluded shared-context diagnostics. AUTH-08b, AUTH-09b and AUTH-11b previously failed. Claude reported two remaining 360 px wrapping cases in scheduling and results. The client install reported four dependency findings. No W3C pass or hosted CI result is claimed here.
+- Integration record: the Mac run tested the combined twelve checkpoints before fast-forwarding pa6/final. These entries were drafted after integration from package evidence and terminal output.
