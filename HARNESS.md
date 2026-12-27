@@ -280,3 +280,9 @@ Actions history across the milestones, which this dossier cannot show: our first
 PA#5.
 
 The browser regression suite was promoted to a recurring CI gate in `c743db8`. This improves future defect detection but does not create a CI history before PA5.
+
+## PA6 verification update — 27 December 2026
+
+The PA5 records above describe the two jobs at that release. The current .github/workflows/ci.yml adds a third job, pa6-real-backend, for PA6 UI tests against Express and PostgreSQL. Check all three jobs on the revision to be demonstrated. The local shared-context diagnostic and W3C checks are separate.
+
+The PA6 Retry rule in AGENTS.md clarifies the earlier PA4 wording. One user action retries each relevant failed resource once and preserves successful data. See 134cc48 and a6dd9f7.

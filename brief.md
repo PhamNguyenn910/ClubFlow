@@ -7000,3 +7000,106 @@ Mục tiêu là sau khi hoàn thành:
 Sau khi hoàn thành và bàn giao đầy đủ kết quả, DỪNG LẠI.
 
 Không tự chuyển sang thực hiện Phase 03.
+
+---
+## PA6 Request 06 — Final implementation and end-to-end verification
+
+Request 05 was drafted but never sent. Request 06 included that scope.
+Baseline: 030b8b7. Tool: Claude. Related AI-LOG entry: PA6-04.
+The following is the original instruction attachment. References to a possible Prompt 05 delivery are conditional. There was no such delivery.
+
+# CLUBFLOW PA6 — PROMPT 06 — FINAL IMPLEMENTATION AND END-TO-END VERIFICATION
+
+Đây là yêu cầu thực thi trọn gói cuối cùng cho phần source code. Hãy trực tiếp đọc, sửa, build, kiểm thử, tự review, khắc phục lỗi, chạy lại và bàn giao bản có thể tích hợp trong cùng lượt trả lời. Trả lời bằng tiếng Việt. Giữ ngôn ngữ và quy ước hiện có của dự án trong code, UI, tài liệu kỹ thuật, test và commit message. Không chia việc theo tên thành viên. Không dừng ở kế hoạch, không hỏi tôi tiếp tục giữa các bước. Ưu tiên chạy được main flow thật từ đầu đến cuối trước các cải tiến phụ. Không làm slide, video, self-assessment hay tự chấm điểm.
+
+## 1. Điểm xuất phát và cách hợp nhất kết quả Prompt 05
+
+- Repository PhamNguyenn910/ClubFlow, branch pa6/final. Baseline chính thức cho đầu ra là commit 030b8b7858f88300832e43ee6d115be89da9fc29. Dùng ZIP của commit này hoặc checkout đúng SHA trong bản sao riêng. Nếu ZIP không chứa .git, ghi rõ nguồn, checksum và tạo baseline tạm để so sánh, không nhận SHA tạm là SHA của nhóm.
+- Đọc AGENTS.md (bao gồm PA6 regression rules from observed incidents), HARNESS.md, docs/harness/PA4-engineering-rules.md, docs/api, docs/pa6/demo-environment.md, docs/verification/pa6, .github/workflows/ci.yml, brief.md, AI-LOG.md, code và test liên quan. Đối chiếu bản rubric mới 60 build + 40 workflow với final project brief, mục 3, mục 6 và quyết định product owner thực sự có bằng chứng. Ghi nguồn khi quyết định thay đổi phạm vi. Không tự suy đoán ngoại lệ.
+- Nếu đã thực hiện Prompt 05 hoặc có ZIP Phase 03, kiểm tra manifest, kế thừa công việc đã làm và kiểm chứng lại. Lấy các thay đổi từ Phase 02 sang Phase 03 và áp theo thứ tự vào bản sao baseline chính thức. Nếu chỉ có FINAL_SOURCE, so sánh với nguồn Phase 02 tương ứng, xử lý các khác biệt có chủ đích. Không chép đè toàn bộ thư mục. Không áp hai lần. Nếu không có kết quả Prompt 05, tự thực hiện đầy đủ yêu cầu dưới đây ngay từ 030b8b7.
+- Giữ nguyên từng byte AI-LOG.md (af025ad), brief.md (673d4a8) và AGENTS.md (030b8b7) của baseline. Không đưa bản cũ của ba file này trở lại. Nếu bản Phase 03 được tạo trước 030b8b7, phân biệt thay đổi đã làm trước và kiểm tra mới sau khi đọc quy tắc. Bàn giao MỘT chuỗi patch cộng dồn từ 030b8b7 đến bản cuối, đã bao gồm cả Prompt 05. Không yêu cầu tôi tự ghép hai bộ patch.
+- Nếu không có bản baseline đúng và không truy cập được, tiếp tục kiểm tra phần có sẵn, ghi rõ sai khác và giới hạn. Không tuyên bố đã kiểm tra tích hợp với SHA chưa có.
+- Đừng viết lại tính năng đã đúng. Không thay framework, kiến trúc, cơ chế phiên, chính sách phân quyền hoặc dữ liệu thật. Không thay schema/migration, quyết định nghiệp vụ hoặc quyền ngoài phạm vi đã duyệt. Nếu cần quyết định con người, giữ nguyên hành vi được duyệt và nêu cụ thể lựa chọn còn thiếu. Không push, merge, gắn tag, thay lịch sử hoặc đặt tên người thật cho commit do AI tạo. Không đưa credentials, token, .env, dữ liệu cá nhân hay CV thật vào gói bàn giao.
+
+## 2. Quy trình thực hiện bắt buộc
+
+1. Kiểm tra môi trường và chạy baseline phù hợp trước khi sửa. Node 22, Express, React/Vite, PostgreSQL 17 ưu tiên, Chromium/Playwright. Nếu phiên bản thực tế khác, ghi rõ. Tạo database test dùng riêng và môi trường demo riêng. Không reset database có sẵn. Kiểm tra seed bằng dữ liệu thực tế và kết quả đọc lại, kể cả khi chạy qua symlink. Giữ default seed, bảo vệ lệnh reset và không để biến môi trường test lẫn sang demo.
+2. Đọc implementation và đối chiếu từng hàng F1–F11. Xác định khoảng trống ở UI, API, persistence, quyền và test. Với lỗi thật, tái hiện và lưu kết quả trước khi sửa. Tạo test hồi quy mới rồi sửa nguyên nhân gốc. Nếu phải đổi contract, ghi docs/api và mục Changes trong checkpoint riêng trước server sử dụng nó. Giữ test và fix ở các checkpoint riêng có ý nghĩa trong cùng một lượt.
+3. Không sửa/xóa/skip test kế thừa, checker của thầy, fixture hoặc assertion để lấy kết quả xanh. Không tắt ESLint/CI, không dùng timeout tùy tiện. Nếu test cũ xung đột với yêu cầu, giữ nguyên và trình bày bằng chứng. Test mới cần đợi trạng thái quan sát được, có timeout và assertion rõ ràng. Kiểm tra diff với baseline để chứng minh các test cũ nguyên vẹn.
+4. Khi tìm ra lỗi trong phạm vi, sửa ngay và chạy lại phần liên quan. Sau lần chỉnh code cuối, chạy lại toàn bộ bộ kiểm tra có thể chạy trên cùng phiên bản. Không để cho tôi danh sách lỗi có thể tự xử lý ở lượt này. Nếu thiếu công cụ, thử giải pháp hợp lệ khác. Phân biệt PASS, FAIL, BLOCKED và NOT RUN. Không dựng log, ảnh, kết quả CI, hành động của con người hoặc thời gian làm việc.
+
+## 3. Hoàn thiện F8–F11 trên backend thật — 23/60 điểm build
+
+### F8 — Draft Schedule, C8, R5–R6, 8 điểm
+
+- Executive chọn đúng ngày, khung giờ và thời lượng thống nhất với cấu hình chiến dịch. Kiểm tra 15/20/30 phút, biên khung giờ, khoảng cuối không đủ một slot và múi giờ Việt Nam. Chỉ xếp đơn Shortlisted hợp lệ.
+- Kiểm tra First-Fit theo thứ tự quy định, giao lịch rảnh giữa ứng viên và interviewer đủ điều kiện cho vị trí, phòng hợp lệ, một phòng/một phiên tại một thời điểm. Không trùng cùng sinh viên dù khác application, vị trí, phòng hoặc interviewer. Hai khoảng chỉ chạm đầu/cuối không trùng. Kiểm tra cả trùng một phần.
+- Tạo và kiểm tra riêng các trường hợp Proposed, Unassigned kèm lý do cụ thể, Conflict nêu đối tượng và hàng chồng lấn. Trường hợp thiếu phòng, không có người phù hợp, không có giờ chung cần minh chứng riêng. Kiểm tra tổng số hàng, số lượng mỗi trạng thái, các nút Edit, Resolve, + Assign Slot, Save Changes, Generate/Regenerate và Export. Phân biệt preview và lưu. Reload phải cho đúng trạng thái đã lưu. Không mặc định rằng First-Fit phải tự tạo conflict.
+- Kiểm tra export có đúng dữ liệu đã lưu, ký tự tiếng Việt, dấu phẩy, dấu ngoặc kép, ngày giờ, quyền truy cập và không lộ ghi chú nội bộ.
+
+### F9 — Confirm Schedule, C9, R7, 6 điểm
+
+- Hiển thị tóm tắt chính xác. Chặn xác nhận khi chưa đóng đơn, còn hồ sơ chưa review hoặc còn lịch bắt buộc chưa hợp lệ theo contract. Kiểm tra Unassigned riêng, Conflict riêng và cả hai. Nêu ID từng application gây chặn, có cách điều hướng xử lý.
+- Sửa, lưu, xác nhận thành công, reload. Campaign và schedule thành read-only. Kiểm tra ngoài UI bằng request API thật với tài khoản demo hợp lệ, gồm sửa chiến dịch/setup/lịch, regenerate, stale tab, click hai lần, yêu cầu xác nhận đồng thời. Đối chiếu status/error contract và dữ liệu không thay đổi khi bị từ chối. Tránh ghi một phần.
+- Applicant và Interviewer chỉ thấy lịch được phép, đúng giờ/phòng sau xác nhận. Không lộ lịch draft.
+
+### F10 — Interviews and Assessments, C10, R8/S4, 5 điểm
+
+- Dùng ít nhất hai interviewer có phân công khác nhau. Mỗi người chỉ thấy lịch, hồ sơ, CV được giao. Kiểm tra cả đường dẫn trực tiếp và API với ID hồ sơ ngoài quyền trong môi trường test riêng. Kiểm tra quyền trước/sau xác nhận, không lộ ghi chú nội bộ.
+- Kiểm tra tải đúng PDF, phân biệt dữ liệu tải về và trình xem PDF. Chỉ cho gửi assessment đúng người, đúng interview, sau xác nhận và đúng điều kiện thời gian theo contract. Kiểm tra dữ liệu không hợp lệ, hành vi gửi lặp, double-click, hai request đồng thời và reload. Mỗi interview chỉ có một assessment. Không thay đổi assessment của interview khác.
+
+### F11 — Results, C11, R8, 4 điểm
+
+- Executive ghi Pass/Fail độc lập cho từng application. Kiểm tra điều kiện cho phép ghi và publish theo contract, tránh lộ kết quả trước publish. Tách trạng thái shortlist/reject và kết quả cuối.
+- Dùng một applicant có hai application với hai kết quả khác nhau và một applicant khác để kiểm tra cách ly. Kiểm tra thông báo trong app, liên kết tới đúng application, reload và trạng thái trước/sau công bố. Kiểm tra publish lặp/đồng thời, không sinh thông báo trùng hoặc cập nhật một phần. Không hiển thị quyết định riêng của người khác.
+
+## 4. Final end-to-end verification — một hành trình liên tục qua UI
+
+Viết hoặc bổ sung bài kiểm thử trình duyệt thật có thể chạy lại. Đọc client/tests/pa6/main-flow.mjs trước. Nếu đã bao phủ đúng, giữ nguyên và thêm test cho phần thiếu. Mỗi vai trò dùng một cửa sổ với browser context/profile riêng, đăng nhập bằng UI, dùng API thật và PostgreSQL. Không mock response, không sửa SQL để ép kết quả, không set trạng thái nghiệp vụ trực tiếp ở frontend. Dùng fixture riêng cho negative tests. Không tính fixture là bước main flow.
+
+Kịch bản demo bắt buộc theo rubric và docs/pa6/demo-environment.md:
+
+1. Từ seed PA6 có draft, tài khoản, vị trí, interviewer, phòng và lịch rảnh. Xác nhận hai đơn ví dụ chưa tồn tại. Kiểm tra cấu hình DEMO_NOW và DEMO_CLOCK=step đúng tài liệu. Báo rõ khi đồng hồ demo chuyển thời điểm. Không chỉnh đồng hồ hệ điều hành hay đổi giờ thủ công giữa chừng.
+2. Executive preview và publish. Visitor mở trang công khai. Applicant đăng nhập qua Apply, nộp trực tiếp hai đơn cho Content Writer và Communications Officer với PDF giả lập hợp lệ và các khung giờ chung. Thu ID thật từ UI. Không hardcode A01/A02 nếu ID thực tế khác.
+3. Executive mở drawer, xem CV, statement, ghi note nội bộ, shortlist cả hai và đóng nhận đơn. Reload để kiểm tra lưu.
+4. Generate Draft 20 phút. Theo dữ liệu demo có thể ra hai lịch 09:00 và 09:20. Chủ động Edit lịch thứ hai về 09:00 với phòng khác (ví dụ B203) và interviewer khác phù hợp để chỉ còn trùng sinh viên. Save theo quy trình hiện có. Chứng minh cả hai hàng bị ảnh hưởng, chặn confirm, resolve về hai lịch không trùng, lưu và xác nhận.
+5. Kiểm tra read-only và lịch của từng vai trò. Chuyển qua các cửa sổ interviewer đã đăng nhập, gửi assessment của từng interview cần thiết. Executive ghi Pass cho một đơn, Fail cho đơn còn lại, kiểm tra applicant chưa thấy, publish rồi kiểm tra kết quả và thông báo.
+6. Reload ở các điểm quan trọng, xác minh dữ liệu trên backend. Chạy lại từ seed sạch độc lập hai lần nếu môi trường cho phép để phát hiện flaky test. Nếu chỉ chạy được sau retry, báo lần thất bại đầu và sửa nguyên nhân. Không gộp hai lần thành một lần PASS. Lưu trace khi lỗi, ảnh các mốc then chốt và thời lượng thực tế. Ghi thêm một checklist demo trực tiếp 5 phút và trình tự quay main flow tối đa 4 phút, không tạo video hay slide.
+
+## 5. Kiểm tra hồi quy F1–F7 — 37/60 điểm build
+
+- F1 (3): thông tin chiến dịch đã publish, thời gian, hướng dẫn, phòng ban, chỉ tiêu, yêu cầu, Apply dẫn đăng nhập.
+- F2 (6): đúng home, đúng quyền, sign-out, truy cập route bảo vệ rồi quay về sau login, không rò rỉ tài khoản. Chạy riêng auth-session-isolation.mjs official và shared. Official trước đây 8/8. Shared từng thất bại AUTH-08b, AUTH-09b, AUTH-11b do dùng chung browser context. Điều tra lại. Sửa lỗi trong phạm vi thiết kế hiện có. Tôn trọng quyết định một session mỗi context. Không thay đổi chính sách đăng nhập để làm xanh bài chẩn đoán mở rộng. Nếu cần quyết định mới, ghi rõ giới hạn và cách demo độc lập bằng profile riêng.
+- F3 (6): thêm/xóa dòng, lưu draft, preview, publish, kiểm tra trường thiếu và ngày không hợp lệ, message theo trường từ server.
+- F4 (4): interviewer nhiều vị trí, availability, chọn phòng, một thời lượng cho chiến dịch. Kiểm tra thay đổi và reload.
+- F5 (7): form người nộp, giới hạn PDF 5 MB và statement 300 từ với ca sát biên, tên CV tiếng Việt, khung giờ, hai vị trí độc lập, nộp trùng mở đơn cũ. Khi chiến dịch đóng trong lúc nhập, báo đúng trạng thái và giữ dữ liệu, CV, lựa chọn.
+- F6 (4): mỗi đơn một dòng, trạng thái, giờ/phòng sau xác nhận, kết quả sau publish, chỉ chủ sở hữu.
+- F7 (7): thống kê, search/filter/sort/pagination/CSV, drawer cạnh danh sách, CV, statement, note riêng, shortlist/reject đúng đơn, đóng drawer vẫn giữ bộ lọc. Một lần Retry tải đúng tài nguyên lỗi, kể cả chi tiết đang mở, không gửi trùng hoặc xóa dữ liệu vừa tải thành công.
+- Các ca từ chối phải kiểm tra cả API, mã phản hồi và trạng thái sau đó. Không tính kiểm tra UI đơn lẻ là đủ. Bảo toàn 224 lượt kiểm tra đã đạt ở phiên bản trước. Đếm theo kết quả thật và tách test mới.
+
+## 6. Áp dụng AGENTS.md mới, responsive, W3C và kiểm tra phụ thuộc
+
+- Đọc ba nhóm quy tắc tại commit 030b8b7. Kiểm tra riêng trên F8–F11. Trong báo cáo trích dòng thực sự áp dụng, test và kết quả. Nếu thấy lỗi nhờ quy tắc, lưu bằng chứng trước/sau và giải thích. Nếu lỗi đã sửa ở Prompt 05, ghi đúng thời điểm. Không dựng minh chứng W3.3.
+- Đọc docs/verification/pa6/phase02-f5-f7/all-screens.txt. Tái kiểm tra hai lỗi Communications bị ngắt ở 360 px trong Interview Scheduling và Final Results sau confirm. Kiểm tra lại toàn bộ các trạng thái từng đo (268/270), ghi mẫu số mới nếu thay phạm vi. Tại 360, 390, 768, 820, 1024, 1100, 1280, 1440 px đo tràn trang, tràn bên trong, từ bị bẻ giữa chữ, badge, ngày giờ, dropdown, nút, bảng/card, drawer và modal. Không che nội dung hay thu nhỏ chữ để vượt test. Lưu ảnh trước/sau khi có thay đổi.
+- Kiểm tra keyboard, focus, labels, heading, invalid field, thông báo loading/error/empty/success, vùng chạm theo quy tắc dự án. Kiểm tra Retry khi một/nhiều request fail trên các màn hình mới, giữ dữ liệu và tránh race condition.
+- Chạy W3C Nu với HTML đầu vào và DOM rendered các route/trạng thái có liên quan. Ưu tiên checker local. Không gửi dữ liệu riêng tư lên dịch vụ ngoài. Sửa lỗi hợp lệ thuộc phạm vi dự án, xuất raw output, version, lệnh, số lỗi và warning theo trang. Nếu thiếu công cụ, ghi BLOCKED, cung cấp script có thể chạy lại. Không gọi lint hoặc kiểm tra cấu trúc nội bộ là W3C.
+- Lần npm ci trước báo 4 findings ở client (2 moderate, 1 high, 1 critical). Kiểm tra npm audit cho root, server, client, phân biệt runtime/dev, trực tiếp/gián tiếp. Đọc lại bằng chứng thử Vite của Phase 01. Nếu có bản vá tương thích trong phạm vi hiện tại, cô lập thành checkpoint, so sánh lockfile, build và regression trước/sau. Không dùng audit fix --force, không nâng major hoặc thay framework, không che cảnh báo. Nếu cần quyết định ngoài phạm vi, giữ lại kết quả audit và lý do.
+
+## 7. Kiểm tra cuối và CI
+
+- Cài sạch dependencies từ lockfile theo HARNESS.md. Chạy npm run format:check, npm run lint, npm test, npm --prefix client run build, npm run test:browser. Chạy contract checker theo hướng dẫn dự án nếu áp dụng. Giữ client/dist theo quy ước repo, xóa đúng asset cũ và kiểm tra rebuild không tạo diff bất ngờ.
+- Chạy client/tests/pa6/{campaign-setup,main-flow,applications,review-list,review-retry}.mjs từng file, auth-session-isolation.mjs official, shared riêng và tất cả test F8–F11 mới. Kiểm tra suite PDF dùng Chrome nếu có. Tách kết quả trình duyệt mock, backend thật, shared diagnostic, layout và W3C.
+- Đọc .github/workflows/ci.yml. Giữ hai job hiện có. Bổ sung kiểm thử backend thật trong CI nếu khả thi, PostgreSQL riêng, secret tạm thời, Chromium, build và các suite chạy tuần tự nếu dùng chung cổng 3001/4173. Không dùng continue-on-error để che lỗi. Không chặn CI bởi chẩn đoán mở rộng ngoài yêu cầu chính thức. Kiểm tra YAML và chạy các lệnh tương đương cục bộ. GitHub Actions thành công trước đây chỉ thuộc 030b8b7. Phải ghi hosted CI của bản mới là pending khi chưa có run thật.
+- Kiểm tra source sạch trong một workspace mới, áp dụng patch, chạy lại các lệnh cần thiết trên chính cây sẽ bàn giao. Nếu còn lỗi do thay đổi mới, sửa, tạo lại patch và xác minh lại. Không thêm bí mật, node_modules, uploads, database, cache hoặc file tạm vào Git.
+
+## 8. Đầu ra bắt buộc trong một lần trả lời
+
+Trả file ClubFlow_PA6_Final_Implementation.zip có cấu trúc thống nhất với gói trước:
+
+- 00_DELIVERY_GUIDE.md ghi baseline, thứ tự, file thay đổi/xóa, lệnh chạy trên macOS Apple Silicon, Docker PostgreSQL 17, Node 22, cách chạy lại sau lỗi và cách giữ database demo an toàn.
+- Các thư mục 01_..., 02_... theo trình tự thực tế. Mỗi thư mục gồm PACKAGE.md, changes.patch tạo bằng git diff --binary --full-index với đường dẫn a/ và b/ từ root repo, files/ cho file thêm/sửa, danh sách xóa, commit subject gợi ý và kết quả kiểm tra. Không tạo checkpoint giả, commit rỗng hoặc commit dồn cả contract, test và implementation. Có thể dùng commit tạm với danh tính automation công khai trong bản sao riêng.
+- FINAL_SOURCE/ClubFlow chứa toàn bộ bản cuối tích hợp trên baseline 030b8b7. Không kèm .git. Tạo MANIFEST.sha256. Thử git apply --check --index và git apply --index từng patch trên baseline sạch, so sánh kết quả với FINAL_SOURCE và xác nhận ba file tài liệu giữ nguyên. Báo rõ gói này đã bao gồm Prompt 05 để không áp lần hai.
+- scripts/verify-final-macos.sh ở ngoài FINAL_SOURCE. Script Bash 3.2 tương thích Mac, chạy từ root repo, kiểm tra dependencies, tạo database test cô lập với cổng động, dừng khi lỗi, ghi log và exit code từng suite, dọn đúng tài nguyên do script tạo. Không tự commit, push, sửa Git config, reset database của nhóm, ghi mật khẩu vào log hay yêu cầu tôi copy từng lệnh. Tách test bắt buộc và chẩn đoán. Kèm lệnh để khởi động demo riêng.
+- docs/verification/pa6/final/ chứa bằng chứng gọn, tái lập được và không chứa dữ liệu nhạy cảm. FINAL_VERIFICATION.md có 11 dòng F1–F11, mỗi dòng gồm hành vi quan sát được, role, UI/API, dữ liệu sau reload, test, đường dẫn bằng chứng, trạng thái và phần còn thiếu. Ghi rõ lỗi đã sửa, giới hạn thật và khác biệt môi trường.
+- FINAL_AI_WORKFLOW_EVIDENCE.md ngoài FINAL_SOURCE ghi yêu cầu, giả định, quyết định của AI, thay đổi bị loại, test đỏ và bản sửa có thật, diff test cũ, quy tắc AGENTS đã áp dụng và điểm cần người thật xác nhận. Không tự ghi AI-LOG, brief, phân công, tỷ lệ đóng góp hay quyết định thay nhóm.
+- Trả lời cuối bằng tiếng Việt: link ZIP, kết quả từng bộ test, lỗi còn lại, cách dùng gói trên 030b8b7, lệnh chạy xác minh và lệnh demo. Nếu môi trường không cho tạo ZIP, xuất patch và tài liệu có thể tải theo phương án gần nhất. Không dừng ở lời hứa hoặc yêu cầu lượt prompt tiếp theo.

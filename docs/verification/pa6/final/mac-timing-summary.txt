@@ -1,0 +1,54 @@
+macOS verification, 27 December 2026. Selected terminal output, not a hosted CI run.
+Base d723d3f with pending timing edits subsequently committed in 174eb97.
+Diagnostic comparison, followed by full local verification (dependencies already installed).
+original applications exit=0
+19 passed, 0 failed
+original interviews-results exit=1
+FAIL  RES-05 Student A sees each result on its own application, Passed for one and Not selected for the other, and one notification for each; every notification opens the application it is about; a reload shows the same
+      the screen did not settle within 10 seconds: 1 request(s) still out (/api/applications/A01/cv)
+PASS  RES-06 Student B, in a window of their own, sees their one result and one notification and nothing of Student A; the address and the API of another student's application are refused
+PASS  RES-07 a second publication, a changed decision and a late assessment are refused by the API with 409 RESULTS_PUBLISHED; no notification is added: two for Student A, one for Student B, none for anybody else
+original final-flow exit=0
+16 passed, 0 failed
+trial-1 applications exit=0
+19 passed, 0 failed
+trial-1 interviews-results exit=0
+15 passed, 0 failed
+trial-1 final-flow exit=0
+16 passed, 0 failed
+trial-2 applications exit=0
+19 passed, 0 failed
+trial-2 interviews-results exit=0
+15 passed, 0 failed
+trial-2 final-flow exit=0
+16 passed, 0 failed
+trial-3 applications exit=0
+19 passed, 0 failed
+trial-3 interviews-results exit=0
+15 passed, 0 failed
+trial-3 final-flow exit=0
+16 passed, 0 failed
+
+KIND        SUITE                              EXIT     SECONDS RESULT
+mandatory   chromium                           0        1
+mandatory   format                             0        0
+mandatory   lint                               0        1
+mandatory   tests                              0        13     13 passed, 0 failed 11 passed, 0 failed # pass 108 # fail 0
+mandatory   build                              0        1
+mandatory   build-is-committed                 0        0
+mandatory   test-browser                       0        57     22 passed, 0 failed 7 passed, 0 failed
+mandatory   pa6-campaign-setup                 0        7      22 passed, 0 failed
+mandatory   pa6-applications                   0        11     19 passed, 0 failed
+mandatory   pa6-review-list                    0        14     14 passed, 0 failed
+mandatory   pa6-review-retry                   0        16     11 passed, 0 failed
+mandatory   pa6-schedule-confirm               0        7      13 passed, 0 failed
+mandatory   pa6-interviews-results             0        16     15 passed, 0 failed
+mandatory   pa6-recovery-f8-f11                0        14     9 passed, 0 failed
+mandatory   pa6-layout-f1-f7                   0        39     Measurements: 192 (24 states at 8 widths). With at least one finding: 0. 24 passed, 0 failed
+mandatory   pa6-layout-f8-f11                  0        40     Measurements: 184 (23 states at 8 widths). With at least one finding: 0. 23 passed, 0 failed
+mandatory   pa6-main-flow                      0        7      16 passed, 0 failed
+mandatory   pa6-final-flow-run-1               0        14     16 passed, 0 failed
+mandatory   pa6-final-flow-run-2               0        13     16 passed, 0 failed
+mandatory   pa6-auth-official                  0        35     8 passed, 0 failed
+diagnostic  pa6-auth-shared                    1        25     3 passed, 3 failed
+diagnostic  pa6-w3c-nu                         BLOCKED  -      no W3C Nu checker on this computer: brew install vnu, then run again
