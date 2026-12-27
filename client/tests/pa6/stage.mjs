@@ -216,7 +216,8 @@ export const scheduleRows = (page) => page.locator('.schedule-list > .schedule-r
  *  - BROKEN: a word of letters drawn on more than one line (broken inside the word);
  *  - SPILL: text wider than the box that holds it, in a box that does not scroll;
  *  - CUT: a select, or a read-only, time or date field, whose value is wider than the control,
- *    unless the whole value is also written in the text the control is described by;
+ *    unless the whole value is also written in the text the control is described by; and a
+ *    read-only text area whose text needs more room than its box;
  *  - DIALOG: an open dialog wider than the viewport.
  * Looks at the open dialog when there is one, else at <main>.
  */
@@ -256,6 +257,12 @@ export const textProblems = (page) => page.evaluate(() => {
     if (needed <= el.clientWidth) continue;
     const described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)).filter((d) => d && shown(d));
     if (!described.some((d) => d.textContent.includes(text))) problems.add(`CUT "${text}" in <${el.tagName.toLowerCase()} id="${el.id}"> needs ${needed}px, has ${el.clientWidth}px`);
+  }
+  // a read-only text area shows a value too: it is cut when its text needs more room than the box has
+  for (const el of root.querySelectorAll('textarea[readonly]')) {
+    if (shown(el) && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) {
+      problems.add(`CUT "${el.value.slice(0, 40)}" in <textarea id="${el.id}"> needs ${el.scrollWidth}x${el.scrollHeight}px, has ${el.clientWidth}x${el.clientHeight}px`);
+    }
   }
   if (dialog) {
     const r = dialog.getBoundingClientRect();
