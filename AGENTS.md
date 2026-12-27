@@ -63,3 +63,39 @@ CI runs four gates on every push and pull request. Keep the original three pre-c
 - The assistant commits or pushes only when a member asks, under that member's name with a
   `Co-Authored-By` line. It never merges into `main`, tags `final`, force-pushes or rewrites
   history (HARNESS.md, section 6).
+
+## PA6 regression rules from observed incidents
+
+### Responsive layouts and text integrity
+
+- A page without horizontal scrolling can still contain broken words,
+  clipped controls or text outside its container.
+- Check changed screens at 360, 390, 768, 820, 1024, 1100, 1280
+  and 1440 CSS pixels.
+- Verify long department names, position titles, dates, status badges
+  and action labels inside their actual containers.
+- Preserve readable text and accessible controls. Do not hide content
+  or reduce font sizes solely to satisfy a layout check.
+- Save before-and-after evidence for responsive defects.
+- Reference: PA2 feedback and PA6 Phase 02, commits a812187,
+  a597c31 and b6ed883.
+
+### Recovery from partial API failures
+
+- When several resources on the same screen fail together, provide
+  one user action that retries all relevant failed resources.
+- Preserve successful data, selected records and active filters.
+- Prevent duplicate requests while recovery is already in progress.
+- Verify partial failure, complete failure and recovery with an open
+  detail panel when applicable.
+- Reference: PA3 Application Review feedback and PA6 commits
+  4148823 and 134cc48.
+
+### Seed and command verification
+
+- A successful exit code alone is insufficient evidence that a
+  database command performed its intended operation.
+- Verify the resulting database state and expected records.
+- Preserve the symbolic-link regression check for the PA6 seed.
+- Run destructive seed checks only against disposable databases.
+- Reference: PA6 commits 0d4cb38 and 6d6e824.
