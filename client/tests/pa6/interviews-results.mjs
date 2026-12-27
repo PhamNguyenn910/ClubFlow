@@ -254,6 +254,9 @@ await stage.run('interviews-results.txt', async () => {
       expect((await mainText(studentA)).includes(expected), `${n.applicationId}: "${expected}" is not shown`);
       await studentA.reload();
       await studentA.locator('.stage-list').waitFor();
+      // Complete the reloaded CV before navigating to the next notification.
+      await studentA.getByRole('button', { name: 'Download CV', exact: true }).waitFor({ timeout: 10000 });
+      await settled(studentA);
       expect((await mainText(studentA)).includes(expected), `${n.applicationId}: the result is gone after a reload`);
       await open(studentA, '/applicant/notifications');
       await studentA.locator('.notification').nth(1).waitFor();

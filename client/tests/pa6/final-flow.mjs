@@ -379,6 +379,9 @@ await stage.run('final-flow.txt', async () => {
     for (const n of notifications) {
       await student.locator('.notification', { hasText: n.title }).getByRole('link').click();
       await student.locator('.stage-list').waitFor();
+      // Confirm that the CV loaded before reloading its page.
+      await student.getByRole('button', { name: 'Download CV', exact: true }).waitFor({ timeout: 10000 });
+      await settled(student);
       const expected = n.applicationId === first ? 'Passed. Published 25 Nov 2026, 09:00.' : 'Not selected. Published 25 Nov 2026, 09:00.';
       equal(addressOf(student), `/applicant/applications/${n.applicationId}`, `the link of "${n.title}"`);
       await reloaded(student, '.stage-list');

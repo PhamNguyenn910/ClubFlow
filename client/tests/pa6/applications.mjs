@@ -267,6 +267,8 @@ await check('REVIEW-03 an internal note is saved for one application without dec
   equal(sent.map((r) => [r.method, r.path, r.body]), [['PATCH', '/api/applications/A01', { internalNote: NOTE }]], 'request');
   await exec.reload();
   await exec.locator('#internalNote').waitFor();
+  // The drawer and the list load independently. Still assert every value below.
+  await exec.locator('[data-stat]').nth(4).waitFor({ state: 'attached', timeout: 10000 });
   equal([await exec.locator('#internalNote').inputValue(), await exec.locator('.screening-status .badge').innerText(), await stats(exec)], [NOTE, 'Submitted', [4, 2, 4, 0, 0]], 'after a reload');
   await openInDrawer(exec, 'A02');
   equal(await exec.locator('#internalNote').inputValue(), '', 'the note of A02');
