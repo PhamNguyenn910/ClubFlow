@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { readdir, writeFile } from 'node:fs/promises';
+import { readdir, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -15,6 +15,13 @@ import { seed } from '../src/db/seed.js';
 const DEMO_ACCOUNTS = { exec: 'executive', studenta: 'applicant', studentb: 'applicant', studentempty: 'applicant',
   'int-comms': 'interviewer', 'int-content': 'interviewer', 'int-design': 'interviewer' };
 const count = async (pool, table) => (await pool.query('SELECT count(*)::int AS n FROM ' + table)).rows[0].n;
+const ENTRY = fileURLToPath(new URL('../src/db/seed-pa6.js', import.meta.url));
+/** Runs the command as `npm run seed:pa6` does, with only the settings of `config`. */
+const runCommand = (config, entry = ENTRY) => promisify(execFile)(process.execPath, [entry], {
+  cwd: config.UPLOAD_DIR, // no .env there: the command reads only this environment
+  env: { PATH: process.env.PATH, DATABASE_URL: config.DATABASE_URL, JWT_SECRET: config.JWT_SECRET,
+    UPLOAD_DIR: config.UPLOAD_DIR, DEMO_NOW: config.DEMO_NOW, DEMO_CLOCK: config.DEMO_CLOCK },
+}).then(out => ({ code: 0, ...out }), error => ({ code: error.code, stdout: error.stdout, stderr: error.stderr }));
 
 test('PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification', async t => {
   const { http, pool } = await pa6Fixture(t);
@@ -115,15 +122,8 @@ test('PA6 seed refuses a database that holds another dataset and changes nothing
 });
 
 test('PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset', async t => {
-  const entry = fileURLToPath(new URL('../src/db/seed-pa6.js', import.meta.url));
-  const run = config => promisify(execFile)(process.execPath, [entry], {
-    cwd: config.UPLOAD_DIR, // no .env there: the command reads only this environment
-    env: { PATH: process.env.PATH, DATABASE_URL: config.DATABASE_URL, JWT_SECRET: config.JWT_SECRET,
-      UPLOAD_DIR: config.UPLOAD_DIR, DEMO_NOW: config.DEMO_NOW, DEMO_CLOCK: config.DEMO_CLOCK },
-  }).then(out => ({ code: 0, ...out }), error => ({ code: error.code, stdout: error.stdout, stderr: error.stderr }));
-
   const empty = await emptySchema(t);
-  const done = await run(empty.config);
+  const done = await runCommand(empty.config);
   assert.equal(done.code, 0, done.stderr);
   assert.match(done.stdout, /camp-2026-pa6-demo/);
   assert.equal(await count(empty.pool, 'campaigns'), 1);
@@ -131,11 +131,21 @@ test('PA6 seed command: exit 0 on an empty database, exit 1 with a plain message
     assert.ok(!(done.stdout + done.stderr).includes(setting), 'the output repeats a setting it should not print');
 
   const standard = await fixture(t);
-  const refused = await run(standard.config);
+  const refused = await runCommand(standard.config);
   assert.equal(refused.code, 1);
   assert.match(refused.stderr, /camp-2026-autumn/);
   assert.doesNotMatch(refused.stderr, /\n\s+at /, 'a stack trace instead of a message');
   assert.equal(await count(standard.pool, 'applications'), 9);
+});
+
+test('PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link', async t => {
+  const fx = await emptySchema(t);
+  const link = join(fx.config.UPLOAD_DIR, 'server-through-a-link');
+  await symlink(fileURLToPath(new URL('..', import.meta.url)), link, 'dir'); // -> server/
+  const done = await runCommand(fx.config, join(link, 'src/db/seed-pa6.js'));
+  assert.equal(done.code, 0, done.stderr);
+  assert.match(done.stdout, /camp-2026-pa6-demo/, 'the command ended without saying what it did');
+  assert.deepEqual((await fx.pool.query('SELECT id FROM campaigns')).rows, [{ id: 'camp-2026-pa6-demo' }]);
 });
 
 test('PA6 seed says when the clock does not fit the prepared dates', async t => {
