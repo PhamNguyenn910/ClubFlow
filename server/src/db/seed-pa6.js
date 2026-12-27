@@ -3,9 +3,10 @@
 // interviewers' availability. No application, schedule, assessment, decision or notification:
 // the demonstration creates those through the API. The default seed (seed.js) and its dataset
 // are not touched by this file.
+import { realpathSync } from 'node:fs';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { loadConfig } from '../config.js';
 import { createClock } from '../domain/clock.mjs';
 import { canonicalConfig } from '../domain/store.mjs';
@@ -180,7 +181,21 @@ export async function seedPa6(pool, config) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * True when this file is the program that was started (npm run seed:pa6), not a module another
+ * file imports. Both paths are compared as real paths: Node gives a module its real path and
+ * keeps the path of the command as it was typed, so through a symbolic link the two differ and
+ * the command would end, exit code 0, without having seeded anything.
+ */
+function startedAsCommand() {
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false; // no script path, or one that does not exist
+  }
+}
+
+if (startedAsCommand()) {
   const config = loadConfig();
   const pool = openPool(config);
   try {
