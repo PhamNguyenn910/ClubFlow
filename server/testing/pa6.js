@@ -58,3 +58,40 @@ export async function dump(pool) {
     rows[table] = (await pool.query('SELECT * FROM ' + table + ' ORDER BY ' + order)).rows;
   return JSON.parse(JSON.stringify(rows));
 }
+
+/** The body of Save as Draft and Publish Campaign, taken from a working copy the API answered. */
+export const configurationOf = (copy) => ({
+  name: copy.name, club: copy.club, description: copy.description, instructions: copy.instructions,
+  opensOn: copy.opensOn, closesOn: copy.closesOn, interviewDate: copy.interviewDate,
+  positions: copy.positions.map(({ id, department, title, quota, description, requirements }) =>
+    ({ id, department, title, quota, description, requirements })),
+  availabilityWindows: copy.availabilityWindows.map(({ id, startTime, endTime }) => ({ id, startTime, endTime })),
+});
+
+/** The body of PUT /api/interview-setup, taken from a setup object the API answered. */
+export const setupBodyOf = (setup) => ({
+  slotMinutes: setup.slotMinutes,
+  roomIds: setup.rooms.filter((room) => room.selected).map((room) => room.id),
+  interviewers: setup.interviewers.map(({ id, positionIds, availability }) => ({ id, positionIds, availability })),
+});
+
+/** Signs the Executive in and returns `call(method, path, body)` for the Executive's requests. */
+export async function executive(http) {
+  const { body } = await http.post('/api/auth/login').send({ email: 'exec@clubflow.test', password: 'exec-demo' }).expect(200);
+  const token = 'Bearer ' + body.token;
+  const call = (method, path, json) => http[method]('/api/' + path).set('Authorization', token).send(json);
+  /** The prepared draft as it is stored, ready to send back. */
+  const draft = async () => configurationOf((await call('get', 'campaign/draft').expect(200)).body);
+  return { token, call, draft };
+}
+
+/** One application sent as the form sends it: multipart, with a small synthetic PDF. */
+export const apply = (http, token, positionId, windowIds = ['win-1', 'win-2', 'win-3']) =>
+  http.post('/api/my/applications').set('Authorization', token)
+    .field('positionId', positionId).field('email', 'studenta@clubflow.test').field('phone', '0901234501')
+    .field('motivation', 'I would like to contribute to the club in this position.')
+    .field('availabilityWindowIds', windowIds)
+    .attach('cv', Buffer.from('%PDF-1.4\n% synthetic sample CV, no personal data\n'), 'sample-cv.pdf');
+
+/** [field, ...] of a 400 VALIDATION_FAILED answer. */
+export const refusedFields = (response) => response.body.error.fields.map((f) => f.field);
