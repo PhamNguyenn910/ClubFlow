@@ -144,6 +144,9 @@ jobs:
       - name: "F8 to F11: recovery from failed requests"
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node client/tests/pa6/recovery-f8-f11.mjs
+      - name: "F1 to F7: the screens at eight widths"
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node client/tests/pa6/layout-f1-f7.mjs
       - name: "F8 to F11: the screens at eight widths"
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node client/tests/pa6/layout-f8-f11.mjs
