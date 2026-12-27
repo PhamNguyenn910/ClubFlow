@@ -854,7 +854,9 @@ h2[tabindex='-1']:focus {
 }
 .schedule-row-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One fact per line in a narrow row: two columns of a 360 px screen are narrower than a word
+     such as "Communications", which then broke inside the word. Two columns from 400 px on. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2) var(--space-4);
   margin: 0;
   font-size: 0.94rem;
@@ -932,6 +934,16 @@ h2[tabindex='-1']:focus {
 }
 .editor h2:focus {
   outline: none;
+}
+/* The three choices of the slot editor, one per line: the interviewer is offered with their
+   availability, which three columns cut off at every width. */
+.editor-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 400px) {
+  .schedule-row-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @container (min-width: 720px) {
   .schedule-row-facts {

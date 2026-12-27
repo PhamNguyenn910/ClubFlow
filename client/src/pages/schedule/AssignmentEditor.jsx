@@ -57,6 +57,16 @@ export function AssignmentEditor({
     (i) => Array.isArray(i.positionIds) && i.positionIds.includes(row.positionId),
   );
   const rooms = (setup.rooms || []).filter((r) => r.selected);
+  const interviewerLabel = (i) => {
+    const free = interviewerFree(i, slot);
+    return `${i.fullName}, available ${spansOf(i.availability || [])}${
+      free === false ? `; not available at ${slot.startTime}–${slot.endTime}` : ''
+    }`;
+  };
+  // The chosen interviewer written out under the select: a select shows one line and cuts a
+  // long choice on a narrow screen, and this text wraps.
+  const picked = interviewers.find((i) => i.id === values.interviewerId);
+  const chosenInterviewer = picked ? ` Chosen: ${interviewerLabel(picked)}.` : '';
   const assigned = row.status !== 'unassigned';
   const conflicts = Array.isArray(row.conflicts) ? row.conflicts : [];
   const errorAt = (key) => local[key] || errors[key];
@@ -177,7 +187,7 @@ export function AssignmentEditor({
 
       <form noValidate onSubmit={apply} aria-labelledby="editor-title">
         <fieldset className="form-shell" disabled={busy !== null || locked}>
-          <div className="field-grid field-grid-3">
+          <div className="field-grid editor-fields">
             <Field
               as="select"
               label="Start time"
@@ -227,7 +237,7 @@ export function AssignmentEditor({
               error={errorAt('interviewerId')}
               hint={
                 interviewers.length
-                  ? `Assigned to ${row.positionTitle} in the interview setup.`
+                  ? `Assigned to ${row.positionTitle} in the interview setup.${chosenInterviewer}`
                   : `No interviewer is assigned to ${row.positionTitle}.`
               }
             >
@@ -237,15 +247,11 @@ export function AssignmentEditor({
                   {values.interviewerId} (not assigned to this position)
                 </option>
               ) : null}
-              {interviewers.map((i) => {
-                const free = interviewerFree(i, slot);
-                return (
-                  <option key={i.id} value={i.id}>
-                    {i.fullName}, available {spansOf(i.availability || [])}
-                    {free === false ? `; not available at ${slot.startTime}–${slot.endTime}` : ''}
-                  </option>
-                );
-              })}
+              {interviewers.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {interviewerLabel(i)}
+                </option>
+              ))}
             </Field>
             <Field
               as="select"
