@@ -14,6 +14,11 @@ const { check, equal, expect, finish, focused, makePdf, measure, OUT, say, sentD
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const addressOf = (page) => page.url().slice(APP.length);
+/** The element the focus ends on. The app moves it after the next render, so it is waited for, not read at once. */
+const focusOn = async (page, selector) => {
+  await page.waitForFunction((s) => document.activeElement.matches(s), selector, { timeout: 2000 }).catch(() => {});
+  return focused(page);
+};
 const ids = (items) => items.map((a) => a.id);
 const search = (query) => { const text = new URLSearchParams(query).toString(); return text ? `?${text}` : ''; };
 const list = async (query = {}) => (await read(`/api/applications${search(query)}`)).body;
@@ -144,7 +149,7 @@ await check('LIST-05 an application opened from page 2 of a filtered, sorted lis
   equal(await rows(), before, 'after a reload');
   await page.getByRole('link', { name: `Close application ${before[1]}` }).click();
   await page.locator('.drawer').waitFor({ state: 'detached' });
-  equal([await rows(), addressOf(page), await page.locator('#status').inputValue(), await page.locator('#sort').inputValue(), await pageNow(), await focused(page)],
+  equal([await rows(), addressOf(page), await page.locator('#status').inputValue(), await page.locator('#sort').inputValue(), await pageNow(), await focusOn(page, `#row-${before[1]}`)],
     [before, `/executive/applications${search(query)}`, 'submitted', '-submittedAt', 'Page 2', `row-${before[1]}`], 'after Close');
   await page.goBack();
   await page.locator('#internalNote').waitFor();
@@ -165,13 +170,13 @@ await check('LIST-07 by the keyboard alone: Enter on a row opens it and moves to
   await page.locator('#row-A02').focus();
   await page.keyboard.press('Enter');
   await page.locator('#internalNote').waitFor();
-  const heading = await focused(page);
+  const heading = await focusOn(page, '#drawer-title');
   await page.keyboard.press('Tab');
   const close = await page.evaluate(() => document.activeElement.getAttribute('aria-label'));
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
   await page.keyboard.press('Enter');
   await page.locator('.drawer').waitFor({ state: 'detached' });
-  equal([heading, close, outline !== 'none', await focused(page)], ['drawer-title', 'Close application A02', true, 'row-A02'], 'the focus');
+  equal([heading, close, outline !== 'none', await focusOn(page, '#row-A02')], ['drawer-title', 'Close application A02', true, 'row-A02'], 'the focus');
 });
 await check('LIST-08 a decision empties the last page of the submitted applications: the list moves to the page before it, says so, and the statistics add up', async () => {
   const query = { status: 'submitted', page: 3 };

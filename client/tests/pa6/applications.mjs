@@ -23,6 +23,11 @@ const inDialog = (page, name) => page.locator('dialog[open]').getByRole('button'
 const nav = (page, name) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true });
 const addressOf = (page) => page.url().slice(APP.length);
 const changes = (sent) => sent.filter((r) => r.method !== 'GET').map((r) => `${r.method} ${r.path}`);
+/** The element the focus ends on. The app moves it after the next render, so it is waited for, not read at once. */
+const focusOn = async (page, selector) => {
+  await page.waitForFunction((s) => document.activeElement.matches(s), selector, { timeout: 2000 }).catch(() => {});
+  return focused(page);
+};
 const signedIn = (page) => page.evaluate(() => localStorage.getItem('clubflow.session') !== null);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
@@ -102,7 +107,7 @@ await check('APPLY-01 name, student ID and faculty are the account\'s and cannot
   await student.locator('#phone').fill('12345');
   await student.locator('#motivation').fill(' \n\t ');
   const sent = await sentDuring(student, () => button(student, 'Submit application').click());
-  equal([sent.length, await focused(student)], [0, 'email'], 'requests, and the focus');
+  equal([sent.length, await focusOn(student, '#email')], [0, 'email'], 'requests, and the focus');
   equal([await errorOf(student, 'email'), await errorOf(student, 'phone'), await errorOf(student, 'motivation'), await student.locator('#availabilityWindowIds-error').innerText(), await errorOf(student, 'cv')],
     ['Enter your e-mail address.', 'Enter a phone number of 9 to 15 digits, with an optional leading +.', 'Write your motivation statement.', 'Choose at least 3 different availability windows; 0 were chosen.', 'Attach your CV as a PDF file.'], 'messages');
   await student.locator('#email').fill(account.email);
@@ -134,12 +139,12 @@ await check('APPLY-04 a web page named .pdf, an empty file and a PDF one byte ov
       await student.locator('#cv').setInputFiles(fileOf(name, bytes));
       await student.waitForFunction((text) => (document.querySelector('#cv-error') || {}).textContent === text, message);
       await button(student, 'Submit application').click();
-      equal([await errorOf(student, 'cv'), await focused(student)], [message, 'cv'], name);
+      equal([await errorOf(student, 'cv'), await focusOn(student, '#cv')], [message, 'cv'], name);
     }
     await student.locator('#cv').setInputFiles(fileOf('five-megabytes.pdf', oversize.subarray(0, LIMIT)));
     await student.getByText('Selected: five-megabytes.pdf, 5.0 MB. It is a PDF within the limit.').waitFor();
     await button(student, 'Remove the file').click();
-    equal([await chosen(student), await focused(student)], [[], 'cv'], 'after Remove the file');
+    equal([await chosen(student), await focusOn(student, '#cv')], [[], 'cv'], 'after Remove the file');
     await student.locator('#cv').setInputFiles(fileOf(CV.other.name, CV.other.bytes)); // the wrong CV, replaced below
     await student.getByText('It is a PDF within the limit').waitFor();
     await student.locator('#cv').setInputFiles(fileOf(CV.content.name, CV.content.bytes));
@@ -249,7 +254,7 @@ await check('REVIEW-02 the drawer shows the chosen application beside the list, 
   equal(await listed(exec), ['A01', 'A02', 'A03', 'A04'], 'the list stays');
   await exec.getByRole('link', { name: 'Close application A04' }).click();
   await exec.locator('.drawer').waitFor({ state: 'detached' });
-  equal([addressOf(exec), await exec.locator('#status').inputValue(), await focused(exec)], ['/executive/applications?status=submitted', 'submitted', 'row-A04'], 'after Close');
+  equal([addressOf(exec), await exec.locator('#status').inputValue(), await focusOn(exec, '#row-A04')], ['/executive/applications?status=submitted', 'submitted', 'row-A04'], 'after Close');
 });
 const NOTE = 'Ghi chú riêng: bài viết tốt, hỏi thêm về "deadline".';
 await check('REVIEW-03 an internal note is saved for one application without deciding it; it is there after a reload, not on the other application, and in no answer or screen of the student or an interviewer', async () => {
@@ -389,7 +394,7 @@ await check('CLOSED-01 the Executive closes applications in another browser whil
     await other.getByText('Applications are closed: the application was not sent').waitFor();
     await sleep(1500); // nothing is sent again by itself
   });
-  equal([changes(sent), await focused(other)], [['POST /api/my/applications'], '[data-message]'], 'requests, and the focus on the message');
+  equal([changes(sent), await focusOn(other, '[data-message]')], [['POST /api/my/applications'], '[data-message]'], 'requests, and the focus on the message');
   equal((await read('/api/my/applications', 'studentB')).body.items.map((a) => a.id), ['A04'], 'nothing stored');
   equal(await other.locator('.page-intro .badge').allInnerTexts(), ['Event Operations', 'Applications closed'], 'the state at the top of the page');
   const message = await other.locator('[data-message]').innerText();
