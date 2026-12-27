@@ -5,7 +5,11 @@
 //   node server/src/db/seed-pa6.js   (npm run seed:pa6)   the PA6 demonstration dataset
 //   node server/src/start.js         (npm start)          the Express server on port 3001
 // and serves the built front end (client/dist) with `vite preview` on port 4173. restart() stops
-// the server process and starts a new one on the same database, without seeding.
+// the server process and starts a new one on the same database, without seeding; goDown() and
+// comeBack() are its two halves, for what a screen does while the server is away.
+//
+// `dataset: 'default'` seeds the default dataset instead (npm run seed: published, open, nine
+// applications), for the checks that need more applications than the main flow creates.
 //
 // Exit code 2 and a line starting with BLOCKED mean the environment is not ready; nothing is said
 // about the product then.
@@ -39,13 +43,15 @@ async function interrupt() {
 const answers = (url) => fetch(url).then(() => true, () => false);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const SEEDS = { pa6: 'server/src/db/seed-pa6.js', default: 'server/src/db/seed.js' };
+
 /**
- * The PA6 demonstration dataset behind the real server and the built front end.
- * @returns {{ lib, API, APP, seedOutput, read, tokenOf, restart, stop }}
+ * The PA6 demonstration dataset (or the default one) behind the real server and the built front end.
+ * @returns {{ lib, API, APP, seedOutput, read, tokenOf, restart, goDown, comeBack, stop }}
  *   read(path, account) is a GET with the token of a demo account (null: no token); the checks
  *   use it to compare what a screen shows with what the API answers. It cannot change anything.
  */
-export async function startPa6({ clock = 'step' } = {}) {
+export async function startPa6({ clock = 'step', dataset = 'pa6' } = {}) {
   process.on('SIGINT', interrupt);
   let lib;
   let openPool;
@@ -86,13 +92,13 @@ export async function startPa6({ clock = 'step' } = {}) {
     UPLOAD_DIR: uploads, DEMO_NOW, DEMO_CLOCK: clock,
   };
 
-  // ---- npm run seed:pa6
+  // ---- npm run seed:pa6, or npm run seed
   let seedOutput = '';
   try {
-    const { stdout } = await promisify(execFile)(process.execPath, [path.join(REPO, 'server/src/db/seed-pa6.js')], { cwd: uploads, env });
+    const { stdout } = await promisify(execFile)(process.execPath, [path.join(REPO, SEEDS[dataset])], { cwd: uploads, env });
     seedOutput = stdout.trim();
   } catch (error) {
-    await blocked(`the PA6 seed did not run: ${String(error.stderr || error.message).trim().split('\n')[0]}`);
+    await blocked(`the ${dataset === 'pa6' ? 'PA6' : dataset} seed did not run: ${String(error.stderr || error.message).trim().split('\n')[0]}`);
   }
 
   // ---- npm start, and again after restart()
@@ -102,6 +108,7 @@ export async function startPa6({ clock = 'step' } = {}) {
     const exited = new Promise((resolve) => server.once('exit', resolve));
     server.kill();
     await exited;
+    server = null; // stopping twice, or at the end while the server is away, has nothing to wait for
   };
   cleanups.push(stopServer);
   async function startServer() {
@@ -162,6 +169,12 @@ export async function startPa6({ clock = 'step' } = {}) {
     async restart() {
       await stopServer();
       await startServer();
+    },
+    /** Stops the server process: from now on every /api request of the app fails for real. */
+    goDown: stopServer,
+    /** Starts the server again on the same database; nothing happens when it is running. */
+    async comeBack() {
+      if (!server) await startServer();
     },
     /** Removes everything this run made. Call it before lib.finish(). */
     stop: cleanUp,

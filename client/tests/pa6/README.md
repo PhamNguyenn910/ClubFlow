@@ -11,12 +11,16 @@ with what the server stores.
 | `auth-session-isolation.mjs` | The default dataset with a confirmed schedule (`server/testing/schedule.js`) | F2: sign-in, role guards, sign-out, and what happens to each window when several accounts are signed in at the same time                                                                                                                                                                                                                                                                                                                   |
 | `campaign-setup.mjs`         | The PA6 demonstration dataset (`npm run seed:pa6`)                           | F1 to F4: nothing public before the publication, the role guards of the Executive's screens, refused publications with a message per field, rows added and removed, Save as Draft, Preview, Publish, the public page, Apply through sign-in, draft and public version apart, the interview setup (positions, spans, rooms, 15, 20 and 30 minutes), a restart of the server, a refusal by the server shown on its field, Close Applications |
 | `main-flow.mjs`              | The PA6 demonstration dataset                                                | The PA#6 main flow, once: publish, two applications of one student, review, closing, Generate Draft, the same-applicant conflict seen and resolved, confirmation, read-only afterwards, both interviewers' assessments, Pass and Fail, publication, the student's results and notifications, a restart of the server                                                                                                                       |
+| `review-retry.mjs`           | The default dataset (`npm run seed`)                                         | F7, the feedback on PA#3 about two Retry buttons: the server is stopped and started again under Application Review, and one press of Retry loads everything that had failed (campaign, list, open application), once each; one request failing, recovering or late on its own; leaving the screen meanwhile. Its checks named TEST-ONLY make one request fail or wait inside the browser                                                   |
 
-`real-backend.mjs` is the helper of the last two. It prepares the environment with the two
+`real-backend.mjs` is the helper of all but the first. It prepares the environment with the two
 commands a person uses before the demonstration, `node server/src/db/seed-pa6.js`
 (`npm run seed:pa6`) and `node server/src/start.js` (`npm start`), in a schema of its own with a
 random name, and drops that schema at the end. Its `restart()` stops the server process and starts
-a new one on the same database, without seeding.
+a new one on the same database, without seeding; `goDown()` and `comeBack()` are the two halves
+of it, for what a screen does while the server is away. `dataset: 'default'` seeds the default
+dataset (`node server/src/db/seed.js`) instead, for the checks that need more applications than the
+main flow creates.
 
 The groups of `auth-session-isolation.mjs`:
 
@@ -38,6 +42,7 @@ npx playwright install chromium
 export DATABASE_URL=postgresql://postgres@localhost:5432/clubflow_test
 node client/tests/pa6/campaign-setup.mjs
 node client/tests/pa6/main-flow.mjs
+node client/tests/pa6/review-retry.mjs
 node client/tests/pa6/auth-session-isolation.mjs official
 node client/tests/pa6/auth-session-isolation.mjs shared
 ```
