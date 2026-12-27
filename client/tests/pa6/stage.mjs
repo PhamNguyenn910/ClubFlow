@@ -100,6 +100,7 @@ export async function openStage(options) {
 
   // ---------------------------------------------------------------- people in browser contexts of their own
   const answers = []; // every /api answer a page received: { who, method, path, status }
+  const pending = new WeakMap(); // page -> the /api requests it is still waiting for
   /** A page in a new browser context: its own storage, so its own session. */
   async function person(who, viewport) {
     const context = await newContext(viewport);
@@ -109,6 +110,13 @@ export async function openStage(options) {
     });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
+    // the /api requests of this page that have not been answered, failed or cancelled yet
+    const out = new Set();
+    pending.set(page, out);
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname.startsWith('/api/')) out.add(request);
+    });
+    for (const event of ['requestfinished', 'requestfailed']) page.on(event, (request) => out.delete(request));
     return page;
   }
   /** Fills the login form the page shows and waits for the screen behind it. */
@@ -134,10 +142,22 @@ export async function openStage(options) {
     await page.locator('h1').waitFor();
     await settled(page);
   }
-  /** No request is out and nothing says "Loading": the screen shows what it was sent. */
+  /**
+   * No /api request of the page is out and nothing says "Loading": the screen shows what it was
+   * sent. Waits for that state to hold for 200 ms, at most 10 seconds.
+   */
   async function settled(page) {
-    await page.waitForLoadState('networkidle');
-    await page.waitForFunction(() => !document.querySelector('main .state[role="status"]'), null, { timeout: 10000 });
+    const out = pending.get(page);
+    const deadline = Date.now() + 10000;
+    let quietSince = null;
+    for (;;) {
+      const quiet = out.size === 0 && (await page.locator('main .state[role="status"]').count()) === 0;
+      if (!quiet) quietSince = null;
+      else if (quietSince === null) quietSince = Date.now();
+      else if (Date.now() - quietSince >= 200) return;
+      if (Date.now() > deadline) throw new Error(`the screen did not settle within 10 seconds: ${out.size} request(s) still out (${[...out].map((r) => new URL(r.url()).pathname).join(', ')})`);
+      await page.waitForTimeout(50);
+    }
   }
   const addressOf = (page) => page.url().slice(APP.length);
   const button = (page, name) => page.getByRole('button', { name, exact: true });
