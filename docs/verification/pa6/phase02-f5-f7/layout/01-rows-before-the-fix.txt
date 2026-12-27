@@ -1,0 +1,44 @@
+PA#6 F7: the application list with several pages, and the layout of F5 to F7. Real back end: Express (server/src/start.js) on PostgreSQL, default dataset and eight more applications, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T06:14:58.923Z
+
+Pages, orders, filters and the search
+PASS  LIST-01 four pages of seventeen applications, eight of them sent at the same instant: every application once, the last page short; Previous page, a page number and a reload lead to the same rows
+PASS  LIST-02 each of the four orders through all its pages is the order of the API; two applications of one student, or of one instant, are ordered by their id
+PASS  LIST-03 from the last page, a filter, another order, a search or another page size each start at page 1; the statistics never change
+PASS  LIST-04 a search changed letter by letter ends on the rows of the last text; a search without a match says so and offers a way back
+
+The drawer from a page of the list
+PASS  LIST-05 an application opened from page 2 of a filtered, sorted list: closing it, Back and a reload keep the search, both filters, the order, the page and the page size
+PASS  LIST-06 four rows pressed one after another without waiting: the drawer ends on the last one, with its own name, statement and CV
+PASS  LIST-07 by the keyboard alone: Enter on a row opens it and moves to its heading, Tab reaches Close, Enter closes it and returns to the row
+PASS  LIST-08 a decision empties the last page of the submitted applications: the list moves to the page before it, says so, and the statistics add up
+
+Export CSV
+PASS  LIST-09 the file holds every application of the search and the filters, on all pages, in the chosen order, with the names as they are written, and says how many; nothing is changed
+
+The layout of F5 to F7 with long names, a 300-word statement and a long file name
+FAIL  LAYOUT Application Review: at 360, 390, 768, 820, 1024, 1100, 1280, 1440 px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px
+      @768: "Communications" is broken in the middle
+      @768: "5 Nov 2026, 09:15" is wider than its box (130 > 117 px)
+      @768: "6 Nov 2026, 14:30" is wider than its box (130 > 117 px)
+      @768: "7 Nov 2026, 10:05" is wider than its box (129 > 117 px)
+      @820: "Communications" is broken in the middle
+      @820: "5 Nov 2026, 09:15" is wider than its box (130 > 127 px)
+      @820: "6 Nov 2026, 14:30" is wider than its box (130 > 127 px)
+      @820: "7 Nov 2026, 10:05" is wider than its box (129 > 127 px)
+FAIL  LAYOUT Application Review with the drawer open: at 360, 390, 768, 820, 1024, 1100, 1280, 1440 px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px
+      @768: "Communications" is broken in the middle
+      @768: "A17Demo Empty ApplicantShortli" is wider than its box (725 > 718 px)
+      @768: "12 Nov 2026, 09:00" is wider than its box (140 > 117 px)
+      @768: "A16Demo Empty ApplicantSubmitt" is wider than its box (725 > 718 px)
+      @820: "Communications" is broken in the middle
+      @820: "12 Nov 2026, 09:00" is wider than its box (140 > 127 px)
+      @1100: "Communications" is broken in the middle
+      @1100: "12 Nov 2026, 09:00" is wider than its box (140 > 125 px)
+PASS  LAYOUT the application form after a refusal: at 360, 390, 768, 820, 1024, 1100, 1280, 1440 px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px
+PASS  LAYOUT My applications: at 360, 390, 768, 820, 1024, 1100, 1280, 1440 px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px
+PASS  LAYOUT one of my applications: at 360, 390, 768, 820, 1024, 1100, 1280, 1440 px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px
+
+12 passed, 2 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

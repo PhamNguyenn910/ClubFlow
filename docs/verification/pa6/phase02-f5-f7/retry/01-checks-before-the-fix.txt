@@ -1,0 +1,35 @@
+PA#6: Retry on Application Review. Real back end: Express (server/src/start.js) on PostgreSQL, default dataset, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T05:57:06.137Z
+
+The server is stopped and started again (nothing is intercepted)
+FAIL  RETRY-01 the campaign and the list have both failed: the screen offers one Retry, and one press loads both, each with one request; the filter, the order and the page size stay
+      failures on the screen, before and after one press: expected [{"campaign":1,"list":1,"application":0,"retry":1},{"campaign":0,"list":0,"application":0,"retry":0}], got [{"campaign":1,"list":1,"application":0,"retry":2},{"campaign":1,"list":0,"application":0,"retry":1}]
+FAIL  RETRY-02 pressed while the server is still away: one request each, the failure is shown again, nothing is sent by itself in the next 3 seconds, and the Executive stays signed in
+      requests of one press in 3 s: expected ["GET /api/applications","GET /api/campaign"], got ["GET /api/applications"]
+FAIL  RETRY-03 an application was open too: one press of Retry in the list loads the campaign, the list and the application
+      failures on the screen before: expected {"campaign":1,"list":1,"application":1,"retry":2}, got {"campaign":1,"list":1,"application":1,"retry":3}
+FAIL  RETRY-03 an application was open too: one press of Retry in the drawer loads the campaign, the list and the application
+      failures on the screen before: expected {"campaign":1,"list":1,"application":1,"retry":2}, got {"campaign":1,"list":1,"application":1,"retry":3}
+PASS  RETRY-04 the list alone fails, in the middle of a visit: its Retry asks for the list only; the campaign, the open application and a note that is not saved yet stay
+
+One request made to fail, or held back, inside the browser
+PASS  RETRY-05 TEST-ONLY the campaign alone fails: its Retry asks for the campaign only; the list stays on the screen
+FAIL  RETRY-06 TEST-ONLY after one press the list is there and the other request fails again: one Retry is left, and it asks only for what is missing
+      the first press: expected [["GET /api/applications","GET /api/campaign"],{"campaign":1,"list":0,"application":0,"retry":1}], got [["GET /api/applications"],{"campaign":1,"list":0,"application":0,"retry":1}]
+FAIL  RETRY-06 TEST-ONLY after one press the campaign is there and the other request fails again: one Retry is left, and it asks only for what is missing
+      locator.click: Error: strict mode violation: locator('main').getByRole('button', { name: 'Retry', exact: true }) resolved to 2 elements:
+          1) <button type="button" class="btn btn-secondary">Retry</button> aka getByRole('search').getByRole('button', { name: 'Retry' })
+          2) <button type="button" class="btn btn-secondary">Retry</button> aka getByRole('region', { name: 'Applications' }).getByRole('button')
+      
+      Call log:
+      [2m  - waiting for locator('main').getByRole('button', { name: 'Retry', exact: true })[22m
+      
+FAIL  RETRY-07 TEST-ONLY pressed twice, and pressed again while a request of the first press is still out: no request is sent a second time
+      page.waitForFunction: Timeout 8000ms exceeded.
+FAIL  RETRY-08 TEST-ONLY the Executive leaves while Retry is out: they stay where they went, and the requests are cancelled
+      cancelled requests and the screen: expected [["/api/applications","/api/campaign"],"/executive",1], got [["/api/applications"],"/executive",1]
+PASS  RETRY-09 TEST-ONLY the filter is changed while Retry is out: the late answer never replaces the list of the new filter
+
+3 passed, 8 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

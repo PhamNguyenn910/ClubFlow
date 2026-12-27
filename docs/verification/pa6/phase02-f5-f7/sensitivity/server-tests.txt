@@ -1,0 +1,27 @@
+unchanged copy: ([], '13')
+CAUGHT  M1 names of files read as Latin-1 again: 1 failing -> S5 the CV keeps the name of the file the student chose, Vietna
+CAUGHT  M2 a CV may be one byte larger: 1 failing -> S5 one PDF of 1 to 5 242 880 bytes, judged by its content; wha
+CAUGHT  M3 the declared type decides, not the content: 1 failing -> S5 one PDF of 1 to 5 242 880 bytes, judged by its content; wha
+CAUGHT  M4 words are counted between single spaces: 1 failing -> R2 a statement has 1 to 300 words, runs of characters between 
+CAUGHT  M5 two windows are enough: 1 failing -> R2 at least three different windows of the campaign; the choic
+CAUGHT  M6 a repeated window counts twice: 1 failing -> R2 at least three different windows of the campaign; the choic
+CAUGHT  M7 the windows are stored in the order they were sent: 1 failing -> R2 at least three different windows of the campaign; the choic
+CAUGHT  M8 the name of the form is taken instead of the account's: 1 failing -> R2 the name, the student ID and the faculty are the account's 
+CAUGHT  M9 one application per student instead of per position: 13 failing -> S5 the CV keeps the name of the file the student chose, Vietna | S5 one PDF of 1 to 5 242 880 bytes, judged by its content; wha | R2 a statement has 1 to 300 words, runs of characters between  | R2 at least three different windows of the campaign; the choic | R2 the name, the student ID and the faculty are the account's  | R3 one student, two positions, one application each: a burst o | R2 the campaign closes while a form is open: the late submissi | R4 S4 each application of one student has its own status, inte | F7 the pages of every order and filter hold each matching appl | F7 the search reads id, name, student ID, position and departm | F7 the statistics count the whole campaign whatever is searche | R4 a note, a decision or a changed decision touches one screen | F7 S4 the export holds every matching application of every pag
+CAUGHT  M10 the closing is checked before the duplicate: 1 failing -> R2 the campaign closes while a form is open: the late submissi
+CAUGHT  M11 applications are accepted after the closing: 1 failing -> R2 the campaign closes while a form is open: the late submissi
+CAUGHT  M12 the applicant sees a draft interview: 1 failing -> R4 S4 each application of one student has its own status, inte
+CAUGHT  M13 the applicant sees an unpublished decision: 1 failing -> R4 S4 each application of one student has its own status, inte
+CAUGHT  M14 the applicant receives the internal note: 1 failing -> R4 S4 each application of one student has its own status, inte
+CAUGHT  M15 any applicant may open any CV: 1 failing -> R4 S4 each application of one student has its own status, inte
+CAUGHT  M16 a decision is written to every application of the student: 3 failing -> R4 S4 each application of one student has its own status, inte | F7 the statistics count the whole campaign whatever is searche | R4 a note, a decision or a changed decision touches one screen
+CAUGHT  M17 a note also shortlists: 2 failing -> R4 S4 each application of one student has its own status, inte | R4 a note, a decision or a changed decision touches one screen
+CAUGHT  M18 no order between applications of one instant: 1 failing -> F7 the pages of every order and filter hold each matching appl
+CAUGHT  M19 pages overlap by one application: 2 failing -> F7 the pages of every order and filter hold each matching appl | F7 S4 the export holds every matching application of every pag
+CAUGHT  M20 the statistics follow the filters: 1 failing -> F7 the statistics count the whole campaign whatever is searche
+CAUGHT  M21 every application counts as a different applicant: 1 failing -> F7 the statistics count the whole campaign whatever is searche
+CAUGHT  M22 the search needs the accents: 1 failing -> F7 the search reads id, name, student ID, position and departm
+CAUGHT  M23 the export holds the first page only: 1 failing -> F7 S4 the export holds every matching application of every pag
+CAUGHT  M24 a quote inside a value is not doubled: 1 failing -> F7 S4 the export holds every matching application of every pag
+CAUGHT  M25 the export carries the internal note: 1 failing -> F7 S4 the export holds every matching application of every pag
+NOT APPLIED M26 a rejected application stays in the schedule rows 0

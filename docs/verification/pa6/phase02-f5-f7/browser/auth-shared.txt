@@ -1,0 +1,29 @@
+PA#6 F2: sign-in, roles and concurrent sessions. App: http://localhost:4173; API: the Express app of server/src on PostgreSQL, in a disposable schema. 2026-12-27T06:52:15.628Z
+
+Team quality goal: three accounts in three windows of one browser context
+PASS  AUTH-08a one context: three accounts sign in, one per window; until a reload each window keeps its account, its records and the account of its requests
+FAIL  AUTH-08b one context: each window is still signed in as its own account after it is reloaded
+      after one reload each, a window shows another account
+      window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+      window of int-content: int-content at /interviewer/interviews ("My interviews")
+PASS  AUTH-09a one context: Sign out in one window leaves the other two signed in while they stay open
+FAIL  AUTH-09b one context: after Sign out in one window, the other two are still signed in when they are reloaded
+      after the Sign out of studentA and one reload each, another session is gone or changed
+      window of exec: nobody at /login?returnTo=%2Fexecutive%2Fapplications ("Sign in")
+      window of studentA: nobody at / ("HCS Recruitment 2026 — Autumn Intake")
+      window of int-content: nobody at /login?returnTo=%2Finterviewer%2Finterviews ("Sign in")
+PASS  AUTH-10 one context: the account a window shows is always the account the server takes its requests for, before and after reloads and a Sign out elsewhere  [windows of exec / studentA / int-content. signed in: exec / studentA / int-content; reloaded: int-content / int-content / int-content; Sign out in the third window: int-content / int-content / nobody; reloaded again: nobody / nobody / nobody]
+FAIL  AUTH-11b one context: two rounds of opening the own list and reloading it, window after window: nobody is turned away from the own screen
+      4 of 6 reloads did not come back to the own screen of the window
+      round 1, window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      round 1, window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+      round 2, window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      round 2, window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+INFO  a window opened at /login after exec signed in elsewhere in the same context: exec at /executive ("Welcome, Đỗ Ngọc Minh Thư")
+
+shared: 3 passed, 3 failed (AUTH-08b, AUTH-09b, AUTH-11b)
+
+3 passed, 3 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

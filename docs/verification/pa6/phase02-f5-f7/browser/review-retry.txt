@@ -1,0 +1,21 @@
+PA#6: Retry on Application Review. Real back end: Express (server/src/start.js) on PostgreSQL, default dataset, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T06:51:19.396Z
+
+The server is stopped and started again (nothing is intercepted)
+PASS  RETRY-01 the campaign and the list have both failed: the screen offers one Retry, and one press loads both, each with one request; the filter, the order and the page size stay
+PASS  RETRY-02 pressed while the server is still away: one request each, the failure is shown again, nothing is sent by itself in the next 3 seconds, and the Executive stays signed in
+PASS  RETRY-03 an application was open too: one press of Retry in the list loads the campaign, the list and the application
+PASS  RETRY-03 an application was open too: one press of Retry in the drawer loads the campaign, the list and the application
+PASS  RETRY-04 the list alone fails, in the middle of a visit: its Retry asks for the list only; the campaign, the open application and a note that is not saved yet stay
+
+One request made to fail, or held back, inside the browser
+PASS  RETRY-05 TEST-ONLY the campaign alone fails: its Retry asks for the campaign only; the list stays on the screen
+PASS  RETRY-06 TEST-ONLY after one press the list is there and the other request fails again: one Retry is left, and it asks only for what is missing
+PASS  RETRY-06 TEST-ONLY after one press the campaign is there and the other request fails again: one Retry is left, and it asks only for what is missing
+PASS  RETRY-07 TEST-ONLY pressed twice, and pressed again while a request of the first press is still out: no request is sent a second time
+PASS  RETRY-08 TEST-ONLY the Executive leaves while Retry is out: they stay where they went, and the requests are cancelled
+PASS  RETRY-09 TEST-ONLY the filter is changed while Retry is out: the late answer never replaces the list of the new filter
+
+11 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

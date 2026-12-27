@@ -1,0 +1,14 @@
+CAUGHT  B1 client: Retry at the list loads the list only [review-retry, exit 1]: failing RETRY-01 RETRY-02 RETRY-03 RETRY-03 RETRY-05 RETRY-06 RETRY-06 RETRY-07 RETRY-08
+CAUGHT  B2 client: Retry loads everything, failed or not [review-retry, exit 1]: failing RETRY-04 RETRY-05 RETRY-06 RETRY-06 RETRY-07
+CAUGHT  B3 client: the application of the drawer is left out of Retry [review-retry, exit 1]: failing RETRY-03 RETRY-03
+CAUGHT  B4 client: Retry goes on by itself every second [review-retry, exit 1]: failing RETRY-02
+CAUGHT  B5 client: the page goes on saying that applications are open [applications, exit 1]: failing CLOSED-01
+CAUGHT  B6 client: the form is loaded again when the campaign has closed [applications, exit 1]: failing CLOSED-01 CLOSED-02
+CAUGHT  B7 client: a second press sends the application again [applications, exit 1]: failing APPLY-05
+MISSED  B8 client: the drawer is not started again for another application [applications, exit 0]: failing 
+CAUGHT  B9 client: another filter keeps the page number [review-list, exit 1]: failing LIST-02 LIST-03
+CAUGHT  B10 client: the export asks for the rows of the search only, without the filters [review-list, exit 1]: failing LIST-09
+CAUGHT  B11 server: names of files read as Latin-1 again [applications, exit 1]: failing APPLY-05 APPLY-06 REVIEW-02 KEPT-01
+CAUGHT  B12 server: a decision is written to every application of the student [applications, exit 1]: failing REVIEW-04 REVIEW-05 REVIEW-06 KEPT-01
+CAUGHT  B8 client: an answer is not kept with the application it was asked for (the keys of the drawer and of useApiData removed) [applications, exit 1; review-list, exit 1]: failing REVIEW-01 REVIEW-02 REVIEW-03 REVIEW-04 REVIEW-05 REVIEW-06 KEPT-01 LIST-01 LIST-02 LIST-03 LIST-04 LIST-06 LIST-08
+CAUGHT  B13 client: Close leaves the focus where the drawer was [applications, exit 1]: failing REVIEW-02

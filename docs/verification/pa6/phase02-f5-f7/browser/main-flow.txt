@@ -1,0 +1,25 @@
+PA#6 main flow through the screens. Real back end: Express (server/src/start.js) on PostgreSQL, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T06:50:36.644Z
+Seed: PA6 demonstration dataset ready in clubflow_p2_test on 127.0.0.1:5433: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  FLOW-01 the starting point: nothing is published, no application exists, and each of the four people signs in in a window of their own
+PASS  FLOW-02 the Executive publishes the prepared campaign; the visitor sees it and Apply asks to sign in
+PASS  FLOW-03 the Executive assigns an interviewer to each of the two positions; rooms, spans and 20 minutes were prepared; a reload shows the saved setup
+PASS  FLOW-04 Student A applies for two positions with a PDF CV: two applications are created now, A01 and A02; the same position again opens A01
+PASS  FLOW-05 the Executive reviews both: the CV and the statement beside the list; Shortlist Candidate on A01 changes A01 only, then A02 is shortlisted
+PASS  FLOW-06 applications close through Close Applications; the student is told so and no form is offered
+PASS  FLOW-07 Generate Draft places both interviews of the student without an overlap: First-Fit keeps them apart
+PASS  FLOW-08 both interviews at 09:00, with different interviewers in different rooms: the server marks both rows Conflict for the applicant only, each naming the other; saved, it blocks the confirmation
+PASS  FLOW-09 the Executive resolves the conflict and confirms once, after the summary; the schedule is Confirmed and read-only, after a reload too
+PASS  FLOW-10 after the confirmation Manage campaign and Interview setup can be read but not changed
+PASS  FLOW-11 the student sees each interview on its own application; each interviewer sees their own interview and its CV, and is refused the other one
+PASS  FLOW-12 each interviewer submits one assessment for their interview, after reading the CV
+PASS  FLOW-13 the Executive records Pass for A01 and Fail for A02; the student sees nothing before the publication
+PASS  FLOW-14 Publish Results, once, after the summary; the student then sees Passed on A01, Not selected on A02 and one notification for each
+PASS  FLOW-15 the server is stopped and started again on the same database: the results, the notifications and the sessions are still there
+
+PASS  the answers that were not 2xx are the refusals this run asked for; every change was sent by a page of the role that may make it  [119 answers to the pages; 18 changes: POST /api/campaign/publish, PUT /api/interview-setup, PATCH /api/applications/A01, PATCH /api/applications/A02, POST /api/campaign/close-applications, POST /api/schedule/generate, POST /api/schedule/draft/check, PUT /api/schedule/draft, POST /api/schedule/confirm, PUT /api/results/A01, PUT /api/results/A02, POST /api/results/publish by the Executive]
+
+16 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

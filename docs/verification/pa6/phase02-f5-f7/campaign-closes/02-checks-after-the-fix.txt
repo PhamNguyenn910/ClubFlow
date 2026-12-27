@@ -1,0 +1,34 @@
+PA#6 F5 to F7 through the screens. Real back end: Express (server/src/start.js) on PostgreSQL, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T06:12:26.951Z
+Seed: PA6 demonstration dataset ready in clubflow_p2_test on 127.0.0.1:5433: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+F5 the application form
+PASS  APPLY-01 name, student ID and faculty are the account's and cannot be typed over; an empty form sends nothing, says what each field needs and moves to the first
+PASS  APPLY-02 the counter follows the text, spaces, tabs and line breaks alike; 301 words are not sent and stay in the box; 300 are accepted
+PASS  APPLY-03 two windows are not enough; a window can be taken back; the choice stays after a refusal
+PASS  APPLY-04 a web page named .pdf, an empty file and a PDF one byte over 5 MB are refused at once, each with its reason; exactly 5 MB is accepted; the file can be changed again and again and nothing else is lost
+PASS  APPLY-05 Submit application, pressed twice, sends one application with the CV chosen last; it is A01, opened at once, and a reload does not repeat the message
+PASS  APPLY-06 a second position is a second application, A02, with its own statement, windows and CV; the first is unchanged
+PASS  APPLY-07 the same position again opens the existing application: from the campaign page nothing is sent; from a form left open in another tab the server refuses, and no third application, CV or change appears
+
+F7 the review
+PASS  REVIEW-01 the statistics count applications and students apart: four applications of two students; the search and the filters narrow the list and not the statistics
+PASS  REVIEW-02 the drawer shows the chosen application beside the list, its statement and its CV; another row shows another CV; Close keeps the filter and returns to the row
+PASS  REVIEW-03 an internal note is saved for one application without deciding it; it is there after a reload, not on the other application, and in no answer or screen of the student or an interviewer
+PASS  REVIEW-04 Shortlist Candidate, pressed twice, sends one decision: A01 is shortlisted, A02 stays submitted, the statistics follow, and the student sees exactly that
+PASS  REVIEW-05 Reject asks first: Cancel and Escape change nothing; then A02 is rejected with a message for the student, who reads it on A02 only, and never the note
+PASS  REVIEW-06 only the shortlisted application enters the draft schedule, and a draft is not an interview for the student
+
+F6 whose application it is, and what stays
+PASS  MINE-01 another student sees only their own application; the address of A01 is refused by the server, nothing of it is shown and the session stays
+PASS  MINE-02 after Sign out another account signs in in the same window: nothing of the first student is shown
+PASS  KEPT-01 the server is stopped and started again: the applications, each CV, the note, the decision and the message are read back, on the screen too, and everybody is still signed in
+
+F5 the campaign closes while a form is open
+PASS  CLOSED-01 the Executive closes applications in another browser while Student B is filling in the form: the server refuses it, the screen says that applications are closed and no longer says that they are open, and nothing is stored
+PASS  CLOSED-02 everything the student entered is still in the form, the chosen file included; a second press is refused again, once
+PASS  CLOSED-03 a form opened after the closing is not offered, for any position; the application already sent can still be opened
+
+19 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

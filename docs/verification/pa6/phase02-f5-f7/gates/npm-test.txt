@@ -1,0 +1,562 @@
+
+> clubflow@0.5.0 test
+> node client/tests/slots.check.mjs && node client/tests/setup-risks.check.mjs && npm --prefix server test
+
+ok    the review's example, 30 minutes: 09:00–09:15 and 09:15–09:30 share 09:00–09:30; 10:00–10:15 holds none
+ok    the same windows, 20 minutes: 09:00–09:20 lies across the first two; 10:00–10:15 holds none
+ok    a chain of three windows of 20 minutes, 30 minutes: each slot needs the two windows it lies across
+ok    a window with no slot of its own next to one that has one: the slot across both is named with both windows
+ok    no note when every window holds a slot of its own, even with a slot across two windows
+ok    no slot at all: every window is named, and no duration gives each window a slot of its own
+ok    two windows that touch and still hold no slot together are named as touching (15-minute windows, 20 minutes)
+ok    the windows of the default fixture hold a slot of their own with every duration
+ok    windows that cannot be read are left out, and an empty list gives no note
+ok    publication: the 20-minute windows of the third review are accepted; the mock places in the middle window alone a slot of 20 minutes, none of 15
+ok    publication: three 20-minute windows that touch are accepted; three 10-minute windows are refused, each with its 15-minute example
+ok    publication: every window fits some duration, but no one duration fits them all, so the window that 15 minutes misses is refused
+ok    3000 random campaigns (1000 of them on a 20- or 30-minute grid), 15, 20 and 30 minutes: the slots, the note and the publication rule agree with the mock
+      checked: 46725 windows with a duration, 12820 of them without a slot of their own, 8909 slots across windows, 4274 windows no slot reaches
+      publication rule: 1507 of 3000 campaigns can be published, 98 of them only with 20 or 30 minutes
+
+13 passed, 0 failed
+ok    the reported case: 09:00-10:00 split into 09:00-09:30 and 09:30-10:00 asks (an interview at 09:20-09:40 no longer fits)
+ok    the same split given in the other order asks too
+ok    a span split with a gap asks
+ok    a shortened span asks
+ok    a removed span asks
+ok    a span moved to another time asks
+ok    unchanged spans do not ask, in any order
+ok    a widened span does not ask
+ok    two touching spans joined into one span do not ask (each old span lies inside the new one)
+ok    an added span does not ask
+ok    the other risks are unchanged: a new slot duration, a room or a position taken away
+
+11 passed, 0 failed
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --test
+
+.env not found. Continuing without it.
+TAP version 13
+# .env not found. Continuing without it.
+# Subtest: R2 validates submission fields, open period and applicant projections
+ok 1 - R2 validates submission fields, open period and applicant projections
+  ---
+  duration_ms: 624.240195
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions produce one application and one duplicate linked to it
+ok 2 - R3 concurrent submissions produce one application and one duplicate linked to it
+  ---
+  duration_ms: 147.451867
+  type: 'test'
+  ...
+# Subtest: S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
+ok 3 - S5 verifies exact file boundaries, private bytes and clean rejection; S4 enforces owner access
+  ---
+  duration_ms: 256.687954
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S1 login treats credentials as data and preserves identical denial responses
+ok 4 - S1 login treats credentials as data and preserves identical denial responses
+  ---
+  duration_ms: 237.132776
+  type: 'test'
+  ...
+# Subtest: S4 verified bearer identifies only its signed account and expires on real time
+ok 5 - S4 verified bearer identifies only its signed account and expires on real time
+  ---
+  duration_ms: 138.139038
+  type: 'test'
+  ...
+# Subtest: S3 successful login and rejected login do not allow arbitrary origins
+ok 6 - S3 successful login and rejected login do not allow arbitrary origins
+  ---
+  duration_ms: 190.949767
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R2 accepts exactly 300 words and preserves all selected windows
+ok 7 - R2 accepts exactly 300 words and preserves all selected windows
+  ---
+  duration_ms: 192.685971
+  type: 'test'
+  ...
+# Subtest: R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
+ok 8 - R8 fixed demonstration time keeps unfinished interviews closed; real clock ignores the demo timestamp
+  ---
+  duration_ms: 317.23736
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R1 campaign draft validation, publication and closing follow the approved HTTP examples
+ok 9 - R1 campaign draft validation, publication and closing follow the approved HTTP examples
+  ---
+  duration_ms: 423.673853
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S4 protected mutation verifies identity before parsing the request
+ok 10 - S4 protected mutation verifies identity before parsing the request
+  ---
+  duration_ms: 181.539648
+  type: 'test'
+  ...
+# Subtest: API errors include contract fields and details even for unknown routes
+ok 11 - API errors include contract fields and details even for unknown routes
+  ---
+  duration_ms: 55.619975
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R2 closing instant is exclusive and a rejected application leaves its ID available
+ok 12 - R2 closing instant is exclusive and a rejected application leaves its ID available
+  ---
+  duration_ms: 260.032367
+  type: 'test'
+  ...
+# Subtest: S4 every contracted GET hides A01 internal notes across three workflow stages
+ok 13 - S4 every contracted GET hides A01 internal notes across three workflow stages
+  ---
+  duration_ms: 1278.454538
+  type: 'test'
+  ...
+# Subtest: R8 notification storage failure rolls back publication; separate sessions serialize retry
+ok 14 - R8 notification storage failure rolls back publication; separate sessions serialize retry
+  ---
+  duration_ms: 229.521174
+  type: 'test'
+  ...
+# Subtest: Write validators name missing fields, ignore unknown properties and preserve identity
+ok 15 - Write validators name missing fields, ignore unknown properties and preserve identity
+  ---
+  duration_ms: 404.017628
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Express serves an HTTP request through Supertest
+ok 16 - Express serves an HTTP request through Supertest
+  ---
+  duration_ms: 16.003587
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Identifier type errors identify roomIds[0] without changing the resource
+ok 17 - Identifier type errors identify roomIds[0] without changing the resource
+  ---
+  duration_ms: 245.050521
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify interviewers[0].id without changing the resource
+ok 18 - Identifier type errors identify interviewers[0].id without changing the resource
+  ---
+  duration_ms: 188.359795
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
+ok 19 - Identifier type errors identify interviewers[0].positionIds[0] without changing the resource
+  ---
+  duration_ms: 175.0702
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].applicationId without changing the resource
+ok 20 - Identifier type errors identify rows[0].applicationId without changing the resource
+  ---
+  duration_ms: 187.637886
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].interviewerId without changing the resource
+ok 21 - Identifier type errors identify rows[0].interviewerId without changing the resource
+  ---
+  duration_ms: 187.129116
+  type: 'test'
+  ...
+# Subtest: Identifier type errors identify rows[0].roomId without changing the resource
+ok 22 - Identifier type errors identify rows[0].roomId without changing the resource
+  ---
+  duration_ms: 179.688489
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
+ok 23 - R8 S4 assigned interviewer records one completed assessment while private notes remain hidden
+  ---
+  duration_ms: 378.952109
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S1 credentials, searches, filters and sorts treat SQL-like text as data
+ok 24 - S1 credentials, searches, filters and sorts treat SQL-like text as data
+  ---
+  duration_ms: 289.20263
+  type: 'test'
+  ...
+# Subtest: S4 ownership denies wrong-role mutations and other participants’ records
+ok 25 - S4 ownership denies wrong-role mutations and other participants’ records
+  ---
+  duration_ms: 407.267514
+  type: 'test'
+  ...
+# Subtest: S5 a valid PDF with an untrusted filename uses private generated storage
+ok 26 - S5 a valid PDF with an untrusted filename uses private generated storage
+  ---
+  duration_ms: 170.029502
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S5 the CV keeps the name of the file the student chose, Vietnamese letters included, for the student, the Executive and the download
+ok 27 - S5 the CV keeps the name of the file the student chose, Vietnamese letters included, for the student, the Executive and the download
+  ---
+  duration_ms: 322.935951
+  type: 'test'
+  ...
+# Subtest: S5 one PDF of 1 to 5 242 880 bytes, judged by its content; whatever is refused leaves no application, no CV record, no file and no used number
+ok 28 - S5 one PDF of 1 to 5 242 880 bytes, judged by its content; whatever is refused leaves no application, no CV record, no file and no used number
+  ---
+  duration_ms: 342.476309
+  type: 'test'
+  ...
+# Subtest: R2 a statement has 1 to 300 words, runs of characters between whitespace of any kind; the form and the server count the same
+ok 29 - R2 a statement has 1 to 300 words, runs of characters between whitespace of any kind; the form and the server count the same
+  ---
+  duration_ms: 262.644425
+  type: 'test'
+  ...
+# Subtest: R2 at least three different windows of the campaign; the choice is stored in the campaign's order and is what First-Fit schedules by
+ok 30 - R2 at least three different windows of the campaign; the choice is stored in the campaign's order and is what First-Fit schedules by
+  ---
+  duration_ms: 247.248593
+  type: 'test'
+  ...
+# Subtest: R2 the name, the student ID and the faculty are the account's whatever the form sends; an e-mail and a phone belong to one application only
+ok 31 - R2 the name, the student ID and the faculty are the account's whatever the form sends; an e-mail and a phone belong to one application only
+  ---
+  duration_ms: 256.410574
+  type: 'test'
+  ...
+# Subtest: R3 one student, two positions, one application each: a burst of submissions stores two, and a second try changes nothing of the first
+ok 32 - R3 one student, two positions, one application each: a burst of submissions stores two, and a second try changes nothing of the first
+  ---
+  duration_ms: 339.608288
+  type: 'test'
+  ...
+# Subtest: R2 the campaign closes while a form is open: the late submission is refused and stores nothing; a second try for a position already applied for still leads to that application
+ok 33 - R2 the campaign closes while a form is open: the late submission is refused and stores nothing; a second try for a position already applied for still leads to that application
+  ---
+  duration_ms: 239.845858
+  type: 'test'
+  ...
+# Subtest: R4 S4 each application of one student has its own status, interview and result; a rejected one never enters the schedule, and nothing internal reaches the student
+ok 34 - R4 S4 each application of one student has its own status, interview and result; a rejected one never enters the schedule, and nothing internal reaches the student
+  ---
+  duration_ms: 485.425513
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R1 a prepared draft stays private until its first publication; Save as Draft never changes what is public
+ok 35 - R1 a prepared draft stays private until its first publication; Save as Draft never changes what is public
+  ---
+  duration_ms: 294.036459
+  type: 'test'
+  ...
+# Subtest: R1 the first publication is refused with a message on each field that is missing, blank or impossible, and nothing becomes public
+ok 36 - R1 the first publication is refused with a message on each field that is missing, blank or impossible, and nothing becomes public
+  ---
+  duration_ms: 272.036414
+  type: 'test'
+  ...
+# Subtest: R1 a campaign may open and close on the same day; only the interview date has to be later
+ok 37 - R1 a campaign may open and close on the same day; only the interview date has to be later
+  ---
+  duration_ms: 357.106591
+  type: 'test'
+  ...
+# Subtest: R1 availability windows are published when one slot duration of 15, 20 or 30 minutes gives every window a slot of its own
+ok 38 - R1 availability windows are published when one slot duration of 15, 20 or 30 minutes gives every window a slot of its own
+  ---
+  duration_ms: 161.514196
+  type: 'test'
+  ...
+# Subtest: S4 only the Executive prepares, publishes and closes the campaign; everybody else reads the published version only
+ok 39 - S4 only the Executive prepares, publishes and closes the campaign; everybody else reads the published version only
+  ---
+  duration_ms: 431.386615
+  type: 'test'
+  ...
+# Subtest: R1 R2 Close Applications works once, for the Executive, while applications are open; applicants are refused from then on and nothing reopens them
+ok 40 - R1 R2 Close Applications works once, for the Executive, while applications are open; applicants are refused from then on and nothing reopens them
+  ---
+  duration_ms: 249.556337
+  type: 'test'
+  ...
+# Subtest: R1 PO-03 from the first application on, the opening date, the interview date and the windows are locked and the position stays; the rest can still be edited
+ok 41 - R1 PO-03 from the first application on, the opening date, the interview date and the windows are locked and the position stays; the rest can still be edited
+  ---
+  duration_ms: 300.644184
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: PA6 F4 interviewers are assigned to published positions only: none before the publication, one or several after it, kept across a restart
+ok 42 - PA6 F4 interviewers are assigned to published positions only: none before the publication, one or several after it, kept across a restart
+  ---
+  duration_ms: 291.137087
+  type: 'test'
+  ...
+# Subtest: PA6 F4 a setup that is not valid is refused on its field and changes nothing: accounts, rooms, positions and spans
+ok 43 - PA6 F4 a setup that is not valid is refused on its field and changes nothing: accounts, rooms, positions and spans
+  ---
+  duration_ms: 173.109897
+  type: 'test'
+  ...
+# Subtest: PA6 F4 one slot duration for the campaign: 15, 20 and 30 minutes are stored and cut the same day; any other value is refused
+ok 44 - PA6 F4 one slot duration for the campaign: 15, 20 and 30 minutes are stored and cut the same day; any other value is refused
+  ---
+  duration_ms: 409.54056
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: PA6 main flow from the demonstration dataset: publish, two applications of one student, review, closing, a same-applicant conflict found and resolved, confirmation, assessments, results and notifications
+ok 45 - PA6 main flow from the demonstration dataset: publish, two applications of one student, review, closing, a same-applicant conflict found and resolved, confirmation, assessments, results and notifications
+  ---
+  duration_ms: 759.008473
+  type: 'test'
+  ...
+# Subtest: PA6 main flow with the real clock: an interview cannot be assessed before it has ended, so the demonstration needs the demo clock
+ok 46 - PA6 main flow with the real clock: an interview cannot be assessed before it has ended, so the demonstration needs the demo clock
+  ---
+  duration_ms: 299.968585
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: F7 the pages of every order and filter hold each matching application once, also when nine were submitted at the same instant
+ok 47 - F7 the pages of every order and filter hold each matching application once, also when nine were submitted at the same instant
+  ---
+  duration_ms: 1292.608104
+  type: 'test'
+  ...
+# Subtest: F7 the search reads id, name, student ID, position and department, ignores case, accents and spacing, and treats every character as itself
+ok 48 - F7 the search reads id, name, student ID, position and department, ignores case, accents and spacing, and treats every character as itself
+  ---
+  duration_ms: 456.165967
+  type: 'test'
+  ...
+# Subtest: F7 the statistics count the whole campaign whatever is searched: applications and different students, and the three statuses add up after every decision
+ok 49 - F7 the statistics count the whole campaign whatever is searched: applications and different students, and the three statuses add up after every decision
+  ---
+  duration_ms: 424.970614
+  type: 'test'
+  ...
+# Subtest: R4 a note, a decision or a changed decision touches one screening record and nothing else; what is refused changes nothing
+ok 50 - R4 a note, a decision or a changed decision touches one screening record and nothing else; what is refused changes nothing
+  ---
+  duration_ms: 547.929634
+  type: 'test'
+  ...
+# Subtest: F7 S4 the export holds every matching application of every page, in the chosen order, survives commas, quotes and line breaks, changes nothing and is for the Executive only
+ok 51 - F7 S4 the export holds every matching application of every page, in the chosen order, survives commas, quotes and line breaks, changes nothing and is for the Executive only
+  ---
+  duration_ms: 576.364745
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+ok 52 - PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+  ---
+  duration_ms: 675.941268
+  type: 'test'
+  ...
+# Subtest: PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+ok 53 - PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+  ---
+  duration_ms: 234.326337
+  type: 'test'
+  ...
+# Subtest: PA6 seed refuses a database that holds another dataset and changes nothing in it
+ok 54 - PA6 seed refuses a database that holds another dataset and changes nothing in it
+  ---
+  duration_ms: 81.238643
+  type: 'test'
+  ...
+# Subtest: PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+ok 55 - PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+  ---
+  duration_ms: 262.217685
+  type: 'test'
+  ...
+# Subtest: PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link
+ok 56 - PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link
+  ---
+  duration_ms: 125.603449
+  type: 'test'
+  ...
+# Subtest: PA6 seed says when the clock does not fit the prepared dates
+ok 57 - PA6 seed says when the clock does not fit the prepared dates
+  ---
+  duration_ms: 46.973019
+  type: 'test'
+  ...
+# Subtest: PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+ok 58 - PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+  ---
+  duration_ms: 76.08791
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Screening text preserves Unicode and rejects unrepresentable notes and messages
+ok 59 - Screening text preserves Unicode and rejects unrepresentable notes and messages
+  ---
+  duration_ms: 204.612917
+  type: 'test'
+  ...
+# Subtest: Campaign rejects unrepresentable names and nested position text before JSONB storage
+ok 60 - Campaign rejects unrepresentable names and nested position text before JSONB storage
+  ---
+  duration_ms: 168.680363
+  type: 'test'
+  ...
+# Subtest: Application rejects invalid multipart text without allocating a row or writing a CV
+ok 61 - Application rejects invalid multipart text without allocating a row or writing a CV
+  ---
+  duration_ms: 159.188846
+  type: 'test'
+  ...
+# Subtest: Assessment and outcome reject invalid text before changing a confirmed interview
+ok 62 - Assessment and outcome reject invalid text before changing a confirmed interview
+  ---
+  duration_ms: 268.416561
+  type: 'test'
+  ...
+# Subtest: Login rejects unrepresentable credential text with the same authentication denial
+ok 63 - Login rejects unrepresentable credential text with the same authentication denial
+  ---
+  duration_ms: 193.838088
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S4 all protected method/path pairs require a valid signed session before reading a body
+ok 64 - S4 all protected method/path pairs require a valid signed session before reading a body
+  ---
+  duration_ms: 312.907478
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Malformed path encoding receives a client error in the API envelope
+ok 65 - Malformed path encoding receives a client error in the API envelope
+  ---
+  duration_ms: 177.810795
+  type: 'test'
+  ...
+# Subtest: Screening searches preserve literal question marks and subsequent query parameters
+ok 66 - Screening searches preserve literal question marks and subsequent query parameters
+  ---
+  duration_ms: 136.47521
+  type: 'test'
+  ...
+# Subtest: Pagination rejects unrepresentable integers without returning null or a rounded page
+ok 67 - Pagination rejects unrepresentable integers without returning null or a rounded page
+  ---
+  duration_ms: 137.669529
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R8 results follow the complete independent publication walkthrough
+ok 68 - R8 results follow the complete independent publication walkthrough
+  ---
+  duration_ms: 678.876157
+  type: 'test'
+  ...
+# Subtest: R8 and S4 publication is atomic, single-success and scoped to each applicant
+ok 69 - R8 and S4 publication is atomic, single-success and scoped to each applicant
+  ---
+  duration_ms: 312.243894
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R5 first-fit schedules shortlisted applicants deterministically and explains A06
+ok 70 - R5 first-fit schedules shortlisted applicants deterministically and explains A06
+  ---
+  duration_ms: 202.544336
+  type: 'test'
+  ...
+# Subtest: R6 preview reports symmetric conflicts without changing draft rows
+ok 71 - R6 preview reports symmetric conflicts without changing draft rows
+  ---
+  duration_ms: 164.288923
+  type: 'test'
+  ...
+# Subtest: R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
+ok 72 - R7 open campaign blocks confirmation; two eligible confirmations succeed exactly once
+  ---
+  duration_ms: 324.662731
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R4 independently screens applications and protects their internal notes
+ok 73 - R4 independently screens applications and protects their internal notes
+  ---
+  duration_ms: 545.645355
+  type: 'test'
+  ...
+# Subtest: S1 and S4 executive-only screening handles literal searches without exposing other records
+ok 74 - S1 and S4 executive-only screening handles literal searches without exposing other records
+  ---
+  duration_ms: 218.121071
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Seed restores the approved application IDs, private note and CV metadata
+ok 75 - Seed restores the approved application IDs, private note and CV metadata
+  ---
+  duration_ms: 107.272407
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: Executive interview setup validates and persists the approved HTTP examples
+ok 76 - Executive interview setup validates and persists the approved HTTP examples
+  ---
+  duration_ms: 339.57779
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S4 the verified role claim matches the current account, including after a role change
+ok 77 - S4 the verified role claim matches the current account, including after a role change
+  ---
+  duration_ms: 249.869935
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: S2 valid environment starts the HTTP listener
+ok 78 - S2 valid environment starts the HTTP listener
+  ---
+  duration_ms: 193.44379
+  type: 'test'
+  ...
+# Subtest: S2 missing JWT_SECRET exits before listening and identifies the missing setting
+ok 79 - S2 missing JWT_SECRET exits before listening and identifies the missing setting
+  ---
+  duration_ms: 159.941823
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R7 a concurrent schedule edit cannot modify a confirmed assignment
+ok 80 - R7 a concurrent schedule edit cannot modify a confirmed assignment
+  ---
+  duration_ms: 224.918502
+  type: 'test'
+  ...
+# Subtest: S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
+ok 81 - S5 failed CV metadata write rolls back bytes and application; reseed clears only owned uploads
+  ---
+  duration_ms: 182.213017
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28509.45576

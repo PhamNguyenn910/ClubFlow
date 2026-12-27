@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: S5 the CV keeps the name of the file the student chose, Vietnamese letters included, for the student, the Executive and the download
+not ok 1 - S5 the CV keeps the name of the file the student chose, Vietnamese letters included, for the student, the Executive and the download
+  ---
+  duration_ms: 267.223093
+  type: 'test'
+  location: '/home/claude/p2/src/ClubFlow/server/test/pa6-applications.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    pos-content
+    + actual - expected
+    
+    + 'CV Nguyá»\x85n Tráº§n Báº£o Anh - Ä\x90Æ¡n á»©ng tuyá»\x83n.pdf'
+    - 'CV Nguyễn Trần Bảo Anh - Đơn ứng tuyển.pdf'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CV Nguyễn Trần Bảo Anh - Đơn ứng tuyển.pdf'
+  actual: 'CV Nguyá»\x85n Tráº§n Báº£o Anh - Ä\x90Æ¡n á»©ng tuyá»\x83n.pdf'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/p2/src/ClubFlow/server/test/pa6-applications.test.js:41:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430.84846
