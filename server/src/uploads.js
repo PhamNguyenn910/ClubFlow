@@ -5,6 +5,8 @@ import { invalidBody } from './domain/http.mjs';
 // Bound transport buffering separately from the 5 MiB business limit.
 const upload = multer({
   storage: multer.memoryStorage(),
+  // Browsers send the name of a file as UTF-8 bytes; read as Latin-1, the default, "Nguyễn" breaks.
+  defParamCharset: 'utf8',
   limits: {
     fileSize: 6 * 1024 * 1024 + 1,
     files: 2,
