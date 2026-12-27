@@ -778,8 +778,9 @@ h2[tabindex='-1']:focus {
 .screening-readonly > p {
   margin: 0;
 }
-/* a wide list: each application on one line, like a table row */
-@container (min-width: 720px) {
+/* a wide list: each application on one line, like a table row. Below 860 px the four facts are too
+   narrow side by side: "Communications" breaks inside the word and the time leaves its column. */
+@container (min-width: 860px) {
   .review-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
     align-items: center;
