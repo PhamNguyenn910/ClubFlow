@@ -15,7 +15,7 @@ import {
   validateApplication,
   wordCount,
 } from '../../utils/applicationForm.js';
-import { formatDate } from '../../utils/dates.js';
+import { formatDate, withReadableInstants } from '../../utils/dates.js';
 import { fieldErrorsFrom } from '../../utils/fieldErrors.js';
 import { formatBytes } from '../../utils/files.js';
 
@@ -46,7 +46,7 @@ function existingApplicationId(error) {
  * The fixed application form (PO-04, PO-05, PO-06). Everything the applicant entered stays in
  * the form when the API refuses it, the chosen CV included; nothing is kept in browser storage.
  */
-export function ApplicationForm({ campaign, position, user }) {
+export function ApplicationForm({ campaign, position, user, onClosed }) {
   const navigate = useNavigate();
   const rootRef = useRef(null);
   const focusOn = useFocusRequest(rootRef);
@@ -198,6 +198,7 @@ export function ApplicationForm({ campaign, position, user }) {
       }
       sending.current = false;
       setPending(false);
+      if (error.code === 'CAMPAIGN_CLOSED') onClosed();
       const fields = fieldErrorsFrom(error);
       setApiErrors(fields);
       setFailure({ error, hadFields: Object.keys(fields).length > 0 });
@@ -227,7 +228,7 @@ export function ApplicationForm({ campaign, position, user }) {
           {showFailure ? (
             <ApiErrorAlert
               title={FAILED[failure.error.code] || 'The application was not sent'}
-              error={failure.error}
+              error={{ ...failure.error, message: withReadableInstants(failure.error.message) }}
               more={unplaced}
             >
               <p>

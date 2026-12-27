@@ -25,6 +25,10 @@ export function formatInstant(instant) {
   return Number.isNaN(date.getTime()) ? String(instant ?? '') : instantFormat.format(date);
 }
 
+/** A sentence of the API with its instants written for people: "closed at 2026-11-12T09:00:00+07:00." -> "closed at 12 Nov 2026, 09:00." */
+export const withReadableInstants = (text) =>
+  String(text ?? '').replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+07:00/g, formatInstant);
+
 /** "2026-11-24" -> "Tue, 24 Nov 2026". A calendar date has no time zone, so none is applied. */
 export function formatDate(day) {
   const date = new Date(`${day}T00:00:00Z`);

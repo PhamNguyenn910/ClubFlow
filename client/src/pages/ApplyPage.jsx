@@ -49,6 +49,9 @@ export function ApplyPage() {
     setFormAccount(user.id);
     setRestartedFor(user.id);
   }
+  // The API refused an application with CAMPAIGN_CLOSED: the campaign closed while the form was
+  // open. The form stays, with everything in it, and the page no longer says that it is open.
+  const [closedMeanwhile, setClosedMeanwhile] = useState(false);
   const ready = source.status === 'ready' ? source.data : null;
   const position =
     ready && ready.campaign ? ready.campaign.positions.find((p) => p.id === positionId) : null;
@@ -138,10 +141,8 @@ export function ApplyPage() {
     );
   }
 
-  const state = STATES[campaign.applicationState] || {
-    tone: 'neutral',
-    label: campaign.applicationState,
-  };
+  const shownState = closedMeanwhile ? 'closed' : campaign.applicationState;
+  const state = STATES[shownState] || { tone: 'neutral', label: shownState };
   const closed = campaign.applicationState === 'closed';
   const windowsMissing = campaign.availabilityWindows.length < MIN_WINDOWS;
   return (
@@ -171,18 +172,20 @@ export function ApplyPage() {
             <dt>Places</dt>
             <dd>{position.quota}</dd>
           </div>
-          <div>
-            <dt>
-              {closed
-                ? campaign.closedEarly
-                  ? 'Applications closed early'
-                  : 'Applications closed'
-                : 'Applications close'}
-            </dt>
-            <dd>
-              <time dateTime={campaign.closesAt}>{formatInstant(campaign.closesAt)}</time>
-            </dd>
-          </div>
+          {closedMeanwhile ? null : (
+            <div>
+              <dt>
+                {closed
+                  ? campaign.closedEarly
+                    ? 'Applications closed early'
+                    : 'Applications closed'
+                  : 'Applications close'}
+              </dt>
+              <dd>
+                <time dateTime={campaign.closesAt}>{formatInstant(campaign.closesAt)}</time>
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Interviews</dt>
             <dd>
@@ -252,6 +255,7 @@ export function ApplyPage() {
           campaign={campaign}
           position={position}
           user={user}
+          onClosed={() => setClosedMeanwhile(true)}
         />
       ) : null}
     </div>
