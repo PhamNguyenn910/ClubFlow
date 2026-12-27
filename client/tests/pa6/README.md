@@ -15,6 +15,27 @@ with what the server stores.
 | `review-list.mjs`            | The default dataset and eight more applications, sent through the API before the first check | F7: four pages in every order without a gap or a repeat, filters, search and page size from the last page, the drawer opened from a page, by the keyboard too, a page emptied by a decision, Export CSV against the API; and the layout of the F5 to F7 screens at eight widths from 360 to 1440 px with the longest values the form accepts                                                                                               |
 | `review-retry.mjs`           | The default dataset (`npm run seed`)                                                         | F7, the feedback on PA#3 about two Retry buttons: the server is stopped and started again under Application Review, and one press of Retry loads everything that had failed (campaign, list, open application), once each; one request failing, recovering or late on its own; leaving the screen meanwhile. Its checks named TEST-ONLY make one request fail or wait inside the browser                                                   |
 
+The scripts added for the final phase, F8 to F11 and the whole flow. They start from the PA6
+demonstration dataset; `stage.mjs` is their helper.
+
+| Script | What it covers |
+| --- | --- |
+| `schedule-confirm.mjs` | F8 and F9 on the screens: the generation form, every row with its status, reason or overlap, Edit, Resolve, + Assign Slot, Save Changes, Export CSV, the blockers of the confirmation, the one confirmation, the read-only state, a stale window, and what the API refuses afterwards |
+| `interviews-results.mjs` | F10 and F11 on the screens: two interviewers in windows of their own, a foreign interview by its address and through the API, the CV, the one assessment, Pass and Fail, nothing visible before the publication, the one publication, results and notifications of two students |
+| `recovery-f8-f11.mjs` | AGENTS.md, "Recovery from partial API failures", on Interview Scheduling, an interview, Final Results, My interviews and Notifications: one Retry for everything that failed, no request twice, the open editor and typed text kept |
+| `layout-f1-f7.mjs`, `layout-f8-f11.mjs` | AGENTS.md, "Responsive layouts and text integrity": 24 and 23 states at 360, 390, 768, 820, 1024, 1100, 1280 and 1440 px; page overflow, headings, labels, tap targets, broken words, text outside its box, cut controls |
+| `final-flow.mjs` | The final end-to-end flow, F1 to F11, through the screens only, with a reload at every key point and a comparison with the back end at the end |
+| `w3c-nu.mjs` | The W3C Nu HTML Checker, run on this computer, on `client/index.html`, `client/dist/index.html` and 26 rendered screens. Needs `VNU_JAR` or `VNU_CMD`; without a checker it ends `BLOCKED` |
+
+`stage.mjs` keeps two ways of changing data apart. `person()` and `signedIn()` give a browser
+context per person, signed in through the login form: what happens there is what a user does.
+`send()`, `done()`, `applyAs()` and `prepare()` send real HTTP requests to the real server with
+the token a demo account gets from `POST /api/auth/login`; the scripts use them to prepare the
+starting point of a case that is not the main flow, and to ask the API directly what it refuses.
+No answer is mocked and the database is never written to directly. A check that cuts a single
+request in the browser, to produce a partial failure, says `TEST-ONLY` in its name.
+`final-flow.mjs` uses neither: every change in it is a press on the screen.
+
 `real-backend.mjs` is the helper of all but the first. It prepares the environment with the two
 commands a person uses before the demonstration, `node server/src/db/seed-pa6.js`
 (`npm run seed:pa6`) and `node server/src/start.js` (`npm start`), in a schema of its own with a
@@ -47,9 +68,19 @@ node client/tests/pa6/main-flow.mjs
 node client/tests/pa6/applications.mjs
 node client/tests/pa6/review-list.mjs
 node client/tests/pa6/review-retry.mjs
+node client/tests/pa6/schedule-confirm.mjs
+node client/tests/pa6/interviews-results.mjs
+node client/tests/pa6/recovery-f8-f11.mjs
+node client/tests/pa6/layout-f1-f7.mjs
+node client/tests/pa6/layout-f8-f11.mjs
+node client/tests/pa6/final-flow.mjs
 node client/tests/pa6/auth-session-isolation.mjs official
 node client/tests/pa6/auth-session-isolation.mjs shared
+VNU_JAR=/path/to/vnu.jar node client/tests/pa6/w3c-nu.mjs
 ```
+
+The scripts run one after the other: each uses ports 3001 and 4173. The job `pa6-real-backend`
+of `.github/workflows/ci.yml` runs all of them except the `shared` group and `w3c-nu.mjs`.
 
 `DATABASE_URL` names a database made for tests. No script runs `npm run seed` or touches the
 tables of that database: each works in a schema it creates and drops. `auth-session-isolation.mjs`
