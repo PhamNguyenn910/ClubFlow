@@ -1,0 +1,41 @@
+PA#6 F1–F4 through the screens. Real back end: Express (server/src/start.js) on PostgreSQL, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. 2026-12-27T05:16:06.372Z
+Seed: PA6 demonstration dataset ready in clubflow_p1_test on 127.0.0.1:5433: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+Before the first publication
+PASS  F1-01 a visitor is told that no campaign is published yet; nothing of the prepared draft is shown, and the API answers 404
+PASS  F2-01 each role signs in in its own window; the Applicant and the Interviewer are turned away from Manage campaign and Interview setup, stay signed in, and the API refuses them too
+PASS  F3-01 Manage campaign shows the prepared draft exactly as the API stores it: not published, nothing locked
+PASS  F3-02 Publish Campaign with a blank name, impossible dates or a quota of 0 is refused before anything is sent, with a message on each field; the values stay in the form
+PASS  F3-03 rows are added and removed: a fifth position stays, a sixth position and a sixth window are added and removed again
+PASS  F3-04 Save as Draft, pressed twice, sends one request and stores the form; nothing becomes public; a reload shows the saved values
+PASS  F4-01 before the publication Interview setup says the campaign must be published first, and leads back to Manage campaign
+PASS  F3-05 Preview Campaign shows what is in the form, also what is not saved; it sends nothing, saves nothing, publishes nothing; Back to editing keeps the form
+
+The first publication
+PASS  F3-06 Publish Campaign, pressed twice, sends one request; the campaign is published and open, and the server gave the new position its id
+PASS  F1-02 the visitor now sees the campaign: description, dates, instructions, departments, positions with quotas and requirements, as the API answers them; 360, 768 and 1280 px  [
+      pa6 public campaign @360: clientWidth=360 scrollWidth=360 h1=1 headings=[1 2 2 2 3 4 4 3 4 4 3 4] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      pa6 public campaign @768: clientWidth=768 scrollWidth=768 h1=1 headings=[1 2 2 2 3 4 4 3 4 4 3 4] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"
+      pa6 public campaign @1280: clientWidth=1280 scrollWidth=1280 h1=1 headings=[1 2 2 2 3 4 4 3 4 4 3 4] inputs=0 unlabelled=0 standalone targets=9 min height=44px title="HCS Recruitment 2026 — Autumn Intake | ClubFlow"]
+PASS  F1-03 Apply asks the visitor to sign in and comes back to the form of that position; opening the form creates no application
+PASS  F2-02 Apply is for applicants only: an Interviewer sees no Apply link and is turned away from the form address; so is the Executive
+PASS  F1-04 a draft saved after the publication stays the Executive's: the public page does not change until it is published; Discard unpublished changes restores the working copy
+
+Interview setup
+PASS  F4-02 Interview setup shows what the API stores: the interview date of the campaign, 20 minutes, rooms A101 and B203, three interviewers with their spans and no position yet
+PASS  F4-03 a setup without a room, or with a span that ends before it starts, is refused before anything is sent, with a message on each
+PASS  F4-04 positions (one interviewer with two), spans changed, added and removed, a room swapped and 30 minutes: Save Changes asks first, sends one request, and the API stores exactly the form
+PASS  F4-05 the saved setup is still there after a reload and after leaving the screen and coming back
+PASS  F4-06 one slot duration at a time: 15 minutes, then 20 minutes, each stored for the campaign and read back by the schedule
+PASS  F4-07 the server is stopped and started again on the same database: the campaign and the setup are read back from PostgreSQL, and the Executive is still signed in
+
+The first application, a refusal by the server, and Close Applications
+PASS  F3-07 a form opened before the first application sends a locked field: the server answers 409, its message is shown on that field, the values stay and the screen does not move
+PASS  F3-08 Close Applications asks first and sends one request; the public page says closed, no Apply is offered, and a publication afterwards does not reopen
+
+PASS  the answers that were not 2xx are the refusals this run asked for: 404 while nothing was published, and the one 409 of F3-07  [76 answers to the pages; 11 changes, all sent by a page: PUT /api/campaign/draft, POST /api/campaign/publish, PUT /api/interview-setup, POST /api/my/applications, POST /api/campaign/close-applications]
+
+22 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

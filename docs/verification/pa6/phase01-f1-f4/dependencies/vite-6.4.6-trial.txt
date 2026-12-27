@@ -1,0 +1,31 @@
+Trial of vite 5.4.21 -> 6.4.6 on a copy of client/ outside the repository (nothing of it is delivered).
+Date: 27 December 2026. Node v22.24.0, npm 10.9.9. The copy reached server/, mock/ and the root node_modules through symbolic links.
+
+== npm install --ignore-scripts --save-dev --save-exact vite@6.4.6
+install rc=0
+clubflow-client@0.3.0 /tmp/vite6/client
++-- @vitejs/plugin-react@4.7.0
+| `-- vite@6.4.6 deduped
+`-- vite@6.4.6
+  `-- esbuild@0.25.12
+
+== npm audit after the change
+{'info': 0, 'low': 0, 'moderate': 1, 'high': 1, 'critical': 0, 'total': 2}
+  react-router high 6.0.0 - 7.18.2
+  react-router-dom moderate 6.0.0-alpha.0 - 7.17.0
+
+== vite build
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.36 kB
+dist/assets/index-Cfx7kZQD.css   24.19 kB │ gzip:   4.85 kB
+dist/assets/index-FOlzZacf.js   387.70 kB │ gzip: 112.41 kB
+✓ built in 1.13s
+
+== browser checks on that build
+npm run test:browser (mock):            review-fixes.mjs 22 passed, 0 failed; c5-c7-corrections.mjs 7 passed, 0 failed
+walkthrough-c1-c11.mjs (mock, CHROME_PATH=full Chrome): 55 passed, 0 failed
+PA6 checks (real back end):             campaign-setup.mjs 22 passed, 0 failed; main-flow.mjs 16 passed, 0 failed
+
+First attempt of walkthrough-c1-c11.mjs with Playwright's headless Chromium stopped on '.cv-viewer object': that browser has no PDF viewer; with the full Chrome it passed (55/55).
+First attempt of the two PA6 checks ended BLOCKED ('exec could not sign in'): the seed command, started through the symbolic link of this copy, had exited 0 without seeding. Fixed in server/src/db/seed-pa6.js (test: 'PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link').

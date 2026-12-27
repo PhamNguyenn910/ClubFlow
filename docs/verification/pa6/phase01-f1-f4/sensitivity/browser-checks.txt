@@ -1,0 +1,5 @@
+CAUGHT  B1 server: Save as Draft also publishes [campaign-setup, exit 1]: failing F1-04 F4-07
+CAUGHT  B2 client: the role guard lets every signed-in role through [campaign-setup, exit 1]: failing F2-01 F2-02 the
+CAUGHT  B3 client: Apply is still offered after applications closed [campaign-setup, exit 1]: failing F3-08
+CAUGHT  B4 client: the form no longer checks the closing date against the opening date [campaign-setup, exit 1]: failing F3-02 F3-03 F3-05 F3-06 F1-02 F1-03
+CAUGHT  B5 server: the same applicant at the same time is not a conflict [main-flow, exit 1]: failing FLOW-08 FLOW-09 FLOW-10 FLOW-11 FLOW-12 FLOW-13

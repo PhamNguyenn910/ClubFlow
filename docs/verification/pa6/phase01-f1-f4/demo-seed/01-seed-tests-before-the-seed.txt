@@ -1,0 +1,162 @@
+TAP version 13
+# Subtest: PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+not ok 1 - PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+  ---
+  duration_ms: 33.47416
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js' imported from /home/claude/p1/src/ClubFlow/server/testing/pa6.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+not ok 2 - PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+  ---
+  duration_ms: 8.460067
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:70:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js' imported from /home/claude/p1/src/ClubFlow/server/testing/pa6.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: PA6 seed refuses a database that holds another dataset and changes nothing in it
+not ok 3 - PA6 seed refuses a database that holds another dataset and changes nothing in it
+  ---
+  duration_ms: 90.289047
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:97:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js' imported from /home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+not ok 4 - PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+  ---
+  duration_ms: 29.027218
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.24.0
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    TestContext.<anonymous> (file:///home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:127:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PA6 seed says when the clock does not fit the prepared dates
+not ok 5 - PA6 seed says when the clock does not fit the prepared dates
+  ---
+  duration_ms: 0.830274
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:141:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js' imported from /home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+not ok 6 - PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+  ---
+  duration_ms: 6.236357
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:155:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/home/claude/p1/src/ClubFlow/server/src/db/seed-pa6.js' imported from /home/claude/p1/src/ClubFlow/server/testing/pa6.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 424.353644

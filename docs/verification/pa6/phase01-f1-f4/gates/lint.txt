@@ -1,0 +1,4 @@
+
+> clubflow@0.5.0 lint
+> eslint --max-warnings 0 client/src client/vite.config.js server/src eslint.config.mjs
+

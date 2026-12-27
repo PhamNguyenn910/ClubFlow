@@ -1,0 +1,17 @@
+
+> clubflow-client@0.3.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 117 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.36 kB
+dist/assets/index-Cx2hTDcQ.css   24.21 kB │ gzip:   4.85 kB
+dist/assets/index-Y7bOMYQK.js   385.27 kB │ gzip: 111.46 kB
+✓ built in 1.30s
+
+== git status --short after the build (client/dist is tracked: no line for it means the build equals the committed one)
+?? docs/pa6/
+?? docs/verification/pa6/phase01-f1-f4/

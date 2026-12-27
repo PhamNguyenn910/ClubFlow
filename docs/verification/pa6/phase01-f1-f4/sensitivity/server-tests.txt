@@ -1,0 +1,16 @@
+CAUGHT  M1 public endpoint answers the draft while nothing is published: 6 failing -> R1 a prepared draft stays private until its first pu | R1 the first publication is refused with a message o | R1 availability windows are published when one slot 
+CAUGHT  M2 closing date before today accepted: 1 failing -> R1 the first publication is refused with a message o
+CAUGHT  M3 only 15-minute slots count for the windows (incident 1 back): 1 failing -> R1 availability windows are published when one slot 
+CAUGHT  M4 a publication reopens closed applications: 1 failing -> R1 R2 Close Applications works once, for the Executi
+CAUGHT  M5 blank text accepted at publication: 1 failing -> R1 the first publication is refused with a message o
+CAUGHT  M6 interview date on the closing date accepted: 1 failing -> R1 the first publication is refused with a message o
+CAUGHT  M7 Save as Draft also publishes: 1 failing -> R1 a prepared draft stays private until its first pu
+CAUGHT  M8 locks of the first application ignored: 1 failing -> R1 PO-03 from the first application on, the opening 
+CAUGHT  M9 an interviewer may be assigned to any position id: 2 failing -> PA6 F4 interviewers are assigned to published positi | PA6 F4 a setup that is not valid is refused on its f
+CAUGHT  M10 any slot duration accepted by the setup: 1 failing -> PA6 F4 one slot duration for the campaign: 15, 20 an
+CAUGHT  M11 the same applicant at the same time is not a conflict: 1 failing -> PA6 main flow from the demonstration dataset: publis
+CAUGHT  M12 confirmation ignores the blockers: 1 failing -> PA6 main flow from the demonstration dataset: publis
+CAUGHT  M13 the seed guard lets every database through: 2 failing -> PA6 seed refuses a database that holds another datas | PA6 seed command: exit 0 on an empty database, exit 
+CAUGHT  M14 the seed publishes the campaign itself: 11 failing -> R1 a prepared draft stays private until its first pu | R1 the first publication is refused with a message o | R1 availability windows are published when one slot 
+CAUGHT  M15 the applicant role may close applications: 1 failing -> S4 only the Executive prepares, publishes and closes
+CAUGHT  M16 the setup survives a publication that drops its position: 1 failing -> PA6 F4 interviewers are assigned to published positi

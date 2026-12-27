@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+ok 1 - PA6 seed starts from a prepared draft: nothing published, no application, schedule, decision or notification
+  ---
+  duration_ms: 720.674104
+  type: 'test'
+  ...
+# Subtest: PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+ok 2 - PA6 seed is repeatable: a second run restores the same rows and removes only the CVs it stored itself
+  ---
+  duration_ms: 263.170309
+  type: 'test'
+  ...
+# Subtest: PA6 seed refuses a database that holds another dataset and changes nothing in it
+ok 3 - PA6 seed refuses a database that holds another dataset and changes nothing in it
+  ---
+  duration_ms: 110.453987
+  type: 'test'
+  ...
+# Subtest: PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+ok 4 - PA6 seed command: exit 0 on an empty database, exit 1 with a plain message on the default dataset
+  ---
+  duration_ms: 297.378475
+  type: 'test'
+  ...
+# Subtest: PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link
+not ok 5 - PA6 seed command seeds, and says so, also when the repository is reached through a symbolic link
+  ---
+  duration_ms: 73.945346
+  type: 'test'
+  location: '/home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:141:1'
+  failureType: 'testCodeFailure'
+  error: 'the command ended without saying what it did'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/p1/src/ClubFlow/server/test/pa6-seed.test.js:147:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: PA6 seed says when the clock does not fit the prepared dates
+ok 6 - PA6 seed says when the clock does not fit the prepared dates
+  ---
+  duration_ms: 55.275301
+  type: 'test'
+  ...
+# Subtest: PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+ok 7 - PA6 seed leaves the default seed as it was: the default dataset comes back in the same database
+  ---
+  duration_ms: 93.880282
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1848.787112
