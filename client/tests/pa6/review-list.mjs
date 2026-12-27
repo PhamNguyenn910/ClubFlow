@@ -228,6 +228,15 @@ const textProblems = (p) => p.evaluate(() => {
   }
   for (const el of document.querySelectorAll('main :is(dt, dd, p, h1, h2, h3, li, button, .btn, .badge)'))
     if (shown(el) && el.clientWidth && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 1) problems.add(`"${el.textContent.trim().slice(0, 30)}" is wider than its box (${el.scrollWidth} > ${el.clientWidth} px)`);
+  // the chosen option of a select, with room for the arrow
+  const pen = document.createElement('canvas').getContext('2d');
+  for (const el of document.querySelectorAll('main select')) {
+    const style = getComputedStyle(el);
+    pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const text = el.selectedOptions[0].text;
+    const needed = Math.ceil(pen.measureText(text).width) + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + 22;
+    if (shown(el) && needed > el.clientWidth) problems.add(`"${text}" does not fit in its select (${needed} > ${el.clientWidth} px)`);
+  }
   return [...problems];
 });
 const student = (await signedInPage('studentA', '/applicant/applications')).page;
@@ -247,7 +256,7 @@ for (const [name, p, address, ready] of [
   ['My applications', student, '/applicant/applications', '.my-application'],
   ['one of my applications', student, '/applicant/applications/A10', '.cv-viewer .button-row'],
 ]) {
-  await check(`LAYOUT ${name}: at ${WIDTHS.join(', ')} px no sideways scrolling, no word broken in the middle, no text outside its box, every field labelled, headings in order, targets of 44 px`, async () => {
+  await check(`LAYOUT ${name}: at ${WIDTHS.join(', ')} px no sideways scrolling, no word broken in the middle, no text outside its box or cut in a select, every field labelled, headings in order, targets of 44 px`, async () => {
     if (address) await p.goto(APP + address);
     const problems = [];
     for (const width of WIDTHS) {

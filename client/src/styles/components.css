@@ -1018,7 +1018,8 @@ h2[tabindex='-1']:focus {
 /* From 1200 px the drawer stands beside the list; narrower, it follows the list in the page. */
 @media (min-width: 1200px) {
   .review-filters {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* status, position, order ("Submitted, newest first" is the longest) and page size */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
   }
   .review-layout.has-drawer {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
