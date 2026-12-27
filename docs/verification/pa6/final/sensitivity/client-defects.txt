@@ -1,0 +1,26 @@
+Sensitivity of the new browser scripts. One deliberate defect at a time in a scratch copy of the
+client, the build made again, the script that should notice run against it on the real back end,
+and the defect removed. Run in the assistant's container, 27 Dec 2026.
+
+C01 CAUGHT      the rows of the schedule no longer list what a conflict overlaps
+                schedule-confirm.mjs: SCH-04 failed
+C02 CAUGHT      Publish Results stays available while something blocks the publication
+                interviews-results.mjs: RES-02 failed
+C03 CAUGHT      every notification links to the same application
+                interviews-results.mjs: RES-05 failed
+C04 CAUGHT      My interviews lists the interviews in reverse order
+                interviews-results.mjs: INT-02 failed
+C05 CAUGHT      the slot editor offers the interviewers of every position
+                schedule-confirm.mjs: SCH-04, SCH-05 and one more failed
+C06 NOT CAUGHT  the confirmation handler no longer refuses a second press while the first is out
+                schedule-confirm.mjs: 13 passed. Nothing a user can see changed: the dialog switches
+                its button off after the first press, so one request is still sent. An equivalent
+                defect, not a gap of the check; see C06b.
+C06b CAUGHT     both guards removed: the dialog stays active and the handler takes a second press
+                schedule-confirm.mjs: SCH-10 failed (two confirmations were sent)
+C07 CAUGHT      Notifications shows the first notification only
+                final-flow.mjs: FINAL-15 failed
+
+7 of 8 defects made a check fail; the eighth changes no behaviour.
+The before-and-after runs of the four fixes are a second proof of sensitivity:
+layout/ (the layout scripts fail on the build before each fix) and recovery/.

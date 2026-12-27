@@ -1,0 +1,48 @@
+PA#6 F8–F11 at 360, 390, 768, 820, 1024, 1100, 1280 and 1440 px. Real back end: Express on PostgreSQL, a schema of this run.
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+FAIL  LAYOUT-01 Interview Scheduling, no draft yet, four shortlisted
+      360 px: BROKEN "Communications" in <dd>
+PASS  LAYOUT-02 My interviews before the confirmation  [8 widths]
+PASS  LAYOUT-03 Notifications, none yet  [8 widths]
+FAIL  LAYOUT-04 Interview Scheduling, draft with proposed rows and an unassigned row with its reason
+      360 px: BROKEN "Communications" in <dd>
+FAIL  LAYOUT-05 Interview Scheduling, saved conflict and blockers
+      360 px: BROKEN "Communications" in <dd>
+FAIL  LAYOUT-06 Interview Scheduling, Resolve open in the slot editor
+      360 px: BROKEN "Communications" in <dd>; CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 284px
+      390 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 314px
+      768 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 213px
+      820 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 231px
+      1024 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 203px
+      1100 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 228px
+      1280 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 288px
+      1440 px: CUT "Trương Mỹ Duyên, available 09:00–11:00, 15:00–16:00" in <select id="interviewerId"> needs 451px, has 325px
+FAIL  LAYOUT-07 Interview Scheduling, a checked change that is not saved
+      360 px: BROKEN "Communications" in <dd>
+PASS  LAYOUT-08 Interview Scheduling, the summary before confirming  [8 widths]
+FAIL  LAYOUT-09 Interview Scheduling, confirmed and read-only
+      360 px: BROKEN "Communications" in <dd>
+FAIL  LAYOUT-10 Final Results, nothing recorded yet
+      360 px: BROKEN "Communications" in <dd>
+PASS  LAYOUT-11 My interviews, two assigned  [8 widths]
+PASS  LAYOUT-12 Interview with the statement, the CV and the assessment form  [8 widths]
+PASS  LAYOUT-13 An interview assigned to someone else, refused  [8 widths]
+PASS  LAYOUT-14 My applications with two interviews  [8 widths]
+PASS  LAYOUT-15 My application with its interview  [8 widths]
+PASS  LAYOUT-16 Interview with its submitted assessment  [8 widths]
+FAIL  LAYOUT-17 Final Results, partly recorded, with blockers and a warning
+      360 px: BROKEN "Communications" in <dd>
+PASS  LAYOUT-18 Final Results, the question before publishing  [8 widths]
+FAIL  LAYOUT-19 Final Results, published and read-only
+      360 px: BROKEN "Communications" in <dd>
+PASS  LAYOUT-20 My applications with a Pass and a Fail  [8 widths]
+PASS  LAYOUT-21 My application with its published result  [8 widths]
+PASS  LAYOUT-22 Notifications, one per application  [8 widths]
+PASS  LAYOUT-23 Interview after the publication, read-only  [8 widths]
+
+Measurements: 184 (23 states at 8 widths). With at least one finding: 16.
+
+14 passed, 9 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

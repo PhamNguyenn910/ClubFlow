@@ -1,0 +1,47 @@
+PA#6 F1–F7 at 360, 390, 768, 820, 1024, 1100, 1280 and 1440 px. Real back end: Express on PostgreSQL, a schema of this run.
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  LAYOUT-01 Public page, nothing published  [8 widths]
+PASS  LAYOUT-02 Sign in  [8 widths]
+PASS  LAYOUT-03 Sign in refused  [8 widths]
+PASS  LAYOUT-04 Page not found  [8 widths]
+PASS  LAYOUT-05 Executive home before the publication  [8 widths]
+PASS  LAYOUT-06 Manage campaign, the prepared draft  [8 widths]
+PASS  LAYOUT-07 Campaign preview  [8 widths]
+PASS  LAYOUT-08 Interview setup before the publication  [8 widths]
+PASS  LAYOUT-09 Public campaign with its positions  [8 widths]
+FAIL  LAYOUT-10 Application form of a student with a long faculty name
+      360 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 260px
+      390 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 290px
+      768 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 189px
+      820 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 207px
+      1024 px: CUT "Huỳnh Lê Minh Quân" in <input id="fullName"> needs 183px, has 179px; CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 179px
+      1100 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 204px
+      1280 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 264px
+FAIL  LAYOUT-11 Application form with its messages
+      360 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 260px
+      390 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 290px
+      768 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 189px
+      820 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 207px
+      1024 px: CUT "Huỳnh Lê Minh Quân" in <input id="fullName"> needs 183px, has 179px; CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 179px
+      1100 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 204px
+      1280 px: CUT "Mathematics and Computer Science" in <input id="faculty"> needs 299px, has 264px
+PASS  LAYOUT-12 Applicant home  [8 widths]
+PASS  LAYOUT-13 My applications, two shortlisted  [8 widths]
+PASS  LAYOUT-14 My application with its CV  [8 widths]
+PASS  LAYOUT-15 Apply for a position already applied for  [8 widths]
+PASS  LAYOUT-16 A screen of another role  [8 widths]
+PASS  LAYOUT-17 Executive home with applications  [8 widths]
+PASS  LAYOUT-18 Manage campaign, published with applications  [8 widths]
+PASS  LAYOUT-19 Interview setup with assigned interviewers  [8 widths]
+PASS  LAYOUT-20 Application Review, the list  [8 widths]
+PASS  LAYOUT-21 Application Review with an application open  [8 widths]
+PASS  LAYOUT-22 Application Review, the question before rejecting  [8 widths]
+PASS  LAYOUT-23 Application Review, a filter without a match  [8 widths]
+PASS  LAYOUT-24 Interviewer home  [8 widths]
+
+Measurements: 192 (24 states at 8 widths). With at least one finding: 14.
+
+22 passed, 2 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

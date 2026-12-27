@@ -2,7 +2,8 @@
 
 How to prepare, reset and run ClubFlow for the PA#6 main flow: a dataset of its own
 (`npm run seed:pa6`), the demo clock, and the steps of the flow. The default seed
-(`npm run seed`) and everything that is tested on it are unchanged.
+(`npm run seed`) and everything that is tested on it are unchanged. The run sheets for the slot
+and the recording are in `final-demo.md`, beside this file.
 
 ## 1. Why a second dataset
 

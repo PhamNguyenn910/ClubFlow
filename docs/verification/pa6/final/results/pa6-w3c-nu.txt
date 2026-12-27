@@ -1,0 +1,37 @@
+W3C Nu HTML Checker 26.12.22 (fa7043e), run on this computer: java -jar /home/claude/p3/tools/node_modules/vnu-jar/build/dist/vnu.jar --format json <files>
+Real back end: Express on PostgreSQL, a schema of this run. Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0.
+
+PASS  W3C input HTML: client/index.html: no error  [0 warnings]
+PASS  W3C input HTML: client/dist/index.html: no error  [0 warnings]
+PASS  W3C rendered DOM: public-page-nothing-published: no error  [0 warnings]
+PASS  W3C rendered DOM: login: no error  [0 warnings]
+PASS  W3C rendered DOM: not-found: no error  [0 warnings]
+PASS  W3C rendered DOM: manage-campaign-draft: no error  [0 warnings]
+PASS  W3C rendered DOM: campaign-preview: no error  [0 warnings]
+PASS  W3C rendered DOM: public-campaign: no error  [0 warnings]
+PASS  W3C rendered DOM: apply-form: no error  [0 warnings]
+PASS  W3C rendered DOM: my-applications: no error  [0 warnings]
+PASS  W3C rendered DOM: my-application: no error  [0 warnings]
+PASS  W3C rendered DOM: executive-home: no error  [0 warnings]
+PASS  W3C rendered DOM: manage-campaign-published: no error  [0 warnings]
+PASS  W3C rendered DOM: interview-setup: no error  [0 warnings]
+PASS  W3C rendered DOM: application-review-with-drawer: no error  [0 warnings]
+PASS  W3C rendered DOM: screen-of-another-role: no error  [0 warnings]
+PASS  W3C rendered DOM: schedule-draft-conflict-editor-open: no error  [0 warnings]
+PASS  W3C rendered DOM: schedule-confirm-dialog: no error  [0 warnings]
+PASS  W3C rendered DOM: schedule-confirmed: no error  [0 warnings]
+PASS  W3C rendered DOM: results-before-publication: no error  [0 warnings]
+PASS  W3C rendered DOM: my-interviews: no error  [0 warnings]
+PASS  W3C rendered DOM: interview-with-assessment-form: no error  [0 warnings]
+PASS  W3C rendered DOM: interview-of-someone-else: no error  [0 warnings]
+PASS  W3C rendered DOM: interview-assessed: no error  [0 warnings]
+PASS  W3C rendered DOM: results-published: no error  [0 warnings]
+PASS  W3C rendered DOM: my-applications-with-results: no error  [0 warnings]
+PASS  W3C rendered DOM: notifications: no error  [0 warnings]
+PASS  W3C rendered DOM: my-application-with-result: no error  [0 warnings]
+
+Checked: 2 input HTML files and 26 rendered screens. Errors: 0. Warnings: 0.
+
+28 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

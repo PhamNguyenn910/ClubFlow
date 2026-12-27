@@ -1,0 +1,37 @@
+Compared with the baseline (the content of ClubFlow_PA6_Baseline_030b8b7.zip), version 2ae0bd4 of the scratch history.
+
+1. Protected documents: SHA-256 in the baseline and in the final version
+   AI-LOG.md  97245a61bc70b924b9aba3579a48f5568a1308bd1efc6e3172cc981f901d83a9  97245a61bc70b924b9aba3579a48f5568a1308bd1efc6e3172cc981f901d83a9  identical
+   brief.md  9c566a862643e3ce98edd63ee864209b649b67b5a1a7b252375f04bca37b3e3f  9c566a862643e3ce98edd63ee864209b649b67b5a1a7b252375f04bca37b3e3f  identical
+   AGENTS.md  d07d4149f43d8ac0ac8c7bbc1f3c33c210d5bbb5d8efab4965d86a0c6e7bbbc6  d07d4149f43d8ac0ac8c7bbc1f3c33c210d5bbb5d8efab4965d86a0c6e7bbbc6  identical
+   HARNESS.md  3d485a644a11558fa7758d36c2b780e7e27dfb8cd83003d84d810a18b4e3b7d2  3d485a644a11558fa7758d36c2b780e7e27dfb8cd83003d84d810a18b4e3b7d2  identical
+
+2. Inherited tests, helpers, fixtures, seeds, the mock, the prototype and the lecturer's checker:
+   git diff --name-status <baseline> <final> -- server/test server/testing client/tests tools server/src/fixtures server/src/db mock prototype
+   files modified or deleted (every other difference there is an added file):
+     M	client/tests/pa6/README.md
+   client/tests/pa6/README.md is a document: it describes the new scripts. No test file is in the list.
+
+3. Added test files:
+     A	client/tests/pa6/final-flow.mjs
+     A	client/tests/pa6/interviews-results.mjs
+     A	client/tests/pa6/layout-f1-f7.mjs
+     A	client/tests/pa6/layout-f8-f11.mjs
+     A	client/tests/pa6/recovery-f8-f11.mjs
+     A	client/tests/pa6/schedule-confirm.mjs
+     A	client/tests/pa6/stage.mjs
+     A	client/tests/pa6/w3c-nu.mjs
+     A	server/test/pa6-confirmation.test.js
+     A	server/test/pa6-interviews.test.js
+     A	server/test/pa6-results.test.js
+     A	server/test/pa6-schedule.test.js
+     A	server/testing/pa6-flow.js
+
+4. Packages and lockfiles (modified files; expected: none):
+     (none)
+
+5. Server source (expected: none):
+     (none)
+
+6. eslint-disable comments in client/src and server/src: 0
+   test.skip, it.skip, describe.skip, { skip: in server/test and client/tests: 0

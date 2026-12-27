@@ -1,0 +1,26 @@
+PA#6 final end-to-end flow, F1 to F11, through the screens. Real back end: Express (server/src/start.js) on PostgreSQL, in a schema of this run.
+App: http://localhost:4173 (client/dist behind vite preview). Every network address except localhost is blocked. Started 2026-12-27T09:11:24.524Z
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  FINAL-01 the starting point: a fresh PA6 dataset with nothing published, no application and no schedule; the demo clock stands on 12 Nov 2026 09:00; the Executive and the two interviewers sign in, each in a window of their own
+PASS  FINAL-02 (F3) the Executive previews the prepared campaign, which sends nothing, then publishes it with one request; after a reload Manage campaign shows the published campaign
+PASS  FINAL-03 (F1) the visitor, who is not signed in, opens the public page: the campaign and its four positions are there, and Apply asks to sign in first
+PASS  FINAL-04 (F4) the Executive assigns an interviewer to each of the two positions in Interview setup and saves; a reload shows the saved setup: 20 minutes, rooms A101 and B203
+      The two applications created now: A01 (Content Writer) and A02 (Communications Officer).
+PASS  FINAL-05 (F2, F5, F6) the applicant signs in through Apply and submits two applications, each with a synthetic PDF CV and the same three windows: two applications are created now; their ids are read from the screen
+PASS  FINAL-06 (F7) the Executive opens each application beside the list, reads the CV and the statement, saves an internal note and shortlists both, one by one; after a reload both are shortlisted and the note is still there
+PASS  FINAL-07 (F3) applications are closed with Close Applications; after a reload the campaign says so, and the applicant is offered no form
+PASS  FINAL-08 (F8) Generate Draft for 09:00–12:00 in slots of 20 minutes: First-Fit puts the two interviews of the student at 09:00 and 09:20, each with the interviewer of its position; a reload shows the same draft
+PASS  FINAL-09 (F8, F9) Edit moves the second interview to 09:00 in room B203, with its own interviewer: only the student is in two places. Saved and reloaded, both rows are Conflict, each naming the other, and the confirmation is blocked, naming both applications
+      The demo clock moved at the confirmation, from 12 Nov 2026 09:00 to 25 Nov 2026 09:00 (DEMO_CLOCK=step). Nothing else moved it, and the clock of the computer was not touched.
+PASS  FINAL-10 (F8, F9) Resolve moves the second interview back to 09:20; saved, nothing blocks; Approve & Confirm Schedule shows the summary and confirms with one request. The demo clock moves now, by itself, to the morning after the interview date
+PASS  FINAL-11 (F9) after a reload the schedule is Confirmed and offers no change; Manage campaign and Interview setup can be read but not changed
+PASS  FINAL-12 (F6, F10) the applicant sees each interview on its own application; each interviewer sees their own interview with its CV, and the other one is refused on the screen and by the API
+PASS  FINAL-13 (F10) each interviewer opens their interview from the list, reads the CV and submits one assessment; after a reload it is shown and no form is offered
+PASS  FINAL-14 (F11) the Executive records Pass for the first application and Fail for the second; the applicant still sees no result and no notification, on the screens and in the API
+PASS  FINAL-15 (F11) Publish Results asks once and publishes with one request; the applicant then sees Passed on the first application and Not selected on the second, and one notification for each that opens that application; a reload shows the same
+PASS  FINAL-16 the back end agrees with the screens: the stored campaign, applications, schedule, assessments, decisions and notifications; every change was a request of the page of the right person; no answer was a server error  [159 answers to the pages; 19 changes; 15 seconds from the seed to here]
+
+16 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

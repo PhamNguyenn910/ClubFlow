@@ -1,0 +1,24 @@
+Final regression on a fresh clone of the version of package 19 (scratch commit 2ae0bd4), 27 Dec 2026.
+Node.js v22.24.0, npm 10.9.9, PostgreSQL 17.12 on x86_64-pc-linux-gnu, headless Chromium of Playwright 1.63.0.
+name, exit code, seconds, result line
+
+format rc=0 2s
+lint rc=0 2s
+npm-test rc=0 46s 13 passed, 0 failed 11 passed, 0 failed # tests 108 # pass 108 # fail 0
+build rc=0 2s
+test-browser rc=0 58s 22 passed, 0 failed 7 passed, 0 failed
+pa6-campaign-setup rc=0 9s 22 passed, 0 failed
+pa6-main-flow rc=0 8s 16 passed, 0 failed
+pa6-applications rc=0 13s 19 passed, 0 failed
+pa6-review-list rc=0 22s 14 passed, 0 failed
+pa6-review-retry rc=0 17s 11 passed, 0 failed
+pa6-schedule-confirm rc=0 10s 13 passed, 0 failed
+pa6-interviews-results rc=0 16s 15 passed, 0 failed
+pa6-recovery-f8-f11 rc=0 15s 9 passed, 0 failed
+pa6-layout-f1-f7 rc=0 45s Measurements: 192 (24 states at 8 widths). With at least one finding: 0. 24 passed, 0 failed
+pa6-layout-f8-f11 rc=0 48s Measurements: 184 (23 states at 8 widths). With at least one finding: 0. 23 passed, 0 failed
+pa6-final-flow-run-1 rc=0 15s 16 passed, 0 failed
+pa6-final-flow-run-2 rc=0 16s 16 passed, 0 failed
+pa6-auth-official rc=0 37s 8 passed, 0 failed
+pa6-auth-shared rc=1 28s 3 passed, 3 failed
+pa6-w3c-nu rc=0 18s Checked: 2 input HTML files and 26 rendered screens. Errors: 0. Warnings: 0. 28 passed, 0 failed

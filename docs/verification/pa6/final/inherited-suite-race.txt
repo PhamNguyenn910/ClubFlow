@@ -1,0 +1,36 @@
+The inherited suite client/tests/browser/c10-c11-late-answers.mjs (PA#3 mock) sometimes ends with
+    route.continue: Route is already handled!
+instead of its result line. Looked at on 27 Dec 2026 in the assistant's container.
+
+What happens. The first scenario waits for the CV viewer (.cv-viewer object) and then removes its
+request interception (page.unroute). At that moment Chrome's built-in PDF viewer is loading its
+own files (browser_api.js, main.js, pdf_viewer_wrapper.js, css/roboto.css, ...), which pass
+through the context-wide handler of client/tests/browser/lib.mjs. Removing a handler while such a
+request is on its way makes Playwright hand the request to the remaining handler a second time,
+and the second route.continue() throws. The requests that were handled twice were always files
+of the PDF viewer, never a request of ClubFlow (seen with an instrumented scratch copy of the
+helper, which was not delivered).
+
+How often.
+  Whole suite, baseline build:   12 runs, 12 ended "8 passed, 0 failed", 0 with the error
+  Whole suite, final build:      17 runs, 15 ended "8 passed, 0 failed", 2 with the error
+                                 (one of them inside the first full regression of this phase)
+  First scenario 60 times, baseline build:  2 rounds with a request handled twice
+  First scenario 60 times, final build:     6 rounds with a request handled twice
+So the race exists on the baseline; on the final build it was seen more often. The samples are
+small. A possible reason for the difference is timing: after the change of the interview page
+(defect 3 of FINAL_VERIFICATION.md) the screen is ready a little earlier or later relative to the
+PDF viewer. The product sends the same requests in this scenario as before: one for the
+interview, one for the campaign, one for the CV, and one for the campaign after Retry.
+
+What it costs. When the error happens the suite ends without stopping its mock (port 3001) and
+its preview (port 4173). Every suite started afterwards fails at once until those two processes
+are stopped. In the first full regression of this phase that is what happened: the suite crashed
+and the 24 suites after it could not start. They were run again one by one, with leftover
+processes stopped after a suite that ended without a result (results/old-suites-summary.txt).
+
+What was not done. The suite and lib.mjs are inherited and were not changed. The suite is not a
+CI gate (CI runs review-fixes.mjs and c5-c7-corrections.mjs on the mock). A change that would
+remove the race belongs in the helper: catch the rejection of route.continue() in the
+context-wide handler, or wait for the PDF viewer before removing the interception. That is a
+change to an inherited test helper and needs a decision of the team.

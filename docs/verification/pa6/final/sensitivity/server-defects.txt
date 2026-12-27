@@ -1,0 +1,42 @@
+Sensitivity of the new server tests. One deliberate defect at a time in a scratch copy of server/src/domain,
+the four new test files run against it (node --test test/pa6-schedule.test.js test/pa6-confirmation.test.js
+test/pa6-interviews.test.js test/pa6-results.test.js), and the defect removed. 27 Dec 2026, PostgreSQL 17.12.
+
+S01 CAUGHT  First-Fit no longer checks that the applicant is free: 19 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F9 a campaign change that is saved but not published blocks the confirmat | F9 after the confirmation every writing request for the campaign, the set
+S02 CAUGHT  First-Fit tries the rooms in reverse order: 8 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F9 the draft is shown to nobody but the Executive; after the confirmation | F10 each interviewer reads the interviews assigned to them and no other: t
+S03 CAUGHT  a slot may end after the time window: 2 test(s) failed: F8 a generation with a wrong date, an end before the start, a duration ou | F8 slots of 15, 20 and 30 minutes are counted from 09:00; a slot that wou
+S04 CAUGHT  every application is scheduled, shortlisted or not: 3 test(s) failed: F8 only shortlisted applications are scheduled; a submitted or a rejected | F8 an unassigned row says why: nobody interviews for the position, no com | F8 an assignment by hand outside the rules is refused with a message per
+S05 CAUGHT  First-Fit takes the applications in reverse order: 11 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F9 a change that makes a conflict and a confirmation sent at the same tim | F9 the draft is shown to nobody but the Executive; after the confirmation
+S06 CAUGHT  the reason NO_INTERVIEWER is never given: 1 test(s) failed: F8 an unassigned row says why: nobody interviews for the position, no com
+S07 CAUGHT  two interviews of one student at the same time are no conflict: 3 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F9 a change that makes a conflict and a confirmation sent at the same tim | F8 a check answers the draft as it would be and stores nothing; Save Chan
+S08 CAUGHT  a room booked twice is no conflict: 1 test(s) failed: F8 interviews that touch do not clash; the same time with the same interv
+S09 CAUGHT  a check stores what it checked: 2 test(s) failed: F8 a check answers the draft as it would be and stores nothing; Save Chan | F8 the export is the saved draft as CSV, for the Executive only: Vietname
+S10 CAUGHT  interviews that touch count as overlapping: 4 test(s) failed
+S11 CAUGHT  an interviewer not assigned to the position is accepted by hand: 1 test(s) failed: F8 an assignment by hand outside the rules is refused with a message per
+S12 CAUGHT  a room that is not selected is accepted by hand: 1 test(s) failed: F8 an assignment by hand outside the rules is refused with a message per
+S13 CAUGHT  the export swaps start and end: 1 test(s) failed: F8 the export is the saved draft as CSV, for the Executive only: Vietname
+S14 CAUGHT  an unassigned interview does not block the confirmation: 2 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F8 an unassigned row says why: nobody interviews for the position, no com
+S15 CAUGHT  a conflict does not block the confirmation: 3 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F9 a change that makes a conflict and a confirmation sent at the same tim | F8 a check answers the draft as it would be and stores nothing; Save Chan
+S16 CAUGHT  open applications do not block the confirmation: 3 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F8 only shortlisted applications are scheduled; a submitted or a rejected | F8 a check answers the draft as it would be and stores nothing; Save Chan
+S17 CAUGHT  unreviewed applications do not block the confirmation: 2 test(s) failed: F9 the confirmation is refused while applications are open, an applicatio | F8 only shortlisted applications are scheduled; a submitted or a rejected
+S18 CAUGHT  the draft can be saved after the confirmation: 1 test(s) failed: F9 after the confirmation every writing request for the campaign, the set
+S19 CAUGHT  a draft can be generated after the confirmation: 1 test(s) failed: F9 after the confirmation every writing request for the campaign, the set
+S20 CAUGHT  any interviewer may open any interview: 2 test(s) failed: F10 each interviewer reads the interviews assigned to them and no other: t | F10 an assessment is refused field by field when it is not valid, and from
+S21 CAUGHT  the list of interviews is not limited to the caller: 2 test(s) failed: F9 the draft is shown to nobody but the Executive; after the confirmation | F10 each interviewer reads the interviews assigned to them and no other: t
+S22 CAUGHT  any interviewer may open any CV of the confirmed schedule: 1 test(s) failed: F10 each interviewer reads the interviews assigned to them and no other: t
+S23 CAUGHT  an assessment is taken before the interview has ended: 1 test(s) failed: F10 an assessment is taken only once the interview has ended on the clock
+S24 CAUGHT  a second assessment replaces the first: 1 test(s) failed: F10 one assessment for each interview: the second request is refused, six
+S25 CAUGHT  a score of 6 is accepted: 1 test(s) failed: F10 an assessment is refused field by field when it is not valid, and from
+S26 CAUGHT  the interview shows the e-mail of the applicant: 1 test(s) failed: F10 each interviewer reads the interviews assigned to them and no other: t
+S27 CAUGHT  the interview shows the internal note: 1 test(s) failed: F10 each interviewer reads the interviews assigned to them and no other: t
+S28 CAUGHT  the applicant sees the decision before the publication: 2 test(s) failed: F11 before the publication an applicant sees no decision and no notificati | F11 the publication is refused while a decision is missing or an interview
+S29 CAUGHT  the results can be published twice: 1 test(s) failed: F11 the results are published once: a second request and six at once creat
+S30 CAUGHT  a missing decision does not block the publication: 1 test(s) failed: F11 the publication is refused while a decision is missing or an interview
+S31 CAUGHT  a pending interview does not block the publication: 1 test(s) failed: F11 the publication is refused while a decision is missing or an interview
+S32 CAUGHT  a decision can be changed after the publication: 1 test(s) failed: F11 the results are published once: a second request and six at once creat
+S33 CAUGHT  everybody reads every notification: 2 test(s) failed: F11 the publication shows each applicant the result of each of their appli | F11 the results are published once: a second request and six at once creat
+S34 CAUGHT  a notification is created for the first application only: 2 test(s) failed: F11 the publication shows each applicant the result of each of their appli | F11 the results are published once: a second request and six at once creat
+S35 CAUGHT  the notification of every result says it was successful: 1 test(s) failed: F11 the publication shows each applicant the result of each of their appli
+S36 CAUGHT  a rejected application takes a final decision: 1 test(s) failed: F11 an application rejected at CV screening takes no final decision and is
+
+36 of 36 defects made at least one new test fail.

@@ -1,0 +1,16 @@
+PA#6 F8–F11: recovery from failed requests. Real back end: Express on PostgreSQL, a schema of this run.
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  REC-01 TEST-ONLY Interview Scheduling, one of its four requests fails: one Retry is offered, and a double click on it asks for each of the four once
+PASS  REC-02 Interview Scheduling while the server is away: the screen says so with one Retry; pressed while it is still away, the failure is shown again and nothing is sent by itself; once it is back one press loads the screen
+PASS  REC-03 the slot editor is open with an earlier unsaved change when the server goes away: the check and Save Changes fail with a message, the choices and the earlier change stay, and after the server is back one Save Changes stores both
+PASS  REC-04 TEST-ONLY an interview is open, and the campaign and the CV have both failed: one press of Retry at the CV loads both with one request each; the interview is not asked for again and stays on the screen
+PASS  REC-04 TEST-ONLY an interview is open, and the campaign and the CV have both failed: one press of Retry at the campaign message loads both with one request each; the interview is not asked for again and stays on the screen
+PASS  REC-05 TEST-ONLY one press, the campaign comes back and the CV fails again: one Retry is left and it asks for the CV only; a double click on it sends one request
+PASS  REC-06 an assessment is being written when the server goes away: Submit Assessment fails with a message and the text stays; after the server is back the same text is submitted with one request
+PASS  REC-07 an interview, My interviews, Final Results and Notifications while the server is away: each says so with one Retry, and after the server is back one double click loads it with one request for each resource
+PASS  REC-08 a final decision is pressed while the server is away: the screen says it was not recorded and keeps the card; after the server is back the same press records it once
+
+9 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

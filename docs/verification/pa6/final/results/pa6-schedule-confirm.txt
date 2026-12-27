@@ -1,0 +1,20 @@
+PA#6 F8 and F9 through the screens. Real back end: Express on PostgreSQL, a schema of this run.
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  SCH-01 before a draft: the form holds the interview date, the whole of the availability windows and 20 minutes; the four shortlisted applications are rows without an interview; nothing can be confirmed
+PASS  SCH-02 a time window whose end is before its start, and one that holds no slot, are refused on the field and nothing is sent; the values stay
+PASS  SCH-03 Generate Draft for 09:00–12:00 in slots of 20 minutes: one request, and every row as the server placed it: three Proposed, one Unassigned with its reason; the counts add up; a reload shows the same
+PASS  SCH-04 Edit the second interview onto 09:00 in B203 with its own interviewer: the editor takes the focus, the check marks both interviews of the student as Conflict, each naming the other, and stores nothing
+PASS  SCH-05 Save Changes stores the conflict with one request; after a reload both rows are still Conflict, and the confirmation is blocked by a blocker that names both applications and leads to each of them
+PASS  SCH-06 Resolve from the blocker opens the editor of that row; moved back to 09:20 in A101 the conflict is gone from both rows, and Save Changes stores it
+PASS  SCH-07 + Assign Slot gives the unassigned application a slot outside the generation window: 15:00 with the one interviewer for its position; a slot the applicant did not choose is refused on the field and nothing is sent
+PASS  SCH-08 Export CSV downloads the saved draft as the server writes it: four lines with Vietnamese names, date and times, and nothing of a change that is only checked
+PASS  SCH-09 the confirmation is still refused: applications are open and one application is not reviewed; its blocker names it and leads to it in Application Review, where it is rejected
+PASS  SCH-10 applications are closed in Manage campaign; then nothing blocks: the summary is shown first, a double click confirms once, and the schedule is Confirmed and read-only, after a reload too
+PASS  SCH-11 after the confirmation the API refuses every change of the campaign, the setup and the schedule from the Executive account with 409 SCHEDULE_CONFIRMED, and the schedule stays as it was
+PASS  SCH-12 a window that was opened before the confirmation still offers the draft: its change is refused by the server with a message, the choice stays visible, and Load the latest schedule shows the confirmed schedule
+PASS  SCH-13 the applicant and the interviewer, each in a window of their own: Student A reads two interviews of their own, the interviewer their own list; neither can open Interview Scheduling, by its address or through the API
+
+13 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

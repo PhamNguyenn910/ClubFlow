@@ -1,0 +1,6 @@
+
+> clubflow@0.5.0 format:check
+> prettier --check "client/src/**/*.{js,jsx,css}" client/vite.config.js "server/src/**/*.{js,mjs}" eslint.config.mjs
+
+Checking formatting...
+All matched files use Prettier code style!

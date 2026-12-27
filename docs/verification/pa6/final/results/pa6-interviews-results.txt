@@ -1,0 +1,23 @@
+PA#6 F10 and F11 through the screens. Real back end: Express on PostgreSQL, a schema of this run.
+Seed: PA6 demonstration dataset ready in clubflow_p3_test on 127.0.0.1:5417: campaign camp-2026-pa6-demo as an unpublished draft, 7 accounts, no application. CV files of the previous run removed: 0. Demo clock starts at 2026-11-12T09:00:00+07:00 (DEMO_CLOCK=step).
+
+PASS  INT-01 before the confirmation an interviewer sees no interview, and the API gives none: no list entry, no interview, no CV, no assessment
+      The schedule was confirmed with a request of the Executive account; the demo clock (DEMO_CLOCK=step) moved from 12 Nov 2026 09:00 to 25 Nov 2026 09:00: every interview has ended.
+PASS  INT-02 after the confirmation each interviewer, in their own window, sees their own interviews and no other
+PASS  INT-03 an interview of someone else, opened by its address: the screen refuses it, asks for no CV and keeps the interviewer signed in; the API refuses the interview, the CV and an assessment for it with 403
+PASS  INT-04 the interviewer opens their interview from the list: the statement, the facts of the interview and the CV that was uploaded; no internal note, e-mail or phone on the screen or in the answer
+PASS  INT-05 an assessment without text, or with a score of 6, is refused on its field and nothing is sent; what was typed stays
+PASS  INT-06 a valid assessment is asked about once, a double click submits it with one request, and after a reload it is shown read-only with no form; a second one is refused by the API
+PASS  INT-07 the second interviewer assesses their own interview in their own window; the first interviewer's assessment is untouched
+PASS  INT-08 two interviewers one after the other in the same browser profile: after Sign out the next one sees their own interviews only, and the address of the other one's interview is refused
+PASS  RES-01 Final Results lists the three interviews with what the interviewers recorded; Record Pass on one application changes that application only, and Record Fail on the student's other application is a decision of its own; a reload shows both
+PASS  RES-02 the publication is refused while a decision is missing and an interview has no outcome: Publish Results is off, the blockers name the application, and the API refuses it without storing anything
+PASS  RES-03 before the publication the applicants see no result and no notification, on their screens and in the answers of the API, although two decisions are recorded
+PASS  RES-04 the last interview is marked completed and decided on the screen; Publish Results asks once, a double click publishes with one request, and afterwards the results are read-only, after a reload too
+PASS  RES-05 Student A sees each result on its own application, Passed for one and Not selected for the other, and one notification for each; every notification opens the application it is about; a reload shows the same
+PASS  RES-06 Student B, in a window of their own, sees their one result and one notification and nothing of Student A; the address and the API of another student's application are refused
+PASS  RES-07 a second publication, a changed decision and a late assessment are refused by the API with 409 RESULTS_PUBLISHED; no notification is added: two for Student A, one for Student B, none for anybody else
+
+15 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

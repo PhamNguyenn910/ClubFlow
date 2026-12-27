@@ -1,0 +1,15 @@
+The baseline (content of ClubFlow_PA6_Baseline_030b8b7.zip) before any change, 27 Dec 2026.
+Node.js 22.24.0, PostgreSQL 17.12, headless Chromium of Playwright 1.63.0. name, exit code, seconds, result line
+
+format rc=0 2s
+lint rc=0 2s
+npm-test rc=0 31s 13 passed, 0 failed 11 passed, 0 failed # tests 81 # pass 81 # fail 0
+build rc=0 2s
+test-browser rc=0 59s 22 passed, 0 failed 7 passed, 0 failed
+pa6-campaign-setup rc=0 10s 22 passed, 0 failed
+pa6-main-flow rc=0 10s 16 passed, 0 failed
+pa6-applications rc=0 15s 19 passed, 0 failed
+pa6-review-list rc=0 24s 14 passed, 0 failed
+pa6-review-retry rc=0 18s 11 passed, 0 failed
+pa6-auth-official rc=0 40s 8 passed, 0 failed
+pa6-auth-shared rc=1 28s 3 passed, 3 failed
