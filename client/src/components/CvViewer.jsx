@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { getCv } from '../api/applications.js';
 import { useApiData } from '../hooks/useApiData.js';
 import { useObjectUrl } from '../hooks/useObjectUrl.js';
@@ -16,9 +17,29 @@ const pdfInPage = () => typeof navigator === 'undefined' || navigator.pdfViewerE
  * Mount it with key={applicationId}. Another application then starts from its own loading state:
  * the request for the previous one is cancelled, an answer that still arrives is ignored, and the
  * previous temporary address is freed, so one application's CV never shows under another's name.
+ *
+ * On a screen where other requests can fail at the same time, give `retryRef` and `onRetry`:
+ * while the CV has failed the viewer puts its own reload into `retryRef.current`, and its Retry
+ * button calls `onRetry`, the screen's one action that retries everything that failed.
  */
-export function CvViewer({ applicationId, fileName, sizeBytes, headingLevel = 3 }) {
+export function CvViewer({
+  applicationId,
+  fileName,
+  sizeBytes,
+  headingLevel = 3,
+  retryRef,
+  onRetry,
+}) {
   const cv = useApiData((signal) => getCv(applicationId, { signal }), [applicationId]);
+  const failed = cv.status === 'error';
+  const reloadCv = cv.reload;
+  useEffect(() => {
+    if (!retryRef || !failed) return undefined;
+    retryRef.current = reloadCv;
+    return () => {
+      retryRef.current = null;
+    };
+  }, [failed, reloadCv, retryRef]);
   const file = cv.status === 'ready' ? cv.data : null;
   const url = useObjectUrl(file ? file.blob : null);
   const name = (file && file.fileName) || fileName || `${applicationId}-CV.pdf`;
@@ -36,7 +57,11 @@ export function CvViewer({ applicationId, fileName, sizeBytes, headingLevel = 3 
       </div>
       {cv.status === 'loading' ? <Loading label={`Loading the CV of ${applicationId}…`} /> : null}
       {cv.status === 'error' ? (
-        <ErrorState title="The CV could not be loaded" error={cv.error} onRetry={cv.reload} />
+        <ErrorState
+          title="The CV could not be loaded"
+          error={cv.error}
+          onRetry={onRetry || cv.reload}
+        />
       ) : null}
       {file ? (
         <>

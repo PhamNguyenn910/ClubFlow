@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCampaign } from '../api/campaign.js';
-import { isAborted } from '../api/client.js';
 import { getInterview, recordOutcome } from '../api/interviews.js';
 import { Alert } from '../components/Alert.jsx';
 import { AssessmentView } from '../components/AssessmentView.jsx';
@@ -18,23 +17,39 @@ import { ASSESSMENT_CASES, assessmentCaseOf, outcomeOf } from '../utils/intervie
 import { AssessmentForm } from './interviews/AssessmentForm.jsx';
 
 /**
- * One interview assigned to the signed-in Interviewer, and the published campaign for the one
- * fact the interview object does not carry: whether the final results are published
- * (`resultsPublishedAt`). The CV is requested only once the interview itself has been returned,
- * so a refused interview never leads to a request for its CV.
+ * Whether the final results are published (`resultsPublishedAt`) is the one fact the interview
+ * object does not carry: it is read from the published campaign, a request of its own. When it
+ * fails the interview is still shown, and its Retry asks for the campaign again, not for the
+ * interview. The CV is requested only once the interview itself has been returned, so a refused
+ * interview never leads to a request for its CV.
  */
-async function loadInterview(applicationId, signal) {
-  const [interview, campaign] = await Promise.all([
-    getInterview(applicationId, { signal }),
-    getCampaign({ signal }).then(
-      (published) => ({ campaign: published, campaignProblem: null }),
-      (error) => {
-        if (isAborted(error)) throw error;
-        return { campaign: null, campaignProblem: error };
-      },
-    ),
-  ]);
-  return { interview, ...campaign };
+function useResultsStatus(applicationId) {
+  const campaign = useApiData((signal) => getCampaign({ signal }), [applicationId]);
+  // The last answer for this interview: kept while the campaign is asked for again, so the
+  // interview stays on the screen with what was known, instead of going back to "Loading".
+  const [last, setLast] = useState({ applicationId: null, campaign: null, problem: null });
+  useEffect(() => {
+    if (campaign.status === 'ready')
+      setLast({ applicationId, campaign: campaign.data, problem: null });
+    else if (campaign.status === 'error')
+      setLast({ applicationId, campaign: null, problem: campaign.error });
+  }, [applicationId, campaign.status, campaign.data, campaign.error]);
+  const answered = last.applicationId === applicationId;
+  const reloadCampaign = campaign.reload;
+  return {
+    answered, // false only before the first answer for this interview
+    campaign: answered ? last.campaign : null,
+    problem: answered ? last.problem : null,
+    checking: campaign.status === 'loading',
+    failed: campaign.status === 'error' ? campaign.error : null,
+    /** Asks again and keeps what was known meanwhile: the Retry of a failed check. */
+    retry: reloadCampaign,
+    /** Asks again and waits for the answer: used when the whole interview is loaded again. */
+    reloadFresh: () => {
+      setLast({ applicationId: null, campaign: null, problem: null });
+      reloadCampaign();
+    },
+  };
 }
 
 const back = (
@@ -48,11 +63,34 @@ const back = (
 /** C10: an assigned interview with the applicant's statement and CV, the assessment and the outcome. */
 export function InterviewPage() {
   const { applicationId } = useParams();
-  const source = useApiData((signal) => loadInterview(applicationId, signal), [applicationId]);
-  const interview = source.status === 'ready' ? source.data.interview : null;
+  const source = useApiData((signal) => getInterview(applicationId, { signal }), [applicationId]);
+  const results = useResultsStatus(applicationId);
+  const interview = source.status === 'ready' ? source.data : null;
   useDocumentTitle(interview ? `Interview ${interview.applicationId}` : 'Interview');
 
-  if (source.status === 'loading') {
+  // One action for everything that failed beside the interview: the campaign, the CV, or both,
+  // each asked for once. A second press before the screen has changed sends nothing again.
+  const retryCv = useRef(null); // the CV viewer's own reload, while its request has failed
+  const retriedFor = useRef(null);
+  const { failed: campaignFailed, retry: retryCampaign, reloadFresh } = results;
+  const retryFailed = () => {
+    if (campaignFailed && retriedFor.current !== campaignFailed) {
+      retriedFor.current = campaignFailed;
+      retryCampaign();
+    }
+    if (retryCv.current) {
+      const reloadCv = retryCv.current;
+      retryCv.current = null;
+      reloadCv();
+    }
+  };
+  const reloadSource = source.reload;
+  const reloadAll = () => {
+    reloadSource();
+    reloadFresh();
+  };
+
+  if (source.status === 'loading' || (source.status === 'ready' && !results.answered)) {
     return (
       <>
         <PageHeader eyebrow="Step C10" title="Interview" />
@@ -89,11 +127,7 @@ export function InterviewPage() {
     return (
       <>
         <PageHeader eyebrow="Step C10" title="Interview" />
-        <ErrorState
-          title="The interview could not be loaded"
-          error={error}
-          onRetry={source.reload}
-        />
+        <ErrorState title="The interview could not be loaded" error={error} onRetry={reloadAll} />
         {back}
       </>
     );
@@ -102,15 +136,27 @@ export function InterviewPage() {
     <InterviewDetail
       key={applicationId}
       interview={interview}
-      campaign={source.data.campaign}
-      campaignProblem={source.data.campaignProblem}
-      setInterview={(next) => source.setData({ ...source.data, interview: next })}
-      reload={source.reload}
+      campaign={results.campaign}
+      campaignProblem={results.problem}
+      campaignChecking={results.checking}
+      setInterview={source.setData}
+      reload={reloadAll}
+      retryFailed={retryFailed}
+      retryCv={retryCv}
     />
   );
 }
 
-function InterviewDetail({ interview, campaign, campaignProblem, setInterview, reload }) {
+function InterviewDetail({
+  interview,
+  campaign,
+  campaignProblem,
+  campaignChecking,
+  setInterview,
+  reload,
+  retryFailed,
+  retryCv,
+}) {
   const id = interview.applicationId;
   const rootRef = useRef(null);
   const focusOn = useFocusRequest(rootRef);
@@ -209,8 +255,13 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
             be recorded until it is known.
           </p>
           <div className="button-row">
-            <button type="button" className="btn btn-secondary" onClick={reload}>
-              Retry
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={retryFailed}
+              disabled={campaignChecking}
+            >
+              {campaignChecking ? 'Checking again…' : 'Retry'}
             </button>
           </div>
         </Alert>
@@ -309,6 +360,8 @@ function InterviewDetail({ interview, campaign, campaignProblem, setInterview, r
           fileName={interview.cvFileName}
           sizeBytes={interview.cvSizeBytes}
           headingLevel={2}
+          retryRef={retryCv}
+          onRetry={retryFailed}
         />
       </div>
 
