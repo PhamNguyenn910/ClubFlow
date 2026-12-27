@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { getApplication, updateApplication } from '../../api/applications.js';
 import { Alert } from '../../components/Alert.jsx';
@@ -38,9 +38,20 @@ export function ReviewDrawer() {
   return <ReviewPanel key={applicationId} applicationId={applicationId} {...context} />;
 }
 
-function ReviewPanel({ applicationId, closeTo, ...rest }) {
+function ReviewPanel({ applicationId, closeTo, retryFailed, retryApplication, ...rest }) {
   const detail = useApiData((signal) => getApplication(applicationId, { signal }), [applicationId]);
   const application = detail.status === 'ready' ? detail.data : null;
+  const missing = detail.status === 'error' && detail.error.status === 404;
+  const failed = detail.status === 'error' && !missing;
+  // While the application has failed, the Retry of the screen, here or at the list, loads it too.
+  const reloadDetail = detail.reload;
+  useEffect(() => {
+    if (!failed) return undefined;
+    retryApplication.current = reloadDetail;
+    return () => {
+      retryApplication.current = null;
+    };
+  }, [failed, reloadDetail, retryApplication]);
   return (
     <section className="drawer" aria-labelledby="drawer-title">
       <div className="drawer-head">
@@ -59,7 +70,7 @@ function ReviewPanel({ applicationId, closeTo, ...rest }) {
       {detail.status === 'loading' ? (
         <Loading label={`Loading application ${applicationId}…`} />
       ) : null}
-      {detail.status === 'error' && detail.error.status === 404 ? (
+      {missing ? (
         <EmptyState title={`There is no application ${applicationId}`}>
           <p>
             The address names an application that does not exist. Close this panel to go back to the
@@ -67,18 +78,19 @@ function ReviewPanel({ applicationId, closeTo, ...rest }) {
           </p>
         </EmptyState>
       ) : null}
-      {detail.status === 'error' && detail.error.status !== 404 ? (
+      {failed ? (
         <ErrorState
           title="The application could not be loaded"
           error={detail.error}
-          onRetry={detail.reload}
+          onRetry={retryFailed}
         />
       ) : null}
       {application ? (
         <ReviewDetail
           application={application}
           setApplication={detail.setData}
-          reloadDetail={detail.reload}
+          reloadDetail={reloadDetail}
+          retryFailed={retryFailed}
           {...rest}
         />
       ) : null}
@@ -91,7 +103,7 @@ function ReviewDetail({
   setApplication,
   reloadDetail,
   campaignState,
-  reloadCampaign,
+  retryFailed,
   confirmedAt,
   windows,
   drafts,
@@ -382,7 +394,7 @@ function ReviewDetail({
                   schedule is confirmed.
                 </p>
                 <div className="button-row">
-                  <button type="button" className="btn btn-secondary" onClick={reloadCampaign}>
+                  <button type="button" className="btn btn-secondary" onClick={retryFailed}>
                     Retry
                   </button>
                 </div>

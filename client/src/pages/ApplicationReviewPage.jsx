@@ -192,6 +192,18 @@ export function ApplicationReviewPage() {
     reloadList();
   }, [reloadCampaign, reloadList]);
 
+  // Retry: the campaign, the list and the application in the drawer are separate requests, and one
+  // outage fails all of them. Every Retry of this screen asks again, once, for each one that has
+  // failed. What is loaded, or is being loaded, is not asked for again.
+  const campaignFailed = campaign.status === 'error';
+  const listFailed = list.status === 'error';
+  const retryApplication = useRef(null); // set by the drawer while its application has failed
+  function retryFailed() {
+    if (campaignFailed) reloadCampaign();
+    if (listFailed) reloadList();
+    if (retryApplication.current) retryApplication.current();
+  }
+
   // CSV export: every matching application on all pages, in the chosen order.
   const [exporting, setExporting] = useState(false);
   const [exportResult, setExportResult] = useState(null); // { fileName, rows } | { error }
@@ -412,14 +424,18 @@ export function ApplicationReviewPage() {
             ))}
           </Field>
         </div>
-        {campaign.status === 'error' ? (
+        {campaignFailed ? (
           <Alert tone="warning" title="The published campaign could not be loaded">
             <p>The position filter and the screening actions need it. {campaign.error.message}</p>
-            <div className="button-row">
-              <button type="button" className="btn btn-secondary" onClick={campaign.reload}>
-                Retry
-              </button>
-            </div>
+            {listFailed ? (
+              <p>The list below could not be loaded either: its Retry loads both.</p>
+            ) : (
+              <div className="button-row">
+                <button type="button" className="btn btn-secondary" onClick={retryFailed}>
+                  Retry
+                </button>
+              </div>
+            )}
           </Alert>
         ) : null}
         <div className="button-row">
@@ -487,11 +503,11 @@ export function ApplicationReviewPage() {
           {!shown && list.status === 'loading' ? (
             <Loading label="Loading the applications…" />
           ) : null}
-          {list.status === 'error' ? (
+          {listFailed ? (
             <ErrorState
               title="The applications could not be loaded"
               error={list.error}
-              onRetry={list.reload}
+              onRetry={retryFailed}
             />
           ) : null}
           {shown && shown.pagination.totalItems === 0 ? (
@@ -608,7 +624,8 @@ export function ApplicationReviewPage() {
           context={{
             closeTo: { pathname: '/executive/applications', search },
             campaignState: campaign.status,
-            reloadCampaign: campaign.reload,
+            retryFailed,
+            retryApplication,
             confirmedAt,
             windows: windowsById(published),
             drafts: drafts.current,
