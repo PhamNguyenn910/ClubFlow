@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node src/start.js",
     "test": "node --env-file-if-exists=.env --test",
-    "seed": "node src/db/seed.js"
+    "seed": "node src/db/seed.js",
+    "seed:pa6": "node src/db/seed-pa6.js"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",

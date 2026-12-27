@@ -1,0 +1,122 @@
+{
+  "campaign": {
+    "id": "camp-2026-pa6-demo",
+    "savedAt": "2026-11-01T18:00:00+07:00",
+    "nextPositionNumber": 5,
+    "nextWindowNumber": 6,
+    "workingCopy": {
+      "name": "HCS Recruitment 2026 — Autumn Intake",
+      "club": "HCMUS Creative Society (HCS)",
+      "description": "Join HCS to build engaging campus communications, creative media and reliable student events. We welcome applicants who want to learn and contribute throughout the semester.",
+      "instructions": "Choose one or more positions. Submit a separate application for each position with a PDF CV (maximum 5 MB), a motivation statement (maximum 300 words) and at least three interview availability windows.",
+      "opensOn": "2026-11-02",
+      "closesOn": "2026-11-20",
+      "interviewDate": "2026-11-24",
+      "positions": [
+        {
+          "id": "pos-content",
+          "department": "Content & Communications",
+          "title": "Content Writer",
+          "quota": 3,
+          "description": "Write clear announcements, member stories and recruitment updates for HCS.",
+          "requirements": "Strong Vietnamese writing, editing and teamwork; a writing sample is encouraged."
+        },
+        {
+          "id": "pos-comms",
+          "department": "Content & Communications",
+          "title": "Communications Officer",
+          "quota": 2,
+          "description": "Plan and publish HCS announcements across social channels and answer member questions.",
+          "requirements": "Clear, friendly writing and reliable follow-up; experience scheduling social posts is a plus."
+        },
+        {
+          "id": "pos-design",
+          "department": "Design & Media",
+          "title": "Visual Designer",
+          "quota": 2,
+          "description": "Design social posts, event banners and accessible visual assets for students.",
+          "requirements": "Portfolio with two or three examples; attention to typography and visual hierarchy."
+        },
+        {
+          "id": "pos-events",
+          "department": "Event Operations",
+          "title": "Event Coordinator",
+          "quota": 3,
+          "description": "Coordinate event logistics, volunteers, schedules and on-campus materials.",
+          "requirements": "Planning skills, reliable communication and experience supporting student activities."
+        }
+      ],
+      "availabilityWindows": [
+        {
+          "id": "win-1",
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "id": "win-2",
+          "startTime": "10:00",
+          "endTime": "11:00"
+        },
+        {
+          "id": "win-3",
+          "startTime": "11:00",
+          "endTime": "12:00"
+        },
+        {
+          "id": "win-4",
+          "startTime": "14:00",
+          "endTime": "15:00"
+        },
+        {
+          "id": "win-5",
+          "startTime": "15:00",
+          "endTime": "16:00"
+        }
+      ]
+    }
+  },
+  "accountIds": [
+    "u-exec",
+    "u-studenta",
+    "u-studentb",
+    "u-studentempty",
+    "u-int-comms",
+    "u-int-content",
+    "u-int-design"
+  ],
+  "interviewSetup": {
+    "slotMinutes": 20,
+    "selectedRoomIds": [
+      "room-a101",
+      "room-b203"
+    ],
+    "availability": {
+      "u-int-comms": [
+        {
+          "startTime": "09:00",
+          "endTime": "11:00"
+        },
+        {
+          "startTime": "15:00",
+          "endTime": "16:00"
+        }
+      ],
+      "u-int-content": [
+        {
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "u-int-design": [
+        {
+          "startTime": "09:00",
+          "endTime": "10:00"
+        },
+        {
+          "startTime": "14:00",
+          "endTime": "15:00"
+        }
+      ]
+    }
+  }
+}
