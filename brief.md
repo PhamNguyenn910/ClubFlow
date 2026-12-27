@@ -1465,3 +1465,1772 @@ After supplying Claude's separate review of the tagged ZIP, the user requested t
 > nộp thì chưa, vạy giờ chỉnh lại những thứ cần chỉnh giúp tôi đi. Nhớ chỉnh cho logic và hoàn thiện giùm
 
 English translation: the submission has not been made; correct the remaining necessary items and make the result logically consistent and complete. ChatGPT checked the prior archive and GitHub tag/CI, retained historical entries, and distinguished Claude's reported fresh-clone results from the saved raw log. The correction leaves the 93-point assessment and all executable files unchanged; submission remains a human action.
+
+---
+
+# PA#6 — Final build and individual oral
+
+The requests below are retained in their original language and wording.
+Each request is associated with its development task and verification
+evidence in AI-LOG.md.
+
+## PA6 Request 01 — Project Context and Requirement Analysis
+
+Date: 27 December 2026
+Tool: Claude
+Scope: Historical review of PA#2 through PA#5 and analysis of PA#6 requirements.
+
+# CLUBFLOW PA6 – PHASE 01.1A
+# AUTHENTICATION, ROLE ISOLATION AND SESSION REGRESSION TESTS
+
+Chúng ta đã hoàn thành Phase 00 – Project Context and Requirement Analysis.
+
+Tôi đã đọc toàn bộ kết quả phân tích của bạn và hiện tại sẽ bắt đầu giai đoạn hoàn thiện source code cho PA6.
+
+Từ thời điểm này, chúng ta sẽ thực hiện từng phạm vi chức năng riêng biệt, kiểm tra từng thay đổi và lưu lại lịch sử phát triển theo từng giai đoạn.
+
+Không thực hiện toàn bộ PA6 trong một lần.
+
+Không tự động chuyển sang nhiệm vụ tiếp theo khi chưa có yêu cầu.
+
+Nhiệm vụ hiện tại là Phase 01.1A – Kiểm tra Authentication, Role Isolation, Session Persistence và xây dựng regression tests tương ứng cho F2.
+
+Đây là một nhiệm vụ có thực hiện code ở phạm vi kiểm thử.
+
+Bạn được phép tạo những test mới cần thiết trong phạm vi được xác định bên dưới.
+
+Chưa sửa implementation của ứng dụng trong lần này.
+
+==================================================
+1. BASELINE CỦA NHIỆM VỤ
+==================================================
+
+Sử dụng phiên bản ClubFlow PA5 mà bạn đã nghiên cứu trong Phase 00 làm baseline.
+
+File ZIP:
+
+24127295-24127431-24127455_93(1).zip
+
+Commit cuối dự kiến:
+
+fa82d68
+
+Trước khi thực hiện:
+
+1. Xác nhận bạn vẫn còn truy cập được source code đầy đủ của PA5.
+2. Xác định thư mục gốc của repository.
+3. Kiểm tra lịch sử Git hiện tại.
+4. Xác định HEAD thực tế.
+5. Kiểm tra working tree.
+6. Đọc lại AGENTS.md.
+7. Đọc các quy định liên quan trong HARNESS.md.
+8. Đọc hướng dẫn kỹ thuật liên quan trong BACKEND.md và FRONTEND.md.
+9. Xác định các test đã tồn tại liên quan đến Authentication và Session.
+10. Xác định các yêu cầu liên quan trong rubric PA6.
+
+Có thể sử dụng các lệnh chỉ đọc:
+
+git log -1 --oneline
+
+git status --short
+
+git branch --show-current
+
+git rev-parse HEAD
+
+Nếu HEAD khác fa82d68, hãy xác định nguyên nhân trước khi sử dụng.
+
+Không reset hoặc checkout đè lên những thay đổi đang có.
+
+Nếu bạn đang làm việc trên một bản sao được giải nén trong môi trường riêng, hãy nói rõ điều này.
+
+Không được giả định rằng những thay đổi trong môi trường của bạn đã được đồng bộ về repository trên máy của tôi.
+
+Nếu không còn source code từ Phase 00, hãy thông báo đúng file cần gửi lại.
+
+Không tự xây dựng lại dự án từ trí nhớ.
+
+==================================================
+2. MỤC TIÊU CỦA PHASE 01.1A
+==================================================
+
+PA6 yêu cầu F2 – Sign-in and Roles với trọng số 6 điểm.
+
+Các yêu cầu chính:
+
+- Có tài khoản sử dụng cho ba vai trò.
+- Executive đăng nhập và truy cập đúng phạm vi.
+- Applicant đăng nhập và truy cập đúng phạm vi.
+- Interviewer đăng nhập và truy cập đúng phạm vi.
+- Mỗi vai trò được điều hướng đến trang phù hợp.
+- Protected routes được kiểm soát.
+- Người chưa đăng nhập được chuyển đến trang Sign-in.
+- Sau khi đăng nhập thành công có thể quay lại trang được yêu cầu nếu có quyền.
+- Sign-out hoạt động chính xác.
+- Dữ liệu và trạng thái hợp lệ vẫn hoạt động sau reload.
+- Backend thực hiện kiểm tra Authentication và Authorization.
+
+Trong Phase 00, bạn đã đưa ra nhận định rằng:
+
+"Ba cửa sổ role trong cùng một browser profile sẽ ghi đè phiên đăng nhập của nhau."
+
+Nguyên nhân được xác định sơ bộ là ứng dụng lưu session trong localStorage với một key chung:
+
+clubflow.session
+
+File có liên quan:
+
+client/src/auth/session.js
+
+Tuy nhiên, kết luận Phase 00 mới dựa trên phân tích tĩnh.
+
+Trong Phase 01.1A, tôi muốn bạn chuyển nhận định này thành một kết quả có thể kiểm chứng bằng test thực tế.
+
+Mục tiêu chính:
+
+1. Hiểu đầy đủ cách hệ thống quản lý session hiện tại.
+2. Xác định hành vi thực tế khi đăng nhập đồng thời nhiều tài khoản.
+3. Kiểm tra việc reload trong từng cửa sổ.
+4. Kiểm tra việc đăng xuất và ảnh hưởng giữa các cửa sổ.
+5. Kiểm tra các chức năng Authentication có sẵn.
+6. Tạo regression tests có thể chạy lại.
+7. Ghi nhận những trường hợp thực sự thất bại.
+8. Xác định nguyên nhân để chuẩn bị cho Phase 01.1B.
+
+Chưa sửa lỗi ở giai đoạn này.
+
+==================================================
+3. PHÂN BIỆT YÊU CẦU CHÍNH THỨC VÀ CẢI TIẾN KỸ THUẬT
+==================================================
+
+Rubric yêu cầu mỗi role hoạt động trong cửa sổ đăng nhập riêng.
+
+Rubric không ghi rõ rằng tất cả cửa sổ bắt buộc phải sử dụng cùng một browser profile hoặc cùng một localStorage.
+
+Vì vậy, phải phân biệt:
+
+A. Yêu cầu chính thức của PA6
+
+Ba vai trò có thể hoạt động đồng thời trong các môi trường đăng nhập riêng biệt, đúng quyền và đúng dữ liệu.
+
+B. Mục tiêu cải thiện chất lượng hệ thống của nhóm
+
+Ba cửa sổ độc lập trong cùng browser profile có thể duy trì các session khác nhau một cách an toàn và nhất quán khi reload, nếu đây là phương án kỹ thuật phù hợp.
+
+Không được tự kết luận rằng nhóm chắc chắn mất điểm F2 chỉ vì sử dụng browser contexts độc lập.
+
+Hãy đánh giá chính xác mức độ rủi ro và lợi ích của việc cải thiện cơ chế session.
+
+==================================================
+4. NGHIÊN CỨU AUTHENTICATION HIỆN TẠI
+==================================================
+
+Trước khi viết test, hãy đọc và truy vết toàn bộ luồng Authentication trong source code.
+
+Tìm các thành phần thực tế tương ứng với:
+
+- Session storage.
+- AuthContext.
+- LoginPage.
+- Sign-in form.
+- Sign-out action.
+- Protected route.
+- RequireRole.
+- Role configuration.
+- API client.
+- Bearer token handling.
+- Session initialization.
+- Session restoration after reload.
+- Token expiration.
+- Response handling cho 401 và 403.
+- Backend authentication middleware.
+- Backend authorization middleware.
+- Signed-role validation.
+- Database role verification.
+
+Các thư mục cần xem xét:
+
+client/src/auth/
+client/src/pages/
+client/src/components/
+client/src/hooks/
+client/src/
+server/src/auth.js
+server/src/app.js
+server/src/resources.js
+server/src/db/
+server/test/
+client/tests/
+
+Xác định chính xác đường dẫn trong repository.
+
+Không tự tạo giả định về tên file nếu chưa kiểm tra.
+
+Hãy trả lời được những câu hỏi sau:
+
+1. Session hiện tại lưu những trường dữ liệu nào?
+2. Token được lưu ở đâu?
+3. Khi reload, ứng dụng khôi phục session như thế nào?
+4. Khi đăng nhập bằng tài khoản khác, dữ liệu cũ bị xử lý ra sao?
+5. API client lấy token trực tiếp từ storage hay từ React state?
+6. Khi storage thay đổi ở cửa sổ khác, React state có cập nhật không?
+7. Khi nhấn Sign-out, ứng dụng xóa dữ liệu nào?
+8. Điều gì xảy ra với các cửa sổ còn lại?
+9. Có khả năng identity đang hiển thị khác với identity thực hiện API request hay không?
+10. Khi role không hợp lệ, frontend và backend xử lý thế nào?
+11. Những hành vi này có phù hợp với API Contract và quy tắc cũ không?
+12. Những test hiện có đang kiểm chứng hành vi nghiệp vụ hay đang phụ thuộc trực tiếp vào implementation cụ thể của localStorage?
+
+Hãy đặc biệt kiểm tra sự nhất quán giữa:
+
+- Identity hiển thị trên giao diện.
+- Identity được lưu trong React state.
+- Identity được khôi phục sau reload.
+- Identity được Backend xác nhận khi thực hiện request.
+
+Không in token đầy đủ, mật khẩu, JWT secret hoặc thông tin xác thực nhạy cảm vào log.
+
+==================================================
+5. KIỂM TRA NHỮNG TEST HIỆN CÓ
+==================================================
+
+Có thông tin rằng một số test cũ đang kiểm tra trực tiếp localStorage.
+
+Hãy kiểm tra ít nhất:
+
+client/tests/browser/c3-c4-modes.mjs
+
+client/tests/browser/c5-c7-modes.mjs
+
+client/tests/browser/c5-identity.mjs
+
+client/tests/browser/c8-c9-modes.mjs
+
+client/tests/browser/c10-c11-modes.mjs
+
+client/tests/browser/c10-c11-late-answers.mjs
+
+client/tests/pa4/restart.mjs
+
+Ngoài ra, tìm kiếm toàn repository những tham chiếu liên quan đến:
+
+- localStorage.
+- sessionStorage.
+- clubflow.session.
+- readSession.
+- writeSession.
+- clearSession.
+- AuthContext.
+- Authorization.
+- Bearer.
+- storage event.
+
+Phân loại các tham chiếu tìm được:
+
+1. Production source code.
+2. Test code.
+3. Mock implementation.
+4. Documentation.
+5. Generated build.
+6. Historical verification evidence.
+
+Với mỗi test liên quan, xác định:
+
+- Mục tiêu ban đầu của test.
+- Assertion đang được sử dụng.
+- Test có phụ thuộc trực tiếp vào localStorage hay không.
+- Nếu sau này thay đổi session implementation, test nào có nguy cơ bị ảnh hưởng.
+- Assertion nào đang bảo vệ một hành vi quan trọng và phải được giữ nguyên.
+
+TUYỆT ĐỐI KHÔNG sửa các test cũ trong Phase 01.1A.
+
+Không thay đổi test cũ để chuẩn bị trước cho một implementation chưa được phê duyệt.
+
+==================================================
+6. PHẠM VI CODE ĐƯỢC PHÉP THỰC HIỆN
+==================================================
+
+Trong Phase 01.1A, bạn chỉ được phép bổ sung test mới và những thành phần hỗ trợ kiểm thử thực sự cần thiết.
+
+Ưu tiên sử dụng cấu trúc test và các dependency đã có trong dự án.
+
+File mới đề xuất:
+
+client/tests/pa6/auth-session-isolation.mjs
+
+Nếu cần có thể bổ sung:
+
+client/tests/pa6/auth-session-helpers.mjs
+
+Nếu repository đã có test utilities phù hợp, ưu tiên tái sử dụng.
+
+Không tạo helper riêng khi không cần thiết.
+
+Có thể bổ sung một file hướng dẫn chạy test ngắn trong thư mục test nếu cần để đảm bảo khả năng tái hiện.
+
+Có thể lưu kết quả kiểm thử đã làm sạch vào thư mục độc lập, ví dụ:
+
+docs/verification/pa6/phase01-1a-auth/
+
+Phải phân biệt rõ kết quả kiểm thử mới và những log được kế thừa từ PA5.
+
+Chưa chỉnh sửa:
+
+- client/src/.
+- client/dist/.
+- server/src/.
+- Các file test hiện có.
+- Mock API.
+- Database schema.
+- Seed data.
+- API Contract.
+- AGENTS.md.
+- HARNESS.md.
+- GitHub Actions.
+- package.json.
+- package-lock.json.
+- ESLint configuration.
+- Prettier configuration.
+- Các file báo cáo.
+
+Không thêm dependency mới nếu chưa chứng minh được sự cần thiết.
+
+Không thay đổi cấu trúc dự án chỉ để thuận tiện cho bài test này.
+
+==================================================
+7. YÊU CẦU KỸ THUẬT CỦA REGRESSION TEST
+==================================================
+
+Ưu tiên sử dụng Playwright và các công cụ kiểm thử đã có trong dự án.
+
+Test phải có thể chạy lại trên máy của tôi.
+
+Ưu tiên kiểm tra thông qua giao diện và hành vi người dùng thực tế.
+
+Đối với những trường hợp liên quan đến phân quyền và identity, sử dụng API thật của dự án để xác minh khi môi trường cho phép.
+
+Không sử dụng Mock API làm bằng chứng cho việc Backend thật hoạt động đúng.
+
+Nếu cần sử dụng mock để cô lập hành vi lưu session của Frontend, phải phân biệt rõ kết quả đó với kết quả chạy real Backend.
+
+Thiết kế các nhóm test sau.
+
+--------------------------------------------------
+GROUP A – EXISTING AUTHENTICATION BEHAVIOUR
+--------------------------------------------------
+
+AUTH-01 – Executive sign-in
+
+- Mở ứng dụng.
+- Đăng nhập bằng Executive.
+- Kiểm tra role.
+- Kiểm tra trang được điều hướng.
+- Kiểm tra quyền truy cập hợp lệ.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-02 – Applicant sign-in
+
+- Đăng nhập bằng Applicant.
+- Kiểm tra role.
+- Kiểm tra trang cá nhân.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-03 – Interviewer sign-in
+
+- Đăng nhập bằng Interviewer.
+- Kiểm tra role.
+- Kiểm tra danh sách lịch được phân công.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-04 – Protected route redirect
+
+- Khởi tạo session chưa đăng nhập.
+- Truy cập một protected route.
+- Kiểm tra chuyển đến Sign-in.
+- Đăng nhập bằng role hợp lệ.
+- Kiểm tra quay lại đúng route được yêu cầu.
+
+AUTH-05 – Sign-out
+
+- Đăng nhập.
+- Mở một trang được bảo vệ.
+- Sign-out.
+- Reload hoặc truy cập lại route cũ.
+- Kiểm tra không còn quyền truy cập dữ liệu được bảo vệ.
+
+AUTH-06 – Role guard
+
+- Sử dụng các tài khoản demo của dự án.
+- Kiểm tra các trường hợp truy cập không đúng vai trò.
+- Kiểm tra giao diện từ chối hoặc điều hướng phù hợp.
+- Kiểm tra những test Backend có sẵn đang bảo vệ quy tắc tương ứng.
+- Đảm bảo 403 không tự động làm mất session hợp lệ.
+
+Ưu tiên tái sử dụng test hiện có nếu những trường hợp này đã được kiểm tra đầy đủ.
+
+Không sao chép một test đã tồn tại chỉ để tăng số lượng test.
+
+--------------------------------------------------
+GROUP B – ISOLATED BROWSER CONTEXTS
+--------------------------------------------------
+
+AUTH-07 – Three independent browser contexts
+
+Tạo ba browser contexts độc lập.
+
+Context A:
+Executive.
+
+Context B:
+Applicant.
+
+Context C:
+Interviewer.
+
+Thực hiện:
+
+1. Đăng nhập lần lượt ba tài khoản.
+2. Xác nhận cả ba context hoạt động đúng.
+3. Reload từng context.
+4. Kiểm tra từng context vẫn giữ đúng identity.
+5. Điều hướng giữa các trang được phép.
+6. Xác nhận dữ liệu hiển thị đúng phạm vi.
+7. Đăng xuất một context.
+8. Kiểm tra hai context còn lại.
+
+Mục đích:
+
+Xác minh hệ thống hiện tại có đáp ứng được cách demo ba vai trò trong những môi trường trình duyệt độc lập hay không.
+
+Đây là baseline quan trọng cho yêu cầu chính thức của PA6.
+
+--------------------------------------------------
+GROUP C – SHARED BROWSER CONTEXT
+--------------------------------------------------
+
+AUTH-08 – Three pages sharing one browser context
+
+Sử dụng một browser context duy nhất.
+
+Khởi tạo ba page độc lập trong cùng context.
+
+Không tạo ba context khác nhau cho bài kiểm tra này.
+
+Các page cần cùng origin và cùng application instance.
+
+Page A:
+Executive.
+
+Page B:
+Applicant.
+
+Page C:
+Interviewer.
+
+Khởi tạo các trang độc lập, tránh việc cơ chế mở cửa sổ tự sao chép session làm sai lệch kết quả.
+
+Thực hiện:
+
+1. Mở ba trang đăng nhập khi chưa có session nếu cần.
+2. Đăng nhập Executive ở Page A.
+3. Xác nhận Page A đang là Executive.
+4. Đăng nhập Applicant ở Page B bằng thao tác hợp lệ trên giao diện.
+5. Xác nhận Page B đang là Applicant.
+6. Kiểm tra trạng thái hiện tại của Page A.
+7. Đăng nhập Interviewer ở Page C.
+8. Kiểm tra identity của cả ba page.
+9. Kiểm tra từng page tiếp tục gọi API với đúng identity.
+10. Reload Page A.
+11. Kiểm tra Page A có còn là Executive.
+12. Reload Page B.
+13. Kiểm tra Page B có còn là Applicant.
+14. Reload Page C.
+15. Kiểm tra Page C có còn là Interviewer.
+
+Nếu hệ thống ngăn việc đăng nhập nhiều tài khoản trong cùng context ngay từ bước đầu, hãy ghi nhận chính xác hành vi đó.
+
+Không dùng việc ghi trực tiếp token vào storage để giả lập đăng nhập thành công.
+
+Không sử dụng việc chỉnh sửa database để ép trạng thái mong muốn.
+
+Phải ghi nhận rõ hành vi trước và sau reload.
+
+--------------------------------------------------
+AUTH-09 – Sign-out isolation
+--------------------------------------------------
+
+Trong cùng browser context:
+
+- Đăng nhập các tài khoản riêng trên các trang.
+- Sign-out tại một trang.
+- Kiểm tra identity của các trang còn lại.
+- Thực hiện reload các trang còn lại.
+- Kiểm tra các session còn lại có bị mất hoặc thay đổi hay không.
+
+Phân biệt:
+
+- Hành vi hiện tại của ứng dụng.
+- Hành vi mong muốn khi hỗ trợ session độc lập theo cửa sổ.
+
+--------------------------------------------------
+AUTH-10 – Identity consistency
+--------------------------------------------------
+
+Kiểm tra xem có trường hợp nào:
+
+- Giao diện hiển thị Executive.
+- React state vẫn giữ Executive.
+- Nhưng request được gửi dưới tài khoản Applicant hoặc Interviewer.
+
+Hoặc trường hợp ngược lại.
+
+Sử dụng thao tác đọc dữ liệu phù hợp với từng role để xác minh.
+
+Ưu tiên các request chỉ đọc thuộc luồng sử dụng bình thường.
+
+Không tạo dữ liệu nghiệp vụ không cần thiết.
+
+Không in Bearer token hoặc thông tin nhạy cảm trong báo cáo kiểm thử.
+
+--------------------------------------------------
+AUTH-11 – Repeated reload and navigation
+--------------------------------------------------
+
+- Reload nhiều lần từng page.
+- Điều hướng sang những trang khác trong phạm vi quyền.
+- Kiểm tra session không bị biến đổi ngoài dự kiến.
+- Kiểm tra không tự động nhảy sang dashboard của role khác.
+- Kiểm tra lỗi 401, 403 nếu xuất hiện trong quá trình thực hiện.
+
+Chỉ bổ sung trường hợp có giá trị kiểm thử thực tế.
+
+Tránh tạo các test trùng lặp.
+
+==================================================
+8. NGUYÊN TẮC THIẾT KẾ TEST
+==================================================
+
+Các test mới cần:
+
+- Có tên rõ ràng.
+- Có điều kiện ban đầu rõ ràng.
+- Có expected result cụ thể.
+- Có assertion thực sự.
+- Có thông báo lỗi giúp xác định nguyên nhân.
+- Có thể chạy lại độc lập.
+- Có cleanup phù hợp.
+- Không phụ thuộc vào thứ tự chạy giữa các test nếu không cần thiết.
+- Không sử dụng thời gian chờ cố định quá mức.
+- Ưu tiên wait cho trạng thái ứng dụng hoặc response tương ứng.
+- Không sử dụng dữ liệu sinh viên thật.
+- Không lưu mật khẩu hoặc token trong kết quả.
+- Không bỏ qua trường hợp thất bại.
+- Không biến lỗi thực tế thành warning để tạo kết quả pass.
+
+Tách rõ:
+
+1. Test chứng minh yêu cầu chính thức của PA6.
+2. Regression test cho khả năng duy trì nhiều phiên trong cùng browser context.
+3. Diagnostic information phục vụ tìm nguyên nhân.
+
+Đối với mục tiêu session độc lập, assertion cần dựa trên hành vi mong muốn mà người dùng quan sát được.
+
+Không khóa cứng rằng implementation tương lai bắt buộc phải sử dụng sessionStorage.
+
+Không viết test chỉ kiểm tra một dòng code có tồn tại hay không.
+
+Không ép buộc tất cả test phải thất bại.
+
+Nếu test hiện tại đã pass, ghi nhận đúng kết quả pass.
+
+Nếu phát hiện lỗi, giữ nguyên regression test và kết quả thất bại thực tế để chuẩn bị cho bước sửa tiếp theo.
+
+Một lỗi môi trường như thiếu dependency, thiếu browser hoặc PostgreSQL chưa chạy không được xem là RED test chứng minh lỗi của sản phẩm.
+
+==================================================
+9. YÊU CẦU VỀ MÔI TRƯỜNG KIỂM THỬ
+==================================================
+
+Nếu môi trường của bạn hỗ trợ:
+
+- Sử dụng Node.js phù hợp với repository.
+- Sử dụng dependency theo lockfile hiện tại.
+- Sử dụng PostgreSQL và Backend thật của dự án.
+- Sử dụng Playwright hiện có.
+- Kiểm tra ứng dụng thông qua giao diện thật.
+- Chỉ sử dụng database kiểm thử độc lập, có thể xóa an toàn.
+- Không kết nối vào database đang sử dụng thực tế của nhóm.
+- Không reset database chưa được xác nhận là database thử nghiệm.
+
+Xác nhận Frontend đang gọi API nào trước khi kết luận kết quả.
+
+Nếu môi trường hiện tại không chạy được PostgreSQL, Playwright hoặc Backend thật:
+
+1. Vẫn đọc và phân tích đầy đủ source code.
+2. Vẫn xây dựng regression test có thể chạy trên máy của tôi.
+3. Thực hiện những kiểm tra tĩnh có thể thực hiện.
+4. Trả về lệnh chạy chính xác để tôi thực hiện trên máy.
+5. Nêu rõ điều kiện cần thiết trước khi chạy.
+6. Nêu rõ cách xác định test đã thực sự tái hiện được lỗi.
+7. Đánh dấu kết quả chưa chạy là NOT RUN.
+
+Không được tự tạo kết quả test dựa trên suy luận.
+
+Không được ghi PASS hoặc FAIL cho một test chưa được chạy.
+
+==================================================
+10. KIỂM TRA TÍNH TƯƠNG THÍCH TRƯỚC KHI SỬA LỖI
+==================================================
+
+Sau khi hoàn thành test, hãy phân tích sơ bộ các hướng xử lý cho Phase 01.1B.
+
+Có thể xem xét:
+
+- Giữ nguyên cơ chế hiện tại và sử dụng browser contexts độc lập cho buổi demo.
+- Session storage theo từng tab hoặc cửa sổ.
+- Những thay đổi tối thiểu khác phù hợp với kiến trúc hiện tại.
+
+Với mỗi phương án, đánh giá:
+
+- Khả năng giữ session sau reload.
+- Khả năng hoạt động đồng thời ba vai trò.
+- Sign-out behaviour.
+- Tính nhất quán giữa React state và API identity.
+- Ảnh hưởng đến những test cũ.
+- Ảnh hưởng đến PA3 và PA4 regression checks.
+- Phạm vi file cần chỉnh sửa.
+- Khả năng phát sinh lỗi mới.
+- Mức độ cần thiết đối với rubric PA6.
+
+Chỉ phân tích và đưa ra đề xuất.
+
+Chưa triển khai bất kỳ phương án nào.
+
+Nếu cho rằng việc thay đổi implementation có thể gây rủi ro lớn hơn lợi ích, hãy nói rõ.
+
+Không cố tìm lý do để sửa một chức năng đang hoạt động đúng.
+
+==================================================
+11. YÊU CẦU LIÊN QUAN ĐẾN GIT VÀ MINH CHỨNG
+==================================================
+
+Tôi muốn tách riêng regression test khỏi phần sửa lỗi.
+
+Vì vậy, trạng thái cuối cùng của Phase 01.1A phải cho phép tôi xem xét và commit riêng những thay đổi thuộc phạm vi kiểm thử.
+
+Bạn KHÔNG được:
+
+- git add.
+- git commit.
+- git push.
+- git merge.
+- git tag.
+- git reset.
+- git rebase.
+- git commit --amend.
+- Thay đổi Git author.
+- Thay đổi Git configuration.
+- Thay đổi lịch sử cũ.
+
+Hãy kiểm tra trạng thái cuối bằng các lệnh chỉ đọc phù hợp.
+
+Cần liệt kê cả file mới chưa được Git theo dõi vì git diff thông thường có thể không hiển thị những file này.
+
+Trả về:
+
+- HEAD trước khi bắt đầu nhiệm vụ.
+- Danh sách file mới.
+- Danh sách file bị thay đổi.
+- Phạm vi khác biệt.
+- Những file không được phép thay đổi và xác nhận tình trạng của chúng.
+- Những test đã chạy.
+- Kết quả thực tế.
+- Những test chưa chạy.
+- Những lỗi đã tái hiện.
+- Một commit message đề xuất bằng tiếng Anh.
+
+Commit message dự kiến nếu phù hợp:
+
+test(auth): cover concurrent role sessions and reload behaviour
+
+Không tự commit.
+
+Không thêm tên thành viên hoặc MSSV vào source code.
+
+Không tự xác định người thực hiện thông qua tài liệu phân công cũ.
+
+==================================================
+12. GHI NHẬN THÔNG TIN PHỤC VỤ AI-LOG SAU NÀY
+==================================================
+
+Trong lần này, tôi sẽ quản lý việc tích hợp brief.md và AI-LOG.md riêng sau khi kiểm tra kết quả thực tế.
+
+Bạn cần cung cấp đầy đủ thông tin để tôi có thể ghi nhận nhiệm vụ ngay sau khi hoàn thành.
+
+Trong phản hồi cuối, bổ sung mục:
+
+"AI workflow evidence – Phase 01.1A"
+
+Bao gồm:
+
+- Task objective.
+- Tool used.
+- Baseline commit.
+- Request reference.
+- Files inspected.
+- Files created.
+- Files modified.
+- Technical decisions.
+- Checks performed.
+- Actual results.
+- Failed cases.
+- Known limitations.
+- Suggested changes requiring human approval.
+- Pending verification.
+
+Không tự ghi rằng con người đã chấp nhận hoặc từ chối một thay đổi nếu tôi chưa thực sự quyết định.
+
+Không tự điền commit hash cho commit chưa tồn tại.
+
+Không tự tạo nội dung Tool: none.
+
+Không tự ghi nhận một lỗi là do AI gây ra nếu chưa có bằng chứng lịch sử.
+
+Nếu chưa có quyết định của con người thì ghi Pending human review.
+
+Những nội dung này phải phản ánh chính xác những gì đã diễn ra trong nhiệm vụ này.
+
+==================================================
+13. HÌNH THỨC BÀN GIAO SOURCE CODE
+==================================================
+
+Nếu bạn đang làm việc trong môi trường có thể tạo file:
+
+Hãy trả về một file ZIP chỉ chứa những file mới hoặc file thực sự thay đổi trong Phase 01.1A.
+
+Tên file đề xuất:
+
+ClubFlow_PA6_Phase01_1A_Auth_Tests.zip
+
+Bên trong ZIP phải giữ nguyên cấu trúc đường dẫn tính từ repository root.
+
+Ví dụ:
+
+client/tests/pa6/auth-session-isolation.mjs
+
+Không tạo thêm một lớp thư mục ClubFlow lồng bên trong nếu không cần thiết.
+
+Không đóng gói:
+
+- .git/
+- node_modules/
+- .env
+- Database credentials.
+- JWT secrets.
+- Browser profiles.
+- Token.
+- Temporary caches.
+- Generated artifacts không liên quan.
+- Toàn bộ source code cũ không thay đổi.
+
+Nếu có kết quả test thực tế đã được làm sạch, có thể đưa vào đúng thư mục verification tương ứng.
+
+Nếu làm việc trực tiếp trong repository của tôi thì không cần tạo lại toàn bộ repository dưới dạng ZIP.
+
+Nếu không thể tạo ZIP, hãy cung cấp đầy đủ nội dung những file mới và đường dẫn tương ứng để tôi có thể tích hợp.
+
+==================================================
+14. CẤU TRÚC PHẢN HỒI CUỐI CÙNG
+==================================================
+
+Trả lời bằng tiếng Việt.
+
+Source code, test names, comments và commit message sử dụng tiếng Anh, phù hợp với quy ước hiện tại của dự án.
+
+Không sử dụng emoji hoặc icon trang trí.
+
+Trình bày theo cấu trúc sau:
+
+1. Baseline verification
+
+- Repository.
+- HEAD.
+- Working tree.
+- Môi trường thực hiện.
+
+2. Authentication architecture
+
+- Cách đăng nhập.
+- Cách lưu session.
+- Cách khôi phục session.
+- Cách API sử dụng token.
+- Cách đăng xuất.
+- Các điểm có nguy cơ không nhất quán.
+
+3. Existing test coverage
+
+Lập bảng:
+
+| Test file | Existing coverage | Storage dependency | Potential impact |
+
+4. New regression tests
+
+Lập bảng:
+
+| Test ID | Scenario | Expected behaviour | Actual result | Status |
+
+Status được phép sử dụng:
+
+- PASS.
+- FAIL.
+- NOT RUN.
+- BLOCKED.
+
+5. Confirmed findings
+
+Phân biệt:
+
+- Lỗi đã thực sự tái hiện.
+- Hành vi đúng đã được xác nhận.
+- Nhận định từ phân tích tĩnh.
+- Những vấn đề chưa thể xác minh.
+
+6. Files changed
+
+Liệt kê đầy đủ các đường dẫn file và giải thích ngắn gọn mục đích từng file.
+
+7. Test execution instructions
+
+Cung cấp các lệnh Terminal chính xác, theo đúng thứ tự để có thể chạy trên máy macOS của tôi.
+
+8. Compatibility assessment
+
+Phân tích ảnh hưởng của các phương án quản lý session đến test cũ và hệ thống hiện tại.
+
+9. Proposed next change
+
+Đề xuất nội dung tối thiểu cần thực hiện trong Phase 01.1B nếu có đủ căn cứ.
+
+10. AI workflow evidence – Phase 01.1A.
+
+11. Delivery
+
+- File ZIP hoặc các file đã tạo.
+- Commit message đề xuất.
+- Những bước còn cần tôi xác nhận trước khi commit.
+
+==================================================
+15. ĐIỀU KIỆN HOÀN THÀNH PHASE 01.1A
+==================================================
+
+Phase 01.1A được xem là hoàn thành phạm vi phát triển test khi:
+
+- Đã đọc và hiểu Authentication implementation hiện tại.
+- Đã xác định những test có liên quan.
+- Đã tạo regression tests có giá trị thực tế.
+- Đã phân biệt các browser context độc lập và một browser context có nhiều page.
+- Test có assertion dựa trên hành vi.
+- Có hướng dẫn chạy lại.
+- Có ghi nhận trung thực những gì đã chạy và chưa chạy.
+- Không làm thay đổi production source code.
+- Không chỉnh sửa test cũ.
+- Không làm suy yếu bất kỳ quy tắc kiểm thử nào.
+- Không tự commit hoặc push.
+- Có thể xem xét riêng phần thay đổi kiểm thử trước khi thực hiện phần sửa lỗi.
+
+Việc xác nhận lỗi thực tế chỉ được xem là hoàn thành khi regression test đã chạy thành công về mặt môi trường và cho kết quả chứng minh hành vi tương ứng.
+
+Nếu môi trường của bạn không thể chạy test, hãy bàn giao phần test và đánh dấu bước xác minh động còn pending.
+
+Sau khi hoàn thành Phase 01.1A, DỪNG LẠI.
+
+Không tự chuyển sang Phase 01.1B.
+
+Không sửa lỗi ngay cả khi đã tìm thấy nguyên nhân.
+
+Tôi cần kiểm tra phần test, kết quả và phạm vi thay đổi trước khi thực hiện commit và giao nhiệm vụ tiếp theo.
+---
+
+## PA6 Request 02 — Authentication and Session Isolation Verification
+
+Date: 27 December 2026
+Tool: Claude
+Baseline: fa82d68
+Related AI-LOG entry: PA6-01
+
+# CLUBFLOW PA6 – PHASE 01.1A
+# AUTHENTICATION, ROLE ISOLATION AND SESSION REGRESSION TESTS
+
+Chúng ta đã hoàn thành Phase 00 – Project Context and Requirement Analysis.
+
+Tôi đã đọc toàn bộ kết quả phân tích của bạn và hiện tại sẽ bắt đầu giai đoạn hoàn thiện source code cho PA6.
+
+Từ thời điểm này, chúng ta sẽ thực hiện từng phạm vi chức năng riêng biệt, kiểm tra từng thay đổi và lưu lại lịch sử phát triển theo từng giai đoạn.
+
+Không thực hiện toàn bộ PA6 trong một lần.
+
+Không tự động chuyển sang nhiệm vụ tiếp theo khi chưa có yêu cầu.
+
+Nhiệm vụ hiện tại là Phase 01.1A – Kiểm tra Authentication, Role Isolation, Session Persistence và xây dựng regression tests tương ứng cho F2.
+
+Đây là một nhiệm vụ có thực hiện code ở phạm vi kiểm thử.
+
+Bạn được phép tạo những test mới cần thiết trong phạm vi được xác định bên dưới.
+
+Chưa sửa implementation của ứng dụng trong lần này.
+
+==================================================
+1. BASELINE CỦA NHIỆM VỤ
+==================================================
+
+Sử dụng phiên bản ClubFlow PA5 mà bạn đã nghiên cứu trong Phase 00 làm baseline.
+
+File ZIP:
+
+24127295-24127431-24127455_93(1).zip
+
+Commit cuối dự kiến:
+
+fa82d68
+
+Trước khi thực hiện:
+
+1. Xác nhận bạn vẫn còn truy cập được source code đầy đủ của PA5.
+2. Xác định thư mục gốc của repository.
+3. Kiểm tra lịch sử Git hiện tại.
+4. Xác định HEAD thực tế.
+5. Kiểm tra working tree.
+6. Đọc lại AGENTS.md.
+7. Đọc các quy định liên quan trong HARNESS.md.
+8. Đọc hướng dẫn kỹ thuật liên quan trong BACKEND.md và FRONTEND.md.
+9. Xác định các test đã tồn tại liên quan đến Authentication và Session.
+10. Xác định các yêu cầu liên quan trong rubric PA6.
+
+Có thể sử dụng các lệnh chỉ đọc:
+
+git log -1 --oneline
+
+git status --short
+
+git branch --show-current
+
+git rev-parse HEAD
+
+Nếu HEAD khác fa82d68, hãy xác định nguyên nhân trước khi sử dụng.
+
+Không reset hoặc checkout đè lên những thay đổi đang có.
+
+Nếu bạn đang làm việc trên một bản sao được giải nén trong môi trường riêng, hãy nói rõ điều này.
+
+Không được giả định rằng những thay đổi trong môi trường của bạn đã được đồng bộ về repository trên máy của tôi.
+
+Nếu không còn source code từ Phase 00, hãy thông báo đúng file cần gửi lại.
+
+Không tự xây dựng lại dự án từ trí nhớ.
+
+==================================================
+2. MỤC TIÊU CỦA PHASE 01.1A
+==================================================
+
+PA6 yêu cầu F2 – Sign-in and Roles với trọng số 6 điểm.
+
+Các yêu cầu chính:
+
+- Có tài khoản sử dụng cho ba vai trò.
+- Executive đăng nhập và truy cập đúng phạm vi.
+- Applicant đăng nhập và truy cập đúng phạm vi.
+- Interviewer đăng nhập và truy cập đúng phạm vi.
+- Mỗi vai trò được điều hướng đến trang phù hợp.
+- Protected routes được kiểm soát.
+- Người chưa đăng nhập được chuyển đến trang Sign-in.
+- Sau khi đăng nhập thành công có thể quay lại trang được yêu cầu nếu có quyền.
+- Sign-out hoạt động chính xác.
+- Dữ liệu và trạng thái hợp lệ vẫn hoạt động sau reload.
+- Backend thực hiện kiểm tra Authentication và Authorization.
+
+Trong Phase 00, bạn đã đưa ra nhận định rằng:
+
+"Ba cửa sổ role trong cùng một browser profile sẽ ghi đè phiên đăng nhập của nhau."
+
+Nguyên nhân được xác định sơ bộ là ứng dụng lưu session trong localStorage với một key chung:
+
+clubflow.session
+
+File có liên quan:
+
+client/src/auth/session.js
+
+Tuy nhiên, kết luận Phase 00 mới dựa trên phân tích tĩnh.
+
+Trong Phase 01.1A, tôi muốn bạn chuyển nhận định này thành một kết quả có thể kiểm chứng bằng test thực tế.
+
+Mục tiêu chính:
+
+1. Hiểu đầy đủ cách hệ thống quản lý session hiện tại.
+2. Xác định hành vi thực tế khi đăng nhập đồng thời nhiều tài khoản.
+3. Kiểm tra việc reload trong từng cửa sổ.
+4. Kiểm tra việc đăng xuất và ảnh hưởng giữa các cửa sổ.
+5. Kiểm tra các chức năng Authentication có sẵn.
+6. Tạo regression tests có thể chạy lại.
+7. Ghi nhận những trường hợp thực sự thất bại.
+8. Xác định nguyên nhân để chuẩn bị cho Phase 01.1B.
+
+Chưa sửa lỗi ở giai đoạn này.
+
+==================================================
+3. PHÂN BIỆT YÊU CẦU CHÍNH THỨC VÀ CẢI TIẾN KỸ THUẬT
+==================================================
+
+Rubric yêu cầu mỗi role hoạt động trong cửa sổ đăng nhập riêng.
+
+Rubric không ghi rõ rằng tất cả cửa sổ bắt buộc phải sử dụng cùng một browser profile hoặc cùng một localStorage.
+
+Vì vậy, phải phân biệt:
+
+A. Yêu cầu chính thức của PA6
+
+Ba vai trò có thể hoạt động đồng thời trong các môi trường đăng nhập riêng biệt, đúng quyền và đúng dữ liệu.
+
+B. Mục tiêu cải thiện chất lượng hệ thống của nhóm
+
+Ba cửa sổ độc lập trong cùng browser profile có thể duy trì các session khác nhau một cách an toàn và nhất quán khi reload, nếu đây là phương án kỹ thuật phù hợp.
+
+Không được tự kết luận rằng nhóm chắc chắn mất điểm F2 chỉ vì sử dụng browser contexts độc lập.
+
+Hãy đánh giá chính xác mức độ rủi ro và lợi ích của việc cải thiện cơ chế session.
+
+==================================================
+4. NGHIÊN CỨU AUTHENTICATION HIỆN TẠI
+==================================================
+
+Trước khi viết test, hãy đọc và truy vết toàn bộ luồng Authentication trong source code.
+
+Tìm các thành phần thực tế tương ứng với:
+
+- Session storage.
+- AuthContext.
+- LoginPage.
+- Sign-in form.
+- Sign-out action.
+- Protected route.
+- RequireRole.
+- Role configuration.
+- API client.
+- Bearer token handling.
+- Session initialization.
+- Session restoration after reload.
+- Token expiration.
+- Response handling cho 401 và 403.
+- Backend authentication middleware.
+- Backend authorization middleware.
+- Signed-role validation.
+- Database role verification.
+
+Các thư mục cần xem xét:
+
+client/src/auth/
+client/src/pages/
+client/src/components/
+client/src/hooks/
+client/src/
+server/src/auth.js
+server/src/app.js
+server/src/resources.js
+server/src/db/
+server/test/
+client/tests/
+
+Xác định chính xác đường dẫn trong repository.
+
+Không tự tạo giả định về tên file nếu chưa kiểm tra.
+
+Hãy trả lời được những câu hỏi sau:
+
+1. Session hiện tại lưu những trường dữ liệu nào?
+2. Token được lưu ở đâu?
+3. Khi reload, ứng dụng khôi phục session như thế nào?
+4. Khi đăng nhập bằng tài khoản khác, dữ liệu cũ bị xử lý ra sao?
+5. API client lấy token trực tiếp từ storage hay từ React state?
+6. Khi storage thay đổi ở cửa sổ khác, React state có cập nhật không?
+7. Khi nhấn Sign-out, ứng dụng xóa dữ liệu nào?
+8. Điều gì xảy ra với các cửa sổ còn lại?
+9. Có khả năng identity đang hiển thị khác với identity thực hiện API request hay không?
+10. Khi role không hợp lệ, frontend và backend xử lý thế nào?
+11. Những hành vi này có phù hợp với API Contract và quy tắc cũ không?
+12. Những test hiện có đang kiểm chứng hành vi nghiệp vụ hay đang phụ thuộc trực tiếp vào implementation cụ thể của localStorage?
+
+Hãy đặc biệt kiểm tra sự nhất quán giữa:
+
+- Identity hiển thị trên giao diện.
+- Identity được lưu trong React state.
+- Identity được khôi phục sau reload.
+- Identity được Backend xác nhận khi thực hiện request.
+
+Không in token đầy đủ, mật khẩu, JWT secret hoặc thông tin xác thực nhạy cảm vào log.
+
+==================================================
+5. KIỂM TRA NHỮNG TEST HIỆN CÓ
+==================================================
+
+Có thông tin rằng một số test cũ đang kiểm tra trực tiếp localStorage.
+
+Hãy kiểm tra ít nhất:
+
+client/tests/browser/c3-c4-modes.mjs
+
+client/tests/browser/c5-c7-modes.mjs
+
+client/tests/browser/c5-identity.mjs
+
+client/tests/browser/c8-c9-modes.mjs
+
+client/tests/browser/c10-c11-modes.mjs
+
+client/tests/browser/c10-c11-late-answers.mjs
+
+client/tests/pa4/restart.mjs
+
+Ngoài ra, tìm kiếm toàn repository những tham chiếu liên quan đến:
+
+- localStorage.
+- sessionStorage.
+- clubflow.session.
+- readSession.
+- writeSession.
+- clearSession.
+- AuthContext.
+- Authorization.
+- Bearer.
+- storage event.
+
+Phân loại các tham chiếu tìm được:
+
+1. Production source code.
+2. Test code.
+3. Mock implementation.
+4. Documentation.
+5. Generated build.
+6. Historical verification evidence.
+
+Với mỗi test liên quan, xác định:
+
+- Mục tiêu ban đầu của test.
+- Assertion đang được sử dụng.
+- Test có phụ thuộc trực tiếp vào localStorage hay không.
+- Nếu sau này thay đổi session implementation, test nào có nguy cơ bị ảnh hưởng.
+- Assertion nào đang bảo vệ một hành vi quan trọng và phải được giữ nguyên.
+
+TUYỆT ĐỐI KHÔNG sửa các test cũ trong Phase 01.1A.
+
+Không thay đổi test cũ để chuẩn bị trước cho một implementation chưa được phê duyệt.
+
+==================================================
+6. PHẠM VI CODE ĐƯỢC PHÉP THỰC HIỆN
+==================================================
+
+Trong Phase 01.1A, bạn chỉ được phép bổ sung test mới và những thành phần hỗ trợ kiểm thử thực sự cần thiết.
+
+Ưu tiên sử dụng cấu trúc test và các dependency đã có trong dự án.
+
+File mới đề xuất:
+
+client/tests/pa6/auth-session-isolation.mjs
+
+Nếu cần có thể bổ sung:
+
+client/tests/pa6/auth-session-helpers.mjs
+
+Nếu repository đã có test utilities phù hợp, ưu tiên tái sử dụng.
+
+Không tạo helper riêng khi không cần thiết.
+
+Có thể bổ sung một file hướng dẫn chạy test ngắn trong thư mục test nếu cần để đảm bảo khả năng tái hiện.
+
+Có thể lưu kết quả kiểm thử đã làm sạch vào thư mục độc lập, ví dụ:
+
+docs/verification/pa6/phase01-1a-auth/
+
+Phải phân biệt rõ kết quả kiểm thử mới và những log được kế thừa từ PA5.
+
+Chưa chỉnh sửa:
+
+- client/src/.
+- client/dist/.
+- server/src/.
+- Các file test hiện có.
+- Mock API.
+- Database schema.
+- Seed data.
+- API Contract.
+- AGENTS.md.
+- HARNESS.md.
+- GitHub Actions.
+- package.json.
+- package-lock.json.
+- ESLint configuration.
+- Prettier configuration.
+- Các file báo cáo.
+
+Không thêm dependency mới nếu chưa chứng minh được sự cần thiết.
+
+Không thay đổi cấu trúc dự án chỉ để thuận tiện cho bài test này.
+
+==================================================
+7. YÊU CẦU KỸ THUẬT CỦA REGRESSION TEST
+==================================================
+
+Ưu tiên sử dụng Playwright và các công cụ kiểm thử đã có trong dự án.
+
+Test phải có thể chạy lại trên máy của tôi.
+
+Ưu tiên kiểm tra thông qua giao diện và hành vi người dùng thực tế.
+
+Đối với những trường hợp liên quan đến phân quyền và identity, sử dụng API thật của dự án để xác minh khi môi trường cho phép.
+
+Không sử dụng Mock API làm bằng chứng cho việc Backend thật hoạt động đúng.
+
+Nếu cần sử dụng mock để cô lập hành vi lưu session của Frontend, phải phân biệt rõ kết quả đó với kết quả chạy real Backend.
+
+Thiết kế các nhóm test sau.
+
+--------------------------------------------------
+GROUP A – EXISTING AUTHENTICATION BEHAVIOUR
+--------------------------------------------------
+
+AUTH-01 – Executive sign-in
+
+- Mở ứng dụng.
+- Đăng nhập bằng Executive.
+- Kiểm tra role.
+- Kiểm tra trang được điều hướng.
+- Kiểm tra quyền truy cập hợp lệ.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-02 – Applicant sign-in
+
+- Đăng nhập bằng Applicant.
+- Kiểm tra role.
+- Kiểm tra trang cá nhân.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-03 – Interviewer sign-in
+
+- Đăng nhập bằng Interviewer.
+- Kiểm tra role.
+- Kiểm tra danh sách lịch được phân công.
+- Reload.
+- Kiểm tra identity sau reload.
+
+AUTH-04 – Protected route redirect
+
+- Khởi tạo session chưa đăng nhập.
+- Truy cập một protected route.
+- Kiểm tra chuyển đến Sign-in.
+- Đăng nhập bằng role hợp lệ.
+- Kiểm tra quay lại đúng route được yêu cầu.
+
+AUTH-05 – Sign-out
+
+- Đăng nhập.
+- Mở một trang được bảo vệ.
+- Sign-out.
+- Reload hoặc truy cập lại route cũ.
+- Kiểm tra không còn quyền truy cập dữ liệu được bảo vệ.
+
+AUTH-06 – Role guard
+
+- Sử dụng các tài khoản demo của dự án.
+- Kiểm tra các trường hợp truy cập không đúng vai trò.
+- Kiểm tra giao diện từ chối hoặc điều hướng phù hợp.
+- Kiểm tra những test Backend có sẵn đang bảo vệ quy tắc tương ứng.
+- Đảm bảo 403 không tự động làm mất session hợp lệ.
+
+Ưu tiên tái sử dụng test hiện có nếu những trường hợp này đã được kiểm tra đầy đủ.
+
+Không sao chép một test đã tồn tại chỉ để tăng số lượng test.
+
+--------------------------------------------------
+GROUP B – ISOLATED BROWSER CONTEXTS
+--------------------------------------------------
+
+AUTH-07 – Three independent browser contexts
+
+Tạo ba browser contexts độc lập.
+
+Context A:
+Executive.
+
+Context B:
+Applicant.
+
+Context C:
+Interviewer.
+
+Thực hiện:
+
+1. Đăng nhập lần lượt ba tài khoản.
+2. Xác nhận cả ba context hoạt động đúng.
+3. Reload từng context.
+4. Kiểm tra từng context vẫn giữ đúng identity.
+5. Điều hướng giữa các trang được phép.
+6. Xác nhận dữ liệu hiển thị đúng phạm vi.
+7. Đăng xuất một context.
+8. Kiểm tra hai context còn lại.
+
+Mục đích:
+
+Xác minh hệ thống hiện tại có đáp ứng được cách demo ba vai trò trong những môi trường trình duyệt độc lập hay không.
+
+Đây là baseline quan trọng cho yêu cầu chính thức của PA6.
+
+--------------------------------------------------
+GROUP C – SHARED BROWSER CONTEXT
+--------------------------------------------------
+
+AUTH-08 – Three pages sharing one browser context
+
+Sử dụng một browser context duy nhất.
+
+Khởi tạo ba page độc lập trong cùng context.
+
+Không tạo ba context khác nhau cho bài kiểm tra này.
+
+Các page cần cùng origin và cùng application instance.
+
+Page A:
+Executive.
+
+Page B:
+Applicant.
+
+Page C:
+Interviewer.
+
+Khởi tạo các trang độc lập, tránh việc cơ chế mở cửa sổ tự sao chép session làm sai lệch kết quả.
+
+Thực hiện:
+
+1. Mở ba trang đăng nhập khi chưa có session nếu cần.
+2. Đăng nhập Executive ở Page A.
+3. Xác nhận Page A đang là Executive.
+4. Đăng nhập Applicant ở Page B bằng thao tác hợp lệ trên giao diện.
+5. Xác nhận Page B đang là Applicant.
+6. Kiểm tra trạng thái hiện tại của Page A.
+7. Đăng nhập Interviewer ở Page C.
+8. Kiểm tra identity của cả ba page.
+9. Kiểm tra từng page tiếp tục gọi API với đúng identity.
+10. Reload Page A.
+11. Kiểm tra Page A có còn là Executive.
+12. Reload Page B.
+13. Kiểm tra Page B có còn là Applicant.
+14. Reload Page C.
+15. Kiểm tra Page C có còn là Interviewer.
+
+Nếu hệ thống ngăn việc đăng nhập nhiều tài khoản trong cùng context ngay từ bước đầu, hãy ghi nhận chính xác hành vi đó.
+
+Không dùng việc ghi trực tiếp token vào storage để giả lập đăng nhập thành công.
+
+Không sử dụng việc chỉnh sửa database để ép trạng thái mong muốn.
+
+Phải ghi nhận rõ hành vi trước và sau reload.
+
+--------------------------------------------------
+AUTH-09 – Sign-out isolation
+--------------------------------------------------
+
+Trong cùng browser context:
+
+- Đăng nhập các tài khoản riêng trên các trang.
+- Sign-out tại một trang.
+- Kiểm tra identity của các trang còn lại.
+- Thực hiện reload các trang còn lại.
+- Kiểm tra các session còn lại có bị mất hoặc thay đổi hay không.
+
+Phân biệt:
+
+- Hành vi hiện tại của ứng dụng.
+- Hành vi mong muốn khi hỗ trợ session độc lập theo cửa sổ.
+
+--------------------------------------------------
+AUTH-10 – Identity consistency
+--------------------------------------------------
+
+Kiểm tra xem có trường hợp nào:
+
+- Giao diện hiển thị Executive.
+- React state vẫn giữ Executive.
+- Nhưng request được gửi dưới tài khoản Applicant hoặc Interviewer.
+
+Hoặc trường hợp ngược lại.
+
+Sử dụng thao tác đọc dữ liệu phù hợp với từng role để xác minh.
+
+Ưu tiên các request chỉ đọc thuộc luồng sử dụng bình thường.
+
+Không tạo dữ liệu nghiệp vụ không cần thiết.
+
+Không in Bearer token hoặc thông tin nhạy cảm trong báo cáo kiểm thử.
+
+--------------------------------------------------
+AUTH-11 – Repeated reload and navigation
+--------------------------------------------------
+
+- Reload nhiều lần từng page.
+- Điều hướng sang những trang khác trong phạm vi quyền.
+- Kiểm tra session không bị biến đổi ngoài dự kiến.
+- Kiểm tra không tự động nhảy sang dashboard của role khác.
+- Kiểm tra lỗi 401, 403 nếu xuất hiện trong quá trình thực hiện.
+
+Chỉ bổ sung trường hợp có giá trị kiểm thử thực tế.
+
+Tránh tạo các test trùng lặp.
+
+==================================================
+8. NGUYÊN TẮC THIẾT KẾ TEST
+==================================================
+
+Các test mới cần:
+
+- Có tên rõ ràng.
+- Có điều kiện ban đầu rõ ràng.
+- Có expected result cụ thể.
+- Có assertion thực sự.
+- Có thông báo lỗi giúp xác định nguyên nhân.
+- Có thể chạy lại độc lập.
+- Có cleanup phù hợp.
+- Không phụ thuộc vào thứ tự chạy giữa các test nếu không cần thiết.
+- Không sử dụng thời gian chờ cố định quá mức.
+- Ưu tiên wait cho trạng thái ứng dụng hoặc response tương ứng.
+- Không sử dụng dữ liệu sinh viên thật.
+- Không lưu mật khẩu hoặc token trong kết quả.
+- Không bỏ qua trường hợp thất bại.
+- Không biến lỗi thực tế thành warning để tạo kết quả pass.
+
+Tách rõ:
+
+1. Test chứng minh yêu cầu chính thức của PA6.
+2. Regression test cho khả năng duy trì nhiều phiên trong cùng browser context.
+3. Diagnostic information phục vụ tìm nguyên nhân.
+
+Đối với mục tiêu session độc lập, assertion cần dựa trên hành vi mong muốn mà người dùng quan sát được.
+
+Không khóa cứng rằng implementation tương lai bắt buộc phải sử dụng sessionStorage.
+
+Không viết test chỉ kiểm tra một dòng code có tồn tại hay không.
+
+Không ép buộc tất cả test phải thất bại.
+
+Nếu test hiện tại đã pass, ghi nhận đúng kết quả pass.
+
+Nếu phát hiện lỗi, giữ nguyên regression test và kết quả thất bại thực tế để chuẩn bị cho bước sửa tiếp theo.
+
+Một lỗi môi trường như thiếu dependency, thiếu browser hoặc PostgreSQL chưa chạy không được xem là RED test chứng minh lỗi của sản phẩm.
+
+==================================================
+9. YÊU CẦU VỀ MÔI TRƯỜNG KIỂM THỬ
+==================================================
+
+Nếu môi trường của bạn hỗ trợ:
+
+- Sử dụng Node.js phù hợp với repository.
+- Sử dụng dependency theo lockfile hiện tại.
+- Sử dụng PostgreSQL và Backend thật của dự án.
+- Sử dụng Playwright hiện có.
+- Kiểm tra ứng dụng thông qua giao diện thật.
+- Chỉ sử dụng database kiểm thử độc lập, có thể xóa an toàn.
+- Không kết nối vào database đang sử dụng thực tế của nhóm.
+- Không reset database chưa được xác nhận là database thử nghiệm.
+
+Xác nhận Frontend đang gọi API nào trước khi kết luận kết quả.
+
+Nếu môi trường hiện tại không chạy được PostgreSQL, Playwright hoặc Backend thật:
+
+1. Vẫn đọc và phân tích đầy đủ source code.
+2. Vẫn xây dựng regression test có thể chạy trên máy của tôi.
+3. Thực hiện những kiểm tra tĩnh có thể thực hiện.
+4. Trả về lệnh chạy chính xác để tôi thực hiện trên máy.
+5. Nêu rõ điều kiện cần thiết trước khi chạy.
+6. Nêu rõ cách xác định test đã thực sự tái hiện được lỗi.
+7. Đánh dấu kết quả chưa chạy là NOT RUN.
+
+Không được tự tạo kết quả test dựa trên suy luận.
+
+Không được ghi PASS hoặc FAIL cho một test chưa được chạy.
+
+==================================================
+10. KIỂM TRA TÍNH TƯƠNG THÍCH TRƯỚC KHI SỬA LỖI
+==================================================
+
+Sau khi hoàn thành test, hãy phân tích sơ bộ các hướng xử lý cho Phase 01.1B.
+
+Có thể xem xét:
+
+- Giữ nguyên cơ chế hiện tại và sử dụng browser contexts độc lập cho buổi demo.
+- Session storage theo từng tab hoặc cửa sổ.
+- Những thay đổi tối thiểu khác phù hợp với kiến trúc hiện tại.
+
+Với mỗi phương án, đánh giá:
+
+- Khả năng giữ session sau reload.
+- Khả năng hoạt động đồng thời ba vai trò.
+- Sign-out behaviour.
+- Tính nhất quán giữa React state và API identity.
+- Ảnh hưởng đến những test cũ.
+- Ảnh hưởng đến PA3 và PA4 regression checks.
+- Phạm vi file cần chỉnh sửa.
+- Khả năng phát sinh lỗi mới.
+- Mức độ cần thiết đối với rubric PA6.
+
+Chỉ phân tích và đưa ra đề xuất.
+
+Chưa triển khai bất kỳ phương án nào.
+
+Nếu cho rằng việc thay đổi implementation có thể gây rủi ro lớn hơn lợi ích, hãy nói rõ.
+
+Không cố tìm lý do để sửa một chức năng đang hoạt động đúng.
+
+==================================================
+11. YÊU CẦU LIÊN QUAN ĐẾN GIT VÀ MINH CHỨNG
+==================================================
+
+Tôi muốn tách riêng regression test khỏi phần sửa lỗi.
+
+Vì vậy, trạng thái cuối cùng của Phase 01.1A phải cho phép tôi xem xét và commit riêng những thay đổi thuộc phạm vi kiểm thử.
+
+Bạn KHÔNG được:
+
+- git add.
+- git commit.
+- git push.
+- git merge.
+- git tag.
+- git reset.
+- git rebase.
+- git commit --amend.
+- Thay đổi Git author.
+- Thay đổi Git configuration.
+- Thay đổi lịch sử cũ.
+
+Hãy kiểm tra trạng thái cuối bằng các lệnh chỉ đọc phù hợp.
+
+Cần liệt kê cả file mới chưa được Git theo dõi vì git diff thông thường có thể không hiển thị những file này.
+
+Trả về:
+
+- HEAD trước khi bắt đầu nhiệm vụ.
+- Danh sách file mới.
+- Danh sách file bị thay đổi.
+- Phạm vi khác biệt.
+- Những file không được phép thay đổi và xác nhận tình trạng của chúng.
+- Những test đã chạy.
+- Kết quả thực tế.
+- Những test chưa chạy.
+- Những lỗi đã tái hiện.
+- Một commit message đề xuất bằng tiếng Anh.
+
+Commit message dự kiến nếu phù hợp:
+
+test(auth): cover concurrent role sessions and reload behaviour
+
+Không tự commit.
+
+Không thêm tên thành viên hoặc MSSV vào source code.
+
+Không tự xác định người thực hiện thông qua tài liệu phân công cũ.
+
+==================================================
+12. GHI NHẬN THÔNG TIN PHỤC VỤ AI-LOG SAU NÀY
+==================================================
+
+Trong lần này, tôi sẽ quản lý việc tích hợp brief.md và AI-LOG.md riêng sau khi kiểm tra kết quả thực tế.
+
+Bạn cần cung cấp đầy đủ thông tin để tôi có thể ghi nhận nhiệm vụ ngay sau khi hoàn thành.
+
+Trong phản hồi cuối, bổ sung mục:
+
+"AI workflow evidence – Phase 01.1A"
+
+Bao gồm:
+
+- Task objective.
+- Tool used.
+- Baseline commit.
+- Request reference.
+- Files inspected.
+- Files created.
+- Files modified.
+- Technical decisions.
+- Checks performed.
+- Actual results.
+- Failed cases.
+- Known limitations.
+- Suggested changes requiring human approval.
+- Pending verification.
+
+Không tự ghi rằng con người đã chấp nhận hoặc từ chối một thay đổi nếu tôi chưa thực sự quyết định.
+
+Không tự điền commit hash cho commit chưa tồn tại.
+
+Không tự tạo nội dung Tool: none.
+
+Không tự ghi nhận một lỗi là do AI gây ra nếu chưa có bằng chứng lịch sử.
+
+Nếu chưa có quyết định của con người thì ghi Pending human review.
+
+Những nội dung này phải phản ánh chính xác những gì đã diễn ra trong nhiệm vụ này.
+
+==================================================
+13. HÌNH THỨC BÀN GIAO SOURCE CODE
+==================================================
+
+Nếu bạn đang làm việc trong môi trường có thể tạo file:
+
+Hãy trả về một file ZIP chỉ chứa những file mới hoặc file thực sự thay đổi trong Phase 01.1A.
+
+Tên file đề xuất:
+
+ClubFlow_PA6_Phase01_1A_Auth_Tests.zip
+
+Bên trong ZIP phải giữ nguyên cấu trúc đường dẫn tính từ repository root.
+
+Ví dụ:
+
+client/tests/pa6/auth-session-isolation.mjs
+
+Không tạo thêm một lớp thư mục ClubFlow lồng bên trong nếu không cần thiết.
+
+Không đóng gói:
+
+- .git/
+- node_modules/
+- .env
+- Database credentials.
+- JWT secrets.
+- Browser profiles.
+- Token.
+- Temporary caches.
+- Generated artifacts không liên quan.
+- Toàn bộ source code cũ không thay đổi.
+
+Nếu có kết quả test thực tế đã được làm sạch, có thể đưa vào đúng thư mục verification tương ứng.
+
+Nếu làm việc trực tiếp trong repository của tôi thì không cần tạo lại toàn bộ repository dưới dạng ZIP.
+
+Nếu không thể tạo ZIP, hãy cung cấp đầy đủ nội dung những file mới và đường dẫn tương ứng để tôi có thể tích hợp.
+
+==================================================
+14. CẤU TRÚC PHẢN HỒI CUỐI CÙNG
+==================================================
+
+Trả lời bằng tiếng Việt.
+
+Source code, test names, comments và commit message sử dụng tiếng Anh, phù hợp với quy ước hiện tại của dự án.
+
+Không sử dụng emoji hoặc icon trang trí.
+
+Trình bày theo cấu trúc sau:
+
+1. Baseline verification
+
+- Repository.
+- HEAD.
+- Working tree.
+- Môi trường thực hiện.
+
+2. Authentication architecture
+
+- Cách đăng nhập.
+- Cách lưu session.
+- Cách khôi phục session.
+- Cách API sử dụng token.
+- Cách đăng xuất.
+- Các điểm có nguy cơ không nhất quán.
+
+3. Existing test coverage
+
+Lập bảng:
+
+| Test file | Existing coverage | Storage dependency | Potential impact |
+
+4. New regression tests
+
+Lập bảng:
+
+| Test ID | Scenario | Expected behaviour | Actual result | Status |
+
+Status được phép sử dụng:
+
+- PASS.
+- FAIL.
+- NOT RUN.
+- BLOCKED.
+
+5. Confirmed findings
+
+Phân biệt:
+
+- Lỗi đã thực sự tái hiện.
+- Hành vi đúng đã được xác nhận.
+- Nhận định từ phân tích tĩnh.
+- Những vấn đề chưa thể xác minh.
+
+6. Files changed
+
+Liệt kê đầy đủ các đường dẫn file và giải thích ngắn gọn mục đích từng file.
+
+7. Test execution instructions
+
+Cung cấp các lệnh Terminal chính xác, theo đúng thứ tự để có thể chạy trên máy macOS của tôi.
+
+8. Compatibility assessment
+
+Phân tích ảnh hưởng của các phương án quản lý session đến test cũ và hệ thống hiện tại.
+
+9. Proposed next change
+
+Đề xuất nội dung tối thiểu cần thực hiện trong Phase 01.1B nếu có đủ căn cứ.
+
+10. AI workflow evidence – Phase 01.1A.
+
+11. Delivery
+
+- File ZIP hoặc các file đã tạo.
+- Commit message đề xuất.
+- Những bước còn cần tôi xác nhận trước khi commit.
+
+==================================================
+15. ĐIỀU KIỆN HOÀN THÀNH PHASE 01.1A
+==================================================
+
+Phase 01.1A được xem là hoàn thành phạm vi phát triển test khi:
+
+- Đã đọc và hiểu Authentication implementation hiện tại.
+- Đã xác định những test có liên quan.
+- Đã tạo regression tests có giá trị thực tế.
+- Đã phân biệt các browser context độc lập và một browser context có nhiều page.
+- Test có assertion dựa trên hành vi.
+- Có hướng dẫn chạy lại.
+- Có ghi nhận trung thực những gì đã chạy và chưa chạy.
+- Không làm thay đổi production source code.
+- Không chỉnh sửa test cũ.
+- Không làm suy yếu bất kỳ quy tắc kiểm thử nào.
+- Không tự commit hoặc push.
+- Có thể xem xét riêng phần thay đổi kiểm thử trước khi thực hiện phần sửa lỗi.
+
+Việc xác nhận lỗi thực tế chỉ được xem là hoàn thành khi regression test đã chạy thành công về mặt môi trường và cho kết quả chứng minh hành vi tương ứng.
+
+Nếu môi trường của bạn không thể chạy test, hãy bàn giao phần test và đánh dấu bước xác minh động còn pending.
+
+Sau khi hoàn thành Phase 01.1A, DỪNG LẠI.
+
+Không tự chuyển sang Phase 01.1B.
+
+Không sửa lỗi ngay cả khi đã tìm thấy nguyên nhân.
+
+Tôi cần kiểm tra phần test, kết quả và phạm vi thay đổi trước khi thực hiện commit và giao nhiệm vụ tiếp theo.
+

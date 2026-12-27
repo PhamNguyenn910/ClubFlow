@@ -1,0 +1,17 @@
+PA#6 F2: sign-in, roles and concurrent sessions. App: http://localhost:4173; API: the Express app of server/src on PostgreSQL, in a disposable schema. 2026-12-27T03:49:56.021Z
+
+PA#6 requirement F2: each role in its own signed-in window (one browser context per account)
+PASS  AUTH-01 Executive signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [5 records: A01, A02, A03, A04, A05]
+PASS  AUTH-02 Applicant signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [2 records: A01, A02]
+PASS  AUTH-03 Interviewer signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [2 records: A01, A04]
+PASS  AUTH-04 a protected address opened signed out goes to sign-in, asks for no protected data, and comes back to exactly that address
+PASS  AUTH-05 Sign out ends the session: Back, a reload and the old address all lead to sign-in, and nothing is requested with the old token
+PASS  AUTH-06 a screen or a record of somebody else is refused and the session is kept, in the front end and by the server  [studentB /api/my/applications/A01: 403, still signed in; int-comms /api/interviews/A01: 403, still signed in]
+PASS  AUTH-07 three accounts in three separate browser contexts work at the same time, survive a reload each, and one Sign out does not touch the other two
+PASS  AUTH-11a separate contexts: every screen of the role opened from the navigation and reloaded, then three reloads in a row: same address, same account, no 401 and no 403  [exec: 6 screens; studentA: 3 screens; int-content: 2 screens]
+
+official: 8 passed, 0 failed
+
+8 passed, 0 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0

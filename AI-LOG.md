@@ -1901,3 +1901,110 @@ are identified as such in brief.md.
 - **How checked:** The prior 93-point archive contained `HEAD` and `final` at `02b8abfd68b83edca73b639eb082ed57951426d4`; the remote tag matched and both CI jobs completed successfully. Claude reported that format, lint, 13 + 11 client checks, 49 server tests, 22 + 7 browser checks and the tracked-build comparison all passed on a fresh clone of that tag. The raw transcript of Claude's run was not supplied. The retained raw fresh-copy output at `ef34c3d` and actual CI remain separate evidence. The final closing delta is inspectable with `git diff --name-only 02b8abf final`.
 - **Status closure:** The earlier approval, integration, tagging and verification notes in PA5-14, PA5-19, PA5-20 and PA5-23 describe those stages at the time they were written. This record supersedes their status for the reviewed release. The representative alone controls the tag and Classroom hand-in; no submission receipt is claimed in this dossier.
 - **Commit reference:** The documentation-only commit containing this entry.
+
+---
+
+# PA#6 — Final build and individual oral
+
+## PA6-01 — Authentication and concurrent session verification
+
+- **Date:** 27 December 2026
+- **Tool:** Claude, with ChatGPT assisting in task preparation and review
+- **Member:** Phạm Hoàng Khôi Nguyên (24127295)
+- **Baseline:** fa82d68dabccb2fb5a8767dc9a189c35074b436b
+- **Request:** Phase 01.1A — Authentication, Role Isolation and Session Regression Tests.
+
+### Objective
+
+Verify the existing authentication implementation against PA#6 F2,
+including sign-in, role restrictions, protected-route redirects, sign-out,
+session restoration and concurrent access by the three application roles.
+
+Investigate whether separate windows sharing one browser context retain
+their own authenticated identities after reload.
+
+### Constraints
+
+- Preserve the existing production implementation.
+- Preserve all existing tests and assertions.
+- Use the real Express backend and PostgreSQL for authentication checks.
+- Reuse the existing browser helpers and server test fixtures.
+- Keep the new regression tests separate from any subsequent application fix.
+- Do not modify the API contract, database schema, seed or CI configuration.
+
+### AI output
+
+Claude produced a Playwright regression suite containing fourteen checks,
+together with execution instructions and verification evidence.
+
+The suite distinguishes the PA#6 demonstration scenario using independent
+browser contexts from an additional quality goal involving multiple accounts
+within one shared browser context.
+
+### Kept
+
+- Behaviour-based authentication and authorization assertions.
+- Separate test groups for independent and shared browser contexts.
+- Real backend integration through the existing disposable database fixture.
+- Verification of account identity before and after reload.
+- Explicit reporting of failed cases and environment limitations.
+
+### Changed
+
+The team independently repeated the authentication checks on macOS using
+Node.js 22.24.0 and PostgreSQL 17. The original assistant run used
+PostgreSQL 16.16 on Linux.
+
+Separate local verification reports were retained alongside the original
+assistant-generated evidence.
+
+### Rejected or deferred proposals
+
+Claude proposed alternative session-storage strategies. No session-storage
+implementation was changed in this task.
+
+The implementation decision remains separate from the regression-test
+delivery. The existing application supports simultaneous role access through
+independent browser profiles.
+
+### Verification
+
+Local execution on macOS with PostgreSQL 17:
+
+| Check | Result |
+|---|---|
+| Authentication — independent contexts | 8 passed, 0 failed |
+| Authentication — shared context | 3 passed, 3 failed |
+| Prettier | Passed |
+| ESLint | Passed |
+| Client slot checks | 13 passed, 0 failed |
+| Client setup checks | 11 passed, 0 failed |
+| Backend tests | 49 passed, 0 failed |
+| Browser regression — review fixes | 22 passed, 0 failed |
+| Browser regression — application corrections | 7 passed, 0 failed |
+
+### Confirmed limitation
+
+AUTH-08b, AUTH-09b and AUTH-11b failed in both environments.
+
+The existing implementation stores the last authenticated session in one
+shared localStorage key. An already open window maintains its own identity
+in memory, but reloading it restores the most recently stored session.
+
+The three failures are retained and documented. They concern the additional
+shared-context quality goal. The independent-context authentication checks
+passed.
+
+### Evidence
+
+- client/tests/pa6/auth-session-isolation.mjs
+- client/tests/pa6/README.md
+- docs/verification/pa6/phase01-1a-auth/README.md
+- docs/verification/pa6/phase01-1a-auth/auth-session-isolation.txt
+- docs/verification/pa6/phase01-1a-auth/local-macos/official/auth-session-isolation.txt
+- docs/verification/pa6/phase01-1a-auth/local-macos/shared/auth-session-isolation.txt
+
+### Commit reference
+
+The commit containing this entry and the new authentication regression suite.
+

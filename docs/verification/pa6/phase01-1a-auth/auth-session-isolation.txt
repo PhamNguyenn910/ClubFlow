@@ -1,0 +1,40 @@
+PA#6 F2: sign-in, roles and concurrent sessions. App: http://localhost:4173; API: the Express app of server/src on PostgreSQL, in a disposable schema. 2026-12-27T03:02:38.086Z
+
+PA#6 requirement F2: each role in its own signed-in window (one browser context per account)
+PASS  AUTH-01 Executive signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [5 records: A01, A02, A03, A04, A05]
+PASS  AUTH-02 Applicant signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [2 records: A01, A02]
+PASS  AUTH-03 Interviewer signs in, lands on the home of that role, reads its own records, and is the same person after a reload  [2 records: A01, A04]
+PASS  AUTH-04 a protected address opened signed out goes to sign-in, asks for no protected data, and comes back to exactly that address
+PASS  AUTH-05 Sign out ends the session: Back, a reload and the old address all lead to sign-in, and nothing is requested with the old token
+PASS  AUTH-06 a screen or a record of somebody else is refused and the session is kept, in the front end and by the server  [studentB /api/my/applications/A01: 403, still signed in; int-comms /api/interviews/A01: 403, still signed in]
+PASS  AUTH-07 three accounts in three separate browser contexts work at the same time, survive a reload each, and one Sign out does not touch the other two
+PASS  AUTH-11a separate contexts: every screen of the role opened from the navigation and reloaded, then three reloads in a row: same address, same account, no 401 and no 403  [exec: 6 screens; studentA: 3 screens; int-content: 2 screens]
+
+Team quality goal: three accounts in three windows of one browser context
+PASS  AUTH-08a one context: three accounts sign in, one per window; until a reload each window keeps its account, its records and the account of its requests
+FAIL  AUTH-08b one context: each window is still signed in as its own account after it is reloaded
+      after one reload each, a window shows another account
+      window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+      window of int-content: int-content at /interviewer/interviews ("My interviews")
+PASS  AUTH-09a one context: Sign out in one window leaves the other two signed in while they stay open
+FAIL  AUTH-09b one context: after Sign out in one window, the other two are still signed in when they are reloaded
+      after the Sign out of studentA and one reload each, another session is gone or changed
+      window of exec: nobody at /login?returnTo=%2Fexecutive%2Fapplications ("Sign in")
+      window of studentA: nobody at / ("HCS Recruitment 2026 — Autumn Intake")
+      window of int-content: nobody at /login?returnTo=%2Finterviewer%2Finterviews ("Sign in")
+PASS  AUTH-10 one context: the account a window shows is always the account the server takes its requests for, before and after reloads and a Sign out elsewhere  [windows of exec / studentA / int-content. signed in: exec / studentA / int-content; reloaded: int-content / int-content / int-content; Sign out in the third window: int-content / int-content / nobody; reloaded again: nobody / nobody / nobody]
+FAIL  AUTH-11b one context: two rounds of opening the own list and reloading it, window after window: nobody is turned away from the own screen
+      4 of 6 reloads did not come back to the own screen of the window
+      round 1, window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      round 1, window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+      round 2, window of exec: int-content at /executive/applications ("This screen is not available to your account")
+      round 2, window of studentA: int-content at /applicant/applications ("This screen is not available to your account")
+INFO  a window opened at /login after exec signed in elsewhere in the same context: exec at /executive ("Welcome, Đỗ Ngọc Minh Thư")
+
+official: 8 passed, 0 failed
+shared: 3 passed, 3 failed (AUTH-08b, AUTH-09b, AUTH-11b)
+
+11 passed, 3 failed
+requests to addresses other than localhost: 0
+browser console errors and page errors: 0
