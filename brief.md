@@ -1474,886 +1474,1448 @@ The requests below are retained in their original language and wording.
 Each request is associated with its development task and verification
 evidence in AI-LOG.md.
 
-## PA6 Request 01 — Project Context and Requirement Analysis
+# CLUBFLOW – PA6 | PHASE 00: PROJECT CONTEXT AND REQUIREMENT ANALYSIS
 
-Date: 27 December 2026
-Tool: Claude
-Scope: Historical review of PA#2 through PA#5 and analysis of PA#6 requirements.
+Bạn sẽ đồng hành cùng tôi trong quá trình hoàn thiện đồ án cuối kỳ ClubFlow của môn Web Application Development tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.
 
-# CLUBFLOW PA6 – PHASE 01.1A
-# AUTHENTICATION, ROLE ISOLATION AND SESSION REGRESSION TESTS
+Đây là lần nộp cuối cùng của đồ án, được gọi là PA#6 – Final Demo and Individual Oral.
 
-Chúng ta đã hoàn thành Phase 00 – Project Context and Requirement Analysis.
+Trước khi bắt đầu bất kỳ công việc lập trình, chỉnh sửa source code, kiểm thử bổ sung, phân chia công việc hay viết báo cáo nào, tôi muốn bạn dành giai đoạn đầu tiên này để nghiên cứu thật kỹ toàn bộ bối cảnh dự án.
 
-Tôi đã đọc toàn bộ kết quả phân tích của bạn và hiện tại sẽ bắt đầu giai đoạn hoàn thiện source code cho PA6.
+Bạn cần hiểu được:
 
-Từ thời điểm này, chúng ta sẽ thực hiện từng phạm vi chức năng riêng biệt, kiểm tra từng thay đổi và lưu lại lịch sử phát triển theo từng giai đoạn.
+- Đề bài ban đầu yêu cầu xây dựng sản phẩm gì.
+- Dự án đã phát triển như thế nào qua từng milestone.
+- Nhóm đã thực hiện những gì từ PA2 đến PA5.
+- Những chức năng nào đã được triển khai.
+- Kiến trúc hiện tại của hệ thống.
+- Những vấn đề mà nhóm từng gặp phải.
+- Cách giảng viên kiểm tra và chấm điểm.
+- Những sai lầm đã khiến nhóm bị trừ điểm.
+- Những yêu cầu chính xác của PA6.
+- Những bằng chứng cần có để chứng minh sản phẩm và quy trình phát triển.
+- Những điểm cần đặc biệt lưu ý khi tiếp tục phát triển dự án.
 
-Không thực hiện toàn bộ PA6 trong một lần.
+Mục tiêu của prompt này là xây dựng sự hiểu biết đầy đủ và chính xác về dự án trước khi chuyển sang những giai đoạn tiếp theo.
 
-Không tự động chuyển sang nhiệm vụ tiếp theo khi chưa có yêu cầu.
+Đây chỉ là PHASE 00 – Research, Context Acquisition and Requirement Analysis.
 
-Nhiệm vụ hiện tại là Phase 01.1A – Kiểm tra Authentication, Role Isolation, Session Persistence và xây dựng regression tests tương ứng cho F2.
-
-Đây là một nhiệm vụ có thực hiện code ở phạm vi kiểm thử.
-
-Bạn được phép tạo những test mới cần thiết trong phạm vi được xác định bên dưới.
-
-Chưa sửa implementation của ứng dụng trong lần này.
-
-==================================================
-1. BASELINE CỦA NHIỆM VỤ
-==================================================
-
-Sử dụng phiên bản ClubFlow PA5 mà bạn đã nghiên cứu trong Phase 00 làm baseline.
-
-File ZIP:
-
-24127295-24127431-24127455_93(1).zip
-
-Commit cuối dự kiến:
-
-fa82d68
-
-Trước khi thực hiện:
-
-1. Xác nhận bạn vẫn còn truy cập được source code đầy đủ của PA5.
-2. Xác định thư mục gốc của repository.
-3. Kiểm tra lịch sử Git hiện tại.
-4. Xác định HEAD thực tế.
-5. Kiểm tra working tree.
-6. Đọc lại AGENTS.md.
-7. Đọc các quy định liên quan trong HARNESS.md.
-8. Đọc hướng dẫn kỹ thuật liên quan trong BACKEND.md và FRONTEND.md.
-9. Xác định các test đã tồn tại liên quan đến Authentication và Session.
-10. Xác định các yêu cầu liên quan trong rubric PA6.
-
-Có thể sử dụng các lệnh chỉ đọc:
-
-git log -1 --oneline
-
-git status --short
-
-git branch --show-current
-
-git rev-parse HEAD
-
-Nếu HEAD khác fa82d68, hãy xác định nguyên nhân trước khi sử dụng.
-
-Không reset hoặc checkout đè lên những thay đổi đang có.
-
-Nếu bạn đang làm việc trên một bản sao được giải nén trong môi trường riêng, hãy nói rõ điều này.
-
-Không được giả định rằng những thay đổi trong môi trường của bạn đã được đồng bộ về repository trên máy của tôi.
-
-Nếu không còn source code từ Phase 00, hãy thông báo đúng file cần gửi lại.
-
-Không tự xây dựng lại dự án từ trí nhớ.
+CHƯA thực hiện code ở giai đoạn này.
 
 ==================================================
-2. MỤC TIÊU CỦA PHASE 01.1A
+1. THÔNG TIN CHUNG VỀ DỰ ÁN
 ==================================================
 
-PA6 yêu cầu F2 – Sign-in and Roles với trọng số 6 điểm.
+Course: CSC13008 – Web Application Development
+Class: 24KTPM1
+University: VNUHCM – University of Science
+Semester: Semester 1, Academic Year 2026–2027
+Project: ClubFlow
 
-Các yêu cầu chính:
+Nhóm gồm 3 thành viên:
 
-- Có tài khoản sử dụng cho ba vai trò.
-- Executive đăng nhập và truy cập đúng phạm vi.
-- Applicant đăng nhập và truy cập đúng phạm vi.
-- Interviewer đăng nhập và truy cập đúng phạm vi.
-- Mỗi vai trò được điều hướng đến trang phù hợp.
-- Protected routes được kiểm soát.
-- Người chưa đăng nhập được chuyển đến trang Sign-in.
-- Sau khi đăng nhập thành công có thể quay lại trang được yêu cầu nếu có quyền.
-- Sign-out hoạt động chính xác.
-- Dữ liệu và trạng thái hợp lệ vẫn hoạt động sau reload.
-- Backend thực hiện kiểm tra Authentication và Authorization.
+1. Phạm Hoàng Khôi Nguyên – 24127295
+2. Vũ Huỳnh Đăng Khôi – 24127431
+3. Lại Phan Nhật Nam – 24127455
 
-Trong Phase 00, bạn đã đưa ra nhận định rằng:
+Tôi là Phạm Hoàng Khôi Nguyên, MSSV 24127295.
 
-"Ba cửa sổ role trong cùng một browser profile sẽ ghi đè phiên đăng nhập của nhau."
+Tên repository của nhóm là ClubFlow.
 
-Nguyên nhân được xác định sơ bộ là ứng dụng lưu session trong localStorage với một key chung:
+Repository được đề cập trong tài liệu dự án:
 
-clubflow.session
+https://github.com/PhamNguyenn910/ClubFlow
 
-File có liên quan:
+Đây là dự án được phát triển xuyên suốt nhiều milestone của môn học.
 
-client/src/auth/session.js
+- PA1: Project proposal.
+- PA2: Static prototype, HTML, CSS, responsive design và các màn hình nghiệp vụ chính.
+- PA3: React frontend, API Contract, Mock API và toàn bộ main flow.
+- PA4: Real backend, PostgreSQL, authentication, authorization, business rules, security checks và integration.
+- PA5: Development harness, automated checks, CI, AI workflow, human gates và AI dossier.
+- PA6: Final build, final demonstration, LLM workflow presentation và individual oral examination.
 
-Tuy nhiên, kết luận Phase 00 mới dựa trên phân tích tĩnh.
+Các con số 100, 95, 92 và 93 trong tên file ZIP là điểm nhóm tự đánh giá tại thời điểm nộp bài.
 
-Trong Phase 01.1A, tôi muốn bạn chuyển nhận định này thành một kết quả có thể kiểm chứng bằng test thực tế.
+Đây không phải điểm chính thức do giảng viên chấm.
 
-Mục tiêu chính:
-
-1. Hiểu đầy đủ cách hệ thống quản lý session hiện tại.
-2. Xác định hành vi thực tế khi đăng nhập đồng thời nhiều tài khoản.
-3. Kiểm tra việc reload trong từng cửa sổ.
-4. Kiểm tra việc đăng xuất và ảnh hưởng giữa các cửa sổ.
-5. Kiểm tra các chức năng Authentication có sẵn.
-6. Tạo regression tests có thể chạy lại.
-7. Ghi nhận những trường hợp thực sự thất bại.
-8. Xác định nguyên nhân để chuẩn bị cho Phase 01.1B.
-
-Chưa sửa lỗi ở giai đoạn này.
+Đặc biệt, PA2 và PA3 đã có feedback chính thức từ giảng viên. Tôi sẽ cung cấp nguyên văn ở phần sau của prompt.
 
 ==================================================
-3. PHÂN BIỆT YÊU CẦU CHÍNH THỨC VÀ CẢI TIẾN KỸ THUẬT
+2. DANH SÁCH TÀI LIỆU ĐÍNH KÈM
 ==================================================
 
-Rubric yêu cầu mỗi role hoạt động trong cửa sổ đăng nhập riêng.
+Tôi gửi kèm cho bạn 7 file.
 
-Rubric không ghi rõ rằng tất cả cửa sổ bắt buộc phải sử dụng cùng một browser profile hoặc cùng một localStorage.
+FILE 01 – ClubFlow-final-project-brief (3).pdf
 
-Vì vậy, phải phân biệt:
+Đây là đề bài gốc của toàn bộ dự án.
 
-A. Yêu cầu chính thức của PA6
+Bạn cần đọc kỹ:
 
-Ba vai trò có thể hoạt động đồng thời trong các môi trường đăng nhập riêng biệt, đúng quyền và đúng dữ liệu.
+- Problem statement.
+- Users and access limitations.
+- Main flow.
+- Prototype purpose.
+- End-to-end example.
+- Exception flows.
+- Building scope.
+- Not Building scope.
+- Screen requirements.
+- Fix these list.
+- Product Owners và những quy định về quyết định nghiệp vụ.
 
-B. Mục tiêu cải thiện chất lượng hệ thống của nhóm
+FILE 02 – PA6-rubric-final-demo-and-oral.pdf
 
-Ba cửa sổ độc lập trong cùng browser profile có thể duy trì các session khác nhau một cách an toàn và nhất quán khi reload, nếu đây là phương án kỹ thuật phù hợp.
+Đây là rubric chính thức và quan trọng nhất của lần nộp cuối.
 
-Không được tự kết luận rằng nhóm chắc chắn mất điểm F2 chỉ vì sử dụng browser contexts độc lập.
+Bạn phải đọc toàn bộ nội dung, bao gồm các bảng điểm, ghi chú, ngoại lệ, quy định thay đổi so với phiên bản rubric cũ và các ví dụ tính điểm.
 
-Hãy đánh giá chính xác mức độ rủi ro và lợi ích của việc cải thiện cơ chế session.
+Không được bỏ qua các đoạn giải thích nằm ngoài bảng rubric.
 
-==================================================
-4. NGHIÊN CỨU AUTHENTICATION HIỆN TẠI
-==================================================
+FILE 03 – PA6-SELF_ASSESSMENT_REPORT-template-24ktpm1.md
 
-Trước khi viết test, hãy đọc và truy vết toàn bộ luồng Authentication trong source code.
+Đây là template tự đánh giá nhóm được cung cấp cho PA6.
 
-Tìm các thành phần thực tế tương ứng với:
+Bạn cần hiểu chính xác:
 
-- Session storage.
-- AuthContext.
-- LoginPage.
-- Sign-in form.
-- Sign-out action.
-- Protected route.
-- RequireRole.
-- Role configuration.
-- API client.
-- Bearer token handling.
-- Session initialization.
-- Session restoration after reload.
-- Token expiration.
-- Response handling cho 401 và 403.
-- Backend authentication middleware.
-- Backend authorization middleware.
-- Signed-role validation.
-- Database role verification.
+- Cấu trúc báo cáo.
+- Các mục bắt buộc.
+- Cách tự đánh giá.
+- Cách tính tổng điểm.
+- Phân chia tỷ lệ đóng góp.
+- Những minh chứng cần có để bảo vệ điểm tự đánh giá.
+- Những điều kiện có thể khiến nhóm bị áp dụng Honesty Adjustment.
 
-Các thư mục cần xem xét:
+Chưa điền template ở giai đoạn này.
 
-client/src/auth/
-client/src/pages/
-client/src/components/
-client/src/hooks/
-client/src/
-server/src/auth.js
-server/src/app.js
-server/src/resources.js
-server/src/db/
-server/test/
-client/tests/
+FILE 04 – 24127295-24127431-24127455_100 21.53.59 (3).zip
 
-Xác định chính xác đường dẫn trong repository.
+Đây là bài nộp PA2.
 
-Không tự tạo giả định về tên file nếu chưa kiểm tra.
+FILE 05 – 24127295-24127431-24127455_95 (2).zip
 
-Hãy trả lời được những câu hỏi sau:
+Đây là bài nộp PA3.
 
-1. Session hiện tại lưu những trường dữ liệu nào?
-2. Token được lưu ở đâu?
-3. Khi reload, ứng dụng khôi phục session như thế nào?
-4. Khi đăng nhập bằng tài khoản khác, dữ liệu cũ bị xử lý ra sao?
-5. API client lấy token trực tiếp từ storage hay từ React state?
-6. Khi storage thay đổi ở cửa sổ khác, React state có cập nhật không?
-7. Khi nhấn Sign-out, ứng dụng xóa dữ liệu nào?
-8. Điều gì xảy ra với các cửa sổ còn lại?
-9. Có khả năng identity đang hiển thị khác với identity thực hiện API request hay không?
-10. Khi role không hợp lệ, frontend và backend xử lý thế nào?
-11. Những hành vi này có phù hợp với API Contract và quy tắc cũ không?
-12. Những test hiện có đang kiểm chứng hành vi nghiệp vụ hay đang phụ thuộc trực tiếp vào implementation cụ thể của localStorage?
+FILE 06 – 24127295-24127431-24127455_92 (1).zip
 
-Hãy đặc biệt kiểm tra sự nhất quán giữa:
+Đây là bài nộp PA4.
 
-- Identity hiển thị trên giao diện.
-- Identity được lưu trong React state.
-- Identity được khôi phục sau reload.
-- Identity được Backend xác nhận khi thực hiện request.
+FILE 07 – 24127295-24127431-24127455_93(1).zip
 
-Không in token đầy đủ, mật khẩu, JWT secret hoặc thông tin xác thực nhạy cảm vào log.
+Đây là bài nộp PA5 và là baseline gần nhất để nghiên cứu cho PA6.
+
+Yêu cầu khi đọc các file ZIP:
+
+- Giải nén từng bài nộp vào thư mục độc lập nếu môi trường hỗ trợ.
+- Không ghi đè các phiên bản lên nhau.
+- Giữ nguyên nội dung của từng bài nộp.
+- Giữ nguyên các thư mục ẩn, đặc biệt là .git.
+- Xác định cấu trúc thư mục và các thành phần chính.
+- Đọc source code thực tế thay vì chỉ đọc README hoặc báo cáo.
+- Đọc lịch sử Git nếu có.
+- Đọc các tài liệu kiểm thử.
+- Đọc AI-LOG.md, brief.md, AGENTS.md và HARNESS.md nếu tồn tại.
+- Đọc các file SELF_ASSESSMENT_REPORT tương ứng.
+- Đối chiếu những gì nhóm khai trong báo cáo với những gì thực sự tồn tại trong source code.
+- Phân biệt source code, generated files, build artifacts, test fixtures, mock data và verification evidence.
+- Không cần đọc từng dòng của thư viện bên thứ ba, dependency hoặc các file minified nếu đã có source tương ứng.
+- Với những file lớn, có thể đọc theo từng phần để đảm bảo không bỏ qua nội dung quan trọng.
+
+Nếu file nào bị thiếu, bị lỗi, không thể mở, không thể đọc đầy đủ hoặc vượt quá giới hạn môi trường thì phải nêu rõ.
+
+Không được tự nhận đã kiểm tra những nội dung mà bạn chưa thực sự truy cập.
 
 ==================================================
-5. KIỂM TRA NHỮNG TEST HIỆN CÓ
+3. NGUYÊN TẮC XÁC ĐỊNH NGUỒN THÔNG TIN
 ==================================================
 
-Có thông tin rằng một số test cũ đang kiểm tra trực tiếp localStorage.
+Khi nghiên cứu dự án, cần phân biệt các nguồn thông tin sau.
+
+A. Yêu cầu chính thức của giảng viên
+
+- ClubFlow Final Project Brief.
+- PA6 Rubric.
+- PA6 Classroom Assignment.
+- PA6 Self Assessment Template.
+
+B. Quyết định nghiệp vụ của Product Owners
+
+- Những câu trả lời hoặc clarification đã được nhóm lưu lại và dẫn nguồn trong repository.
+- Những quyết định phù hợp với quy định về phạm vi và thời hạn áp dụng của đề bài.
+
+C. Minh chứng kỹ thuật thực tế
+
+- Source code.
+- Git history.
+- Database schema.
+- API implementation.
+- Test files.
+- Saved test outputs.
+- CI workflow.
+- CI run references.
+- Browser verification evidence.
+- Các tài liệu kỹ thuật có thể kiểm chứng.
+
+D. Nội dung do nhóm tự khai
+
+- SELF_ASSESSMENT_REPORT.md.
+- AI-LOG.md.
+- HARNESS.md.
+- Các báo cáo tổng hợp và mô tả kết quả.
+
+Không mặc định rằng nội dung ở nhóm D luôn chính xác.
+
+Cần đối chiếu nhóm D với nhóm C.
+
+Khi có sự khác biệt giữa rubric cũ và rubric cập nhật, ưu tiên yêu cầu mới nhất được giảng viên xác nhận.
+
+Không tự bổ sung những yêu cầu không có trong đề bài.
+
+Nếu đề bài có điểm chưa rõ, hãy đánh dấu và giải thích sự chưa rõ đó.
+
+Nếu repository có quyết định nghiệp vụ đã được Product Owners xác nhận, hãy xác định nguồn và phạm vi áp dụng trước khi đánh giá.
+
+Không xem một quy định nội bộ do AI hoặc nhóm từng đề xuất là quy định chính thức của giảng viên.
+
+==================================================
+4. TỔNG QUAN NGHIỆP VỤ CLUBFLOW
+==================================================
+
+ClubFlow là hệ thống hỗ trợ quản lý quá trình tuyển thành viên cho một câu lạc bộ.
+
+Hệ thống tập trung quản lý:
+
+- Recruitment campaigns.
+- Departments.
+- Positions.
+- Applications.
+- CV screening.
+- Interviewer assignments.
+- Interviewer availability.
+- Interview scheduling.
+- Interview assessments.
+- Recruitment results.
+- In-app notifications.
+
+Các vai trò chính:
+
+1. Executive
+
+- Tạo và quản lý chiến dịch.
+- Quản lý phòng ban và vị trí.
+- Cấu hình phỏng vấn.
+- Xét duyệt hồ sơ.
+- Tạo và xác nhận lịch phỏng vấn.
+- Ghi nhận và công bố kết quả.
+
+2. Applicant
+
+- Xem chiến dịch.
+- Nộp hồ sơ.
+- Upload CV.
+- Chọn thời gian rảnh.
+- Ứng tuyển nhiều vị trí.
+- Theo dõi trạng thái từng hồ sơ.
+- Xem lịch phỏng vấn và kết quả.
+
+3. Interviewer
+
+- Xem lịch được phân công.
+- Xem CV được phân công.
+- Gửi đánh giá ứng viên.
+
+4. Visitor
+
+- Xem chiến dịch công khai.
+- Phải đăng nhập để ứng tuyển.
+
+Một số giới hạn phạm vi cần chú ý:
+
+- Một câu lạc bộ.
+- Một chiến dịch tuyển dụng hoạt động tại một thời điểm.
+- Một ngày phỏng vấn cho mỗi chiến dịch.
+- Tài khoản được cung cấp trước.
+- Một vòng xét duyệt CV cho mỗi hồ sơ.
+- Tối đa một buổi phỏng vấn cho mỗi hồ sơ.
+- Một Interviewer cho mỗi buổi phỏng vấn.
+- Một đánh giá cho mỗi buổi phỏng vấn.
+
+Bạn phải kiểm tra lại toàn bộ nội dung này với đề bài gốc và các quyết định của Product Owners.
+
+Đặc biệt cần phân biệt những chức năng thuộc Building và Not Building.
+
+Không đề xuất mở rộng hệ thống ngoài phạm vi PA6 chỉ vì những chức năng đó có thể hữu ích trong một sản phẩm thương mại.
+
+==================================================
+5. BỐI CẢNH LỊCH SỬ PHÁT TRIỂN CỦA NHÓM
+==================================================
+
+Những thông tin dưới đây nhằm giúp bạn định hướng khi đọc source code.
+
+Bạn vẫn phải tự kiểm chứng bằng tài liệu và lịch sử thực tế trong các file ZIP.
+
+--------------------------------------------------
+5.1. PA2
+--------------------------------------------------
+
+PA2 tập trung vào ba màn hình:
+
+- Create Recruitment Campaign.
+- Application Review.
+- Interview Scheduling.
+
+Nhóm sử dụng HTML, CSS và JavaScript để xây dựng prototype.
+
+Các thành viên từng phụ trách:
+
+- Nguyên: Campaign, shared components, integration và documentation.
+- Khôi: Application Review và dữ liệu ứng viên.
+- Nam: Interview Scheduling và kiểm tra các ràng buộc nghiệp vụ.
+
+Nhóm tự đánh giá 100/100.
+
+Điểm giảng viên chấm trước Honesty Adjustment là 75/100.
+
+Điểm chính thức sau điều chỉnh là 69/100.
+
+Cần kiểm tra kỹ nguyên nhân chênh lệch giữa báo cáo tự đánh giá và kết quả thực tế.
+
+--------------------------------------------------
+5.2. PA3
+--------------------------------------------------
+
+PA3 chuyển sang React, xây dựng API Contract, Mock API và main flow C1–C11.
+
+Theo tài liệu nhóm từng ghi nhận:
+
+- Nguyên phụ trách API Contract, Mock API, nền tảng React, Sign-in, Published Campaign và integration.
+- Khôi phụ trách Campaign Management, Interview Setup, Apply, My Applications, Application Review và Interview Scheduling.
+- Nam phụ trách Interviews, Assessments, Results, Notifications và một số công việc kiểm tra, tài liệu.
+
+Nhóm tự đánh giá 95/100.
+
+Điểm giảng viên chấm trước Honesty Adjustment là 78/100.
+
+Điểm chính thức sau điều chỉnh là 75/100.
+
+Một vấn đề quan trọng của PA3 là phần lớn API Contract, Mock API, Client và verification evidence được tích hợp trong cùng một commit.
+
+Commit cần đặc biệt kiểm tra:
+
+6759c70
+
+Commit này được ghi nhận có quy mô khoảng:
+
+- 651 files changed.
+- 58,096 insertions.
+- 192 deletions.
+
+Điều này khiến giảng viên không thể xác nhận đầy đủ quy trình Contract-first thông qua lịch sử Git.
+
+Một commit khác có thể hữu ích để nghiên cứu quy trình sửa lỗi:
+
+1bfe4b1
+
+Commit này liên quan đến:
+
+- Campaign publication.
+- Interview slot duration.
+- Stale navigation trong application form.
+- Các regression tests.
+- Request 17 trong brief.md.
+- Những nội dung liên quan trong AI-LOG.md.
+
+Hãy tự kiểm tra các thông tin trên.
+
+--------------------------------------------------
+5.3. PA4
+--------------------------------------------------
+
+PA4 tập trung vào Backend và tích hợp hệ thống thật.
+
+Những thành phần đã được nhóm ghi nhận:
+
+- Node.js.
+- Express.
+- PostgreSQL.
+- JWT Authentication.
+- Role-based Authorization.
+- Password hashing.
+- Database schema.
+- Seed data.
+- Real API.
+- Business Rules R1–R8.
+- Security Checks S1–S5.
+- Native backend tests.
+- HTTP integration tests.
+- Browser verification.
+- RED/GREEN development history.
+
+Nhóm tự đánh giá 92/100.
+
+Hiện tôi chưa cung cấp feedback chính thức của giảng viên cho PA4.
+
+Không được coi 92/100 là điểm đã được giảng viên xác nhận.
 
 Hãy kiểm tra ít nhất:
 
-client/tests/browser/c3-c4-modes.mjs
-
-client/tests/browser/c5-c7-modes.mjs
-
-client/tests/browser/c5-identity.mjs
-
-client/tests/browser/c8-c9-modes.mjs
-
-client/tests/browser/c10-c11-modes.mjs
-
-client/tests/browser/c10-c11-late-answers.mjs
-
-client/tests/pa4/restart.mjs
-
-Ngoài ra, tìm kiếm toàn repository những tham chiếu liên quan đến:
-
-- localStorage.
-- sessionStorage.
-- clubflow.session.
-- readSession.
-- writeSession.
-- clearSession.
-- AuthContext.
-- Authorization.
-- Bearer.
-- storage event.
-
-Phân loại các tham chiếu tìm được:
-
-1. Production source code.
-2. Test code.
-3. Mock implementation.
-4. Documentation.
-5. Generated build.
-6. Historical verification evidence.
-
-Với mỗi test liên quan, xác định:
-
-- Mục tiêu ban đầu của test.
-- Assertion đang được sử dụng.
-- Test có phụ thuộc trực tiếp vào localStorage hay không.
-- Nếu sau này thay đổi session implementation, test nào có nguy cơ bị ảnh hưởng.
-- Assertion nào đang bảo vệ một hành vi quan trọng và phải được giữ nguyên.
-
-TUYỆT ĐỐI KHÔNG sửa các test cũ trong Phase 01.1A.
-
-Không thay đổi test cũ để chuẩn bị trước cho một implementation chưa được phê duyệt.
-
-==================================================
-6. PHẠM VI CODE ĐƯỢC PHÉP THỰC HIỆN
-==================================================
-
-Trong Phase 01.1A, bạn chỉ được phép bổ sung test mới và những thành phần hỗ trợ kiểm thử thực sự cần thiết.
-
-Ưu tiên sử dụng cấu trúc test và các dependency đã có trong dự án.
-
-File mới đề xuất:
-
-client/tests/pa6/auth-session-isolation.mjs
-
-Nếu cần có thể bổ sung:
-
-client/tests/pa6/auth-session-helpers.mjs
-
-Nếu repository đã có test utilities phù hợp, ưu tiên tái sử dụng.
-
-Không tạo helper riêng khi không cần thiết.
-
-Có thể bổ sung một file hướng dẫn chạy test ngắn trong thư mục test nếu cần để đảm bảo khả năng tái hiện.
-
-Có thể lưu kết quả kiểm thử đã làm sạch vào thư mục độc lập, ví dụ:
-
-docs/verification/pa6/phase01-1a-auth/
-
-Phải phân biệt rõ kết quả kiểm thử mới và những log được kế thừa từ PA5.
-
-Chưa chỉnh sửa:
-
-- client/src/.
-- client/dist/.
+- BACKEND.md.
 - server/src/.
-- Các file test hiện có.
-- Mock API.
-- Database schema.
-- Seed data.
-- API Contract.
+- server/src/domain/.
+- server/src/db/.
+- server/src/fixtures/.
+- server/test/.
+- server/testing/.
+- docs/api/.
+- docs/verification/pa4/.
+- Authentication and authorization implementation.
+- Upload validation.
+- Database transactions.
+- Campaign state management.
+- Scheduling and conflict detection.
+- Assessment and result publication.
+
+Commit cuối được ghi nhận trong bài nộp PA4:
+
+79e015d
+
+Theo tài liệu nhóm, Backend được xây dựng và kiểm thử cùng nhau nhưng các commit PA4 đứng dưới tên Nguyên.
+
+Phân biệt giữa người đứng tên commit và công việc thực tế đã được chứng minh.
+
+--------------------------------------------------
+5.4. PA5
+--------------------------------------------------
+
+PA5 tập trung vào Harness and AI Dossier.
+
+Nhóm tự đánh giá 93/100.
+
+Hiện tôi chưa cung cấp feedback chính thức của giảng viên cho PA5.
+
+Các thành phần quan trọng:
+
 - AGENTS.md.
+- AI-LOG.md.
 - HARNESS.md.
-- GitHub Actions.
-- package.json.
-- package-lock.json.
-- ESLint configuration.
-- Prettier configuration.
-- Các file báo cáo.
+- brief.md.
+- Format check.
+- ESLint.
+- Prettier.
+- Automated tests.
+- Browser regression.
+- GitHub Actions CI.
+- Human gates.
+- Incident analysis.
+- Rules file evolution.
+- Historical verification evidence.
 
-Không thêm dependency mới nếu chưa chứng minh được sự cần thiết.
+Bốn lệnh kiểm tra được ghi nhận trong dự án:
 
-Không thay đổi cấu trúc dự án chỉ để thuận tiện cho bài test này.
+npm run format:check
+npm run lint
+npm test
+npm run test:browser
+
+Hãy kiểm tra chính xác từng lệnh thực hiện những gì, sử dụng môi trường nào và phạm vi kiểm thử đến đâu.
+
+Không được mặc định rằng một CI run thành công có nghĩa toàn bộ F1–F11 đã được kiểm thử đầy đủ trên Backend thật.
+
+Commit cuối được ghi nhận trong file ZIP PA5:
+
+fa82d68
+
+Một số commit khác cần chú ý:
+
+- 82f6d10: bổ sung các automated gates.
+- acf8e81: sửa lỗi lint.
+- 0c19cac: formatting.
+- 72a57ad: sửa vấn đề liên quan đến React Hooks và lint.
+- c743db8: browser regression checks trong CI.
+- 02b8abf: bổ sung minh chứng hội thoại và human approval records.
+- fa82d68: hoàn thiện tài liệu xác minh cuối.
+
+Hãy xác định rõ:
+
+- Commit nào thực sự thay đổi source code.
+- Commit nào chỉ thay đổi tài liệu.
+- Commit nào được chạy CI.
+- Kết quả kiểm thử tương ứng với phiên bản nào.
+- Có sự khác biệt nào giữa commit được test và commit cuối bài nộp hay không.
+- Các hạn chế đã được nhóm thừa nhận trong báo cáo PA5.
+- Những minh chứng nào có thể tái sử dụng hợp lệ cho PA6.
+
+PA5 là baseline để tiếp tục nghiên cứu PA6.
+
+Không lấy phiên bản PA2, PA3 hoặc PA4 làm phiên bản phát triển chính khi đã có phiên bản PA5 mới hơn.
 
 ==================================================
-7. YÊU CẦU KỸ THUẬT CỦA REGRESSION TEST
+6. FEEDBACK CHÍNH THỨC CỦA GIẢNG VIÊN – PA2
 ==================================================
 
-Ưu tiên sử dụng Playwright và các công cụ kiểm thử đã có trong dự án.
+Dưới đây là nguyên văn email feedback mà nhóm nhận được.
 
-Test phải có thể chạy lại trên máy của tôi.
+--- BEGIN ORIGINAL PA2 FEEDBACK ---
 
-Ưu tiên kiểm tra thông qua giao diện và hành vi người dùng thực tế.
+Hi team,
 
-Đối với những trường hợp liên quan đến phân quyền và identity, sử dụng API thật của dự án để xác minh khi môi trường cho phép.
+Your team's mark: 69/100.
 
-Không sử dụng Mock API làm bằng chứng cho việc Backend thật hoạt động đúng.
+Feedback:
 
-Nếu cần sử dụng mock để cô lập hành vi lưu session của Frontend, phải phân biệt rõ kết quả đó với kết quả chạy real Backend.
+69/100 (screens 20/20, responsive 19/25, HTML 8/20, design 9/10, brief
+7/10, AI-LOG 8/10, commits 4/5), honesty adjustment −6.
+Your three static pages cover the whole ClubFlow flow even with
+JavaScript off: the review page keeps the list and the details side by
+side with notes and CV links, and the schedule shows a real conflict
+(A001 and A002 of the same student overlapping at 09:10–09:20), an
+Unassigned row with its reason and Resolve/Assign actions, with counts
+that add up to the four rows. The timeline is consistent across all
+pages, the tables turn into cards at 360 px, and your CSS uses one
+shared spacing scale.
+Most marks were lost on HTML validity. The W3C checker reports 8
+errors on review.html (the text inside each <time> element is not a
+valid datetime, so add a datetime attribute such as
+datetime="2026-11-05") and 3 errors on schedule.html (a required
+<select> needs an empty first <option>). Your checks/ folder holds no
+checker result at all, only a script that was never run, so these
+errors went unnoticed although your report claims full marks for this
+criterion. At 360 px the Conflict and Unassigned badges on
+schedule.html break letter by letter, some labels split mid-word, and
+the "Back to application list" link is only 19 px tall.
+Your brief.md paraphrases translated requests rather than pasting what
+you actually gave the assistant, and it leaves out the spacing scale,
+the breakpoints and the Accessibility pane check. For the next
+milestone, run the W3C checker on every page before you commit, save
+each result in checks/, and paste your real prompts into brief.md as
+you send them.
+You claimed 100: a gap of +25 — −6 under the honesty adjustment table.
 
-Thiết kế các nhóm test sau.
+If you have a question about the mark, reply to this email within a
+week and name the criterion and the file.
+
+Nguyễn Huy Khánh
+
+--- END ORIGINAL PA2 FEEDBACK ---
+
+Sau khi đọc feedback PA2, hãy trực tiếp đối chiếu với file ZIP PA2.
+
+Tôi muốn bạn hiểu rõ:
+
+1. Tại sao nhóm có giao diện và chức năng tương đối đầy đủ nhưng chỉ nhận 69 điểm.
+2. Những lỗi kỹ thuật nào đã thực sự tồn tại.
+3. Minh chứng nào được báo cáo đề cập nhưng không có trong bài nộp.
+4. Sự khác biệt giữa có script kiểm tra và có kết quả kiểm tra.
+5. Tại sao prompt bị đánh giá là chưa đúng yêu cầu.
+6. Những vấn đề về responsive và semantic HTML.
+7. Cách giảng viên áp dụng Honesty Adjustment.
+8. Những bài học nào còn liên quan trực tiếp đến PA6.
+
+==================================================
+7. FEEDBACK CHÍNH THỨC CỦA GIẢNG VIÊN – PA3
+==================================================
+
+Dưới đây là nguyên văn email feedback PA3.
+
+--- BEGIN ORIGINAL PA3 FEEDBACK ---
+
+Hi team,
+
+Your team's mark: 75/100.
+
+Feedback:
+
+75/100 (main flow 23/25, routing and sign-in 10/10, data from the API
+9/10, forms 9/10, contract and mock 8/15, responsive and semantic 5/5,
+brief and rules file 9/10, AI-LOG 4/10, commit history 1/5).
+You claimed 95 against 78 earned: a gap of +17, so the honesty adjustment is -3.
+Your contract is detailed, the mock answered all 124 examples as
+written with only Node's built-in modules and all four modes, and
+brief.md keeps the requests exactly as you sent them, with an index of
+where each rule is stated. The run confirmed sign-in redirects back to
+the route asked for, role guards, Bearer headers, loading and error
+states on every data screen, no horizontal scroll at any width and no
+W3C errors, and your forms tie each message to its field and check the
+CV and the statement before sending. On the application review screen
+the campaign and the list each have their own Retry, so after a
+failure the user must click twice. What cost the most was the history:
+the contract, the mock and the whole client arrived in one commit, so
+contract-first cannot be shown and most of the AI-LOG was written
+afterwards. For PA#4, commit each contract change before the server
+code that uses it, commit each step as it is done, and write each log
+entry when its task ends.
+
+If you have a question about the mark, reply to this email within a
+week and name the criterion and the file.
+
+Nguyễn Huy Khánh
+
+--- END ORIGINAL PA3 FEEDBACK ---
+
+Sau khi đọc feedback PA3, hãy trực tiếp đối chiếu với source code và Git history của PA3.
+
+Cần phân tích:
+
+1. Những lỗi của PA2 đã được khắc phục trong PA3.
+2. Những điểm PA3 được giảng viên đánh giá tốt.
+3. Tại sao API Contract và Mock API hoạt động tốt nhưng chỉ được 8/15.
+4. Tại sao AI-LOG chỉ được 4/10.
+5. Tại sao Commit History chỉ được 1/5.
+6. Vấn đề lịch sử phát triển không chứng minh được Contract-first.
+7. Vấn đề AI-LOG được ghi nhận sau khi công việc đã hoàn thành.
+8. Trường hợp Application Review có hai nút Retry.
+9. Những vấn đề này đã được xử lý trong PA4 và PA5 hay chưa.
+10. Những rủi ro tương tự có thể ảnh hưởng đến PA6.
+
+Đặc biệt, hãy kiểm tra lại ApplicationReviewPage.jsx trong phiên bản PA5.
+
+Có thông tin cho thấy phiên bản này vẫn sử dụng campaign.reload và list.reload riêng tại hai vị trí trên giao diện, dù đã có hàm reloadAll.
+
+Hãy xác nhận bằng source code và giải thích mức độ có thể kết luận từ việc đọc code.
+
+Chưa sửa lỗi này trong giai đoạn hiện tại.
+
+==================================================
+8. NỘI DUNG CHÍNH THỨC CỦA PA6 TRÊN CLASSROOM
+==================================================
+
+Đây là nguyên văn bài đăng Assignment của giảng viên.
+
+--- BEGIN ORIGINAL CLASSROOM ASSIGNMENT ---
+
+Project milestone, teams of up to 3 (your PA#1 team), 15% of the course. Your team's mark is the final build (60, the eleven features F1–F11 of ClubFlow at their weights) plus your team's LLM workflow (40); your own mark is your team's mark times your factor, which comes from the share your team declares for you, capped by your level in the oral. The rubric is attached — read it before you start; the scoring first published (build 40, explanation 60) no longer applies.
+
+The demo and oral take place online on Google Meet on Tuesday, December 29, 2026, from 13:30. The list of teams for each examiner and the Meet links:
+
+https://docs.google.com/spreadsheets/d/1_9NGEeyAkCaiHyMNVPhp4eQ2qOWIzvCxfG3i2qmNtu0/edit
+
+Hand in from one member's <StudentID>@student.hcmus.edu.vn account by Sunday, December 27, 2026, 22:00, two days before the oral:
+
+- <StudentID1>-<StudentID2>-<StudentID3>_slides.pdf — at most three slides, in English: (1) the scope you built, including the product owners' decisions you relied on; (2) one diagram of the architecture; (3) what does not work yet; and, if you like, (4) one slide on your workflow
+
+- <StudentID1>-<StudentID2>-<StudentID3>_main-flow.mp4, or a link to it — the main flow running on your build, at most 4 minutes
+
+- SELF_ASSESSMENT_REPORT.pdf — the self-assessment template, filled in and exported to PDF. Template:
+
+https://drive.google.com/open?id=1Wl2sqJvz_zk0h7rZc7_zpXH1Pb9yGOkH
+
+By the same deadline, also fill in the Assignment "PA#6 — Self-assessment form (one per team)".
+
+IDs in ascending order. You may keep improving your project until your slot: we score the version you demo, pushed to your team repository before the slot.
+
+--- END ORIGINAL CLASSROOM ASSIGNMENT ---
+
+Hãy kết hợp nội dung này với rubric PDF.
+
+Một số thông tin cần ghi nhận:
+
+- Deadline nộp bài là 22:00 ngày 27/12/2026.
+- Demo và vấn đáp ngày 29/12/2026.
+- Hình thức online qua Google Meet.
+- PA6 chiếm 15% tổng điểm môn học.
+- Có thể tiếp tục cải thiện source code sau deadline nộp tài liệu đến trước lượt demo.
+- Phiên bản demo phải được push trước lượt thi.
+- Phiên bản thực tế được demo là phiên bản được chấm.
+- Có 3 sản phẩm nộp trên Assignment chính.
+- Có thêm một Self-assessment Form riêng.
+- Tên file sử dụng MSSV theo thứ tự tăng dần.
+
+Các file chính thức của nhóm khi đến giai đoạn nộp bài:
+
+24127295-24127431-24127455_slides.pdf
+
+24127295-24127431-24127455_main-flow.mp4
+
+SELF_ASSESSMENT_REPORT.pdf
+
+Chưa tạo các file này trong Phase 00.
+
+==================================================
+9. CẤU TRÚC ĐIỂM PA6 CẦN HIỂU CHÍNH XÁC
+==================================================
+
+PA6 có tổng cộng 100 điểm.
+
+A. Final Build: 60 điểm.
+B. LLM Workflow: 40 điểm.
+C. Individual Oral: xác định giới hạn hệ số cá nhân.
+
+Không áp dụng cấu trúc điểm cũ gồm 40 điểm sản phẩm và 60 điểm giải thích cá nhân.
 
 --------------------------------------------------
-GROUP A – EXISTING AUTHENTICATION BEHAVIOUR
+9.1. FINAL BUILD – 60 POINTS
 --------------------------------------------------
 
-AUTH-01 – Executive sign-in
+F1. Published Campaign Page – 3 điểm.
+F2. Sign-in and Roles – 6 điểm.
+F3. Create and Publish a Campaign – 6 điểm.
+F4. Interview Setup – 4 điểm.
+F5. Apply – 7 điểm.
+F6. My Applications – 4 điểm.
+F7. Application Review – 7 điểm.
+F8. Draft Schedule – 8 điểm.
+F9. Confirm the Schedule – 6 điểm.
+F10. Interviews and Assessments – 5 điểm.
+F11. Results – 4 điểm.
 
-- Mở ứng dụng.
-- Đăng nhập bằng Executive.
-- Kiểm tra role.
-- Kiểm tra trang được điều hướng.
-- Kiểm tra quyền truy cập hợp lệ.
-- Reload.
-- Kiểm tra identity sau reload.
+Với mỗi chức năng, bạn cần xác định:
 
-AUTH-02 – Applicant sign-in
+- Vai trò người dùng.
+- Điều kiện đầu vào.
+- Hành vi bắt buộc.
+- Kết quả mong đợi.
+- Các trường hợp ngoại lệ.
+- Business Rules liên quan.
+- Security Checks liên quan.
+- Điều kiện đạt Full.
+- Điều kiện chỉ được Partial.
+- Điều kiện bị None.
+- Những gì cần chứng minh trong buổi demo.
+- Những thành phần của PA5 có liên quan.
 
-- Đăng nhập bằng Applicant.
-- Kiểm tra role.
-- Kiểm tra trang cá nhân.
-- Reload.
-- Kiểm tra identity sau reload.
+Đọc đầy đủ bảng F1–F11 trong rubric PDF.
 
-AUTH-03 – Interviewer sign-in
+Đặc biệt lưu ý:
 
-- Đăng nhập bằng Interviewer.
-- Kiểm tra role.
-- Kiểm tra danh sách lịch được phân công.
-- Reload.
-- Kiểm tra identity sau reload.
+Full:
+- Hoạt động thông qua Backend thật.
+- Người dùng đăng nhập đúng vai trò.
+- Chức năng hoạt động đầy đủ.
+- Dữ liệu vẫn tồn tại sau khi reload.
 
-AUTH-04 – Protected route redirect
+Partial:
+- Thiếu một phần chức năng.
+- Phải thử lại hoặc khởi động lại mới hoạt động.
+- Chỉ thể hiện được trong recording theo quy định của rubric.
+- Frontend thực thi quy tắc nhưng API không thực thi.
 
-- Khởi tạo session chưa đăng nhập.
-- Truy cập một protected route.
-- Kiểm tra chuyển đến Sign-in.
-- Đăng nhập bằng role hợp lệ.
-- Kiểm tra quay lại đúng route được yêu cầu.
+None:
+- Chưa triển khai.
+- Sử dụng mock thay cho Backend thật.
+- Giả lập trạng thái ở Frontend.
+- Chỉnh sửa trực tiếp database để giả lập kết quả nghiệp vụ.
 
-AUTH-05 – Sign-out
+Đối chiếu các Business Rules và Security Checks của PA4 với từng chức năng PA6.
 
-- Đăng nhập.
-- Mở một trang được bảo vệ.
-- Sign-out.
-- Reload hoặc truy cập lại route cũ.
-- Kiểm tra không còn quyền truy cập dữ liệu được bảo vệ.
-
-AUTH-06 – Role guard
-
-- Sử dụng các tài khoản demo của dự án.
-- Kiểm tra các trường hợp truy cập không đúng vai trò.
-- Kiểm tra giao diện từ chối hoặc điều hướng phù hợp.
-- Kiểm tra những test Backend có sẵn đang bảo vệ quy tắc tương ứng.
-- Đảm bảo 403 không tự động làm mất session hợp lệ.
-
-Ưu tiên tái sử dụng test hiện có nếu những trường hợp này đã được kiểm tra đầy đủ.
-
-Không sao chép một test đã tồn tại chỉ để tăng số lượng test.
-
---------------------------------------------------
-GROUP B – ISOLATED BROWSER CONTEXTS
---------------------------------------------------
-
-AUTH-07 – Three independent browser contexts
-
-Tạo ba browser contexts độc lập.
-
-Context A:
-Executive.
-
-Context B:
-Applicant.
-
-Context C:
-Interviewer.
-
-Thực hiện:
-
-1. Đăng nhập lần lượt ba tài khoản.
-2. Xác nhận cả ba context hoạt động đúng.
-3. Reload từng context.
-4. Kiểm tra từng context vẫn giữ đúng identity.
-5. Điều hướng giữa các trang được phép.
-6. Xác nhận dữ liệu hiển thị đúng phạm vi.
-7. Đăng xuất một context.
-8. Kiểm tra hai context còn lại.
-
-Mục đích:
-
-Xác minh hệ thống hiện tại có đáp ứng được cách demo ba vai trò trong những môi trường trình duyệt độc lập hay không.
-
-Đây là baseline quan trọng cho yêu cầu chính thức của PA6.
+Không tự suy diễn rằng giao diện hiển thị đúng là hệ thống đã thực thi đúng quy tắc.
 
 --------------------------------------------------
-GROUP C – SHARED BROWSER CONTEXT
+9.2. MAIN FLOW BẮT BUỘC
 --------------------------------------------------
 
-AUTH-08 – Three pages sharing one browser context
+Bạn cần đặc biệt hiểu rõ luồng nghiệp vụ mà giảng viên sẽ yêu cầu nhóm thực hiện.
 
-Sử dụng một browser context duy nhất.
+1. Executive công bố một chiến dịch tuyển dụng.
+2. Một Applicant ứng tuyển hai vị trí khác nhau.
+3. Applicant nộp CV PDF.
+4. Hệ thống tạo hai hồ sơ độc lập.
+5. Executive xem xét và Shortlist cả hai hồ sơ.
+6. Đóng thời gian nhận hồ sơ.
+7. Executive tạo lịch phỏng vấn nháp.
+8. Tạo tình huống hai buổi phỏng vấn của cùng ứng viên bị trùng giờ.
+9. Hệ thống phát hiện Conflict.
+10. Executive giải quyết Conflict.
+11. Executive xác nhận lịch.
+12. Lịch đã xác nhận trở thành read-only.
+13. API từ chối các thay đổi bị cấm.
+14. Applicant xem lịch cá nhân.
+15. Interviewer xem lịch được phân công.
+16. Interviewer xem CV hợp lệ theo phân quyền.
+17. Interviewer gửi đánh giá sau khi đáp ứng điều kiện nghiệp vụ.
+18. Executive ghi nhận Pass hoặc Fail.
+19. Executive công bố kết quả.
+20. Applicant xem kết quả và nhận In-app Notification.
 
-Khởi tạo ba page độc lập trong cùng context.
+Cần kiểm tra thêm các chức năng trong bảng F1–F11 mà main flow trên chưa thể hiện hết.
 
-Không tạo ba context khác nhau cho bài kiểm tra này.
+Giảng viên có thể yêu cầu trình diễn bổ sung trong buổi chấm.
 
-Các page cần cùng origin và cùng application instance.
+Đặc biệt:
 
-Page A:
-Executive.
+- Hai hồ sơ chính phải được tạo trong quá trình demo.
+- Có thể sử dụng các tài khoản và dữ liệu seed được cho phép.
+- Không được tạo sẵn toàn bộ trạng thái của hai hồ sơ rồi chỉ mở lên trình diễn.
+- A01 và A02 là mã minh họa trong đề bài.
+- Cần kiểm tra cơ chế thời gian của hệ thống.
+- Cần kiểm tra cách đóng nhận đơn.
+- Cần kiểm tra cách chuyển từ Confirmed Schedule sang trạng thái đủ điều kiện Assessment.
+- Cần kiểm tra dữ liệu seed có ảnh hưởng đến việc Confirm Schedule hay không.
 
-Page B:
-Applicant.
+Theo BACKEND.md của PA5, có thông tin rằng:
 
-Page C:
-Interviewer.
+- Student A đã có A01 và A02.
+- Student B đã có A09.
+- studentEmpty chưa có hồ sơ.
+- Hai hồ sơ tiếp theo được tạo là A10 và A11 trong bộ seed mặc định.
+- Có cơ chế DEMO_NOW và DEMO_CLOCK.
 
-Khởi tạo các trang độc lập, tránh việc cơ chế mở cửa sổ tự sao chép session làm sai lệch kết quả.
+Hãy kiểm chứng thông tin này và phân tích sự phù hợp với main flow PA6.
 
-Thực hiện:
-
-1. Mở ba trang đăng nhập khi chưa có session nếu cần.
-2. Đăng nhập Executive ở Page A.
-3. Xác nhận Page A đang là Executive.
-4. Đăng nhập Applicant ở Page B bằng thao tác hợp lệ trên giao diện.
-5. Xác nhận Page B đang là Applicant.
-6. Kiểm tra trạng thái hiện tại của Page A.
-7. Đăng nhập Interviewer ở Page C.
-8. Kiểm tra identity của cả ba page.
-9. Kiểm tra từng page tiếp tục gọi API với đúng identity.
-10. Reload Page A.
-11. Kiểm tra Page A có còn là Executive.
-12. Reload Page B.
-13. Kiểm tra Page B có còn là Applicant.
-14. Reload Page C.
-15. Kiểm tra Page C có còn là Interviewer.
-
-Nếu hệ thống ngăn việc đăng nhập nhiều tài khoản trong cùng context ngay từ bước đầu, hãy ghi nhận chính xác hành vi đó.
-
-Không dùng việc ghi trực tiếp token vào storage để giả lập đăng nhập thành công.
-
-Không sử dụng việc chỉnh sửa database để ép trạng thái mong muốn.
-
-Phải ghi nhận rõ hành vi trước và sau reload.
-
---------------------------------------------------
-AUTH-09 – Sign-out isolation
---------------------------------------------------
-
-Trong cùng browser context:
-
-- Đăng nhập các tài khoản riêng trên các trang.
-- Sign-out tại một trang.
-- Kiểm tra identity của các trang còn lại.
-- Thực hiện reload các trang còn lại.
-- Kiểm tra các session còn lại có bị mất hoặc thay đổi hay không.
-
-Phân biệt:
-
-- Hành vi hiện tại của ứng dụng.
-- Hành vi mong muốn khi hỗ trợ session độc lập theo cửa sổ.
+Chưa thay đổi seed, database hoặc logic thời gian ở giai đoạn này.
 
 --------------------------------------------------
-AUTH-10 – Identity consistency
+9.3. LLM WORKFLOW – 40 POINTS
 --------------------------------------------------
 
-Kiểm tra xem có trường hợp nào:
+Đây là phần đặc biệt quan trọng đối với nhóm vì PA3 từng bị trừ nhiều điểm ở AI-LOG và Commit History.
 
-- Giao diện hiển thị Executive.
-- React state vẫn giữ Executive.
-- Nhưng request được gửi dưới tài khoản Applicant hoặc Interviewer.
+Bạn cần nghiên cứu kỹ tất cả 14 tiêu chí nhỏ sau.
 
-Hoặc trường hợp ngược lại.
+W1. One real change, through the whole workflow – 16 điểm.
 
-Sử dụng thao tác đọc dữ liệu phù hợp với từng role để xác minh.
+- W1.1: Brief, goal, constraints và acceptance criteria – 4.
+- W1.2: Commit trước khi giao việc cho AI – 2.
+- W1.3: Check thực hiện sau thay đổi và kết quả – 4.
+- W1.4: Code con người thay đổi hoặc từ chối và lý do – 4.
+- W1.5: AI-LOG entry khớp với commit – 2.
 
-Ưu tiên các request chỉ đọc thuộc luồng sử dụng bình thường.
+W2. Checks that catch the assistant – 12 điểm.
 
-Không tạo dữ liệu nghiệp vụ không cần thiết.
+- W2.1: Test hoặc CI của commit được demo – 4.
+- W2.2: Một trường hợp AI gây lỗi khiến check thất bại và commit sửa lỗi – 4.
+- W2.3: Cơ chế ngăn AI chỉnh sửa test để làm test pass – 4.
 
-Không in Bearer token hoặc thông tin nhạy cảm trong báo cáo kiểm thử.
+W3. Instructions to the assistant – 6 điểm.
+
+- W3.1: File hướng dẫn AI riêng cho dự án – 2.
+- W3.2: Một lần thay đổi hướng dẫn sau sự cố – 2.
+- W3.3: Một quy tắc giúp ngăn sai sót ở trường hợp sau – 2.
+
+W4. Decisions kept for humans – 6 điểm.
+
+- W4.1: Changed/Rejected thực tế khớp với commit – 2.
+- W4.2: Human Gate và người phê duyệt – 2.
+- W4.3: Một công việc Tool: none và lý do – 2.
+
+Đối với từng tiêu chí, hãy tìm hiểu:
+
+1. Giảng viên thực sự muốn kiểm chứng điều gì.
+2. Điều kiện nhận đủ điểm.
+3. Điều kiện nhận một phần điểm.
+4. Minh chứng nào đã tồn tại trong PA2–PA5.
+5. Minh chứng nào chỉ đang được mô tả trong tài liệu.
+6. Minh chứng nào có thể xác minh bằng Git.
+7. Minh chứng nào còn thiếu hoặc chưa đủ căn cứ.
+8. Những hạn chế lịch sử nào không thể khắc phục chỉ bằng việc viết thêm tài liệu.
+
+Nếu tìm thấy những trường hợp thực tế phù hợp cho W1–W4, hãy liệt kê chúng dưới dạng candidate evidence.
+
+Chưa lựa chọn phương án cuối cùng.
+Chưa tạo AI-LOG mới.
+Chưa bổ sung hoặc chỉnh sửa minh chứng cũ.
+
+Phân biệt rõ:
+
+- AI tự sửa lỗi do chính AI phát hiện.
+- Con người phát hiện lỗi trong code của AI.
+- Con người trực tiếp thay đổi code.
+- Con người từ chối một đề xuất của AI.
+- Test được viết trước khi triển khai.
+- Test được viết bổ sung sau khi phát hiện lỗi.
+- Một quy tắc được viết trong tài liệu.
+- Một cơ chế thực sự kiểm tra hoặc thực thi quy tắc đó.
+
+Các trường hợp này có giá trị chứng minh khác nhau.
 
 --------------------------------------------------
-AUTH-11 – Repeated reload and navigation
+9.4. INDIVIDUAL ORAL
 --------------------------------------------------
 
-- Reload nhiều lần từng page.
-- Điều hướng sang những trang khác trong phạm vi quyền.
-- Kiểm tra session không bị biến đổi ngoài dự kiến.
-- Kiểm tra không tự động nhảy sang dashboard của role khác.
-- Kiểm tra lỗi 401, 403 nếu xuất hiện trong quá trình thực hiện.
+Bạn cần đọc kỹ quy định về vấn đáp cá nhân.
 
-Chỉ bổ sung trường hợp có giá trị kiểm thử thực tế.
+Điểm cá nhân phụ thuộc vào:
 
-Tránh tạo các test trùng lặp.
+- Điểm nhóm.
+- Tỷ lệ đóng góp.
+- Kết quả vấn đáp cá nhân.
+- Khả năng giải thích code và các quyết định kỹ thuật.
 
-==================================================
-8. NGUYÊN TẮC THIẾT KẾ TEST
-==================================================
+Công thức:
 
-Các test mới cần:
+factor = min(1.2, n × c / 100, oral-level cap)
 
-- Có tên rõ ràng.
-- Có điều kiện ban đầu rõ ràng.
-- Có expected result cụ thể.
-- Có assertion thực sự.
-- Có thông báo lỗi giúp xác định nguyên nhân.
-- Có thể chạy lại độc lập.
-- Có cleanup phù hợp.
-- Không phụ thuộc vào thứ tự chạy giữa các test nếu không cần thiết.
-- Không sử dụng thời gian chờ cố định quá mức.
-- Ưu tiên wait cho trạng thái ứng dụng hoặc response tương ứng.
-- Không sử dụng dữ liệu sinh viên thật.
-- Không lưu mật khẩu hoặc token trong kết quả.
-- Không bỏ qua trường hợp thất bại.
-- Không biến lỗi thực tế thành warning để tạo kết quả pass.
+individual mark = min(100, team mark × factor)
 
-Tách rõ:
+Trong đó:
 
-1. Test chứng minh yêu cầu chính thức của PA6.
-2. Regression test cho khả năng duy trì nhiều phiên trong cùng browser context.
-3. Diagnostic information phục vụ tìm nguyên nhân.
+- n là số thành viên.
+- c là tỷ lệ đóng góp của thành viên.
+- Tỷ lệ trong khoảng chênh lệch 5 điểm phần trăm so với chia đều được xem là chia đều.
 
-Đối với mục tiêu session độc lập, assertion cần dựa trên hành vi mong muốn mà người dùng quan sát được.
+Các mức:
 
-Không khóa cứng rằng implementation tương lai bắt buộc phải sử dụng sessionStorage.
+- Level A: cap 1.2.
+- Level B: cap 1.0.
+- Level C: cap 0.75.
+- Level D: cap 0.5.
+- Level E: cap 0.
 
-Không viết test chỉ kiểm tra một dòng code có tồn tại hay không.
+Giảng viên có thể hỏi về:
 
-Không ép buộc tất cả test phải thất bại.
+- Commit của từng thành viên.
+- Code của thành viên khác.
+- Code do AI tạo ra.
+- Business Rules.
+- API endpoints.
+- Database.
+- Authentication.
+- Authorization.
+- Test cases.
+- CI results.
+- AI-LOG.
+- HARNESS.
+- Những sự cố trong buổi demo.
 
-Nếu test hiện tại đã pass, ghi nhận đúng kết quả pass.
+Mỗi thành viên cần hiểu luồng nghiệp vụ chung của nhóm.
 
-Nếu phát hiện lỗi, giữ nguyên regression test và kết quả thất bại thực tế để chuẩn bị cho bước sửa tiếp theo.
+Không được chỉ dựa vào những gì được ghi trong tài liệu tự đánh giá.
 
-Một lỗi môi trường như thiếu dependency, thiếu browser hoặc PostgreSQL chưa chạy không được xem là RED test chứng minh lỗi của sản phẩm.
+Chưa xây dựng bộ câu hỏi vấn đáp ở Phase 00.
 
-==================================================
-9. YÊU CẦU VỀ MÔI TRƯỜNG KIỂM THỬ
-==================================================
+--------------------------------------------------
+9.5. HONESTY ADJUSTMENT
+--------------------------------------------------
 
-Nếu môi trường của bạn hỗ trợ:
+Đây là vấn đề nhóm đã bị trừ điểm trong cả PA2 và PA3.
 
-- Sử dụng Node.js phù hợp với repository.
-- Sử dụng dependency theo lockfile hiện tại.
-- Sử dụng PostgreSQL và Backend thật của dự án.
-- Sử dụng Playwright hiện có.
-- Kiểm tra ứng dụng thông qua giao diện thật.
-- Chỉ sử dụng database kiểm thử độc lập, có thể xóa an toàn.
-- Không kết nối vào database đang sử dụng thực tế của nhóm.
-- Không reset database chưa được xác nhận là database thử nghiệm.
+PA2:
 
-Xác nhận Frontend đang gọi API nào trước khi kết luận kết quả.
+- Claimed: 100.
+- Earned: 75.
+- Gap: +25.
+- Adjustment: -6.
+- Final: 69.
 
-Nếu môi trường hiện tại không chạy được PostgreSQL, Playwright hoặc Backend thật:
+PA3:
 
-1. Vẫn đọc và phân tích đầy đủ source code.
-2. Vẫn xây dựng regression test có thể chạy trên máy của tôi.
-3. Thực hiện những kiểm tra tĩnh có thể thực hiện.
-4. Trả về lệnh chạy chính xác để tôi thực hiện trên máy.
-5. Nêu rõ điều kiện cần thiết trước khi chạy.
-6. Nêu rõ cách xác định test đã thực sự tái hiện được lỗi.
-7. Đánh dấu kết quả chưa chạy là NOT RUN.
+- Claimed: 95.
+- Earned: 78.
+- Gap: +17.
+- Adjustment: -3.
+- Final: 75.
 
-Không được tự tạo kết quả test dựa trên suy luận.
+PA6 áp dụng chênh lệch:
 
-Không được ghi PASS hoặc FAIL cho một test chưa được chạy.
+Gap = Team total claimed – Team mark.
 
-==================================================
-10. KIỂM TRA TÍNH TƯƠNG THÍCH TRƯỚC KHI SỬA LỖI
-==================================================
+- Within ±10: không trừ điểm.
+- +11 đến +20: trừ 3 điểm.
+- +21 đến +30: trừ 6 điểm.
+- Trên +30: trừ 10 điểm.
+- -21 hoặc thấp hơn: trừ 3 điểm.
+- Không nộp Self Assessment: trừ 10 điểm và mặc định chia đều đóng góp.
 
-Sau khi hoàn thành test, hãy phân tích sơ bộ các hướng xử lý cho Phase 01.1B.
+Hãy kiểm tra lại quy định trong PDF và template.
 
-Có thể xem xét:
+Không tự bổ sung mức phạt cho khoảng mà rubric chưa quy định rõ.
 
-- Giữ nguyên cơ chế hiện tại và sử dụng browser contexts độc lập cho buổi demo.
-- Session storage theo từng tab hoặc cửa sổ.
-- Những thay đổi tối thiểu khác phù hợp với kiến trúc hiện tại.
+Đặc biệt ghi nhớ:
 
-Với mỗi phương án, đánh giá:
+"A row you cannot show in the slot is treated as claimed and not done."
 
-- Khả năng giữ session sau reload.
-- Khả năng hoạt động đồng thời ba vai trò.
-- Sign-out behaviour.
-- Tính nhất quán giữa React state và API identity.
-- Ảnh hưởng đến những test cũ.
-- Ảnh hưởng đến PA3 và PA4 regression checks.
-- Phạm vi file cần chỉnh sửa.
-- Khả năng phát sinh lỗi mới.
-- Mức độ cần thiết đối với rubric PA6.
+Nhóm cần tránh tiếp tục tình trạng tự chấm điểm vượt quá những gì có thể chứng minh.
 
-Chỉ phân tích và đưa ra đề xuất.
+Tuy nhiên, cũng không được tự ý giảm điểm quá mức khi chưa có căn cứ.
 
-Chưa triển khai bất kỳ phương án nào.
-
-Nếu cho rằng việc thay đổi implementation có thể gây rủi ro lớn hơn lợi ích, hãy nói rõ.
-
-Không cố tìm lý do để sửa một chức năng đang hoạt động đúng.
+Chưa chấm điểm PA6 trong Phase 00.
 
 ==================================================
-11. YÊU CẦU LIÊN QUAN ĐẾN GIT VÀ MINH CHỨNG
+10. NHỮNG NỘI DUNG CẦN NGHIÊN CỨU TRỰC TIẾP TRONG PA5
 ==================================================
 
-Tôi muốn tách riêng regression test khỏi phần sửa lỗi.
+Sau khi hiểu lịch sử PA2–PA4, hãy dành phần lớn thời gian nghiên cứu kỹ phiên bản PA5.
 
-Vì vậy, trạng thái cuối cùng của Phase 01.1A phải cho phép tôi xem xét và commit riêng những thay đổi thuộc phạm vi kiểm thử.
+10.1. System Architecture
 
-Bạn KHÔNG được:
+Xác định:
 
-- git add.
-- git commit.
-- git push.
-- git merge.
-- git tag.
-- git reset.
-- git rebase.
-- git commit --amend.
-- Thay đổi Git author.
-- Thay đổi Git configuration.
-- Thay đổi lịch sử cũ.
+- Frontend framework.
+- Backend framework.
+- Database.
+- API communication.
+- Authentication mechanism.
+- Authorization mechanism.
+- Routing.
+- State management.
+- Data persistence.
+- Error handling.
+- File upload.
+- Testing infrastructure.
+- Build process.
+- CI configuration.
 
-Hãy kiểm tra trạng thái cuối bằng các lệnh chỉ đọc phù hợp.
+10.2. Repository Structure
 
-Cần liệt kê cả file mới chưa được Git theo dõi vì git diff thông thường có thể không hiển thị những file này.
+Hãy xem xét ít nhất các thành phần sau nếu tồn tại:
 
-Trả về:
+- client/src/
+- client/src/pages/
+- client/src/components/
+- client/src/hooks/
+- client/src/utils/
+- client/tests/
+- client/dist/
+- server/src/
+- server/src/domain/
+- server/src/db/
+- server/src/fixtures/
+- server/test/
+- server/testing/
+- mock/
+- docs/api/
+- docs/verification/
+- checks/
+- tools/
+- .github/workflows/
+- package.json
+- AGENTS.md
+- AI-LOG.md
+- HARNESS.md
+- BACKEND.md
+- FRONTEND.md
+- TEST_GUIDE.md
+- brief.md
+- SELF_ASSESSMENT_REPORT.md
 
-- HEAD trước khi bắt đầu nhiệm vụ.
-- Danh sách file mới.
-- Danh sách file bị thay đổi.
-- Phạm vi khác biệt.
-- Những file không được phép thay đổi và xác nhận tình trạng của chúng.
-- Những test đã chạy.
-- Kết quả thực tế.
-- Những test chưa chạy.
-- Những lỗi đã tái hiện.
-- Một commit message đề xuất bằng tiếng Anh.
+Phân biệt các tài liệu hướng dẫn của milestone cũ với hướng dẫn chạy phiên bản hiện tại.
 
-Commit message dự kiến nếu phù hợp:
+Ví dụ, một TEST_GUIDE.md còn mô tả prototype PA2 không nhất thiết là tài liệu chạy hệ thống PA5.
 
-test(auth): cover concurrent role sessions and reload behaviour
+10.3. Feature Mapping
 
-Không tự commit.
+Đối chiếu từng F1–F11 với:
 
-Không thêm tên thành viên hoặc MSSV vào source code.
+- React page hoặc component.
+- Frontend logic.
+- API endpoint.
+- Backend route.
+- Domain logic.
+- Database persistence.
+- Business Rules.
+- Security Checks.
+- Test file liên quan.
+- Saved evidence nếu có.
 
-Không tự xác định người thực hiện thông qua tài liệu phân công cũ.
+Không cần sao chép toàn bộ source code vào câu trả lời.
+
+Chỉ ra những file quan trọng và giải thích trách nhiệm của chúng.
+
+10.4. Business Rules and Security
+
+Kiểm tra các nghiệp vụ:
+
+- Campaign validation.
+- Application deadline.
+- Duplicate application.
+- Independent screening.
+- Applicant ownership.
+- Interviewer assignment.
+- Interviewer qualification.
+- Applicant availability.
+- Room availability.
+- Schedule generation.
+- Conflict detection.
+- Confirmation conditions.
+- Read-only state.
+- Assessment eligibility.
+- Result publication.
+- Notification visibility.
+- CV validation and access control.
+- Internal note confidentiality.
+
+Đọc và xác định R1–R8, S1–S5 theo tài liệu thực tế của dự án.
+
+Không tự gán ý nghĩa cho mã quy tắc nếu chưa kiểm tra.
+
+10.5. Git History and Development Evidence
+
+Nếu thư mục .git đầy đủ, có thể sử dụng các lệnh chỉ đọc như:
+
+git status --short
+git log --oneline --decorate
+git log --all --graph --oneline
+git shortlog -sne HEAD
+git show --stat <commit>
+git show <commit>
+git diff <commit-A> <commit-B>
+git log --follow -- <file>
+git blame <file>
+
+Hãy kiểm tra:
+
+- Lịch sử phát triển từ PA2 đến PA5.
+- Commit trước và sau những thay đổi quan trọng.
+- Tác giả được ghi nhận trong Git.
+- Quan hệ giữa commit, test, code và AI-LOG.
+- Những giai đoạn có commit lớn bất thường.
+- Những thay đổi tài liệu được thực hiện sau khi code hoàn thành.
+- Những RED/GREEN pairs thực tế.
+- Minh chứng về việc cập nhật rules sau sự cố.
+- Minh chứng Human Gate.
+- Minh chứng Tool: none.
+- Những giới hạn khi sử dụng lịch sử Git hiện tại để xác định đóng góp cá nhân.
+
+Không sử dụng số lượng commit làm căn cứ duy nhất để kết luận tỷ lệ đóng góp.
+
+Không suy diễn rằng một người thực hiện toàn bộ công việc chỉ vì mọi commit đứng dưới tên họ.
+
+Đồng thời không tự xác nhận công việc của một thành viên khi không có đủ minh chứng.
 
 ==================================================
-12. GHI NHẬN THÔNG TIN PHỤC VỤ AI-LOG SAU NÀY
+11. NGUYÊN TẮC LÀM VIỆC CHO CÁC GIAI ĐOẠN SAU
 ==================================================
 
-Trong lần này, tôi sẽ quản lý việc tích hợp brief.md và AI-LOG.md riêng sau khi kiểm tra kết quả thực tế.
+Tôi cung cấp trước phần này để bạn hiểu cách chúng ta sẽ phối hợp trong những prompt tiếp theo.
 
-Bạn cần cung cấp đầy đủ thông tin để tôi có thể ghi nhận nhiệm vụ ngay sau khi hoàn thành.
+Phần lớn công việc tích hợp và vận hành dự án sẽ được thực hiện tập trung trên máy của tôi.
 
-Trong phản hồi cuối, bổ sung mục:
+Từng nhiệm vụ sẽ được giao riêng thông qua các prompt tiếp theo.
 
-"AI workflow evidence – Phase 01.1A"
+Tôi muốn duy trì khả năng truy vết giữa:
 
-Bao gồm:
+- Yêu cầu.
+- Prompt thực tế.
+- Người thực hiện và người phụ trách.
+- Code trước khi thay đổi.
+- Code sau khi thay đổi.
+- Kết quả kiểm thử.
+- Quyết định của con người.
+- Commit.
+- AI-LOG entry.
 
-- Task objective.
-- Tool used.
-- Baseline commit.
-- Request reference.
-- Files inspected.
-- Files created.
-- Files modified.
-- Technical decisions.
-- Checks performed.
-- Actual results.
-- Failed cases.
-- Known limitations.
-- Suggested changes requiring human approval.
-- Pending verification.
+Khi bước sang giai đoạn thực hiện code sau này:
 
-Không tự ghi rằng con người đã chấp nhận hoặc từ chối một thay đổi nếu tôi chưa thực sự quyết định.
+- Chỉ sửa đúng phạm vi được giao.
+- Ưu tiên giữ nguyên những phần đang hoạt động đúng.
+- Không refactor diện rộng nếu không cần thiết.
+- Không tự ý thay đổi kiến trúc hiện tại.
+- Không làm thay đổi nghiệp vụ đã được xác nhận nếu không có lý do.
+- Không sửa test chỉ để khiến kết quả chuyển sang pass.
+- Không xóa hoặc vô hiệu hóa test đang thất bại.
+- Không tự ý thay đổi API Contract trước khi phân tích phạm vi ảnh hưởng.
+- Không tự ý thay đổi dữ liệu hoặc reset database.
+- Không làm lộ thông tin nhạy cảm.
+- Không chỉnh sửa lịch sử Git cũ.
+- Không tạo lịch sử giả.
+- Không ghi nhận kết quả kiểm thử chưa thực hiện.
+- Không ghi nhận sự cố AI không thực sự xảy ra.
+- Không ghi nhận Human Gate hoặc Tool: none khi không có căn cứ.
+- Phân biệt rõ người phụ trách, người thực hiện, người review và tác giả commit.
+- Ghi nhận đúng đóng góp thực tế của từng thành viên.
+- Mỗi thay đổi cần có mục tiêu và điều kiện hoàn thành rõ ràng.
+- Các quyết định quan trọng phải được giữ lại để con người xác nhận.
 
-Không tự điền commit hash cho commit chưa tồn tại.
+Các prompt được sử dụng thực tế trong quá trình này sẽ là cơ sở để cập nhật brief.md và AI-LOG.md ở giai đoạn phù hợp.
 
-Không tự tạo nội dung Tool: none.
+Nội dung brief phải giữ nguyên prompt thực tế.
 
-Không tự ghi nhận một lỗi là do AI gây ra nếu chưa có bằng chứng lịch sử.
+AI-LOG cần phản ánh đúng những gì đã xảy ra trong quá trình làm việc, bao gồm cả những trường hợp AI làm sai, đề xuất bị từ chối hoặc phải điều chỉnh.
 
-Nếu chưa có quyết định của con người thì ghi Pending human review.
-
-Những nội dung này phải phản ánh chính xác những gì đã diễn ra trong nhiệm vụ này.
-
-==================================================
-13. HÌNH THỨC BÀN GIAO SOURCE CODE
-==================================================
-
-Nếu bạn đang làm việc trong môi trường có thể tạo file:
-
-Hãy trả về một file ZIP chỉ chứa những file mới hoặc file thực sự thay đổi trong Phase 01.1A.
-
-Tên file đề xuất:
-
-ClubFlow_PA6_Phase01_1A_Auth_Tests.zip
-
-Bên trong ZIP phải giữ nguyên cấu trúc đường dẫn tính từ repository root.
-
-Ví dụ:
-
-client/tests/pa6/auth-session-isolation.mjs
-
-Không tạo thêm một lớp thư mục ClubFlow lồng bên trong nếu không cần thiết.
-
-Không đóng gói:
-
-- .git/
-- node_modules/
-- .env
-- Database credentials.
-- JWT secrets.
-- Browser profiles.
-- Token.
-- Temporary caches.
-- Generated artifacts không liên quan.
-- Toàn bộ source code cũ không thay đổi.
-
-Nếu có kết quả test thực tế đã được làm sạch, có thể đưa vào đúng thư mục verification tương ứng.
-
-Nếu làm việc trực tiếp trong repository của tôi thì không cần tạo lại toàn bộ repository dưới dạng ZIP.
-
-Nếu không thể tạo ZIP, hãy cung cấp đầy đủ nội dung những file mới và đường dẫn tương ứng để tôi có thể tích hợp.
+Chưa thực hiện bất kỳ cập nhật nào trong Phase 00.
 
 ==================================================
-14. CẤU TRÚC PHẢN HỒI CUỐI CÙNG
+12. GIỚI HẠN NGHIÊM NGẶT CỦA PHASE 00
 ==================================================
 
-Trả lời bằng tiếng Việt.
+Trong lần phản hồi này, bạn chỉ được thực hiện phân tích và nghiên cứu.
 
-Source code, test names, comments và commit message sử dụng tiếng Anh, phù hợp với quy ước hiện tại của dự án.
+ĐƯỢC PHÉP:
+
+- Đọc PDF.
+- Đọc Markdown.
+- Giải nén file vào khu vực nghiên cứu riêng.
+- Đọc và tìm kiếm source code.
+- Đọc Git history.
+- So sánh các phiên bản.
+- Đọc test files.
+- Đọc kết quả test đã lưu.
+- Đọc CI configuration.
+- Đọc các tài liệu và minh chứng có sẵn.
+- Phân tích kiến trúc và yêu cầu.
+- Xác định những vấn đề có thể cần kiểm tra thêm.
+
+CHƯA ĐƯỢC PHÉP:
+
+- Viết hoặc sửa source code.
+- Tạo chức năng mới.
+- Refactor.
+- Sửa lỗi.
+- Thay đổi database.
+- Reset database.
+- Thay đổi seed data.
+- Cài đặt hoặc nâng cấp dependency.
+- Chạy những script có khả năng thay đổi trạng thái dự án.
+- Thực hiện kiểm thử động hoặc khởi động hệ thống ở giai đoạn này.
+- Tạo branch.
+- Commit.
+- Push.
+- Merge.
+- Thay đổi Git history.
+- Cập nhật AGENTS.md.
+- Cập nhật AI-LOG.md.
+- Cập nhật brief.md.
+- Cập nhật HARNESS.md.
+- Tạo slide.
+- Viết báo cáo Self Assessment.
+- Tạo video demo.
+- Tự chấm điểm PA6.
+- Phân chia công việc cho ba thành viên.
+- Xác định tỷ lệ đóng góp của từng thành viên.
+- Bắt đầu triển khai kế hoạch phát triển tiếp theo.
+
+Không tự động chuyển sang Phase 01.
+
+Tạm thời tôi chỉ muốn bạn hiểu dự án và yêu cầu trước.
+
+==================================================
+13. CẤU TRÚC PHẢN HỒI MÀ TÔI MONG MUỐN
+==================================================
+
+Sau khi hoàn thành nghiên cứu, hãy trả lời bằng TIẾNG VIỆT.
+
+Giữ nguyên các thuật ngữ kỹ thuật tiếng Anh khi cần thiết.
+
+Trình bày rõ ràng, có tổ chức, ưu tiên bảng đối chiếu và gạch đầu dòng.
 
 Không sử dụng emoji hoặc icon trang trí.
 
-Trình bày theo cấu trúc sau:
+Không trả lời chung chung rằng bạn đã đọc và hiểu.
 
-1. Baseline verification
+Tôi cần nhìn thấy bạn thực sự hiểu những gì nhóm đã làm và những gì PA6 yêu cầu.
 
-- Repository.
-- HEAD.
-- Working tree.
-- Môi trường thực hiện.
+Hãy trình bày theo cấu trúc sau.
 
-2. Authentication architecture
+# 1. Xác nhận phạm vi tài liệu đã nghiên cứu
 
-- Cách đăng nhập.
-- Cách lưu session.
-- Cách khôi phục session.
-- Cách API sử dụng token.
-- Cách đăng xuất.
-- Các điểm có nguy cơ không nhất quán.
+Lập bảng gồm:
 
-3. Existing test coverage
+- Tên tài liệu.
+- Vai trò của tài liệu.
+- Những nội dung đã kiểm tra.
+- Mức độ truy cập được.
+- Những giới hạn nếu có.
+
+Xác nhận riêng việc có đọc được thư mục .git trong từng bài nộp hay không.
+
+# 2. Tổng quan dự án ClubFlow
+
+Giải thích:
+
+- Bài toán.
+- Các vai trò.
+- Phạm vi.
+- Luồng nghiệp vụ chính.
+- Các trạng thái quan trọng.
+- Những giới hạn của sản phẩm.
+- Những quy tắc nghiệp vụ đặc biệt.
+
+# 3. Quá trình phát triển từ PA2 đến PA5
+
+Lập bảng so sánh:
+
+| Milestone | Mục tiêu | Công nghệ | Những gì nhóm đã làm | Minh chứng | Hạn chế |
+
+Phân tích sự kế thừa giữa từng phiên bản.
+
+Chỉ rõ những thành phần nào thuộc prototype cũ, mock cũ và hệ thống thật hiện tại.
+
+# 4. Phân tích feedback PA2 và PA3
+
+Với mỗi milestone:
+
+- Điểm nhóm tự chấm.
+- Điểm giảng viên chấm.
+- Honesty Adjustment.
+- Điểm mạnh.
+- Điểm yếu.
+- Nguyên nhân mất điểm.
+- Minh chứng trong source code.
+- Những vấn đề đã được khắc phục.
+- Những vấn đề còn tồn tại hoặc cần xác minh.
+- Bài học áp dụng cho PA6.
+
+Sau đó tổng hợp cách giảng viên thực hiện việc chấm điểm dựa trên hai email thực tế.
+
+Phân biệt rõ giữa điều giảng viên đã xác nhận và suy luận của bạn.
+
+# 5. Kiến trúc và hiện trạng hệ thống PA5
+
+Trình bày:
+
+- Frontend.
+- Backend.
+- Database.
+- API.
+- Authentication.
+- Authorization.
+- Business logic.
+- Data flow.
+- Testing.
+- CI/CD.
+- Development harness.
+- Seed data.
+- Demo configuration.
+
+Giải thích trách nhiệm của các module quan trọng và cách chúng phối hợp.
+
+Có thể sử dụng sơ đồ Mermaid nếu cần để giải thích kiến trúc.
+
+# 6. Phân tích đầy đủ yêu cầu PA6
+
+Tổng hợp:
+
+- Deadline.
+- Deliverables.
+- Hình thức nộp.
+- Quy định tên file.
+- Yêu cầu slide.
+- Yêu cầu video.
+- Self Assessment.
+- Self-assessment Form.
+- Demo trực tiếp.
+- Individual Oral.
+- Quy định Git.
+- Cách tính điểm.
+- Honesty Adjustment.
+- Các trường hợp gặp sự cố khi demo.
+- Những thay đổi so với rubric cũ.
+
+# 7. Đối chiếu 11 chức năng F1–F11 với PA5
+
+Lập bảng theo cấu trúc:
+
+| ID | Chức năng | Điểm tối đa | Yêu cầu bắt buộc | Frontend liên quan | Backend liên quan | Test/Evidence hiện có | Trạng thái sơ bộ | Nội dung cần xác minh |
+
+Sử dụng các trạng thái phân tích phù hợp, ví dụ:
+
+- Có implementation và có minh chứng kiểm thử đã lưu.
+- Có implementation nhưng chưa đủ minh chứng.
+- Có dấu hiệu thiếu một phần.
+- Có khả năng không phù hợp với PA6.
+- Chưa tìm thấy implementation.
+- Chưa đủ dữ liệu để kết luận.
+- Cần kiểm thử động.
+
+Không kết luận một chức năng đạt Full chỉ vì tìm thấy source code tương ứng.
+
+Chưa chấm điểm thực tế.
+
+# 8. Đối chiếu 14 tiêu chí LLM Workflow
 
 Lập bảng:
 
-| Test file | Existing coverage | Storage dependency | Potential impact |
+| ID | Yêu cầu | Điểm tối đa | Minh chứng hiện có | Commit/File/Entry liên quan | Hạn chế | Mức độ có thể kiểm chứng |
 
-4. New regression tests
+Phân tích đầy đủ:
 
-Lập bảng:
+- W1.1 đến W1.5.
+- W2.1 đến W2.3.
+- W3.1 đến W3.3.
+- W4.1 đến W4.3.
 
-| Test ID | Scenario | Expected behaviour | Actual result | Status |
+Nếu có những trường hợp thực tế có tiềm năng sử dụng trong PA6 thì chỉ ra cụ thể commit, file và nội dung tương ứng.
 
-Status được phép sử dụng:
+Không tự tạo minh chứng mới.
 
-- PASS.
-- FAIL.
-- NOT RUN.
-- BLOCKED.
+Không tự chấm điểm.
 
-5. Confirmed findings
+# 9. Đối chiếu bộ dữ liệu và main flow hiện tại với PA6
 
-Phân biệt:
+Phân tích:
 
-- Lỗi đã thực sự tái hiện.
-- Hành vi đúng đã được xác nhận.
-- Nhận định từ phân tích tĩnh.
-- Những vấn đề chưa thể xác minh.
+- Dữ liệu nào hiện đang được seed.
+- Tài khoản nào tồn tại.
+- Trạng thái chiến dịch ban đầu.
+- Những hồ sơ đã tồn tại.
+- Khả năng tạo hai hồ sơ mới.
+- Điều kiện chuyển trạng thái.
+- Cơ chế đóng nhận đơn.
+- Cơ chế tạo và giải quyết Conflict.
+- Cơ chế Confirm Schedule.
+- Cơ chế thời gian cho Assessment.
+- Cơ chế công bố kết quả.
+- Những điểm có khả năng làm gián đoạn luồng demo.
 
-6. Files changed
+Chỉ phân tích hiện trạng.
 
-Liệt kê đầy đủ các đường dẫn file và giải thích ngắn gọn mục đích từng file.
+Chưa sửa hoặc đề xuất code cụ thể.
 
-7. Test execution instructions
+# 10. Những rủi ro cần ghi nhớ cho PA6
 
-Cung cấp các lệnh Terminal chính xác, theo đúng thứ tự để có thể chạy trên máy macOS của tôi.
+Phân loại các vấn đề đã phát hiện theo:
 
-8. Compatibility assessment
+- Rủi ro chức năng.
+- Rủi ro tích hợp.
+- Rủi ro nghiệp vụ.
+- Rủi ro phân quyền.
+- Rủi ro dữ liệu demo.
+- Rủi ro kiểm thử.
+- Rủi ro Git history.
+- Rủi ro AI-LOG.
+- Rủi ro LLM Workflow.
+- Rủi ro tự đánh giá.
+- Rủi ro vấn đáp cá nhân.
 
-Phân tích ảnh hưởng của các phương án quản lý session đến test cũ và hệ thống hiện tại.
+Có thể sử dụng mức độ High, Medium, Low để phản ánh mức độ cần quan tâm.
 
-9. Proposed next change
+Giải thích căn cứ của từng nhận định.
 
-Đề xuất nội dung tối thiểu cần thực hiện trong Phase 01.1B nếu có đủ căn cứ.
+Chưa phân công người xử lý.
+Chưa lên kế hoạch triển khai chi tiết.
 
-10. AI workflow evidence – Phase 01.1A.
+# 11. Kết luận hiểu biết hiện tại
 
-11. Delivery
+Cuối cùng hãy tóm tắt lại:
 
-- File ZIP hoặc các file đã tạo.
-- Commit message đề xuất.
-- Những bước còn cần tôi xác nhận trước khi commit.
+- Nhóm đang có những gì sau PA5.
+- PA6 thực sự yêu cầu điều gì.
+- Sự khác biệt giữa việc hoàn thành sản phẩm và việc chứng minh sản phẩm hoàn thành.
+- Những bài học quan trọng nhất từ PA2, PA3.
+- Những điểm đặc biệt cần ghi nhớ khi chúng ta tiếp tục làm việc.
+- Những thông tin nào bạn chưa thể xác minh và cần được kiểm tra ở giai đoạn sau.
+
+Không cần lặp lại toàn bộ nội dung ở các phần trước.
 
 ==================================================
-15. ĐIỀU KIỆN HOÀN THÀNH PHASE 01.1A
+14. YÊU CẦU CUỐI CÙNG
 ==================================================
 
-Phase 01.1A được xem là hoàn thành phạm vi phát triển test khi:
+Hãy dành đủ thời gian để đọc và đối chiếu tài liệu.
 
-- Đã đọc và hiểu Authentication implementation hiện tại.
-- Đã xác định những test có liên quan.
-- Đã tạo regression tests có giá trị thực tế.
-- Đã phân biệt các browser context độc lập và một browser context có nhiều page.
-- Test có assertion dựa trên hành vi.
-- Có hướng dẫn chạy lại.
-- Có ghi nhận trung thực những gì đã chạy và chưa chạy.
-- Không làm thay đổi production source code.
-- Không chỉnh sửa test cũ.
-- Không làm suy yếu bất kỳ quy tắc kiểm thử nào.
-- Không tự commit hoặc push.
-- Có thể xem xét riêng phần thay đổi kiểm thử trước khi thực hiện phần sửa lỗi.
+Tôi ưu tiên độ chính xác, khả năng kiểm chứng và mức độ hiểu dự án hơn tốc độ phản hồi.
 
-Việc xác nhận lỗi thực tế chỉ được xem là hoàn thành khi regression test đã chạy thành công về mặt môi trường và cho kết quả chứng minh hành vi tương ứng.
+Không đưa ra những nhận xét chung chung chỉ dựa trên tên file hoặc nội dung báo cáo.
 
-Nếu môi trường của bạn không thể chạy test, hãy bàn giao phần test và đánh dấu bước xác minh động còn pending.
+Với các nhận định kỹ thuật quan trọng, ưu tiên dẫn kèm:
 
-Sau khi hoàn thành Phase 01.1A, DỪNG LẠI.
+- Đường dẫn file tương đối trong repository.
+- Tên function hoặc component.
+- Số dòng nếu xác định được chính xác.
+- Commit hash.
+- Test case.
+- AI-LOG entry.
+- Verification evidence.
 
-Không tự chuyển sang Phase 01.1B.
+Nếu không chắc chắn, hãy nói rõ mức độ chưa chắc chắn.
 
-Không sửa lỗi ngay cả khi đã tìm thấy nguyên nhân.
+Nếu chưa chạy hệ thống, phải ghi rõ đây là kết quả phân tích tĩnh và kiểm tra minh chứng có sẵn.
 
-Tôi cần kiểm tra phần test, kết quả và phạm vi thay đổi trước khi thực hiện commit và giao nhiệm vụ tiếp theo.
+Không được trình bày kết quả kiểm thử cũ như kết quả vừa thực hiện.
+
+Không mặc định các con số tự chấm của nhóm là điểm đã được xác nhận.
+
+Không suy diễn các yêu cầu ngoài rubric.
+
+Không thay đổi bất kỳ nội dung nào trong source code.
+
+Tôi sẽ sử dụng chính cuộc hội thoại này để tiếp tục làm việc với bạn trong các phase sau. Vì vậy, hãy duy trì một bản tóm tắt bối cảnh chính xác về dự án, các yêu cầu, những kết luận đã được kiểm chứng và những vấn đề còn cần xác minh để các bước sau có thể tiếp tục nhất quán.
+
+Sau khi hoàn thành toàn bộ phân tích Phase 00, hãy DỪNG LẠI và chờ prompt tiếp theo của tôi.
+
+Tuyệt đối chưa bắt đầu code, chưa phân chia công việc, chưa tạo tài liệu nộp bài và chưa tự chuyển sang giai đoạn tiếp theo.
+
 ---
-
 ## PA6 Request 02 — Authentication and Session Isolation Verification
 
 Date: 27 December 2026
