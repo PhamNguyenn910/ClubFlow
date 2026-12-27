@@ -238,6 +238,15 @@
   min-height: 110px;
   resize: vertical;
 }
+/* A read-only value that can be longer than its field, such as a faculty name on a phone: one
+   line that grows with its text and wraps it, where an input would cut it. A browser without
+   field-sizing shows the one line, as the input did. */
+.field textarea.fits-content {
+  min-height: 48px;
+  resize: none;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+}
 .field input:disabled,
 .field select:disabled,
 .field textarea:disabled {

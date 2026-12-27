@@ -257,9 +257,23 @@ export function ApplicationForm({ campaign, position, user, onClosed }) {
             not change your account or your other applications.
           </p>
           <div className="field-grid field-grid-3">
-            <Field label="Full name" name="fullName" value={user.fullName || ''} readOnly />
-            <Field label="Student ID" name="studentId" value={user.studentId || ''} readOnly />
-            <Field label="Faculty" name="faculty" value={user.faculty || ''} readOnly />
+            {[
+              ['Full name', 'fullName'],
+              ['Student ID', 'studentId'],
+              ['Faculty', 'faculty'],
+            ].map(([label, name]) => (
+              // read-only text areas of one line: a long name or faculty wraps instead of being cut
+              <Field
+                key={name}
+                as="textarea"
+                rows={1}
+                className="fits-content"
+                label={label}
+                name={name}
+                value={user[name] || ''}
+                readOnly
+              />
+            ))}
           </div>
           <div className="field-grid field-grid-2">
             <Field
