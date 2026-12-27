@@ -1,17 +1,29 @@
-# PA#6 checks: sign-in, roles and concurrent sessions (F2)
+# PA#6 checks on the real back end
 
-`auth-session-isolation.mjs` drives the built front end (`client/dist`) in Chromium against the
-**real Express app on a real PostgreSQL**. It uses no mock and writes no token into the browser.
+These scripts drive the built front end (`client/dist`) in Chromium against the **real Express app
+on a real PostgreSQL**. They use no mock, write no token into the browser and edit no row in the
+database: every change is made by pressing the app's own links, buttons and forms, each person in
+a browser context of their own. A script only reads the API (GET) to compare what a screen shows
+with what the server stores.
 
-It serves `server/src` itself on port 3001, in a schema of its own with a random name
-(`server/testing/fixture.js`, the fixture of the server tests), and drops that schema at the end.
-It never runs `npm run seed` and never touches the tables of the database it is given; still, give
-it a database made for tests.
+| Script                       | Starts from                                                                  | What it covers                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `auth-session-isolation.mjs` | The default dataset with a confirmed schedule (`server/testing/schedule.js`) | F2: sign-in, role guards, sign-out, and what happens to each window when several accounts are signed in at the same time                                                                                                                                                                                                                                                                                                                   |
+| `campaign-setup.mjs`         | The PA6 demonstration dataset (`npm run seed:pa6`)                           | F1 to F4: nothing public before the publication, the role guards of the Executive's screens, refused publications with a message per field, rows added and removed, Save as Draft, Preview, Publish, the public page, Apply through sign-in, draft and public version apart, the interview setup (positions, spans, rooms, 15, 20 and 30 minutes), a restart of the server, a refusal by the server shown on its field, Close Applications |
+| `main-flow.mjs`              | The PA6 demonstration dataset                                                | The PA#6 main flow, once: publish, two applications of one student, review, closing, Generate Draft, the same-applicant conflict seen and resolved, confirmation, read-only afterwards, both interviewers' assessments, Pass and Fail, publication, the student's results and notifications, a restart of the server                                                                                                                       |
 
-| Group      | Tests                                                     | What it stands for                                                                                           |
-| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `official` | AUTH-01 to AUTH-07, AUTH-11a                              | What the PA#6 rubric asks of F2: each role in its own signed-in window, one browser context per account      |
-| `shared`   | AUTH-08a, AUTH-08b, AUTH-09a, AUTH-09b, AUTH-10, AUTH-11b | A quality goal of the team, not a line of the rubric: three accounts in three windows of one browser context |
+`real-backend.mjs` is the helper of the last two. It prepares the environment with the two
+commands a person uses before the demonstration, `node server/src/db/seed-pa6.js`
+(`npm run seed:pa6`) and `node server/src/start.js` (`npm start`), in a schema of its own with a
+random name, and drops that schema at the end. Its `restart()` stops the server process and starts
+a new one on the same database, without seeding.
+
+The groups of `auth-session-isolation.mjs`:
+
+| Group      | Tests                                                     | What it stands for                                                                                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `official` | AUTH-01 to AUTH-07, AUTH-11a                              | What the PA#6 rubric asks of F2: each role in its own signed-in window, one browser context per account                                                                                                                                                            |
+| `shared`   | AUTH-08a, AUTH-08b, AUTH-09a, AUTH-09b, AUTH-10, AUTH-11b | A quality goal of the team, not a line of the rubric: three accounts in three windows of one browser context. AUTH-08b, AUTH-09b and AUTH-11b fail at this commit: the session is kept once per browser profile (`client/src/auth/session.js`), a known limitation |
 
 ## Run
 
@@ -24,27 +36,33 @@ npm ci --prefix client --ignore-scripts
 npx playwright install chromium
 
 export DATABASE_URL=postgresql://postgres@localhost:5432/clubflow_test
-node client/tests/pa6/auth-session-isolation.mjs
+node client/tests/pa6/campaign-setup.mjs
+node client/tests/pa6/main-flow.mjs
 node client/tests/pa6/auth-session-isolation.mjs official
 node client/tests/pa6/auth-session-isolation.mjs shared
 ```
 
-`DATABASE_URL` names a database made for tests. Without an argument both groups run; with one, only
-that group.
+`DATABASE_URL` names a database made for tests. No script runs `npm run seed` or touches the
+tables of that database: each works in a schema it creates and drops. `auth-session-isolation.mjs`
+without an argument runs both groups.
 
 `APP_URL` tests an app that is already running (it must send `/api` to port 3001), and `OUT_DIR`
-saves the report, as for the checks in `client/tests/browser/`.
+saves the report, as for the checks in `client/tests/browser/`. After a change in `client/src/`,
+build first (`npm --prefix client run build`): the scripts serve `client/dist`.
 
 ## Read the result
 
 | Exit code | Meaning                                                                                                                                                                                 |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0         | Every test passed                                                                                                                                                                       |
+| 0         | Every check passed                                                                                                                                                                      |
 | 1         | An assertion failed: a statement about the product                                                                                                                                      |
 | 2         | `BLOCKED`: the environment is not ready (dependencies, database, browser, a busy port), or the run was interrupted (Ctrl+C may also end it with 130). Nothing is said about the product |
 
-The assertions are about the account a window shows, the records on it and the account the server
-takes its requests for. They do not say where the front end keeps its session. The `INFO` line is
-an observation, not a test.
+The checks are about what a person sees and what the server answers. They do not say where the
+front end keeps its session. The `INFO` line of `auth-session-isolation.mjs` is an observation, not
+a test.
 
-This script is not part of `npm test`, `npm run test:browser` or CI.
+The server gate keeps the same story without a browser: `server/test/pa6-seed.test.js`,
+`pa6-campaign.test.js`, `pa6-interview-setup.test.js` and `pa6-main-flow.test.js` run in
+`npm test` and in CI. The browser scripts of this folder are not part of `npm test`,
+`npm run test:browser` or CI.
