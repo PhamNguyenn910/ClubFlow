@@ -3796,3 +3796,3207 @@ Không sửa lỗi ngay cả khi đã tìm thấy nguyên nhân.
 
 Tôi cần kiểm tra phần test, kết quả và phạm vi thay đổi trước khi thực hiện commit và giao nhiệm vụ tiếp theo.
 
+
+---
+## PA6 Request 03 — Phase 01, F1–F4
+
+Tool: Claude
+Baseline: 197cd29
+Related AI-LOG entry: PA6-02
+
+# CLUBFLOW PA6 – IMPLEMENTATION PHASE 01
+# COMPLETE F1–F4, CAMPAIGN MANAGEMENT, INTERVIEW SETUP,
+# PA6 DEMO ENVIRONMENT AND INTEGRATION VERIFICATION
+
+Chúng ta đã hoàn thành hai nhiệm vụ trước:
+
+1. Phase 00 – Project Context and Requirement Analysis.
+2. Phase 01.1A – Authentication and Session Isolation Verification.
+
+Tôi đã trực tiếp tích hợp kết quả Phase 01.1A vào repository trên máy của mình, chạy lại các bài kiểm thử bằng macOS và PostgreSQL 17, cập nhật AI-LOG.md, brief.md, commit và push lên GitHub.
+
+Bây giờ tôi muốn bạn thực hiện toàn bộ phần còn lại của nhóm chức năng F1–F4, cùng với việc chuẩn bị môi trường dữ liệu phục vụ PA6.
+
+Đây là một nhiệm vụ IMPLEMENTATION hoàn chỉnh.
+
+Bạn được phép đọc, phân tích, viết code, sửa lỗi, tạo test, chạy test, build ứng dụng, kiểm tra lại kết quả và bàn giao những thay đổi cần thiết trong phạm vi được giao.
+
+Tôi muốn tối ưu số lần trao đổi vì mỗi lần xử lý mất nhiều thời gian.
+
+Vì vậy, hãy cố gắng hoàn thành tất cả những công việc có thể thực hiện một cách chính xác trong cùng một lượt.
+
+Không dừng lại sau khi chỉ phân tích và đưa ra kế hoạch.
+
+Không chỉ mô tả cách sửa khi bạn có thể trực tiếp thực hiện.
+
+Không yêu cầu tôi gửi thêm prompt sau mỗi chức năng nhỏ.
+
+Hãy tự kiểm tra kết quả, xử lý những lỗi nằm trong phạm vi được phép và tiếp tục cho đến khi hoàn thành nhiệm vụ.
+
+Tuy nhiên, không được tự ý vượt qua những giới hạn về dữ liệu, lịch sử Git, business rules và human approval được quy định bên dưới.
+
+==================================================
+1. CURRENT BASELINE
+==================================================
+
+Tôi gửi kèm phiên bản source code mới nhất:
+
+ClubFlow_PA6_Baseline_197cd29.zip
+
+Đây là baseline chính thức cho nhiệm vụ hiện tại.
+
+Repository:
+ClubFlow
+
+Branch:
+pa6/final
+
+Expected HEAD:
+
+197cd295de320feefdbc87353bfe1105f1927f8a
+
+Previous PA6 commit:
+
+9cd1bdc7a3f31861241d286ff1c51537c15845c1
+
+PA5 baseline:
+
+fa82d68dabccb2fb5a8767dc9a189c35074b436b
+
+Hai commit PA6 hiện có:
+
+1. 9cd1bdc
+   test(auth): verify role isolation and concurrent session behaviour
+2. 197cd29
+   docs(brief): correct the duplicated PA6 request and restore the original context analysis prompt
+
+Cả hai commit đã được push lên branch pa6/final và GitHub Actions đều thành công.
+
+Nguồn thông tin cần tiếp tục sử dụng:
+
+- ClubFlow Final Project Brief.
+- PA6 Final Demo and Individual Oral Rubric.
+- PA6 Self Assessment Template.
+- Classroom Assignment.
+- Feedback chính thức của PA2 và PA3.
+- Kết quả phân tích Phase 00.
+- Kết quả Phase 01.1A.
+- Source code của baseline mới nhất.
+
+Ưu tiên source code ở commit 197cd29 cho mọi quyết định triển khai.
+
+Không lấy bản PA5 cũ để ghi đè phiên bản hiện tại.
+
+Không làm mất những file mới thuộc Phase 01.1A.
+
+Trước khi thay đổi code, hãy kiểm tra:
+
+git rev-parse HEAD
+git status --short
+git branch --show-current
+git log -5 --oneline
+
+Đọc lại các tài liệu cần thiết:
+
+- AGENTS.md
+- HARNESS.md
+- BACKEND.md
+- FRONTEND.md
+- docs/harness/PA4-engineering-rules.md
+- docs/api/
+- AI-LOG.md
+- docs/verification/pa6/
+- client/tests/pa6/
+
+Xác nhận baseline và xác định các giới hạn trước khi thực hiện.
+
+Nếu bản sao thiếu dữ liệu Git nhưng source code vẫn đầy đủ, hãy nói rõ giới hạn đó và tiếp tục những công việc có thể thực hiện an toàn.
+
+Không tự tạo lịch sử Git để thay thế.
+
+==================================================
+2. KẾT QUẢ PHASE 01.1A ĐÃ ĐƯỢC XÁC NHẬN
+==================================================
+
+Tôi đã trực tiếp chạy lại regression tests trên máy MacBook.
+
+Môi trường:
+
+- macOS.
+- Node.js 22.24.0.
+- PostgreSQL 17 chạy trong Docker.
+- Real Express backend.
+- Chromium/Playwright.
+
+Kết quả:
+
+Official authentication: 8 passed, 0 failed.
+Shared sessions: 3 passed, 3 failed.
+Prettier: passed.
+ESLint: passed.
+Client slot checks: 13 passed.
+Client setup checks: 11 passed.
+Backend tests: 49 passed.
+Browser regression: 22 passed and 7 passed.
+
+Ba trường hợp thất bại:
+
+- AUTH-08b.
+- AUTH-09b.
+- AUTH-11b.
+
+Nguyên nhân đã được xác nhận:
+
+Các cửa sổ trong cùng một browser context chia sẻ một localStorage key.
+Sau reload, session có thể trở thành session đăng nhập sau cùng hoặc bị mất khi cửa sổ khác đăng xuất.
+
+Đây là hạn chế đã biết của hệ thống.
+
+Quyết định kỹ thuật cho nhiệm vụ hiện tại:
+
+- Giữ nguyên Authentication implementation hiện tại.
+- Sử dụng ba browser contexts hoặc browser profiles độc lập khi kiểm thử và demo.
+- Giữ nguyên ba regression tests đang phản ánh hạn chế shared context.
+- Không sửa session.js để làm cho 14/14 test đều pass.
+- Không chuyển sang sessionStorage trong nhiệm vụ này.
+- Không xóa hoặc làm yếu các assertion hiện tại.
+- Không coi shared-context isolation là yêu cầu bắt buộc của rubric nếu rubric không quy định như vậy.
+
+Chỉ thay đổi Authentication khi phát hiện một lỗi khác thực sự vi phạm F2, có bằng chứng và không liên quan đến quyết định giữ nguyên storage phía trên.
+
+==================================================
+3. MỤC TIÊU TỔNG THỂ
+==================================================
+
+Hoàn thiện nhóm chức năng sau:
+
+F1. Published Campaign Page – 3 points.
+F2. Sign-in and Roles – 6 points.
+F3. Create and Publish a Campaign – 6 points.
+F4. Interview Setup – 4 points.
+
+Tổng trọng số: 19/60 điểm Final Build.
+
+Ngoài ra:
+
+- Chuẩn bị PA6 Demo Seed riêng.
+- Kiểm tra hệ thống thời gian phục vụ demo.
+- Đảm bảo dữ liệu tương thích với F5–F11.
+- Kiểm tra database persistence.
+- Kiểm tra lỗi nghiệp vụ ở cả Frontend và Backend.
+- Kiểm tra tích hợp.
+- Kiểm tra dependency warnings.
+- Chạy regression tests.
+- Build lại production artifacts nếu cần.
+- Lưu verification evidence.
+- Đóng gói kết quả thành những thay đổi có thể kiểm tra độc lập.
+
+Mục tiêu của tôi là nâng chất lượng và độ ổn định của hệ thống thực tế.
+
+Không bổ sung chức năng không thuộc yêu cầu của ClubFlow.
+
+Không thay đổi thiết kế hiện tại một cách không cần thiết.
+
+Không viết lại toàn bộ module khi có thể xử lý bằng một thay đổi nhỏ, rõ ràng và kiểm chứng được.
+
+==================================================
+4. NGUYÊN TẮC THỰC HIỆN TRONG MỘT LƯỢT
+==================================================
+
+Thực hiện công việc theo các checkpoint nội bộ sau:
+
+A. Baseline inspection.
+B. Existing behaviour verification.
+C. Regression test development.
+D. Campaign implementation and corrections.
+E. Interview setup implementation and corrections.
+F. PA6 demonstration seed and environment.
+G. Real backend integration verification.
+H. Dependency assessment.
+I. Final regression and production build.
+J. Delivery and evidence.
+
+Bạn có thể tự tổ chức trình tự chi tiết dựa trên dependency thực tế.
+
+Không cần dừng lại xin xác nhận giữa những checkpoint này nếu công việc vẫn nằm trong phạm vi được phép.
+
+Nếu phát hiện một blocker:
+
+- Xác định nguyên nhân.
+- Thử phương án phù hợp khác.
+- Tiếp tục những công việc độc lập còn lại.
+- Ghi rõ phần nào chưa hoàn thành và lý do.
+
+Nếu một chức năng đã hoạt động đúng:
+
+- Giữ nguyên implementation.
+- Xác minh bằng test phù hợp.
+- Không tạo thay đổi hình thức chỉ để có thêm commit.
+- Không refactor ngoài phạm vi.
+
+Nếu phát hiện lỗi có thể sửa trong phạm vi:
+
+- Viết hoặc bổ sung regression test phù hợp trước.
+- Xác nhận lỗi nếu môi trường cho phép.
+- Lưu lại trạng thái và kết quả trước khi sửa.
+- Thực hiện thay đổi tối thiểu.
+- Chạy lại test.
+- Kiểm tra những chức năng liên quan.
+
+Không đưa ra kết luận PASS nếu chưa chạy và đọc kết quả.
+
+Thực hiện trên bản sao nghiên cứu độc lập, không thao tác trực tiếp với repository remote của nhóm.
+
+==================================================
+5. F1 – PUBLISHED CAMPAIGN PAGE
+==================================================
+
+Đọc kỹ yêu cầu F1 trong rubric.
+
+Kiểm tra các component và module liên quan, bao gồm CampaignPage.jsx và những file thực tế mà nó sử dụng.
+
+5.1. Public access
+
+Xác minh:
+
+- Visitor không cần đăng nhập vẫn truy cập được chiến dịch đã công bố.
+- Visitor không xem được thông tin quản trị.
+- Không hiển thị dữ liệu nhạy cảm.
+- Không hiển thị thông tin nội bộ hoặc cấu hình chưa publish.
+- API public chỉ trả dữ liệu được phép công khai.
+
+5.2. Campaign information
+
+Trang chiến dịch phải hiển thị chính xác:
+
+- Campaign name.
+- Club information theo phạm vi dự án.
+- Description.
+- Opening date.
+- Closing date.
+- Application instructions.
+- Departments.
+- Positions.
+- Quotas.
+- Job descriptions.
+- Position requirements.
+
+Kiểm tra sự nhất quán giữa:
+
+- Dữ liệu Executive đang chỉnh sửa.
+- Preview Campaign.
+- Dữ liệu đã Publish.
+- API public.
+- Giao diện Applicant và Visitor.
+
+Cần đặc biệt kiểm tra:
+
+- Draft chưa publish không được hiển thị như dữ liệu đã công bố.
+- Save as Draft không làm thay đổi nội dung public hiện tại.
+- Publish thành công phải cập nhật đúng dữ liệu public.
+- Reload phải giữ đúng dữ liệu từ database.
+
+5.3. Apply navigation
+
+Xác minh:
+
+- Visitor nhấn Apply phải được chuyển đến Sign-in.
+- Sau khi đăng nhập bằng Applicant hợp lệ, người dùng có thể tiếp tục hành trình ứng tuyển.
+- Vị trí đã chọn được giữ hoặc xử lý theo API Contract và hành vi đã được phê duyệt.
+- Executive hoặc Interviewer không thể sử dụng quyền Applicant trái phép.
+
+5.4. Campaign states
+
+Kiểm tra các trạng thái thực tế tương ứng với:
+
+- No published campaign.
+- Draft.
+- Upcoming.
+- Open.
+- Closed.
+- Confirmed.
+
+Không tự thêm trạng thái mới nếu hệ thống đang có cách biểu diễn hợp lệ.
+
+Kiểm tra nội dung và nút thao tác khi chưa có chiến dịch được publish.
+
+Không được hiển thị lỗi kỹ thuật khó hiểu cho người dùng nếu thực tế chỉ là chưa có chiến dịch công khai.
+
+Kiểm tra sự khác biệt giữa:
+
+- Không có chiến dịch.
+- API trả lỗi.
+- Mạng bị gián đoạn.
+- Chiến dịch đã đóng.
+
+5.5. UI states
+
+Đảm bảo những màn hình liên quan xử lý phù hợp:
+
+- Loading.
+- Empty.
+- Error.
+- Retry.
+- Loaded.
+
+Kiểm tra responsive tại 360px, 768px và desktop.
+
+Chỉ sửa những vấn đề thực sự ảnh hưởng đến khả năng sử dụng.
+
+==================================================
+6. F2 – AUTHENTICATION AND ROLE INTEGRATION
+==================================================
+
+Phần Authentication đã có regression suite ở Phase 01.1A.
+
+Không làm lại toàn bộ từ đầu.
+
+Mục tiêu của F2 trong lượt này:
+
+- Đảm bảo những thay đổi ở Campaign và Interview Setup không làm hỏng Authentication.
+- Đảm bảo route mới hoặc trạng thái mới không bị truy cập sai quyền.
+- Kiểm tra Executive quản lý chiến dịch đúng phạm vi.
+- Kiểm tra Applicant và Interviewer không thể chỉnh sửa Campaign hoặc Setup.
+- Kiểm tra Visitor chỉ truy cập được dữ liệu public.
+- Kiểm tra Sign-out và reload trong các browser contexts độc lập.
+- Kiểm tra Sign-in redirect liên quan đến Apply.
+
+Sử dụng lại:
+
+client/tests/pa6/auth-session-isolation.mjs
+
+Chạy nhóm official sau khi hoàn thành thay đổi nếu môi trường hỗ trợ.
+
+Giữ nguyên expected limitation của nhóm shared.
+
+Không biến các lỗi đã biết của nhóm shared thành lỗi môi trường hoặc xóa chúng khỏi báo cáo.
+
+Không sử dụng tài khoản thật.
+
+==================================================
+7. F3 – CREATE AND PUBLISH A CAMPAIGN
+==================================================
+
+Đây là một trong hai trọng tâm quan trọng nhất của nhiệm vụ này.
+
+Phải đọc và kiểm tra toàn bộ luồng tạo, chỉnh sửa, lưu nháp, preview, publish và đóng nhận đơn.
+
+Đọc các module thực tế liên quan, bao gồm nếu tồn tại:
+
+- ManageCampaignPage.jsx.
+- CampaignEditor.
+- pages/campaign/.
+- Campaign form utilities.
+- Campaign API client.
+- server/src/domain/campaign.mjs.
+- server/src/domain/clock.mjs.
+- server/src/domain/store.mjs.
+- server/src/resources.js.
+- server/src/db/recruitment.js.
+- server/src/db/schema.sql.
+- API Contract của Campaign.
+- Các test R1 hiện tại.
+
+7.1. Campaign creation and editing
+
+Kiểm tra:
+
+- Tạo hoặc thiết lập chiến dịch theo kiến trúc một campaign của dự án.
+- Campaign name.
+- Description.
+- Instructions.
+- Opening date.
+- Closing date.
+- Interview date.
+- Departments.
+- Positions.
+- Vacancy quotas.
+- Job descriptions.
+- Requirements.
+- Availability windows.
+
+Kiểm tra thêm và xóa dòng dữ liệu.
+
+Đảm bảo các khóa tham chiếu giữa phòng ban, vị trí và cấu hình liên quan không bị hỏng.
+
+Nếu chưa có campaign được publish, Executive vẫn phải có khả năng chuẩn bị campaign theo kiến trúc hợp lệ của hệ thống.
+
+Không mở rộng thành hỗ trợ nhiều chiến dịch hoạt động đồng thời.
+
+7.2. Save as Draft
+
+Kiểm tra:
+
+- Lưu draft hợp lệ.
+- Mở lại draft sau reload.
+- Đọc lại đúng dữ liệu từ Backend.
+- Draft và published configuration được quản lý riêng.
+- Draft chưa publish không làm thay đổi trang public.
+- Draft không phá vỡ dữ liệu của application đã tồn tại.
+- Kiểm tra các giới hạn khi đã có hồ sơ hoặc lịch phỏng vấn.
+
+Sau khi restart Backend, dữ liệu đã lưu phải vẫn tồn tại trong PostgreSQL.
+
+7.3. Preview Campaign
+
+Kiểm tra:
+
+- Preview hiển thị đúng nội dung hiện tại.
+- Hiển thị vị trí, phòng ban, quota, dates, description và requirements.
+- Preview không tự publish.
+- Preview không thay đổi dữ liệu public.
+- Đóng Preview không làm mất dữ liệu đang nhập.
+- Giao diện preview nhất quán với nội dung chiến dịch public khi publish cùng dữ liệu.
+
+7.4. Publish Campaign
+
+Kiểm tra toàn bộ các tình huống:
+
+- Publish một campaign hợp lệ.
+- Thiếu trường bắt buộc.
+- Chuỗi chỉ chứa khoảng trắng.
+- Ngày mở sau ngày đóng.
+- Timeline không hợp lệ.
+- Interview date không hợp lệ.
+- Quota không hợp lệ.
+- Vị trí thiếu dữ liệu.
+- Cấu hình thời gian không hợp lệ.
+- Availability windows không đáp ứng nghiệp vụ.
+- Các điều kiện phụ thuộc khác đã được xác nhận trong API Contract hoặc Product Owner decisions.
+
+Không tự tạo business rule mới.
+
+Ví dụ, nếu đề bài cho phép hai ngày bằng nhau trong một trường hợp cụ thể, không tự cấm chỉ vì cho rằng trải nghiệm như vậy tốt hơn.
+
+Đặc biệt đối chiếu các quyết định trước đây về:
+
+- Slot duration 15, 20, 30 minutes.
+- Điều kiện một duration hợp lệ có thể phục vụ tất cả availability windows.
+- Những thay đổi liên quan đến commit 1bfe4b1.
+
+Không làm mất các sửa lỗi đã triển khai trước đây.
+
+7.5. Validation and error handling
+
+Đảm bảo:
+
+- Frontend hiển thị đúng lỗi tương ứng với từng field.
+- Backend thực hiện kiểm tra nghiệp vụ độc lập.
+- API trả lỗi theo contract hiện tại.
+- Không chỉ dựa vào HTML required.
+- Không làm mất dữ liệu hợp lệ khi server từ chối.
+- Không tự động chuyển trang khi Publish thất bại.
+- Không để response đến muộn ghi đè trạng thái không còn phù hợp.
+- Không gửi lặp request khi người dùng nhấn thao tác liên tục nếu điều này gây sai dữ liệu.
+
+7.6. Close Applications
+
+Kiểm tra chức năng đóng nhận đơn của hệ thống:
+
+- Đóng theo thời gian.
+- Đóng sớm bằng thao tác được hỗ trợ.
+- Chỉ Executive có quyền phù hợp.
+- Sau khi đóng, Applicant không thể nộp hồ sơ mới.
+- Giao diện public và các màn hình liên quan phản ánh trạng thái mới.
+- Dữ liệu không tự mở lại sau khi reload.
+- Không làm hỏng các điều kiện Confirm Schedule.
+
+Không thêm nút bypass hoặc hành động trực tiếp thay đổi database chỉ để phục vụ demo.
+
+7.7. Immutable states
+
+Kiểm tra những giới hạn đối với Campaign sau khi:
+
+- Đã có application.
+- Đã đóng đơn.
+- Đã có draft schedule.
+- Đã confirm schedule.
+
+Đối chiếu với quy tắc khóa hiện tại của hệ thống.
+
+Không được cho phép thay đổi cấu hình bị cấm thông qua API khi Frontend đã hiển thị read-only.
+
+Không thay đổi nghiệp vụ F8–F11 ngoài những điều chỉnh phụ thuộc tối thiểu thực sự cần thiết cho F1–F4.
+
+==================================================
+8. F4 – INTERVIEW SETUP
+==================================================
+
+Đọc kỹ InterviewSetupPage, SetupEditor và toàn bộ module liên quan mà Phase 00 chưa có điều kiện đọc đầy đủ.
+
+Kiểm tra ít nhất:
+
+- InterviewSetupPage.jsx.
+- pages/setup/.
+- SetupEditor.
+- Setup validation utilities.
+- server/src/domain/setup.mjs.
+- server/src/domain/availability.mjs.
+- Campaign configuration.
+- Database persistence.
+- API Contract của Interview Setup.
+- Các test hiện có.
+
+8.1. Interviewer assignment
+
+Đảm bảo:
+
+- Executive có thể xem danh sách Interviewer hợp lệ.
+- Một Interviewer có thể phụ trách một hoặc nhiều vị trí.
+- Dữ liệu phân công được lưu chính xác.
+- Không hiển thị Interviewer sai vai trò.
+- Dữ liệu được khôi phục đúng sau reload.
+- Thay đổi phân công không làm xuất hiện liên kết đến vị trí không còn tồn tại.
+
+8.2. Interviewer availability
+
+Kiểm tra:
+
+- Chọn available time slots.
+- Bỏ chọn available time slots.
+- Cập nhật availability.
+- Nhiều interviewer có thể có availability khác nhau.
+- Các slot hợp lệ theo cấu hình campaign.
+- Giao diện hiển thị cảnh báo hoặc lỗi phù hợp khi cấu hình có rủi ro.
+
+Phân biệt cấu hình không hợp lệ với cấu hình hợp lệ nhưng không đủ nguồn lực để xếp lịch.
+
+Không từ chối mọi cấu hình thiếu nguồn lực khi nghiệp vụ cho phép để hồ sơ Unassigned.
+
+8.3. Room selection
+
+Kiểm tra:
+
+- Danh sách phòng được lấy từ dữ liệu có sẵn.
+- Executive có thể chọn phòng sử dụng.
+- Có thể thay đổi danh sách phòng theo điều kiện nghiệp vụ.
+- Không tự thêm hệ thống tạo hoặc quản lý phòng ngoài phạm vi.
+- Một phòng không được phục vụ hai buổi phỏng vấn trùng thời gian.
+
+Phần kiểm tra lịch trùng chỉ xác nhận khả năng tích hợp đầu vào.
+Không viết lại Schedule Engine trong nhiệm vụ này.
+
+8.4. Slot duration
+
+Kiểm tra đủ:
+
+- 15 minutes.
+- 20 minutes.
+- 30 minutes.
+
+Đảm bảo:
+
+- Một campaign chỉ sử dụng một duration tại một thời điểm.
+- Duration không hợp lệ bị từ chối theo contract.
+- Dữ liệu giao diện và database thống nhất.
+- Thay đổi duration không tạo dữ liệu slot sai.
+- Những regression tests liên quan đến slot duration vẫn được giữ nguyên.
+- Không phá vỡ cấu hình đã được xác nhận.
+
+8.5. Save and reload
+
+Kiểm tra:
+
+- Lưu setup.
+- Reload trang.
+- Chuyển route rồi quay về.
+- Khởi động lại Backend nếu có thể.
+- Kiểm tra dữ liệu đọc lại đúng từ database.
+- Applicant và Interviewer không có quyền sửa setup.
+- Không cho chỉnh sửa cấu hình khi đã khóa theo nghiệp vụ.
+
+==================================================
+9. PA6 DEMO SEED – TRỌNG TÂM QUAN TRỌNG
+==================================================
+
+Đây là phần đặc biệt quan trọng.
+
+Trong Phase 00, bạn đã phát hiện seed hiện tại của PA5 có:
+
+- Một campaign đã publish và đang mở.
+- Chín hồ sơ ứng tuyển.
+- Student A sở hữu A01, A02.
+- Student B sở hữu A09.
+- studentEmpty chưa có hồ sơ.
+- Một số hồ sơ đã Shortlisted.
+- Một số hồ sơ Rejected.
+- Draft schedule đã có dữ liệu.
+- A03 và A05 đang trùng interviewer.
+- A06 có thể Unassigned trong thời gian buổi sáng.
+- Cần xử lý thêm nhiều hồ sơ trước khi Confirm.
+- Cần bổ sung outcome cho các hồ sơ cũ trước khi Publish Results.
+
+Cấu hình này hữu ích cho PA4 và PA5 nhưng làm phức tạp main flow PA6.
+
+Rubric PA6 yêu cầu:
+
+- Executive publish campaign trực tiếp.
+- Applicant nộp hai hồ sơ trực tiếp.
+- Hai hồ sơ đó phải đi qua quá trình xét duyệt.
+- Hai hồ sơ được đưa vào lịch phỏng vấn.
+- Hệ thống phải phát hiện xung đột của cùng một ứng viên.
+- Executive giải quyết xung đột.
+- Executive xác nhận lịch.
+- Interviewer đánh giá.
+- Executive công bố kết quả.
+- Applicant xem kết quả và thông báo.
+
+Tôi cho phép bạn xây dựng một PA6 DEMO SEED RIÊNG BIỆT để tạo điều kiện chạy luồng này.
+
+Đây là dữ liệu khởi tạo phục vụ demonstration và integration verification.
+
+9.1. Preserve the existing seed
+
+BẮT BUỘC:
+
+- Giữ nguyên hành vi mặc định của seed PA4/PA5.
+- Không làm thay đổi fixture gốc của các test hiện tại.
+- Không xóa chín hồ sơ trong fixture mặc định.
+- Không sửa dữ liệu mặc định để làm test hiện có pass.
+- Không thay đổi default seed thành PA6 seed.
+- Không làm ảnh hưởng server/testing/fixture.js và những test đang dựa trên dữ liệu cũ.
+- Không thay đổi kết quả mong đợi của 49 server tests.
+
+Ưu tiên xây dựng một lệnh seed độc lập hoặc một tùy chọn khởi tạo tường minh, ví dụ:
+
+npm run seed:pa6
+
+Hoặc cơ chế tương đương phù hợp với cấu trúc hiện tại.
+
+Nếu cần sửa seed implementation để dùng chung logic:
+
+- Giữ nguyên hành vi mặc định.
+- Tách biệt dữ liệu mặc định và dữ liệu PA6.
+- Không thay đổi API hiện có nếu không cần thiết.
+- Có test chứng minh default seed không bị ảnh hưởng.
+
+9.2. Safety of database initialization
+
+Kiểm tra kỹ server/src/db/seed.js.
+
+Seed hiện tại có thao tác TRUNCATE và xử lý các CV đã tồn tại.
+
+Do đó phải thiết kế chế độ PA6 sao cho:
+
+- Chỉ sử dụng database hoặc schema thử nghiệm được xác định rõ.
+- Không tự động seed khi Backend khởi động.
+- Không tự động reset khi reload.
+- Không reset nhầm database PA4/PA5 hoặc dữ liệu của nhóm.
+- Không xóa CV của môi trường khác.
+- Sử dụng upload directory riêng nếu cần.
+- Có kiểm tra điều kiện an toàn trước thao tác reset.
+- Có thông báo rõ ràng nếu cấu hình database chưa phù hợp.
+
+Trong môi trường của bạn chỉ được chạy seed trên database hoặc schema tạm thời có thể xóa an toàn.
+
+Không chạy trên database của người dùng.
+
+Không tạo endpoint reset database có thể được gọi từ giao diện public.
+
+9.3. Desired initial PA6 state
+
+Thiết kế bộ dữ liệu đầu vào tối giản nhưng đủ để kiểm tra toàn bộ main flow.
+
+Trạng thái mong muốn:
+
+A. Accounts
+
+- Một Executive hợp lệ.
+- Ít nhất một Applicant chưa có hồ sơ.
+- Các Interviewer phù hợp với hai vị trí.
+- Có thể giữ thêm Applicant và Interviewer phụ phục vụ kiểm thử phân quyền.
+
+Ưu tiên tái sử dụng tài khoản demo hiện tại.
+
+Không sử dụng tài khoản hoặc thông tin cá nhân thật.
+
+B. Campaign
+
+- Không có campaign công khai đã được publish sẵn.
+- Executive có thể tạo hoặc mở cấu hình draft theo khả năng hiện tại.
+- Có thể chuẩn bị dữ liệu nền hoặc draft hợp lệ nếu nghiệp vụ cho phép.
+- Hành động Publish phải được thực hiện thực tế thông qua giao diện và API khi demo.
+- Không giả lập Publish thành công.
+- Không hardcode trạng thái Published.
+- Không tự động công bố khi seed.
+
+Nếu kiến trúc database hiện tại yêu cầu phải tồn tại một campaign record, hãy sử dụng trạng thái record chưa publish phù hợp thay vì tạo campaign công khai giả.
+
+Kiểm tra schema, repository mappings và domain logic trước khi lựa chọn.
+
+Nếu việc hỗ trợ unpublished campaign đòi hỏi thay đổi schema hoặc nghiệp vụ quan trọng, hãy nêu rõ trong phần bàn giao và chỉ thực hiện những thay đổi được phép theo quy tắc dự án.
+
+C. Departments and Positions
+
+Chuẩn bị ít nhất hai vị trí phù hợp, ví dụ:
+
+- Content Writer.
+- Communications Officer.
+
+Có đủ dữ liệu quota, description và requirements.
+
+Có thể tái sử dụng dữ liệu hiện tại nếu phù hợp.
+
+D. Interviewers
+
+Có Interviewer đủ điều kiện phụ trách vị trí thứ nhất.
+
+Có Interviewer đủ điều kiện phụ trách vị trí thứ hai.
+
+Bảo đảm có trường hợp hai Interviewer khác nhau cùng rảnh trong một khung giờ.
+
+Nếu có một Interviewer được phép phụ trách nhiều vị trí, giữ hành vi đó đúng theo đề bài.
+
+E. Rooms
+
+Có ít nhất hai phòng khả dụng.
+
+Mục đích là có thể tái hiện trường hợp:
+
+- Cùng một Applicant.
+- Hai vị trí khác nhau.
+- Hai Interviewer khác nhau.
+- Hai phòng khác nhau.
+- Cùng thời gian.
+
+Khi đó hệ thống phải phát hiện đúng applicant conflict.
+
+Tránh tạo tình huống đồng thời trùng phòng hoặc trùng Interviewer khiến việc chứng minh applicant conflict trở nên khó khăn.
+
+F. Availability and timeline
+
+Chuẩn bị khung thời gian tương thích với:
+
+- Campaign publication.
+- Application submission.
+- Interview setup.
+- Matching availability.
+- Close Applications.
+- Schedule generation.
+- Manual conflict creation.
+- Conflict resolution.
+- Confirmation.
+- Assessment.
+- Results.
+
+Ưu tiên sử dụng một cấu hình thời lượng 20 phút cho main flow nếu phù hợp.
+
+Ví dụ mong muốn:
+
+Interview 1: 09:00–09:20.
+Interview 2: 09:20–09:40.
+
+Sau đó có thể điều chỉnh Interview 2 về 09:00–09:20 để tạo conflict thực tế.
+
+Đây chỉ là ví dụ.
+
+Bạn phải đối chiếu với business rules hiện tại, bao gồm quy định số lượng availability windows tối thiểu của Applicant và Product Owner decisions.
+
+Không hardcode thuật toán để tạo ra lịch mong muốn.
+
+Không thay đổi First-Fit scheduling algorithm chỉ để phù hợp ví dụ.
+
+G. Applications
+
+Ưu tiên bắt đầu với 0 application nếu phù hợp.
+
+Không tạo sẵn hai application chính của PA6.
+
+Hai hồ sơ phải được tạo trực tiếp thông qua thao tác Applicant trên giao diện.
+
+Không cần cố định ID A01 và A02 nếu hệ thống sinh ID khác hợp lệ.
+
+H. Schedule and outcomes
+
+Ban đầu:
+
+- Không có lịch đã confirm.
+- Không có lịch phỏng vấn giả lập.
+- Không có assessment.
+- Không có kết quả Pass/Fail.
+- Không có notification giả lập.
+- Không có quyết định xét duyệt của hai hồ sơ chính.
+
+Mọi trạng thái sau này phải xuất phát từ hoạt động thực tế của người dùng thông qua hệ thống.
+
+9.4. Demo clock
+
+Kiểm tra:
+
+- DEMO_NOW.
+- DEMO_CLOCK.
+- Giá trị step.
+- Giá trị fixed.
+- Thời gian thực tế.
+- Múi giờ Việt Nam.
+- Cơ chế lưu thời gian trong PostgreSQL.
+- Cơ chế chuyển thời gian sau khi Confirm.
+- Thời gian sử dụng cho JWT.
+
+Đảm bảo cấu hình PA6 không bị hết hạn đơn vì sử dụng dữ liệu tháng 11 trong khi demo vào ngày 29/12/2026.
+
+Ưu tiên sử dụng cơ chế demo clock đã có nếu nó phù hợp.
+
+Không thay đổi đồng hồ hệ điều hành.
+
+Không bỏ qua điều kiện nghiệp vụ để thực hiện assessment.
+
+Không tạo hidden bypass chỉ phục vụ demo.
+
+Giải thích rõ cách sử dụng cấu hình thời gian và giới hạn của cơ chế này.
+
+9.5. Reproducibility
+
+Bộ dữ liệu PA6 phải có thể khởi tạo lại một cách nhất quán cho:
+
+- Chạy thử.
+- Quay video.
+- Demo trực tiếp.
+- Kiểm thử lại sau khi sửa lỗi.
+- Máy dự phòng của nhóm.
+
+Tạo hướng dẫn ngắn, chính xác, phù hợp với macOS và Docker Desktop.
+
+Không phụ thuộc vào các đường dẫn có tên người dùng cố định.
+
+Không yêu cầu chỉnh sửa trực tiếp các bản ghi database.
+
+==================================================
+10. REAL BACKEND INTEGRATION VERIFICATION
+==================================================
+
+Sau khi triển khai các thay đổi, hãy cố gắng chạy kiểm thử tích hợp trên Backend thật.
+
+Sử dụng:
+
+- Node.js 22 nếu có thể.
+- PostgreSQL 17 nếu có thể.
+- Express implementation của dự án.
+- React application thực tế.
+- Production build hoặc Vite preview phù hợp.
+- Playwright Chromium.
+- Browser context độc lập cho mỗi role.
+
+Nếu môi trường chỉ hỗ trợ PostgreSQL 16, có thể sử dụng để kiểm thử và phải ghi rõ khác biệt.
+
+Không được dùng Mock API để thay thế minh chứng rằng Backend thật hoạt động.
+
+10.1. Minimum integration scenario
+
+Hãy kiểm tra một luồng tối thiểu:
+
+1. Khởi tạo PA6 demo environment.
+2. Visitor mở trang public trước khi campaign được publish.
+3. Executive đăng nhập.
+4. Executive mở Campaign Management.
+5. Thực hiện thay đổi một số thông tin campaign thực tế.
+6. Kiểm tra trường hợp validation thất bại.
+7. Save as Draft.
+8. Reload và kiểm tra dữ liệu.
+9. Preview.
+10. Publish Campaign.
+11. Visitor thấy chiến dịch đã công bố.
+12. Visitor chọn Apply.
+13. Applicant đăng nhập và quay lại luồng phù hợp.
+14. Executive thiết lập hoặc xác nhận interviewer assignments.
+15. Executive thiết lập availability.
+16. Executive lựa chọn phòng.
+17. Executive lưu duration.
+18. Reload và xác nhận Interview Setup đã được lưu.
+19. Xác nhận ba role hoạt động độc lập.
+
+10.2. Downstream compatibility smoke test
+
+Nếu các chức năng sẵn có của F5–F11 cho phép, tiếp tục sử dụng bộ dữ liệu PA6 để kiểm tra:
+
+1. Applicant tạo hai hồ sơ thực tế bằng CV PDF mẫu không chứa dữ liệu cá nhân thật.
+2. Executive Shortlist cả hai.
+3. Close Applications.
+4. Generate Schedule.
+5. Tạo tình huống cùng Applicant bị trùng lịch.
+6. Xác nhận hệ thống phát hiện Conflict.
+7. Xử lý Conflict.
+8. Confirm Schedule.
+9. Xác nhận lịch không thể chỉnh sửa.
+10. Applicant và Interviewer nhìn thấy dữ liệu được phép.
+11. Interviewer đánh giá.
+12. Executive công bố kết quả.
+13. Applicant nhận đúng thông báo.
+
+Hãy cố gắng kiểm tra toàn bộ luồng này trong cùng lượt nếu có đủ điều kiện.
+
+Mục tiêu là xác nhận bộ seed và các thay đổi F1–F4 tương thích với toàn bộ hệ thống.
+
+Không tự nhận trách nhiệm hoàn thiện toàn bộ F5–F11 trong nhiệm vụ này.
+
+Nếu phát hiện lỗi thuộc F5–F11:
+
+- Xác định bước thất bại.
+- Ghi rõ expected behaviour.
+- Ghi rõ actual behaviour.
+- Chỉ ra file và function liên quan.
+- Lưu minh chứng nếu có.
+- Phân biệt lỗi do seed với lỗi do implementation hiện có.
+- Nếu nguyên nhân thuộc phạm vi seed hoặc F1–F4 thì sửa.
+- Nếu nguyên nhân thuộc F5–F11 độc lập thì ghi nhận để xử lý ở nhiệm vụ sau.
+
+Không dùng SQL trực tiếp để biến luồng thất bại thành thành công.
+
+Không thay đổi trạng thái React trong browser để bỏ qua nghiệp vụ.
+
+Có thể dùng API thật cho các kiểm thử bổ trợ, nhưng phải phân biệt rõ bước nào đã chạy qua giao diện và bước nào chỉ kiểm tra bằng API.
+
+==================================================
+11. TEST DESIGN AND REGRESSION REQUIREMENTS
+==================================================
+
+Ưu tiên sử dụng framework và quy ước kiểm thử đã có trong repository.
+
+Không bổ sung framework test mới nếu không cần thiết.
+
+Các nhóm test cần xem xét:
+
+A. Campaign validation.
+B. Draft persistence.
+C. Draft/public separation.
+D. Publish behaviour.
+E. Close Applications.
+F. Role-based access.
+G. Interviewer assignment.
+H. Availability and slot duration.
+I. Room selection.
+J. PA6 demo seed initialization.
+K. Default seed compatibility.
+L. End-to-end campaign and setup verification.
+
+Hãy kiểm tra test cũ trước.
+
+Chỉ bổ sung test mới khi:
+
+- Có business rule quan trọng chưa được kiểm tra.
+- Có lỗi thực tế cần regression coverage.
+- Có hành vi mới liên quan đến PA6 seed.
+- Có sự khác biệt đáng kể giữa Mock API và Backend thật.
+- Có dependency giữa nhiều chức năng mà test cũ chưa bao phủ.
+
+Không tạo nhiều test trùng lặp để tăng số lượng.
+
+Đối với lỗi đã xác nhận:
+
+- Viết test mô tả đúng hành vi mong đợi.
+- Chạy trên phiên bản trước khi sửa nếu có thể.
+- Lưu kết quả thất bại thực tế.
+- Sửa implementation.
+- Chạy lại cùng test.
+- Lưu kết quả sau khi sửa.
+
+Không sửa test đã thất bại để phù hợp với kết quả sai.
+
+Không hạ assertion.
+Không bỏ qua test.
+Không thêm eslint-disable.
+Không thay đổi CI để che giấu lỗi.
+Không tạo RED/GREEN giả.
+
+Nếu không thể thực hiện đúng lịch sử commit RED/GREEN trong môi trường này, hãy ghi rõ giới hạn và cung cấp checkpoint thực tế.
+
+Không khẳng định rằng việc đóng gói test và implementation riêng tương đương với việc đã commit test trước implementation.
+
+==================================================
+12. DEPENDENCY REVIEW
+==================================================
+
+Khi tôi chạy npm ci trên MacBook, Terminal ghi nhận:
+
+4 vulnerabilities:
+- 2 moderate.
+- 1 high.
+- 1 critical.
+
+Tôi muốn bạn kiểm tra vấn đề này trong cùng lượt.
+
+Kiểm tra dependency ở:
+
+- Repository root.
+- server/.
+- client/.
+
+Nếu môi trường hỗ trợ npm registry, sử dụng:
+
+npm audit --json
+npm audit --prefix server --json
+npm audit --prefix client --json
+
+Có thể kiểm tra thêm production dependencies và dependency tree khi cần.
+
+Xác định:
+
+- Package liên quan.
+- Version hiện tại.
+- Direct hay transitive dependency.
+- Development dependency hay runtime dependency.
+- Thành phần sử dụng package.
+- Có ảnh hưởng đến quá trình build hoặc production runtime hay không.
+- Phiên bản đã được khuyến nghị để khắc phục.
+- Khả năng cập nhật tương thích.
+- Rủi ro khi cập nhật.
+
+Chỉ thực hiện cập nhật nhỏ, có khả năng tương thích và có thể kiểm thử đầy đủ nếu thật sự cần thiết.
+
+Không chạy npm audit fix --force.
+
+Không nâng major version hàng loạt.
+
+Không chuyển framework hoặc thay đổi build tool chỉ để giảm số lượng cảnh báo.
+
+Không thay đổi dependency khi thông tin chưa đủ để xác định nguyên nhân.
+
+Nếu một thay đổi cần nâng major version hoặc có nguy cơ làm hỏng dự án:
+
+- Giữ nguyên.
+- Báo cáo rõ.
+- Đưa ra phương án xử lý.
+- Chờ human approval.
+
+Nếu có cập nhật dependency hợp lệ, tách riêng thay đổi đó khỏi các thay đổi business logic.
+
+Nếu không truy cập được npm registry, ghi rõ NOT VERIFIED và cung cấp lệnh để tôi kiểm tra tại máy.
+
+==================================================
+13. CODE QUALITY AND PRODUCTION BUILD
+==================================================
+
+Giữ nguyên kiến trúc hiện tại:
+
+- React 18.
+- Vite.
+- React Router.
+- Express.
+- PostgreSQL.
+- Existing API Contract.
+- Existing CSS design system.
+- Existing authentication.
+- Existing test harness.
+
+Không thay đổi stack khi không cần thiết.
+
+Đảm bảo:
+
+- Không duplicate business logic không cần thiết.
+- Không hardcode dữ liệu ứng dụng để thay thế API.
+- Không làm sai lệch error handling hiện tại.
+- Không làm mất accessibility.
+- Không gây horizontal scrolling mới.
+- Không làm ảnh hưởng route guards.
+- Không làm mất loading, empty hoặc retry states.
+- Không thêm debug logs không cần thiết.
+- Không commit credentials.
+- Không đưa dữ liệu cá nhân thật vào fixtures.
+
+Nếu thay đổi client/src/, phải build lại client/dist theo quy định của AGENTS.md.
+
+Kiểm tra production build sử dụng đúng API thật thông qua cấu hình phù hợp.
+
+Ưu tiên chạy:
+
+npm run format:check
+
+npm run lint
+
+npm test
+
+npm run test:browser
+
+npm --prefix client run build
+
+node client/tests/pa6/auth-session-isolation.mjs official
+
+node client/tests/pa6/auth-session-isolation.mjs shared
+
+Và những test mới được tạo trong nhiệm vụ này.
+
+Ghi rõ test nào chạy với mock, test nào chạy với real backend.
+
+Không kết luận toàn hệ thống đã được kiểm thử trên Backend thật chỉ vì browser regression của PA5 chạy thành công.
+
+Nếu môi trường không hỗ trợ một lệnh nào đó, hãy tiếp tục các kiểm tra khác và ghi nhận giới hạn.
+
+==================================================
+14. PRESERVE PROJECT HISTORY AND EVIDENCE
+==================================================
+
+Giảng viên đã từng trừ điểm PA3 vì:
+
+- Contract, Mock và Client được tích hợp trong một commit lớn.
+- AI-LOG được ghi nhận muộn.
+- Không đủ lịch sử chứng minh Contract-first.
+- Không đủ khả năng truy vết thay đổi theo từng nhiệm vụ.
+
+Do đó, trong lần này cần bảo toàn khả năng kiểm tra từng thay đổi.
+
+Tôi muốn nhận các checkpoint có ý nghĩa thực tế, nhưng muốn bạn hoàn thành tất cả trong một lần xử lý.
+
+Nếu môi trường hỗ trợ Git và có thể làm việc trong bản sao riêng:
+
+- Giữ nguyên lịch sử gốc.
+- Không sửa các commit đã tồn tại.
+- Không thay đổi tác giả của commit cũ.
+- Không push hoặc tác động đến repository của nhóm.
+- Không giả danh bất kỳ thành viên nào.
+- Lưu lại trạng thái từng checkpoint bằng patch, snapshot hoặc cơ chế tương đương.
+- Nếu quy định dự án yêu cầu commit test trước implementation, bạn được phép tạo commit kỹ thuật trên nhánh tạm trong bản sao riêng bằng danh tính automation minh bạch, không gắn tên thành viên.
+- Nếu dùng commit tạm, phải bàn giao chính xác thứ tự, hash, nội dung và cách áp dụng.
+- Không tạo commit lùi ngày.
+- Không tạo bằng chứng kiểm thử hồi cứu giả.
+
+Nếu môi trường không hỗ trợ các checkpoint Git, sử dụng sequential patches hoặc các gói thay đổi độc lập.
+
+Mỗi checkpoint cần xác định được:
+
+1. Baseline trước thay đổi.
+2. Mục tiêu.
+3. File liên quan.
+4. Test trước thay đổi nếu có.
+5. Thay đổi được thực hiện.
+6. Kết quả kiểm thử sau thay đổi.
+7. Dependency với checkpoint trước.
+8. Những nhận định hoặc quyết định cần con người review.
+
+Nếu API Contract thực sự cần thay đổi:
+
+- Tuân thủ Contract-first.
+- Chuẩn bị thay đổi contract trước code tương ứng.
+- Giải thích lý do.
+- Không âm thầm thay đổi contract để phù hợp với implementation sai.
+
+==================================================
+15. PHẠM VI FILE
+==================================================
+
+Bạn được phép thay đổi những file cần thiết trực tiếp liên quan đến:
+
+- Public Campaign.
+- Campaign Management.
+- Draft and Publish.
+- Interview Setup.
+- Campaign state handling.
+- PA6 demo seed.
+- Database initialization safety cho PA6.
+- New regression tests.
+- New integration tests.
+- Related documentation.
+- Verification evidence.
+- Production build nếu cần.
+- Dependency correction nhỏ đã được kiểm chứng.
+
+Ưu tiên giữ nguyên:
+
+- Application submission implementation.
+- My Applications implementation.
+- Application Review implementation.
+- Scheduling algorithm.
+- Interview assessment implementation.
+- Result publication implementation.
+- Notification implementation.
+- Authentication session storage.
+- Những test và fixture hiện có.
+
+Không sửa những module nằm ngoài phạm vi chỉ vì thấy có thể làm đẹp hơn.
+
+Không chỉnh sửa:
+
+- AI-LOG.md.
+- brief.md.
+- HARNESS.md.
+- SELF_ASSESSMENT_REPORT.md.
+- Những nội dung lịch sử của PA2–PA5.
+- Lịch sử minh chứng cũ.
+- Template PA6.
+- Source code của các milestone cũ không còn sử dụng.
+
+Tôi sẽ quản lý AI-LOG và brief dựa trên kết quả thực tế sau khi review.
+
+Nếu một file ngoài phạm vi bắt buộc phải thay đổi để hoàn thành nhiệm vụ, hãy giải thích cụ thể dependency và giới hạn thay đổi ở mức tối thiểu.
+
+==================================================
+16. DELIVERY – BÀN GIAO TRONG MỘT LẦN
+==================================================
+
+Tôi cần bạn bàn giao source code đã thực hiện, không chỉ trả về hướng dẫn.
+
+Ưu tiên tạo một file ZIP tổng:
+
+ClubFlow_PA6_Phase01_Implementation.zip
+
+Bên trong tổ chức thành các gói thay đổi có thứ tự rõ ràng.
+
+Cấu trúc đề xuất:
+
+00_DELIVERY_GUIDE.md
+
+01_Campaign_Regression_Tests/
+
+02_Campaign_Implementation/
+
+03_Interview_Setup/
+
+04_PA6_Demo_Seed/
+
+05_Integration_Tests/
+
+06_Dependency_Updates/
+
+07_Final_Verification/
+
+FINAL_SOURCE/
+
+Bạn được phép điều chỉnh thứ tự và tên gói nếu dependency thực tế yêu cầu.
+
+Không tạo gói trống.
+
+Không tạo gói chỉ để đạt đủ số lượng.
+
+Nếu có trình tự test-first hoặc contract-first, hãy ưu tiên thứ tự kỹ thuật thực tế.
+
+Với mỗi gói:
+
+- Giữ nguyên cấu trúc đường dẫn tính từ repository root.
+- Chỉ chứa những file cần thiết của checkpoint đó.
+- Có danh sách file added, modified và deleted.
+- Có commit message đề xuất bằng tiếng Anh.
+- Có hướng dẫn áp dụng sau gói nào.
+- Có kết quả kiểm thử liên quan.
+- Có lưu ý về các file dùng chung giữa nhiều gói.
+
+Nếu cùng một file được thay đổi qua nhiều checkpoint, từng gói phải chứa đúng phiên bản tại thời điểm tương ứng hoặc patch phù hợp với checkpoint trước đó.
+
+Không đưa cùng một phiên bản cuối vào mọi gói rồi mô tả rằng chúng là các giai đoạn phát triển khác nhau.
+
+Nếu có thể, cung cấp thêm sequential Git patches để thuận tiện kiểm tra thay đổi.
+
+Đối với FINAL_SOURCE:
+
+- Là phiên bản source code hoàn chỉnh sau khi áp dụng tất cả thay đổi.
+- Dùng để đối chiếu và chuyển sang nhiệm vụ tiếp theo.
+- Không chứa node_modules.
+- Không chứa .env hoặc thông tin xác thực.
+- Không chứa upload cá nhân.
+- Không chứa database thực tế.
+- Không chứa temporary cache.
+- Không chứa Git history giả.
+
+Không thay thế bản repository local của tôi bằng một repository mới.
+
+Tôi sẽ áp dụng từng phần và kiểm tra trên máy của mình.
+
+Nếu không thể tạo cả ZIP từng gói và FINAL_SOURCE do giới hạn dung lượng, ưu tiên gói thay đổi tuần tự, patch và hướng dẫn rõ ràng.
+
+==================================================
+17. VERIFICATION EVIDENCE
+==================================================
+
+Ưu tiên lưu các kết quả kiểm thử mới tại:
+
+docs/verification/pa6/campaign/
+
+docs/verification/pa6/interview-setup/
+
+docs/verification/pa6/demo-seed/
+
+docs/verification/pa6/integration/
+
+Có thể điều chỉnh theo cấu trúc phù hợp.
+
+Các báo cáo cần thể hiện:
+
+- Environment.
+- Command.
+- Baseline.
+- Scope.
+- Expected result.
+- Actual result.
+- Pass/fail counts.
+- Failed cases.
+- Known limitations.
+- Whether the test used real backend or mock.
+- Whether the result came from source or production build.
+
+Không chỉnh sửa log để che giấu lỗi.
+
+Không ghi token, mật khẩu, JWT secret hoặc DATABASE_URL có credentials.
+
+Không tạo minh chứng cho một test chưa chạy.
+
+Các trường hợp ban đầu thất bại nhưng được sửa thành công nên giữ cả kết quả trước và sau nếu có thể.
+
+==================================================
+18. AI WORKFLOW EVIDENCE
+==================================================
+
+Vì PA6 dành 40 điểm cho LLM Workflow, sau khi hoàn thành nhiệm vụ, hãy cung cấp thông tin để tôi cập nhật AI-LOG đúng với quá trình thực tế.
+
+Đối với mỗi thay đổi quan trọng, ghi nhận:
+
+- Original task.
+- Baseline commit.
+- Goal.
+- Constraints.
+- Files inspected.
+- Files changed.
+- Problem identified.
+- Initial implementation or proposed approach.
+- Technical reasoning.
+- Test written.
+- Test result before correction.
+- Correction made.
+- Test result after correction.
+- Alternative considered.
+- Limitations.
+- Human decision still required.
+
+Phân biệt rõ:
+
+A. Existing defect discovered in the old code.
+
+B. Defect introduced by your own implementation during this task.
+
+C. Incorrect assumption detected during testing.
+
+D. Alternative deliberately not selected by the assistant.
+
+E. Proposal awaiting a human decision.
+
+F. Actual human decision previously communicated.
+
+Không gọi lỗi có sẵn là lỗi AI gây ra nếu không có căn cứ.
+
+Không ghi một lựa chọn tự thực hiện của AI thành quyết định do con người đưa ra.
+
+Không tự gắn nhãn Rejected by human nếu tôi chưa thực sự từ chối.
+
+Không cố tình tạo lỗi để đáp ứng rubric.
+
+Nếu trong quá trình thực hiện, code bạn viết thực sự khiến test thất bại, hãy giữ lại thông tin chính xác về lỗi, check phát hiện và cách xử lý.
+
+Không sửa hoặc tạo AI-LOG chính thức trong nhiệm vụ này.
+
+==================================================
+19. HÌNH THỨC PHẢN HỒI
+==================================================
+
+Trả lời bằng tiếng Việt.
+
+Source code, comments, test names, commit messages và tài liệu kỹ thuật mới sử dụng tiếng Anh theo quy ước của dự án.
+
+Không sử dụng emoji hoặc icon trang trí.
+
+Ưu tiên thời gian cho việc thực hiện và kiểm thử source code.
+
+Không cần diễn giải lại toàn bộ Phase 00.
+
+Không sao chép lại đề bài dài dòng trong phản hồi.
+
+Tôi muốn phản hồi cuối cùng gồm:
+
+## 1. Executive summary
+
+- Những gì đã hoàn thành.
+- Những lỗi thực tế đã phát hiện.
+- Những lỗi đã sửa.
+- Những chức năng đã hoạt động đúng từ trước.
+- Những vấn đề còn tồn tại.
+
+## 2. F1–F4 verification matrix
+
+| ID | Requirement | Previous behaviour | Change | Verification | Status |
+
+Mỗi kết luận phải có căn cứ kỹ thuật.
+
+Sử dụng trạng thái:
+
+- VERIFIED.
+- PARTIALLY VERIFIED.
+- FIXED AND VERIFIED.
+- IMPLEMENTED BUT NOT RUN.
+- BLOCKED.
+- KNOWN LIMITATION.
+- OUT OF SCOPE.
+
+Không tự chấm điểm PA6.
+
+## 3. Changes by checkpoint
+
+| Checkpoint | Purpose | Files changed | Evidence | Suggested commit |
+
+## 4. PA6 Demo Seed
+
+- Cấu trúc dữ liệu ban đầu.
+- Trạng thái campaign.
+- Tài khoản sử dụng.
+- Hai vị trí ứng tuyển.
+- Interviewer.
+- Rooms.
+- Availability.
+- Timeline.
+- Cơ chế demo clock.
+- Cách khởi tạo.
+- Cách reset an toàn.
+- Những điểm khác với default PA5 seed.
+
+## 5. End-to-end compatibility
+
+| Step | UI or API | Expected | Actual | Status |
+
+Phải nói rõ đã chạy được đến bước nào.
+
+## 6. Test results
+
+| Command | Environment | Passed | Failed | Status |
+
+Phân biệt rõ real backend và mock.
+
+## 7. Dependency review
+
+- Những vấn đề đã xác minh.
+- Package liên quan.
+- Thay đổi đã thực hiện nếu có.
+- Các vấn đề còn chờ quyết định.
+
+## 8. Files and delivery instructions
+
+- Danh sách gói bàn giao.
+- Thứ tự áp dụng.
+- File nào cần đặc biệt chú ý.
+- Những file cần xóa nếu có.
+- Những thay đổi không được áp dụng chồng lên nhau.
+
+## 9. macOS execution guide
+
+Cung cấp hướng dẫn bằng Terminal để tôi kiểm tra tại máy.
+
+Môi trường local của tôi:
+
+- MacBook Air M3.
+- macOS.
+- Docker Desktop.
+- Zsh.
+- Repository tại ~/Desktop/PA6/ClubFlow.
+- Node mặc định là v24.18.1.
+- Có thể sử dụng Node.js 22 thông qua npm exec.
+- PostgreSQL 17 có thể chạy bằng Docker.
+- Test database trước đó sử dụng cổng 5433.
+- Các container SQL Server của những dự án khác cần được giữ nguyên.
+
+Ưu tiên những khối lệnh có thể copy và chạy trực tiếp.
+
+Không sử dụng lệnh xóa hàng loạt container.
+Không xóa dữ liệu dự án khác.
+Không giả định database PA6 đã tồn tại.
+Không ghi đè file .env hiện tại.
+Không thực hiện Git commit hoặc push trên máy của tôi.
+
+## 10. AI workflow evidence
+
+Tóm tắt đúng những gì đã thực hiện theo checkpoint.
+
+## 11. Outstanding findings for later phases
+
+Phân loại những phát hiện thuộc:
+
+- F5–F7.
+- F8–F11.
+- Final integration.
+- Human decisions.
+
+Không thực hiện các nhiệm vụ ngoài phạm vi.
+
+==================================================
+20. FINAL ACCEPTANCE CONDITIONS
+==================================================
+
+Mục tiêu cuối cùng của lượt này là có được phiên bản ClubFlow:
+
+- Đã được rà soát F1–F4 theo rubric.
+- Các lỗi thuộc phạm vi đã được sửa khi có đủ căn cứ.
+- Campaign có thể được chuẩn bị và Publish thực tế.
+- Public Campaign hiển thị đúng dữ liệu đã công bố.
+- Draft và Published configuration hoạt động đúng.
+- Interview Setup được lưu và khôi phục chính xác.
+- Business rules được thực thi tại Backend.
+- Authentication hiện tại được bảo toàn.
+- Có phương án dữ liệu PA6 phù hợp với main flow.
+- Default PA4/PA5 seed vẫn hoạt động.
+- Không có dữ liệu giả lập thay thế kết quả nghiệp vụ.
+- Không chỉnh sửa các test cũ để che giấu lỗi.
+- Có kết quả kiểm thử có thể kiểm chứng.
+- Có các gói source code bàn giao rõ ràng.
+- Có hướng dẫn kiểm thử trên máy của tôi.
+- Có đủ thông tin để tôi ghi nhận AI-LOG trung thực.
+
+Ưu tiên hoàn thành sản phẩm chạy được và có thể kiểm chứng.
+
+Không sử dụng thời gian cho những thay đổi hình thức không cần thiết.
+
+Không tự kết thúc sau khi đưa ra kế hoạch.
+
+Không dừng giữa các checkpoint chỉ để chờ tôi gửi prompt tiếp theo nếu có thể tiếp tục thực hiện đúng phạm vi.
+
+Không yêu cầu tôi tự làm những phần mà bạn có thể trực tiếp hoàn thành trong môi trường của mình.
+
+Hãy thực hiện toàn bộ nhiệm vụ trên trong một lượt, tự review kết quả trước khi bàn giao.
+
+Sau khi hoàn thành Phase 01, hãy dừng lại để tôi kiểm tra và tích hợp kết quả.
+
+Chưa thực hiện phần phát triển độc lập của F5–F11.
+
+---
+## PA6 Request 04 — Phase 02, F5–F7
+
+Tool: Claude
+Input: Phase 01 FINAL_SOURCE, integrated at d947fb3
+Related AI-LOG entry: PA6-03
+
+# CLUBFLOW PA6 – PROMPT 04
+# IMPLEMENTATION PHASE 02
+# APPLICATION SUBMISSION, CV MANAGEMENT, MY APPLICATIONS,
+# APPLICATION SCREENING, UI/UX AND REAL-BACKEND VERIFICATION
+
+Chúng ta đã hoàn thành các nhiệm vụ trước:
+
+1. Phase 00 – Project Context and Requirement Analysis.
+2. Phase 01.1A – Authentication and Session Isolation Verification.
+3. Implementation Phase 01 – F1–F4, Campaign Management, Interview Setup and PA6 Demo Environment.
+
+Bây giờ chúng ta tiếp tục thực hiện IMPLEMENTATION PHASE 02.
+
+Đây là một nhiệm vụ phát triển source code hoàn chỉnh.
+
+Tôi muốn bạn thực hiện toàn bộ công việc được giao trong cùng một lượt, bao gồm:
+
+- Nghiên cứu implementation hiện tại.
+- Đối chiếu rubric.
+- Phát hiện lỗi.
+- Viết regression tests.
+- Hoàn thiện chức năng còn thiếu.
+- Sửa lỗi thực tế.
+- Kiểm tra Frontend và Backend.
+- Kiểm tra dữ liệu PostgreSQL.
+- Kiểm tra giao diện.
+- Chạy automated tests.
+- Chạy browser integration tests.
+- Build production.
+- Review lại những thay đổi.
+- Lưu verification evidence.
+- Đóng gói kết quả theo từng checkpoint.
+
+Không dừng lại sau khi phân tích để chờ tôi yêu cầu bắt đầu code.
+
+Không chia nhiệm vụ này thành nhiều lượt trao đổi nhỏ.
+
+Bạn có thể tự chia thành các checkpoint nội bộ và thực hiện liên tục cho đến khi hoàn thành toàn bộ phạm vi.
+
+==================================================
+1. BASELINE – ĐẶC BIỆT QUAN TRỌNG
+==================================================
+
+Hiện tại tôi CHƯA tích hợp gói Phase 01 vào repository trên MacBook của mình.
+
+Tôi sẽ tự thực hiện việc tích hợp sau.
+
+Bạn không cần chờ tôi tích hợp Phase 01.
+
+Tôi muốn bạn tiếp tục phát triển trực tiếp trên kết quả cuối cùng mà bạn đã hoàn thành trong lượt trước.
+
+File đầu vào:
+
+ClubFlow_PA6_Phase01_Implementation.zip
+
+SHA-256 của file ZIP được xác nhận:
+
+a1a6c8337dd68f172794f884c423250bfcba0001dc053d327d7db91971de9477
+
+Kích thước:
+
+62,130,830 bytes.
+
+Baseline thực tế của nhiệm vụ này là:
+
+ClubFlow_PA6_Phase01_Implementation/
+FINAL_SOURCE/
+ClubFlow/
+
+Đây là trạng thái source code sau khi đã áp dụng đầy đủ bảy checkpoint của Phase 01.
+
+Nếu bạn vẫn còn workspace từ Phase 01, có thể sử dụng lại workspace đó sau khi xác nhận nội dung source code tương ứng với FINAL_SOURCE trong ZIP.
+
+Đọc lại:
+
+- 00_DELIVERY_GUIDE.md.
+- Các PACKAGE.md của Phase 01.
+- FINAL_SOURCE/ClubFlow/.
+- docs/pa6/demo-environment.md.
+- docs/verification/pa6/phase01-f1-f4/.
+- client/tests/pa6/.
+- Các server tests và helper PA6 mới.
+
+Git baseline ban đầu trước Phase 01:
+
+197cd295de320feefdbc87353bfe1105f1927f8a
+
+Tuy nhiên, commit 197cd29 chưa chứa những thay đổi Phase 01 vừa được bàn giao.
+
+Không sử dụng trực tiếp bản cũ 197cd29 làm baseline rồi bỏ qua các thay đổi Phase 01.
+
+Không quay lại bản PA5.
+
+Không ghi đè source code mới bằng source code cũ.
+
+Nếu FINAL_SOURCE không có thư mục .git, đây là điều đã được dự kiến trong cách đóng gói Phase 01.
+
+Không tạo Git history giả để thay thế.
+
+Nếu cần tạo Git repository tạm chỉ để so sánh và tạo sequential patches, phải ghi rõ đây là technical baseline trong môi trường xử lý riêng.
+
+Không coi commit kỹ thuật tạm là commit của nhóm trên GitHub.
+
+==================================================
+2. NHỮNG KẾT QUẢ PHASE 01 CẦN BẢO TOÀN
+==================================================
+
+Kết quả Phase 01 mà bạn vừa báo cáo:
+
+- F1–F4 chưa phát hiện lỗi chức năng cần thay đổi implementation.
+- PA6 demo seed riêng.
+- npm run seed:pa6.
+- 19 server tests bổ sung.
+- Tổng 68 server tests.
+- Campaign and setup browser checks: 22/22.
+- Real backend main flow: 16/16.
+- Authentication official checks: 8/8.
+- Ba shared-context authentication checks vẫn thất bại theo giới hạn đã biết.
+- Default PA4/PA5 seed được giữ nguyên.
+- Client production build hiện tại được bảo toàn.
+- Chưa nâng cấp dependency.
+
+Phải giữ lại toàn bộ những thay đổi hợp lệ từ Phase 01.
+
+Đặc biệt bảo toàn:
+
+- server/src/db/seed-pa6.js.
+- server/src/fixtures/pa6-demo.json.
+- server/testing/pa6.js.
+- server/test/pa6-seed.test.js.
+- Các test PA6 mới khác.
+- client/tests/pa6/real-backend.mjs.
+- client/tests/pa6/campaign-setup.mjs.
+- client/tests/pa6/main-flow.mjs.
+- client/tests/pa6/auth-session-isolation.mjs.
+- docs/pa6/demo-environment.md.
+- Toàn bộ verification evidence của Phase 01.
+
+Không thay đổi cơ chế Authentication hoặc Session Storage trong lượt này.
+
+Không thực hiện nâng cấp major version của Vite, React Router hoặc các dependency khác trong lượt này.
+
+Không sửa lỗi symbolic link của default seed.js trong lượt này.
+
+Không đưa thêm browser checks vào CI khi chưa có quyết định của nhóm.
+
+Không thay đổi những human decisions còn pending từ Phase 01.
+
+==================================================
+3. MỤC TIÊU CHÍNH CỦA PHASE 02
+==================================================
+
+Hoàn thiện toàn bộ phạm vi sau:
+
+F5 – Apply: 7 points.
+F6 – My Applications: 4 points.
+F7 – Application Review: 7 points.
+
+Tổng trọng số: 18/60 điểm Final Build.
+
+Business Rules liên quan trực tiếp:
+
+- R2: Application submission conditions.
+- R3: Duplicate application prevention.
+- R4: Independent application screening.
+
+Security Checks liên quan:
+
+- S4: Authorization and resource ownership.
+- S5: CV upload and access requirements.
+
+Hãy xác định lại nội dung chính xác của từng rule theo tài liệu dự án.
+
+Ngoài ra:
+
+- Khắc phục lỗi Retry của Application Review từng được giảng viên chỉ ra ở PA3.
+- Hoàn thiện trải nghiệm nộp hồ sơ.
+- Kiểm tra các trường hợp validation.
+- Kiểm tra khả năng xử lý dữ liệu thật.
+- Kiểm tra tính độc lập của nhiều application thuộc cùng applicant.
+- Kiểm tra thống kê.
+- Kiểm tra search, filter, sort, pagination.
+- Kiểm tra CSV export.
+- Kiểm tra CV viewer.
+- Kiểm tra drawer.
+- Kiểm tra responsive và accessibility.
+- Kiểm tra tích hợp với scheduling và results hiện có.
+
+Không mở rộng phạm vi sang phát triển độc lập F8–F11.
+
+==================================================
+4. TÀI LIỆU VÀ SOURCE CODE CẦN NGHIÊN CỨU
+==================================================
+
+Trước khi triển khai, đọc lại những nội dung có liên quan từ:
+
+- ClubFlow Final Project Brief.
+- PA6 Rubric.
+- Product Owner decisions đã được lưu trong repository.
+- AGENTS.md.
+- HARNESS.md.
+- BACKEND.md.
+- FRONTEND.md.
+- docs/harness/PA4-engineering-rules.md.
+- docs/api/04-applications.md.
+- docs/api/05-screening.md.
+- Các API Contract liên quan đến CV, schedule, assessment và result.
+
+Đọc kỹ implementation thực tế.
+
+Frontend:
+
+- ApplyPage.jsx.
+- MyApplicationsPage.jsx.
+- MyApplicationPage.jsx.
+- ApplicationReviewPage.jsx.
+- ApplicantHome.jsx.
+- pages/apply/.
+- pages/review/.
+- ApplicationForm.
+- ReviewDrawer.
+- Các component CV viewer.
+- Các validation utilities.
+- API client.
+- useApiData và những hooks liên quan.
+- Shared components.
+- CSS của form, table, drawer và responsive layout.
+
+Backend:
+
+- server/src/domain/applications.mjs.
+- server/src/domain/screening.mjs.
+- server/src/domain/csv.mjs.
+- server/src/uploads.js.
+- server/src/auth.js.
+- server/src/resources.js.
+- server/src/domain/store.mjs.
+- server/src/db/recruitment.js.
+- server/src/db/schema.sql.
+- Những module kiểm tra quyền sở hữu và truy xuất CV.
+
+Tests:
+
+- server/test/applications.test.js.
+- server/test/screening.test.js.
+- server/test/boundaries.test.js.
+- server/test/marking-checks.test.js.
+- Các test upload, ownership và validation hiện có.
+- client/tests/browser/c5-c6-applicant.mjs.
+- client/tests/browser/c5-c7-modes.mjs.
+- client/tests/browser/c5-c7-corrections.mjs.
+- client/tests/browser/c5-identity.mjs.
+- client/tests/browser/c7-review.mjs.
+- client/tests/browser/review-fixes.mjs.
+- Các test mới trong client/tests/pa6/.
+
+Xác định chính xác đường dẫn và tên file trong source code hiện tại.
+
+Không giả định tất cả các file được liệt kê đều tồn tại hoặc có cùng tên.
+
+==================================================
+5. F5 – APPLICATION SUBMISSION
+==================================================
+
+Đây là phần cần kiểm tra xuyên suốt từ giao diện đến PostgreSQL.
+
+5.1. Application form
+
+Kiểm tra toàn bộ form ứng tuyển hiện tại.
+
+Đảm bảo có đầy đủ những trường theo đề bài và API Contract:
+
+- Student information.
+- Student identifier nếu được yêu cầu.
+- Full name.
+- Email và thông tin liên quan theo contract.
+- Position.
+- PDF CV.
+- Motivation statement.
+- Availability windows.
+
+Phân biệt thông tin nào thuộc tài khoản đã đăng nhập và thông tin nào người dùng được phép chỉnh sửa.
+
+Không cho phép dữ liệu gửi lên thay đổi identity của người dùng trái với nghiệp vụ.
+
+Kiểm tra:
+
+- Trường bắt buộc.
+- Giá trị rỗng.
+- Giá trị chỉ chứa khoảng trắng.
+- Unicode và tiếng Việt.
+- Dữ liệu có ký tự hợp lệ.
+- Dữ liệu nằm tại biên giới hạn.
+- Nội dung lỗi tại đúng vị trí.
+- Giữ dữ liệu hợp lệ sau khi validation thất bại.
+
+Không tự ý thêm trường mới nếu không thuộc phạm vi.
+
+5.2. CV upload
+
+Kiểm tra chính xác quy định:
+
+- CV định dạng PDF.
+- Tối đa 5 MB.
+- Theo contract hiện tại là 5,242,880 bytes.
+- Một file cho mỗi application.
+- Kiểm tra cả Frontend và Backend.
+
+Các trường hợp cần kiểm tra bằng dữ liệu thử nghiệm hợp lệ:
+
+1. PDF hợp lệ dưới giới hạn.
+2. PDF đúng giới hạn 5,242,880 bytes.
+3. PDF vượt giới hạn một byte.
+4. File rỗng.
+5. Không chọn file.
+6. File không phải PDF.
+7. File có đuôi PDF nhưng nội dung không đáp ứng quy tắc PDF hiện tại.
+8. File PDF có tên chứa tiếng Việt hoặc khoảng trắng.
+9. Số lượng file vượt yêu cầu.
+10. Người dùng chọn lại file sau khi validation thất bại.
+11. Người dùng thay thế file trước khi submit.
+
+Đối chiếu API Contract:
+
+- Giới hạn kích thước được tính theo file.
+- Kiểm tra nội dung theo quy định hiện tại về PDF signature.
+- Không dựa hoàn toàn vào filename hoặc MIME type.
+- Không tự thay đổi định nghĩa PDF vượt quá contract đã xác nhận.
+
+Kiểm tra hành vi của client và server có nhất quán hay không.
+
+Nếu file không hợp lệ:
+
+- Không tạo application.
+- Không tạo bản ghi CV không hợp lệ.
+- Không để lại file tạm ngoài ý muốn.
+- Không xóa dữ liệu hợp lệ trước đó.
+- Không trả về lỗi hệ thống không cần thiết.
+- Thông báo rõ nguyên nhân.
+
+Không sử dụng CV hoặc thông tin cá nhân thật.
+
+5.3. Motivation statement
+
+Theo contract hiện tại, giới hạn tối đa 300 từ.
+
+Kiểm tra:
+
+- 0 từ.
+- 1 từ.
+- 299 từ.
+- 300 từ.
+- 301 từ.
+- Nhiều khoảng trắng.
+- Xuống dòng.
+- Tab.
+- Tiếng Việt.
+- Dấu câu.
+- Khoảng trắng ở đầu và cuối.
+
+Đối chiếu cách đếm từ giữa Frontend và Backend.
+
+Không tự xây dựng cách đếm từ khác với quy định của contract.
+
+Kiểm tra word counter nếu giao diện hiện có.
+
+Đảm bảo người dùng có thể nhận biết giới hạn trước khi gửi.
+
+Không làm mất nội dung đã nhập nếu vượt 300 từ.
+
+5.4. Availability selection
+
+Kiểm tra quy định hiện tại về số lượng availability windows tối thiểu.
+
+Theo những phase trước, hệ thống yêu cầu Applicant chọn ít nhất ba windows.
+
+Hãy xác minh lại với Product Owner decisions và API Contract.
+
+Kiểm tra:
+
+- Không chọn khung giờ.
+- Chọn ít hơn mức tối thiểu.
+- Chọn đúng mức tối thiểu.
+- Chọn nhiều hơn mức tối thiểu.
+- Chọn và bỏ chọn.
+- Khung giờ phải thuộc chiến dịch hiện tại.
+- Không lưu các giá trị không hợp lệ.
+- Không làm mất lựa chọn sau lỗi submit.
+
+Đảm bảo dữ liệu được sử dụng chính xác cho quá trình Generate Schedule ở F8.
+
+5.5. Duplicate application – R3
+
+Đây là yêu cầu trọng tâm.
+
+Một sinh viên được ứng tuyển nhiều vị trí trong cùng chiến dịch nhưng chỉ có một application cho mỗi vị trí.
+
+Kiểm tra:
+
+- Applicant nộp vị trí thứ nhất thành công.
+- Applicant nộp vị trí thứ hai thành công.
+- Hai hồ sơ có ID khác nhau.
+- Hai vị trí được lưu độc lập.
+- Nộp lại vị trí thứ nhất phải mở hồ sơ đã tồn tại.
+- Không tạo hồ sơ thứ ba ngoài ý muốn.
+- Không thay đổi nội dung hồ sơ cũ khi người dùng nộp trùng.
+- Không tạo thêm CV không được sử dụng.
+- Xử lý đúng phản hồi 409 DUPLICATE_APPLICATION nếu contract quy định.
+- Ngăn việc nhấn Submit liên tục tạo nhiều bản ghi.
+- Bảo toàn cơ chế kiểm soát đồng thời ở Backend và database hiện tại.
+
+Kiểm tra các existing concurrency tests trước khi bổ sung test mới.
+
+Không thay đổi unique constraint hoặc transaction mechanism nếu chưa có lỗi thực tế và lý do phù hợp.
+
+5.6. Campaign closed – R2
+
+Kiểm tra ít nhất hai tình huống riêng:
+
+Trường hợp A:
+
+- Campaign đã đóng trước khi Applicant mở form.
+
+Trường hợp B:
+
+- Applicant mở form khi campaign còn hoạt động.
+- Applicant nhập thông tin, chọn CV, nhập statement và chọn availability.
+- Executive đóng nhận đơn ở một browser context khác.
+- Applicant tiếp tục submit form đang mở.
+
+Đây là hai trạng thái khác nhau và cần kiểm tra riêng.
+
+Đặc biệt với trường hợp B:
+
+- Backend phải từ chối hồ sơ.
+- Giao diện hiển thị lý do campaign đã đóng.
+- Không tạo application.
+- Không tự động điều hướng làm mất toàn bộ dữ liệu hợp lệ.
+- Giữ lại thông tin người dùng đã nhập trong phạm vi có thể.
+- Không tự động submit lại.
+- Kiểm tra hành vi của file input theo giới hạn trình duyệt.
+
+Đây là yêu cầu được giảng viên nêu trực tiếp ở F5, cần có regression test nếu chưa được bao phủ.
+
+5.7. Delayed requests and navigation
+
+Bảo toàn các lỗi đã được khắc phục từ PA3:
+
+- Response tới muộn không được điều hướng người dùng khỏi màn hình hiện tại.
+- Response của application cũ không được ghi đè form mới.
+- Submit thành công sau khi người dùng đã rời trang không được tự động kéo người dùng quay lại.
+- Duplicate response đến muộn cũng phải được xử lý phù hợp.
+
+Không làm mất các regression assertions liên quan đến commit 1bfe4b1.
+
+==================================================
+6. F6 – MY APPLICATIONS
+==================================================
+
+Kiểm tra Application List và Application Detail của Applicant.
+
+6.1. Application list
+
+Đảm bảo:
+
+- Hiển thị mỗi application thành một bản ghi độc lập.
+- Hiển thị đúng vị trí, thông tin chiến dịch và trạng thái.
+- Một Applicant có thể nhìn thấy nhiều application của mình.
+- Không gộp nhiều vị trí thành một hồ sơ.
+- Không hiển thị application thuộc Applicant khác.
+- Empty state rõ ràng khi chưa có hồ sơ.
+- Reload không mất dữ liệu.
+- Điều hướng đến đúng application detail.
+
+6.2. Application status lifecycle
+
+Kiểm tra từng trạng thái có liên quan:
+
+- Submitted.
+- Shortlisted.
+- Rejected.
+- Confirmed interview.
+- Published final result.
+
+Đối chiếu tên trạng thái thực tế với Product Owner decisions và API Contract.
+
+Không tự tạo thêm trạng thái nếu domain hiện tại không định nghĩa.
+
+Đảm bảo:
+
+- Shortlisted không bị hiển thị như Passed.
+- Shortlisted không đồng nghĩa đã có lịch chính thức.
+- Draft interview schedule chưa được công bố không bị hiển thị như Confirmed.
+- Kết quả chưa Publish không được hiển thị.
+- Rejected chỉ ảnh hưởng đúng application.
+
+6.3. Independent applications
+
+Sử dụng cùng một Applicant nộp hai vị trí.
+
+Kiểm tra ít nhất các tổ hợp:
+
+- Submitted / Submitted.
+- Shortlisted / Submitted.
+- Shortlisted / Rejected.
+- Shortlisted / Shortlisted.
+- Pass / Fail sau khi công bố kết quả.
+
+Trong từng trường hợp:
+
+- Trạng thái của application còn lại không bị thay đổi ngoài ý muốn.
+- Applicant xem đúng vị trí.
+- Không nhầm CV.
+- Không nhầm statement.
+- Không nhầm thông tin lịch.
+- Không nhầm kết quả.
+- Không nhầm notification.
+
+Có thể sử dụng test fixture riêng cho những tổ hợp loại trừ lẫn nhau.
+
+Không ép toàn bộ trạng thái vào một luồng duy nhất nếu nghiệp vụ không cho phép.
+
+6.4. Interview schedule visibility
+
+Kiểm tra:
+
+- Trước khi confirm, Applicant không được xem lịch nháp như lịch chính thức.
+- Sau confirm, Applicant thấy đúng ngày, thời gian và phòng.
+- Hai application có thể có hai lịch khác nhau.
+- Dữ liệu đúng sau reload.
+- Thông tin vẫn được duy trì khi chuyển sang giai đoạn kết quả.
+
+6.5. Result visibility
+
+Kiểm tra:
+
+- Executive lưu Pass/Fail nhưng chưa công bố.
+- Applicant chưa thấy kết quả.
+- Sau Publish, Applicant thấy đúng kết quả từng application.
+- Không hiển thị kết quả của người khác.
+- Notification hiện đúng application liên quan.
+
+Chỉ điều chỉnh implementation thuộc phạm vi My Applications nếu phát hiện lỗi.
+
+Các vấn đề độc lập thuộc Results hoặc Notifications ghi nhận cho Phase 03.
+
+6.6. Authorization – S4
+
+Kiểm tra bằng tài khoản demo:
+
+- Hai Applicant có hồ sơ khác nhau.
+- Mỗi tài khoản chỉ nhận được dữ liệu thuộc quyền sở hữu.
+- Quyền truy cập application detail được kiểm tra tại Backend.
+- Quyền truy cập CV được kiểm tra đúng vai trò.
+- Không hiển thị hoặc trả về ghi chú nội bộ cho Applicant.
+- Không có dữ liệu của tài khoản trước còn hiển thị khi chuyển tài khoản.
+- Phản hồi bị từ chối không làm mất session hợp lệ.
+
+Tái sử dụng các test ownership đã có.
+
+Chỉ kiểm thử trên bản sao cục bộ và dữ liệu thử nghiệm của dự án.
+
+Không thực hiện kiểm thử trên dịch vụ bên ngoài.
+
+==================================================
+7. F7 – APPLICATION REVIEW
+==================================================
+
+Đây là trọng tâm lớn nhất của Phase 02.
+
+Rà soát toàn bộ màn hình ApplicationReviewPage, ReviewDrawer, các hooks liên quan và Backend screening.
+
+7.1. Statistics
+
+Kiểm tra tính chính xác của:
+
+- Total applications.
+- Total applicants.
+- Submitted count.
+- Shortlisted count.
+- Rejected count.
+- Những thống kê hiện có khác.
+
+Đặc biệt:
+
+Một Applicant nộp hai vị trí phải được tính là:
+
+- 2 applications.
+- 1 unique applicant.
+
+Kiểm tra thống kê sau:
+
+- Nộp hồ sơ mới.
+- Shortlist.
+- Reject.
+- Reload.
+- Search.
+- Filter.
+- Pagination.
+
+Xác định thống kê đang tính theo toàn chiến dịch hay theo kết quả lọc dựa trên contract.
+
+Không thay đổi quy tắc thống kê nếu implementation đã phù hợp.
+
+7.2. Search
+
+Kiểm tra tìm kiếm theo những trường dữ liệu được hỗ trợ.
+
+Xem xét:
+
+- Từ khóa có kết quả.
+- Từ khóa không có kết quả.
+- Khoảng trắng.
+- Tên tiếng Việt.
+- Tên có dấu.
+- Xóa từ khóa.
+- Thay đổi từ khóa liên tục.
+- Request cũ đến sau request mới.
+- Kết hợp tìm kiếm và filter.
+
+Không tự bổ sung quy tắc tìm kiếm không dấu nếu chưa được yêu cầu.
+
+Giữ nguyên contract hiện tại nếu phù hợp.
+
+7.3. Filter
+
+Kiểm tra các bộ lọc đang được hỗ trợ:
+
+- Application status.
+- Position.
+- Department.
+- Những bộ lọc khác theo contract.
+
+Kiểm tra:
+
+- Lọc riêng từng tiêu chí.
+- Kết hợp nhiều tiêu chí.
+- Reset filters.
+- Không có kết quả.
+- Lọc khi đang ở trang khác trang đầu.
+- Mở và đóng Drawer.
+- Thực hiện Shortlist hoặc Reject.
+- Reload hoặc chuyển route theo yêu cầu hiện có.
+
+Khi đóng Drawer phải giữ lại bộ lọc hiện tại theo PA6.
+
+7.4. Sorting
+
+Kiểm tra các cột được hỗ trợ sắp xếp.
+
+- Ascending.
+- Descending.
+- Chuyển cột sắp xếp.
+- Kết hợp filter và pagination.
+- Thứ tự ổn định khi nhiều hồ sơ có cùng giá trị sort.
+
+Phase 01 đã ghi nhận rằng A01 và A02 có thể có cùng submittedAt do demo clock.
+
+Vì vậy phải kiểm tra trường hợp:
+
+- Hai application có cùng submittedAt.
+- Pagination hoặc reload không làm hồ sơ xuất hiện lặp hoặc biến mất.
+- Có tie-breaker ổn định theo contract hoặc implementation phù hợp.
+
+Không thay đổi demo clock chỉ để tránh trường hợp hai application trùng thời gian.
+
+7.5. Pagination
+
+Bộ seed PA6 bắt đầu với 0 application và main flow chỉ tạo hai application.
+
+Như vậy dữ liệu main flow không đủ để chứng minh pagination.
+
+Hãy sử dụng dữ liệu kiểm thử độc lập có số lượng application lớn hơn page size.
+
+Có thể sử dụng default fixture hoặc tạo dữ liệu thông qua test fixture riêng.
+
+Kiểm tra:
+
+- Trang đầu.
+- Trang giữa nếu có.
+- Trang cuối.
+- Trang cuối không đủ page size.
+- Đổi filter khi đang ở trang cuối.
+- Thay đổi sort.
+- Thay đổi search.
+- Không có kết quả.
+- Dữ liệu giảm sau hành động xét duyệt.
+- Không trùng hồ sơ giữa hai trang.
+- Không bỏ sót hồ sơ.
+
+Không bổ sung hàng loạt application vào PA6 demo seed chỉ để phục vụ test pagination.
+
+7.6. Application Review Drawer
+
+Kiểm tra:
+
+- Mở đúng hồ sơ được chọn.
+- Hiển thị đúng thông tin sinh viên.
+- Position.
+- Thời điểm nộp.
+- Motivation statement.
+- CV.
+- Screening status.
+- Internal note.
+- Các hành động được phép.
+
+Kiểm tra thêm:
+
+- Đóng Drawer giữ nguyên danh sách và filters.
+- Chuyển nhanh giữa hai hồ sơ không hiển thị nhầm dữ liệu.
+- Request cũ không ghi đè hồ sơ đang được xem.
+- Không hiển thị CV của hồ sơ trước trong khi chờ hồ sơ mới.
+- Tránh tình trạng Drawer che toàn bộ danh sách ở desktop.
+- Ở kích thước nhỏ, thông tin vẫn có thể đọc và thao tác được.
+- Không mất các nút hành động.
+- Không có vùng nội dung bị cắt hoặc không thể cuộn.
+
+7.7. CV viewer
+
+Phase 01 ghi nhận rằng một số test cũ kiểm tra `.cv-viewer object`
+phụ thuộc PDF viewer của Chrome, trong khi headless Chromium có thể không hỗ trợ.
+
+Hãy phân biệt:
+
+- Backend có trả đúng file PDF không.
+- File được trả có đúng application không.
+- Giao diện cung cấp cách xem CV phù hợp không.
+- Trình duyệt có hỗ trợ embedded PDF viewer hay không.
+
+Không sửa test cũ chỉ để che giấu giới hạn của headless Chromium.
+
+Kiểm tra các trường hợp:
+
+- Executive mở CV hợp lệ.
+- CV được gắn đúng hồ sơ.
+- Hai application khác nhau có thể sử dụng hai CV khác nhau.
+- CV có thể được truy cập lại sau reload.
+- CV vẫn tồn tại sau restart Backend.
+- Không hiển thị CV trước đó khi chuyển hồ sơ.
+- Có phương án mở hoặc tải CV khi trình duyệt không hỗ trợ hiển thị nhúng nếu cần.
+
+Nếu bổ sung fallback, phải duy trì cơ chế phân quyền hiện tại.
+
+Không chuyển CV thành file public chỉ để browser viewer hoạt động.
+
+Kiểm tra bằng PDF mẫu của nhóm.
+Không sử dụng CV thật.
+
+7.8. Internal notes
+
+Kiểm tra:
+
+- Executive có thể thêm ghi chú.
+- Chỉnh sửa và lưu ghi chú.
+- Dữ liệu còn sau reload.
+- Ghi chú chỉ thuộc đúng application.
+- Ghi chú không bị ghi đè khi xem application khác.
+- Không làm thay đổi trạng thái hồ sơ nếu chỉ lưu note.
+- Applicant không thể xem ghi chú nội bộ.
+- Interviewer không thể xem ghi chú nội bộ.
+- Không đưa internal note vào những response không được phép.
+- Đối chiếu nội dung CSV với contract để tránh xuất thông tin không thuộc phạm vi.
+
+Bảo toàn regression tests từ PA3 liên quan đến Save note và rejection message.
+
+7.9. Shortlist and Reject – R4
+
+Kiểm tra:
+
+- Shortlist một hồ sơ Submitted.
+- Reject một hồ sơ Submitted.
+- Những thay đổi quyết định được phép theo Product Owner decisions.
+- Những thay đổi bị cấm sau khi khóa.
+- Điều kiện hoặc nội dung rejection message nếu được yêu cầu.
+- Hộp xác nhận nếu đang có.
+- Hủy thao tác không làm thay đổi dữ liệu.
+- Không gửi quyết định hai lần khi người dùng nhấn liên tục.
+- Cập nhật thống kê đúng.
+- Dữ liệu trên Applicant được đồng bộ sau reload hoặc khi tải lại.
+- Không ảnh hưởng hồ sơ khác của cùng Applicant.
+
+Sau khi Confirm Schedule:
+
+- Các thao tác screening bị khóa theo contract.
+- Backend thực hiện kiểm tra độc lập.
+- Giao diện phản ánh đúng trạng thái read-only.
+
+7.10. CSV Export
+
+Đây là chức năng được nêu trực tiếp trong F7.
+
+Kiểm tra:
+
+- Export tạo file CSV thực tế.
+- Tên file và header hợp lý.
+- Dữ liệu khớp với phạm vi export được quy định.
+- Cột không bị lệch.
+- Tên tiếng Việt hiển thị đúng.
+- Dữ liệu chứa dấu phẩy, dấu nháy và xuống dòng được xử lý đúng.
+- Không xuất thừa dữ liệu ngoài phạm vi người dùng được phép xem.
+- Xác định export áp dụng cho toàn bộ danh sách hay bộ lọc hiện tại theo API Contract.
+- Không mặc định chỉ export trang hiện tại khi contract yêu cầu toàn bộ kết quả.
+- Không làm thay đổi dữ liệu.
+- Chỉ role hợp lệ được thực hiện export.
+
+Sử dụng những test có giá trị thực tế.
+
+Không thay đổi format CSV đang được API Contract quy định nếu chưa có lý do chính đáng.
+
+==================================================
+8. BẮT BUỘC KIỂM TRA VÀ XỬ LÝ FEEDBACK RETRY TỪ PA3
+==================================================
+
+Đây là feedback nguyên văn của giảng viên:
+
+"On the application review screen the campaign and the list each have their own Retry, so after a failure the user must click twice."
+
+Đây là một lỗi trải nghiệm đã từng khiến nhóm bị trừ điểm.
+
+Theo phân tích trước đây, ApplicationReviewPage.jsx vẫn sử dụng:
+
+campaign.reload
+
+và:
+
+list.reload
+
+cho hai vùng dữ liệu riêng.
+
+Trong khi file đã có một hàm:
+
+reloadAll()
+
+Hãy kiểm tra implementation hiện tại và tái hiện tình huống.
+
+8.1. Các trường hợp cần kiểm tra
+
+CASE A:
+
+- Campaign request thất bại.
+- Application list request thành công.
+
+CASE B:
+
+- Campaign request thành công.
+- Application list request thất bại.
+
+CASE C:
+
+- Campaign request và application list request cùng thất bại.
+
+CASE D:
+
+- Người dùng Retry sau khi Backend hoạt động bình thường trở lại.
+
+CASE E:
+
+- Sau khi Retry, một request phục hồi thành công và request còn lại vẫn thất bại.
+
+CASE F:
+
+- Người dùng nhấn Retry khi request trước vẫn đang xử lý.
+
+CASE G:
+
+- Người dùng rời màn hình khi Retry chưa hoàn tất.
+
+8.2. Hành vi mong muốn
+
+Khi cả hai nguồn dữ liệu cùng thất bại:
+
+- Một thao tác Retry phải đủ để yêu cầu tải lại toàn bộ dữ liệu bị lỗi.
+- Không bắt người dùng thực hiện hai thao tác độc lập.
+- Không tự động Retry vô hạn.
+- Không tạo request lặp không cần thiết.
+- Không làm mất filters, search, sort hoặc pagination hợp lệ.
+- Không tự động đăng xuất người dùng khi gặp lỗi 500 hoặc network error.
+- Không để response cũ ghi đè response mới.
+- Nếu chỉ một nguồn dữ liệu bị lỗi, xử lý phù hợp và hạn chế việc tải lại không cần thiết.
+
+8.3. Implementation
+
+Không chỉ thay tên hai callback một cách máy móc.
+
+Hãy xem xét:
+
+- Loading state.
+- Error state.
+- Request cancellation.
+- Existing hooks.
+- useCallback.
+- React effects.
+- Refresh after screening.
+- Existing reloadAll behaviour.
+- Quy tắc Retry trong AGENTS.md.
+
+Chọn thay đổi tối thiểu nhưng giải quyết đúng tình huống mà giảng viên đã nêu.
+
+8.4. Regression evidence
+
+Tôi muốn có regression test riêng cho vấn đề này nếu xác nhận còn tồn tại.
+
+Hãy cố gắng lưu lại:
+
+1. Test tái hiện lỗi trước khi sửa.
+2. Kết quả thất bại thực tế.
+3. Implementation sau khi sửa.
+4. Kết quả cùng test sau khi sửa.
+5. Các kiểm thử liên quan vẫn hoạt động.
+
+Ưu tiên tái hiện bằng browser test và cơ chế điều khiển lỗi phù hợp với hệ thống kiểm thử hiện tại.
+
+Có thể sử dụng controlled request failure trong test để kiểm tra Frontend.
+Phân biệt điều này với kiểm thử real Backend integration.
+
+Không tạo ra một lỗi giả trong production code để có bằng chứng RED.
+
+==================================================
+9. UI/UX, RESPONSIVE AND ACCESSIBILITY REVIEW
+==================================================
+
+Ngoài F5–F7, nhiệm vụ này bao gồm kiểm tra giao diện chung của hệ thống ở mức phù hợp.
+
+Trọng tâm là:
+
+- Apply.
+- My Applications.
+- Application Detail.
+- Application Review.
+- Review Drawer.
+- CV viewer.
+- Filters.
+- Tables.
+- Pagination.
+- Error and feedback components.
+
+Sau đó thực hiện smoke review giao diện ở màn hình F1–F4 và F8–F11 để phát hiện các lỗi giao diện dùng chung.
+
+Không thiết kế lại toàn bộ sản phẩm.
+
+Không thay đổi màu sắc, typography hay layout chủ đạo nếu không có vấn đề thực tế.
+
+9.1. Viewport coverage
+
+Kiểm tra tối thiểu:
+
+- 360px.
+- 768px.
+- 1280px.
+
+Nếu có thể kiểm tra thêm 390px và 1440px.
+
+Kiểm tra:
+
+- Horizontal overflow.
+- Nội dung bị cắt.
+- Nút bấm không thể thao tác.
+- Bảng bị tràn.
+- Badge bị ngắt từng chữ cái.
+- Label bị ngắt giữa từ.
+- Drawer che mất thông tin quan trọng.
+- Modal vượt quá viewport.
+- Form không thể cuộn.
+- Dropdown bị khuất.
+- Thông báo lỗi nằm ngoài vùng nhìn thấy.
+- Khoảng cách và kích thước vùng bấm.
+- Text dài.
+- Tên tiếng Việt dài.
+- Tên file CV dài.
+- Motivation statement 300 từ.
+
+9.2. Accessibility
+
+Kiểm tra các vấn đề liên quan:
+
+- Form label và input.
+- Error messages liên kết đúng trường.
+- Heading hierarchy.
+- Semantic buttons.
+- Keyboard navigation.
+- Focus khi mở và đóng Drawer.
+- Escape để đóng nếu phù hợp với component hiện tại.
+- Focus visibility.
+- Accessible names.
+- Live region cho thông báo quan trọng nếu cần.
+- Không sử dụng màu sắc làm phương tiện duy nhất phân biệt trạng thái.
+
+Đặc biệt lưu ý feedback PA2 về semantic HTML và touch targets.
+
+Không tự nhận W3C validation thành công nếu chưa chạy được checker thực tế.
+
+9.3. Common UI improvements
+
+Nếu phát hiện lỗi tại shared components:
+
+- Chỉ sửa khi ảnh hưởng thực tế đến phạm vi nhiệm vụ.
+- Xác định tất cả màn hình sử dụng component đó.
+- Kiểm tra regression trên những màn hình bị ảnh hưởng.
+- Không tạo CSS override rộng có thể phá vỡ màn hình khác.
+- Ưu tiên sử dụng design tokens và spacing scale hiện tại.
+
+Nếu phát hiện lỗi độc lập tại F8–F11 không thuộc shared UI, ghi nhận để xử lý ở Phase 03.
+
+9.4. Visual evidence
+
+Nếu môi trường hỗ trợ browser screenshots:
+
+- Lưu ảnh trước và sau đối với những lỗi giao diện thực sự được sửa.
+- Chỉ lưu những ảnh có giá trị chứng minh.
+- Không tạo hàng trăm screenshot trùng lặp.
+- Không tạo ảnh giả hoặc sửa ảnh để minh họa kết quả.
+- Không sử dụng dữ liệu cá nhân thật.
+
+==================================================
+10. REAL BACKEND INTEGRATION WITH PA6 DEMO SEED
+==================================================
+
+Bắt buộc sử dụng bộ seed PA6 vừa phát triển trong Phase 01 để kiểm chứng khả năng tích hợp nếu môi trường cho phép.
+
+Các đặc điểm hiện tại cần bảo toàn:
+
+- Campaign camp-2026-pa6-demo.
+- Draft ban đầu chưa publish.
+- 7 demo accounts.
+- Room A101 và B203.
+- Duration 20 phút.
+- Interviewer chưa được gán position cho đến khi Publish.
+- Không có application ban đầu.
+- Không có schedule, assessment hoặc result ban đầu.
+- DEMO_NOW=2026-11-12T09:00:00+07:00.
+- DEMO_CLOCK=step.
+
+Không thay đổi seed để đơn giản hóa kiểm thử nếu nghiệp vụ hiện tại đã đúng.
+
+10.1. Scenario A – Main flow
+
+Chạy lại:
+
+1. Khởi tạo PA6 test environment.
+2. Executive Publish Campaign.
+3. Executive cấu hình Interview Setup.
+4. Applicant Student A ứng tuyển Content Writer.
+5. Applicant Student A ứng tuyển Communications Officer.
+6. Nộp hai file CV mẫu hợp lệ.
+7. Xác nhận hai hồ sơ tạo thành công.
+8. Thử ứng tuyển lại một vị trí.
+9. Xác nhận hồ sơ cũ được mở.
+10. Executive xem thống kê.
+11. Xác nhận hai application thuộc cùng một applicant.
+12. Executive tìm kiếm.
+13. Executive lọc dữ liệu.
+14. Executive mở Drawer.
+15. Xem CV và statement.
+16. Lưu internal note.
+17. Shortlist application thứ nhất.
+18. Xác nhận application thứ hai vẫn Submitted.
+19. Applicant kiểm tra trạng thái của hai hồ sơ.
+20. Executive Shortlist application thứ hai.
+21. Close Applications.
+22. Generate Schedule.
+23. Tạo applicant conflict.
+24. Resolve và Confirm.
+25. Applicant xem lịch riêng.
+26. Interviewer đánh giá.
+27. Executive lưu và công bố Pass/Fail.
+28. Applicant xem hai kết quả tương ứng.
+
+Tái sử dụng main-flow.mjs nếu phù hợp.
+
+Không viết lại toàn bộ walkthrough nếu chỉ cần bổ sung những checks riêng của F5–F7.
+
+10.2. Scenario B – Independent screening
+
+Sử dụng môi trường độc lập.
+
+- Một Applicant ứng tuyển hai vị trí.
+- Một hồ sơ được Shortlist.
+- Một hồ sơ bị Reject.
+- Kiểm tra Applicant thấy đúng hai trạng thái.
+- Kiểm tra chỉ hồ sơ Shortlisted đi vào scheduling.
+- Kiểm tra internal note không bị lộ.
+
+10.3. Scenario C – Campaign closes while applying
+
+Sử dụng hai browser context độc lập.
+
+- Applicant mở form và nhập dữ liệu hợp lệ.
+- Executive đóng nhận đơn.
+- Applicant submit.
+- Kiểm tra lỗi và dữ liệu được giữ lại.
+
+10.4. Scenario D – Review failure and recovery
+
+Kiểm tra:
+
+- Campaign và application list cùng lỗi.
+- Người dùng Retry một lần.
+- Hệ thống phục hồi.
+- Giữ trạng thái lọc.
+- Không phát sinh request thừa hoặc response lỗi thời.
+
+10.5. Scenario E – Pagination and export
+
+Sử dụng fixture riêng có đủ application.
+
+- Search.
+- Filter.
+- Sort.
+- Pagination.
+- Drawer.
+- CSV export.
+- Statistics.
+
+10.6. Scenario F – Persistence
+
+- Nộp hồ sơ thật.
+- Lưu CV.
+- Lưu internal note.
+- Quyết định xét duyệt.
+- Reload.
+- Khởi động lại Backend với cùng database và cấu hình phù hợp.
+- Kiểm tra application, CV, note và quyết định còn tồn tại.
+
+Chỉ chạy trên test database hoặc schema riêng.
+
+Không reset hoặc thay đổi dữ liệu thật của nhóm.
+
+==================================================
+11. TEST-FIRST, CODE QUALITY AND REGRESSION
+==================================================
+
+Tuân thủ các quy định hiện tại trong AGENTS.md.
+
+Khi phát hiện một lỗi:
+
+1. Xác định expected behaviour.
+2. Tạo regression test phù hợp.
+3. Chạy trên trạng thái trước khi sửa.
+4. Lưu kết quả thực tế.
+5. Sửa code tối thiểu.
+6. Chạy lại cùng test.
+7. Chạy những regression tests liên quan.
+8. Kiểm tra lại phạm vi thay đổi.
+
+Phân biệt:
+
+- Lỗi có sẵn từ các PA trước.
+- Lỗi mới phát sinh do implementation trong nhiệm vụ này.
+- Lỗi do test không đúng.
+- Lỗi môi trường.
+- Giới hạn của trình duyệt.
+- Giới hạn nghiệp vụ đã biết.
+
+Không chuyển một lỗi môi trường thành bằng chứng lỗi sản phẩm.
+
+Không thay đổi hoặc hạ thấp assertion hiện có để code mới pass.
+
+Không thêm eslint-disable.
+
+Không loại bỏ check khỏi CI.
+
+Không thay đổi mock chỉ để che giấu lỗi thật.
+
+Không thay đổi API contract để hợp thức hóa implementation sai.
+
+Nếu một thay đổi contract thật sự cần thiết, thực hiện contract-first và giải thích rõ dependency.
+
+Giữ nguyên:
+
+- React 18.
+- Vite hiện tại.
+- React Router hiện tại.
+- Express.
+- PostgreSQL.
+- Existing authentication.
+- Existing design system.
+- Existing PA6 demo seed.
+- Existing test harness.
+
+Không bổ sung dependency mới nếu chưa có nhu cầu kỹ thuật rõ ràng.
+
+==================================================
+12. FINAL REGRESSION AND BUILD
+==================================================
+
+Sau khi hoàn thành những thay đổi, cố gắng chạy đầy đủ:
+
+npm run format:check
+
+npm run lint
+
+npm test
+
+npm --prefix client run build
+
+npm run test:browser
+
+node client/tests/pa6/auth-session-isolation.mjs official
+
+node client/tests/pa6/auth-session-isolation.mjs shared
+
+node client/tests/pa6/campaign-setup.mjs
+
+node client/tests/pa6/main-flow.mjs
+
+Chạy thêm những regression tests mới của Phase 02.
+
+Kiểm tra các browser suites cũ liên quan đến:
+
+- C5.
+- C6.
+- C7.
+- Identity.
+- Delayed answers.
+- Application review.
+- CV.
+- Filtering.
+- Retry.
+
+Chạy đúng setup và command được repository quy định.
+
+Không mặc định rằng mọi test có cùng cơ chế khởi động.
+
+Tránh chạy đồng thời nhiều browser suites đang sử dụng cùng cổng.
+
+Phase 01 trước đây từng ghi nhận c7-review có dấu hiệu flaky khi nhiều trình duyệt chạy song song.
+
+Nếu một test thất bại:
+
+- Phân tích nguyên nhân.
+- Chạy lại độc lập nếu cần.
+- Ghi nhận cả lỗi lần đầu.
+- Không chỉ giữ kết quả lần chạy thành công.
+
+Baseline cần bảo toàn:
+
+- 68 server tests hiện tại.
+- 13 client slot checks.
+- 11 client setup checks.
+- 22 browser review regression checks.
+- 7 application correction checks.
+- 22 campaign and setup checks.
+- 16 main-flow checks.
+- 8 official authentication checks.
+- Ba shared-context failures đã biết.
+
+Số lượng test có thể tăng khi bổ sung coverage mới.
+
+Không giảm số lượng test một cách không có lý do.
+
+Nếu thay đổi client/src/, bắt buộc rebuild client/dist theo AGENTS.md.
+
+Đảm bảo:
+
+- Build phản ánh đúng source code mới.
+- Không giữ asset cũ không còn được tham chiếu nếu cần loại bỏ.
+- Ghi rõ những file generated cần xóa trong package.
+- Không tạo nhiều bộ build xung đột.
+- Kiểm tra ứng dụng từ build cuối cùng với Backend thật.
+
+==================================================
+13. CHECKPOINTS AND DEVELOPMENT EVIDENCE
+==================================================
+
+Tôi muốn bạn tự hoàn thành công việc trong một lượt nhưng vẫn tổ chức những thay đổi thành các checkpoint kỹ thuật rõ ràng.
+
+Checkpoint đề xuất:
+
+01. Application and CV regression tests.
+
+02. Application form and CV fixes, nếu cần.
+
+03. My Applications and ownership checks.
+
+04. My Applications fixes, nếu cần.
+
+05. Application Review Retry regression test.
+
+06. Application Review Retry fix.
+
+07. Screening, statistics and CSV verification.
+
+08. Responsive and accessibility corrections, nếu cần.
+
+09. Real backend integration tests.
+
+10. Production build and final verification evidence.
+
+Bạn có thể điều chỉnh thứ tự, gộp các checkpoint liên quan hoặc bỏ checkpoint không có thay đổi cần thiết.
+
+Không tạo checkpoint trống.
+
+Không tạo commit giả để đạt số lượng.
+
+Ưu tiên giữ riêng một cặp test và fix thực tế cho vấn đề Retry, nếu lỗi được tái hiện.
+
+Trong bản sao riêng, bạn được phép sử dụng commit kỹ thuật tạm với danh tính automation minh bạch để ghi lại trình tự thực hiện.
+
+Không sử dụng tên, email, MSSV của thành viên làm danh tính automation.
+
+Không giả danh thành viên nhóm.
+
+Không push lên GitHub.
+
+Không thay đổi repository remote.
+
+Không viết lại lịch sử cũ.
+
+Không tạo commit lùi ngày.
+
+Không ghi nhận sai rằng commit kỹ thuật đã được nhóm thực hiện trên máy thật.
+
+Mỗi checkpoint cần có:
+
+- Mục tiêu.
+- Trạng thái đầu vào.
+- File thay đổi.
+- Regression test.
+- Kết quả trước khi sửa.
+- Kết quả sau khi sửa.
+- Lý do thay đổi.
+- Dependency với checkpoint trước.
+- Commit message đề xuất.
+- Giới hạn chưa kiểm chứng nếu có.
+
+==================================================
+14. VERIFICATION EVIDENCE AND AI WORKFLOW
+==================================================
+
+Tạo thư mục verification mới, ví dụ:
+
+docs/verification/pa6/phase02-f5-f7/
+
+Không thay đổi evidence Phase 01.
+
+Lưu những nội dung hữu ích:
+
+- Test results.
+- Regression before/after.
+- Build results.
+- Real backend verification.
+- UI screenshots khi có giá trị.
+- Failure details.
+- Environment information.
+- Known limitations.
+- Commands đã thực hiện.
+
+Không lưu JWT, password, secret, connection string nhạy cảm hoặc hồ sơ thật.
+
+Tôi muốn có thêm một tài liệu bàn giao riêng phục vụ việc ghi nhận AI workflow, có thể đặt bên ngoài thư mục source code chính trong file ZIP:
+
+PHASE02_AI_WORKFLOW_EVIDENCE.md
+
+Trong đó ghi nhận:
+
+1. Những lỗi tồn tại trước khi thực hiện nhiệm vụ.
+2. Những giả định ban đầu của AI.
+3. Những giả định đã bị test hoặc source code bác bỏ.
+4. Những lỗi thực tế do code mới của AI gây ra nếu có.
+5. Check nào phát hiện lỗi.
+6. Thay đổi nào đã sửa lỗi.
+7. Test nào xác nhận việc sửa thành công.
+8. Những phương án đã được cân nhắc.
+9. Những phương án AI tự loại bỏ và lý do.
+10. Những quyết định cần con người review.
+11. Những thay đổi đang chờ human approval.
+
+Phân biệt chính xác:
+
+- AI tự sửa đề xuất của mình.
+- AI phát hiện lỗi có sẵn.
+- AI gây ra một regression mới.
+- Con người đã đưa ra quyết định.
+- Con người chưa review.
+
+Không tự ghi nhận một lựa chọn của AI thành quyết định của con người.
+
+Không cố tình làm test thất bại để lấy minh chứng.
+
+Không tạo sự cố giả.
+
+Không viết trực tiếp vào:
+
+- AI-LOG.md.
+- brief.md.
+- HARNESS.md.
+- SELF_ASSESSMENT_REPORT.md.
+
+Tôi sẽ tích hợp các tài liệu đó dựa trên quá trình thực tế sau khi nhận kết quả của bạn.
+
+==================================================
+15. DELIVERY REQUIREMENTS
+==================================================
+
+Hãy bàn giao kết quả theo cấu trúc tương tự Phase 01 mà bạn vừa thực hiện.
+
+Tên file mong muốn:
+
+ClubFlow_PA6_Phase02_Implementation.zip
+
+Ưu tiên cấu trúc:
+
+00_DELIVERY_GUIDE.md
+
+PHASE02_AI_WORKFLOW_EVIDENCE.md
+
+01_.../
+    PACKAGE.md
+    changes.patch
+    files/
+
+02_.../
+    PACKAGE.md
+    changes.patch
+    files/
+
+Các checkpoint tiếp theo theo nhu cầu thực tế.
+
+FINAL_SOURCE/
+    ClubFlow/
+
+Trong mỗi PACKAGE.md cần ghi:
+
+- Tên checkpoint.
+- Mục tiêu.
+- Baseline phụ thuộc.
+- Những file được thêm.
+- Những file được sửa.
+- Những file bị xóa.
+- Lệnh kiểm thử.
+- Kết quả thực tế.
+- Commit message đề xuất.
+- Thứ tự áp dụng.
+
+Yêu cầu với changes.patch:
+
+- Patch phải áp dụng được trên trạng thái sau checkpoint trước.
+- Checkpoint đầu tiên phải áp dụng được trên FINAL_SOURCE của Phase 01.
+- Không tạo patch dựa trực tiếp trên PA5 hoặc commit 197cd29 nếu thiếu các thay đổi Phase 01.
+- Giữ nguyên relative paths tính từ repository root.
+- Nếu có binary thay đổi, sử dụng cách bàn giao phù hợp.
+- Hỗ trợ việc xóa hoặc đổi tên asset production khi cần.
+
+Yêu cầu với files/:
+
+- Chỉ chứa file được thêm hoặc sửa tại checkpoint tương ứng.
+- Giữ đúng cấu trúc đường dẫn.
+- Không đưa phiên bản cuối của cùng một file vào tất cả checkpoint.
+
+Yêu cầu với FINAL_SOURCE:
+
+- Bao gồm đầy đủ source code sau Phase 01 và tất cả thay đổi Phase 02.
+- Có thể sử dụng làm baseline trực tiếp cho Phase 03 tiếp theo.
+- Không chứa node_modules.
+- Không chứa .env hoặc credentials.
+- Không chứa database thật.
+- Không chứa CV cá nhân.
+- Không chứa Git history giả.
+- Không bỏ mất những test hoặc tài liệu đã có ở Phase 01.
+
+Đặc biệt:
+
+Trước khi bàn giao, hãy thử áp dụng tuần tự toàn bộ changes.patch trên một bản sao sạch của FINAL_SOURCE Phase 01.
+
+Kiểm tra:
+
+- Tất cả patch đều áp dụng thành công.
+- Không có file ngoài dự kiến.
+- Không có patch conflict.
+- Không còn file build cũ cần xóa.
+- Kết quả sau khi áp dụng toàn bộ patch tương ứng với FINAL_SOURCE Phase 02.
+- Có thể sử dụng git apply --check tại từng checkpoint.
+- Đối chiếu danh sách file và nội dung cuối.
+
+Ưu tiên tạo một file manifest hoặc checksum để có thể kiểm tra tính toàn vẹn khi bàn giao.
+
+Nếu có thể, cung cấp SHA-256 của ZIP cuối trong phản hồi.
+
+Chỉ bàn giao một phiên bản ZIP cuối cùng đã được xác minh.
+
+==================================================
+16. PHẠM VI KHÔNG ĐƯỢC TỰ Ý THAY ĐỔI
+==================================================
+
+Không thực hiện các công việc sau:
+
+- Viết lại Authentication hoặc Session Storage.
+- Thay đổi quyết định sử dụng browser profiles độc lập.
+- Viết lại Campaign Management đã hoàn thiện.
+- Thay đổi PA6 Demo Seed chỉ để test pass.
+- Viết lại Scheduling Engine.
+- Thay đổi thuật toán First-Fit.
+- Thay đổi nghiệp vụ Assessment.
+- Thay đổi Result Publication ngoài phạm vi hiển thị My Applications.
+- Nâng cấp major dependency.
+- Thay đổi kiến trúc toàn hệ thống.
+- Thay đổi CI workflow.
+- Đổi tên các vai trò.
+- Thêm chức năng ngoài Building Scope.
+- Tạo report PA6.
+- Tạo slide.
+- Tạo video.
+- Tự xác định tỷ lệ đóng góp.
+- Tự chấm điểm nhóm.
+- Push hoặc commit lên GitHub của nhóm.
+- Ghi tên thành viên vào code.
+- Sửa lịch sử các milestone trước.
+
+Nếu phát hiện vấn đề thuộc phạm vi Phase 03 hoặc Final Integration, ghi rõ vào Outstanding Findings.
+
+==================================================
+17. HÌNH THỨC PHẢN HỒI CUỐI CÙNG
+==================================================
+
+Trả lời bằng tiếng Việt.
+
+Code, comments, test names, commit messages và tài liệu kỹ thuật sử dụng tiếng Anh.
+
+Không sử dụng emoji.
+
+Ưu tiên dành thời gian cho việc thực hiện, kiểm thử và đóng gói.
+
+Phần phản hồi chỉ cần tập trung vào những kết quả quan trọng, không cần diễn giải lại toàn bộ yêu cầu tôi đã gửi.
+
+Cấu trúc phản hồi:
+
+1. Executive summary.
+
+- Những gì đã hoàn thành.
+- Những lỗi thực sự phát hiện.
+- Những lỗi đã sửa.
+- Những chức năng vốn đã hoạt động đúng.
+- Những giới hạn còn lại.
+
+2. F5–F7 verification matrix.
+
+| ID | Requirement | Previous behaviour | Change | Verification | Status |
+
+3. Application Review Retry.
+
+- Có tái hiện được feedback PA3 không?
+- Nguyên nhân cụ thể.
+- Hành vi trước và sau khi sửa.
+- Regression test.
+- File và function liên quan.
+
+4. CV and application validation.
+
+- PDF validation.
+- File size.
+- Word count.
+- Duplicate application.
+- Campaign closure.
+- Ownership.
+- Internal notes.
+
+5. UI/UX and responsive.
+
+- Những lỗi phát hiện.
+- Những viewport đã kiểm tra.
+- Những thay đổi thực hiện.
+- Minh chứng ảnh nếu có.
+
+6. Checkpoint delivery.
+
+| Checkpoint | Purpose | Changed files | Verification | Suggested commit |
+
+7. Test results.
+
+| Command | Environment | Passed | Failed | Status |
+
+8. Real backend integration.
+
+- Kịch bản nào đã chạy bằng UI.
+- Kịch bản nào chỉ kiểm tra qua API.
+- Kịch bản nào sử dụng mock hoặc controlled failures.
+- Những bước chưa thể xác minh.
+
+9. AI workflow evidence.
+
+Tổng hợp các sự cố, quyết định và những checkpoint có giá trị chứng minh quy trình.
+
+10. Outstanding findings for Phase 03.
+
+Liệt kê những vấn đề liên quan:
+
+- F8 – Draft Schedule.
+- F9 – Confirm Schedule.
+- F10 – Assessments.
+- F11 – Results and Notifications.
+- Final Integration.
+
+11. Delivery.
+
+- File ZIP.
+- SHA-256 nếu có.
+- Thứ tự áp dụng.
+- Những lưu ý để không ghi đè Phase 01.
+- Hướng dẫn chạy lại các test trên macOS và PostgreSQL 17.
+
+==================================================
+18. FINAL INSTRUCTIONS
+==================================================
+
+Tôi cần bạn thực sự triển khai và bàn giao source code trong lượt này.
+
+Không chỉ trả về kế hoạch.
+
+Không chờ tôi tích hợp Phase 01 trên máy của mình.
+
+Không bắt đầu lại từ phiên bản cũ khi đã có FINAL_SOURCE Phase 01.
+
+Không dừng giữa các công việc nhỏ để yêu cầu prompt tiếp theo.
+
+Hãy chủ động làm những gì cần thiết trong phạm vi:
+
+F5 – Application Submission.
+F6 – My Applications.
+F7 – Application Review.
+CV management.
+Independent screening.
+PA3 Retry feedback.
+UI/UX and Responsive.
+Integration and regression verification.
+
+Nếu phát hiện lỗi do chính thay đổi của bạn trong quá trình làm việc, hãy xử lý và ghi nhận trung thực thay vì bỏ qua.
+
+Nếu có phần không thể hoàn thành vì giới hạn môi trường, hãy tiếp tục toàn bộ công việc còn lại và ghi nhận rõ giới hạn đó.
+
+Mục tiêu là sau khi hoàn thành:
+
+- F5–F7 được rà soát toàn diện theo rubric.
+- Những lỗi thực tế trong phạm vi đã được xử lý.
+- Feedback Retry PA3 được kiểm tra và khắc phục nếu còn tồn tại.
+- Giao diện hoạt động tốt ở cả desktop và mobile.
+- Các test và chức năng từ Phase 01 được bảo toàn.
+- Main flow tiếp tục hoạt động trên Backend thật.
+- Có đủ checkpoint và verification evidence.
+- Có thể tích hợp trực tiếp vào source code sau Phase 01.
+- Có FINAL_SOURCE sẵn sàng cho nhiệm vụ Phase 03.
+
+Sau khi hoàn thành và bàn giao đầy đủ kết quả, DỪNG LẠI.
+
+Không tự chuyển sang thực hiện Phase 03.
